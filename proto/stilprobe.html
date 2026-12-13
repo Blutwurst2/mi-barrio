@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi Barrio – Stilprobe</title>
+<style>
+/*FONTS*/
+:root{color-scheme:light;--ink:#2a1d17;--cream:#fbf3e2;--sun:#f2c23c;--f:'Pixelify Sans',ui-rounded,system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#1d1416;color:var(--cream);font:16px/1.4 var(--f)}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px 14px}
+h1{font-size:20px;margin:0 6px 0 0;font-weight:700}
+.grp{display:flex;align-items:center;gap:6px}
+.grp>span{font-size:14px;opacity:.8;margin-right:2px}
+button{font:inherit;font-size:15px;color:var(--ink);background:var(--cream);border:0;border-radius:4px;padding:5px 11px;box-shadow:0 0 0 2px var(--ink),0 3px 0 2px var(--ink);cursor:pointer;min-height:34px}
+button[aria-pressed=true]{background:var(--sun);font-weight:700}
+button:active{transform:translateY(2px);box-shadow:0 0 0 2px var(--ink),0 1px 0 2px var(--ink)}
+button:focus-visible{outline:3px solid #7fb0e8;outline-offset:3px}
+#desc{flex-basis:100%;font-size:15px;opacity:.92;margin:0}
+#wrap{overflow:auto;padding:0 8px 12px;display:flex;justify-content:center}
+#cv{image-rendering:pixelated;display:block;box-shadow:0 0 0 3px #000}
+</style>
+</head>
+<body>
+<div id="bar">
+  <h1>Mi Barrio · Stilprobe</h1>
+  <div class="grp" role="group" aria-label="Stil"><span>Stil</span><button data-v="A">A · Cálido</button><button data-v="B">B · Sobrio</button></div>
+  <div class="grp" role="group" aria-label="Licht"><span>Licht</span><button data-n="0">Tag</button><button data-n="1">Abend</button></div>
+  <div class="grp" role="group" aria-label="Zoom"><span>Zoom</span><button id="zout" aria-label="Verkleinern">−</button><button id="zin" aria-label="Vergrößern">+</button></div>
+  <p id="desc"></p>
+</div>
+<div id="wrap"><canvas id="cv" aria-label="Pixelart-Szene: spanische Gasse mit Café, Frutería und Plaza mit Brunnen"></canvas></div>
+<!--SCRIPTS-->
+</body>
+</html>
