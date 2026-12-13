@@ -1,0 +1,11 @@
+{
+  "name": "mi-barrio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Spanisch lernen in einem kleinen Pixel-Viertel",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check-words": "node tools/words.mjs",
+    "icons": "node tools/icons.mjs"
+  }
+}

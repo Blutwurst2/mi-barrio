@@ -1,0 +1,25 @@
+// Sammelt alle spanischen Wörter aus den Spielinhalten und prüft das Wörterbuch.
+import fs from 'fs'; import vm from 'vm';
+const src = ['core.js','font.js','art.js','content.js','lexicon.js'].filter(f=>fs.existsSync('src/js/'+f)).map(f=>fs.readFileSync('src/js/'+f,'utf8')).join('\n');
+const ctx = { console, document:{createElement:()=>({getContext:()=>new Proxy({},{get:(t,k)=>k==='createImageData'?(()=>({data:[]})):k==='getImageData'?(()=>({data:[]})):(()=>{})})})}, window:{}, addEventListener(){}, S:{mem:{},tmp:{}}, Game:{} };
+vm.createContext(ctx);
+vm.runInContext(src + '\n;globalThis.__x={DIALOGS,SIGNS,PROP_TYPES,BUILDINGS,NPCS,QUESTS,MENU,MAP_DEFS,typeof_lex: typeof LEX!=="undefined"?LEX:null, forms: typeof FORMS!=="undefined"?FORMS:null, lookup: typeof lookupWord!=="undefined"?lookupWord:null, extra: typeof UI_ES!=="undefined"?UI_ES:[]};', ctx);
+const X = ctx.__x; const texts = [];
+const expand = s => { let out=[s]; out = out.flatMap(t=>[t.replace(/\[(\w*)\|(\w*)\]/g,'$1'), t.replace(/\[(\w*)\|(\w*)\]/g,'$2')]);
+  out = out.flatMap(t=>t.includes('{saludo}')||t.includes('{Saludo}')?['buenos días','buenas tardes','buenas noches'].map(x=>t.replace(/\{[sS]aludo\}/g,x)):[t]);
+  out = out.flatMap(t=>/\{(order|last)\}/.test(t)?X.MENU.map(m=>t.replace(/\{(order|last)\}/g,m.es)):[t]);
+  out = out.flatMap(t=>/\{price\}/.test(t)?X.MENU.map(m=>t.replace(/\{price\}/g,m.pEs)):[t]);
+  return out.map(t=>t.replace(/\{\w+\}/g,'')); };
+for (const k in X.DIALOGS) for (const n of Object.values(X.DIALOGS[k].nodes)) { texts.push(n.s); const o = typeof n.opts==='function'?n.opts():n.opts||[]; o.forEach(x=>texts.push(x.t)); }
+for (const k in X.SIGNS) { texts.push(X.SIGNS[k].title); X.SIGNS[k].lines.forEach(l=>texts.push(l[0])); }
+for (const k in X.PROP_TYPES) texts.push(X.PROP_TYPES[k].es);
+for (const k in X.BUILDINGS) texts.push(X.BUILDINGS[k].es);
+for (const k in X.NPCS) { const n=X.NPCS[k]; texts.push(n.role,n.mood,n.place); }
+for (const k in X.QUESTS) texts.push(X.QUESTS[k].es);
+for (const k in X.MAP_DEFS) { const m=X.MAP_DEFS[k](); texts.push(m.title); (m.areas||[]).forEach(a=>texts.push(a[4])); }
+X.MENU.forEach(m=>texts.push(m.es,m.pEs)); (X.extra||[]).forEach(t=>texts.push(t));
+const words = new Map();
+for (const t of texts.flatMap(expand)) for (const w of t.match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g)||[]) { const k=w.toLowerCase(); words.set(k,(words.get(k)||0)+1); }
+const list=[...words.keys()].sort();
+if (X.lookup) { const miss = list.filter(w=>{ const r=X.lookup(w); return !r || r.unknown; }); console.log('Wörter:',list.length,'fehlend:',miss.length); console.log(miss.join(' ')); }
+else { console.log(list.length); console.log(list.join(' ')); }
