@@ -26,6 +26,7 @@ const MapUI = {
     }
     if (q === 'deberes') out.push(['@leo', 'Misión']);
     if (q === 'compra' && !act) out.push(['@rosa', 'Misión']);
+    if (q === 'biblio') out.push(['biblioteca', 'Misión']);
     if (act) out.push(Shop.missing().length ? ['super', 'Encargo'] : ['@rosa', 'Encargo']);
     return out;
   },

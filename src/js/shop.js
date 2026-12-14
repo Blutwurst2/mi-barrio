@@ -384,9 +384,11 @@ const Shop = {
     }
     if (!(S.bag || []).length) h += '<div class="empty">Deine Einkaufstasche ist leer. Was du im Supermarkt kaufst, landet hier.</div>';
     else h += '<div class="prods">' + S.bag.map(e => { const p = PRODUCTS[e.id]; return p ? '<div class="prod"><img class="pic" alt="" src="' + productIcon(p) + '"><div class="pi">' + this.word(cap(qtyES(e.id, e.q)), 'pn') + '<small>' + esc(qtyDe(e.id, e.q)) + '</small></div></div>' : ''; }).join('') + '</div><p class="hint">Deine Einkäufe bleiben in der Tasche – bald kommen sie in deine Wohnung (Kühlschrank, Katzenfutter …).</p>';
-    if (S.shop.last) h += '<div class="row"><button class="btn sec" data-rec>Letzter Kassenbon</button></div>';
+    if ((S.items || []).length) h += '<h3>' + this.word('Mis cosas') + '</h3><div class="prods">' + S.items.map(it => '<div class="prod"><img class="pic" alt="" src="' + itemIcon(it.id) + '"><div class="pi">' + this.word(cap(it.es), 'pn') + '<small>' + esc(it.de) + '</small></div></div>').join('') + '</div>';
+    if (S.shop.last || (S.lib && S.lib.card)) h += '<div class="row">' + (S.shop.last ? '<button class="btn sec" data-rec>Letzter Kassenbon</button>' : '') + (S.lib && S.lib.card ? '<button class="btn sec" data-card>Bibliotheksausweis</button>' : '') + '</div>';
     const P = UI.panel(h); P.querySelector('.sheet').classList.add('shop');
     const r = P.querySelector('[data-rec]'); if (r) r.onclick = () => this.receipt(S.shop.last);
+    const cd = P.querySelector('[data-card]'); if (cd) cd.onclick = () => Library.cardPanel();
   },
   // Kassenbon (alle Wörter antippbar)
   receipt(r) {

@@ -1,9 +1,9 @@
 // Sammelt alle spanischen Wörter aus den Spielinhalten und prüft das Wörterbuch.
 import fs from 'fs'; import vm from 'vm';
-const src = ['core.js','font.js','pix.js','art-people.js','content.js','lexicon.js','learn.js','shop.js','map.js'].filter(f=>fs.existsSync('src/js/'+f)).map(f=>fs.readFileSync('src/js/'+f,'utf8')).join('\n');
+const src = ['core.js','font.js','pix.js','art-people.js','content.js','texts.js','lexicon.js','lexlib.js','learn.js','shop.js','map.js','library.js'].filter(f=>fs.existsSync('src/js/'+f)).map(f=>fs.readFileSync('src/js/'+f,'utf8')).join('\n');
 const ctx = { console, $: () => null, document:{createElement:()=>({getContext:()=>new Proxy({},{get:(t,k)=>k==='createImageData'?(()=>({data:[]})):k==='getImageData'?(()=>({data:[]})):(()=>{})})})}, window:{}, addEventListener(){}, S:{mem:{},tmp:{}}, Game:{} };
 vm.createContext(ctx);
-vm.runInContext(src + '\n;S.cart=[];S.bag=[];S.shop={lists:0};globalThis.__x={ctx:globalThis,PLACES,STREETS,Shop,shopTexts,PRODUCTS,SECTIONS,ROSA_LIST,DELI,kgES,qtyES,Lesson,eurosES,numES,TUTOR_WORDS,TUTOR_SENTS,TUTOR_OK,TUTOR_NO,ACTS,busSign,DIALOGS,SIGNS,PROP_TYPES,BUILDINGS,NPCS,QUESTS,MENU,MAP_DEFS,typeof_lex: typeof LEX!=="undefined"?LEX:null, forms: typeof FORMS!=="undefined"?FORMS:null, lookup: typeof lookupWord!=="undefined"?lookupWord:null, extra: typeof UI_ES!=="undefined"?UI_ES:[]};', ctx);
+vm.runInContext(src + '\n;S.cart=[];S.bag=[];S.shop={lists:0};globalThis.__x={ctx:globalThis,PLACES,STREETS,READINGS,TEXT_KINDS,Library,LEVELS,Shop,shopTexts,PRODUCTS,SECTIONS,ROSA_LIST,DELI,kgES,qtyES,Lesson,eurosES,numES,TUTOR_WORDS,TUTOR_SENTS,TUTOR_OK,TUTOR_NO,ACTS,busSign,DIALOGS,SIGNS,PROP_TYPES,BUILDINGS,NPCS,QUESTS,MENU,MAP_DEFS,typeof_lex: typeof LEX!=="undefined"?LEX:null, forms: typeof FORMS!=="undefined"?FORMS:null, lookup: typeof lookupWord!=="undefined"?lookupWord:null, extra: typeof UI_ES!=="undefined"?UI_ES:[]};', ctx);
 const X = ctx.__x; const texts = [];
 const expand = s => { let out=[s]; out = out.flatMap(t=>[t.replace(/\[(\w*)\|(\w*)\]/g,'$1'), t.replace(/\[(\w*)\|(\w*)\]/g,'$2')]);
   out = out.flatMap(t=>t.includes('{saludo}')||t.includes('{Saludo}')?['buenos días','buenas tardes','buenas noches'].map(x=>t.replace(/\{[sS]aludo\}/g,x)):[t]);
@@ -38,8 +38,18 @@ for (const k in X.NPCS) { const n=X.NPCS[k]; texts.push(n.role,n.mood,n.place); 
 for (const k in X.QUESTS) texts.push(X.QUESTS[k].es);
 for (const k in X.MAP_DEFS) { const m=X.MAP_DEFS[k](); texts.push(m.title); (m.areas||[]).forEach(a=>texts.push(a[4])); }
 X.MENU.forEach(m=>texts.push(m.es,m.pEs)); (X.extra||[]).forEach(t=>texts.push(t));
+// Block 5: Bibliothek
+for (const r of X.READINGS) { texts.push(r.title); r.p.flat().forEach(s => texts.push(s[0])); r.q.forEach(q => texts.push(q[0], ...q[2])); }
+for (const k in X.TEXT_KINDS) texts.push(X.TEXT_KINDS[k][0]);
+{ const L = X.Library, S0 = X.ctx.S; S0.lib = { card: { lvl: 'A1' }, read: {}, prog: {} }; S0.tmp = {};
+  for (const lv of X.LEVELS) { S0.lib.card.lvl = lv; texts.push(L.recES()); }
+  for (const r of X.READINGS) { S0.lib.read[r.id] = { ok: true, ts: 1 }; texts.push(L.recES(), L.stampsES()); }
+  S0.lib.read = {}; texts.push(L.stampsES()); L.carmenOpts().forEach(o => texts.push(o.t)); L.carmenOpts(true).forEach(o => texts.push(o.t)); }
+texts.push('Para leer, necesitas el carné de la biblioteca.', 'El carné de biblioteca', 'Solicitud de carné', 'Nombre', 'Dirección', 'Nivel de español', 'Firma', 'Borrar', 'Enviar', 'Carné de biblioteca', 'Carné de lector', 'Nivel', 'Número', 'Sellos', 'LEÍDO', 'Leído', 'Nuevo', 'Los periódicos', 'Libros de nivel', 'Preguntas', '¡Correcto!', 'No es correcto. La respuesta es:', '¡Muy bien!', '¡Casi!', '¡Has conseguido un sello!', 'Ya tienes el sello de este libro.', 'Mis textos', 'Añadir un texto', 'Mis cosas', 'BIBLIOTECA MUNICIPAL', 'PRÉSTAMO', 'MIS TEXTOS');
 const words = new Map();
 for (const t of texts.flatMap(expand)) for (const w of t.match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g)||[]) { const k=w.toLowerCase(); words.set(k,(words.get(k)||0)+1); }
 const list=[...words.keys()].sort();
 if (X.lookup) { const miss = list.filter(w=>{ const r=X.lookup(w); return !r || r.unknown; }); console.log('Wörter:',list.length,'fehlend:',miss.length); console.log(miss.join(' ')); }
 else { console.log(list.length); console.log(list.join(' ')); }
+// FB=1 node tools/words.mjs: zeigt Wörter, die nur über die Plural-/Femininum-Regel gefunden werden (zum Prüfen)
+if (process.env.FB && X.lookup) console.log(list.map(w => [w, X.lookup(w)]).filter(([w, r]) => r && !r.unknown && r.lemma !== w && ['Plural', 'weibliche Form', 'weiblich Plural'].includes(r.note)).map(([w, r]) => w + '→' + r.lemma).join(' '));

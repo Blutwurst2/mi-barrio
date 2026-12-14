@@ -399,6 +399,12 @@ function libraryArt(W, H, seed) {
   for (const x of [18, 54, 124, 160]) rejaWin(P, L, x, gy + 12, 16, 16, { unlit: x === 18 || x === 160, curtain: '#e9dcbf' });
   const dx = 80 + 2, dW = 28;
   archDoor(P, dx, H - 34, dW, 30, '#5b3a26', { stone: '#e6d6b2' });
+  // Tür offen: Blick in den Lesesaal mit Regal
+  const ix = dx + 4, iw = dW - 8, iy = H - 19, ih = 15;
+  for (let y = iy; y < iy + ih; y++) for (let x = ix; x < ix + iw; x++) { P.px(x, y, y >= iy + ih - 3 ? lit(KA('#b98a58'), (x & 3) ? 0 : -0.2) : mixC(KA('#8f9e7e'), KA('#b8c4a4'), (y - iy) / ih)); L.px(x, y, KA('#fff0c8'), 0.6); }
+  P.rect(ix + 2, iy + 1, iw - 4, ih - 4, KA('#5a3826'));
+  for (let r = 0; r < 2; r++) for (let x = ix + 3; x < ix + iw - 3; x++) if ((x + r) % 3) P.rect(x, iy + 2 + r * 5, 1, 4, KA(BOOK_COLS[(x * 5 + r * 3) % BOOK_COLS.length]));
+  for (const s of [0, 1]) { const x = s ? ix + iw : dx; P.rect(x, iy - 1, 4, ih + 1, KA('#4a2e1e')); P.rect(x + (s ? 0 : 3), iy - 1, 1, ih + 1, KA('#6b4029')); P.px(x + (s ? 1 : 2), iy + 7, KA('#d9b24a')); }
   // Stufen
   for (let i = 0; i < 3; i++) { const y = H - 4 + i - 2; P.rect(dx - 8 - i * 3, y, dW + 16 + i * 6, 1, lit(KA('#cdbd9c'), 0.12 - i * 0.08)); }
   lamps.push(wallLamp(P, L, dx - 14, H - 34), wallLamp(P, L, dx + dW + 4, H - 34));

@@ -8,6 +8,7 @@
 //          p Plaza · g Wiese · d Erdweg · f Blumenbeet · b Beet · h Hecke
 //          innen: # Mauer · U Wand · L Fliesensockel · W Fliesenboden · K Holzboden · D Fußmatte
 //          Supermarkt: X Fliesenboden · V Wand mit grünem Streifen
+//          Bibliothek: Y grüne Wand · Q Holzvertäfelung · H Fischgrätparkett · R Teppich
 const SOFT = new Set(['g', 'd', 'p']);
 const STREET = new Set(['c', 'z', 'Z']);
 let _gc = null;
@@ -29,7 +30,9 @@ function groundCols() {
     azBlue: KA('#2f5f98'), azWhite: KA('#eef0ea'), azYel: KA('#e3b13c'),
     hyd: [KA('#c4583a'), KA('#efe3c8'), KA('#2f5f98'), KA('#d9c39a')],
     wallDark: KA('#3a2a24'), mat: KA('#8a3a2e'), matB: KA('#d0a43a'),
-    sFloor: KA('#e2ddd2'), sGrout: KA('#a9a296'), sWall: KA('#f1efe8'), sGreen: KA('#2f7a52')
+    sFloor: KA('#e2ddd2'), sGrout: KA('#a9a296'), sWall: KA('#f1efe8'), sGreen: KA('#2f7a52'),
+    libWall: KA('#9fae8e'), panel: KA('#6b4029'), parquet: ['#b98a58', '#a97a4a', '#c4955f', '#ae8050'].map(KA),
+    rugRed: KA('#8e3a30'), rugBorder: KA('#3a4a6a'), rugGold: KA('#d4a64a'), rugBlue: KA('#2f5f7a'), rugFringe: KA('#efe6cf')
   });
 }
 
@@ -213,6 +216,36 @@ function paintGround(map) {
       if (top && ly < 3) col = lit(col, -0.1 + ly * 0.03);
       if (!top && ly >= 2 && ly < 6) col = ly === 2 || ly === 5 ? lit(GC.sGreen, -0.2) : GC.sGreen;
       if (below !== 'V' && ly >= 13) col = ly === 13 ? lit(GC.sGrout, 0.1) : lit(GC.sGrout, -0.15);
+    } else if (m === 'Y') { // Bibliothek: salbeigrüne Wand mit Stuckleiste oben
+      col = lit(GC.libWall, (fbm(x, y, 14, 95) - 0.5) * 0.06);
+      if (at(tx, ty - 1) !== 'Y') { if (ly < 2) col = lit(GC.libWall, -0.25); else if (ly < 4) col = ly === 2 ? lit(GC.plaster, 0.05) : GC.plasterD; }
+      if (at(tx, ty + 1) !== 'Y' && ly >= 14) col = ly === 14 ? lit(GC.plaster, -0.05) : lit(GC.libWall, -0.2);
+    } else if (m === 'Q') { // Holzvertäfelung (Sockel)
+      const px = x % 24;
+      col = lit(GC.panel, (vnoise(x * 0.4, y * 2, 4, 7) - 0.5) * 0.12);
+      if (ly < 2) col = ly === 0 ? lit(GC.panel, 0.25) : lit(GC.panel, -0.3);
+      else if (ly >= 14) col = ly === 14 ? lit(GC.panel, -0.15) : lit(GC.panel, -0.4);
+      else if (px === 0) col = lit(GC.panel, -0.35);
+      else if (px > 2 && px < 22 && ly > 3 && ly < 12) { if (ly === 4 || px === 3) col = lit(col, -0.2); else if (ly === 11 || px === 21) col = lit(col, 0.12); else col = lit(col, 0.05); }
+    } else if (m === 'H') { // Parkett im Fischgrätmuster (Chevron)
+      const c8 = x >> 3, l8 = x & 7, diag = y + ((c8 & 1) ? 7 - l8 : l8), k = Math.floor(diag / 5);
+      col = GC.parquet[Math.floor(hash2(c8, k, 15) * GC.parquet.length)];
+      if (l8 === 0) col = lit(col, -0.3);
+      else if (diag % 5 === 0) col = lit(col, -0.22);
+      else if (diag % 5 === 1) col = lit(col, 0.06);
+      else if (vnoise(x * 2, diag, 3, c8) > 0.72) col = lit(col, -0.06);
+    } else if (m === 'R') { // Teppich in der Leseecke
+      const L0 = at(tx - 1, ty) !== 'R', R0 = at(tx + 1, ty) !== 'R', U0 = at(tx, ty - 1) !== 'R', B0 = at(tx, ty + 1) !== 'R';
+      const ex = L0 ? lx : R0 ? 15 - lx : 9, ey = U0 ? ly : B0 ? 15 - ly : 9, e = Math.min(ex, ey);
+      if (e < 2 && (L0 || R0) && ex < 2 && (x & 1)) col = GC.rugFringe;
+      else if (e < 2 && (L0 || R0) && ex < 2) col = lit(GC.rugFringe, -0.2);
+      else if (e < 4) col = GC.rugBorder;
+      else if (e === 4) col = GC.rugGold;
+      else {
+        const d = (Math.abs((x % 12) - 6) + Math.abs((y % 12) - 6));
+        col = d === 5 ? GC.rugGold : d < 2 ? GC.rugBlue : GC.rugRed;
+        if (hash2(x, y, 77) < 0.08) col = lit(col, -0.08);
+      }
     } else if (m === 'D') { // Fußmatte
       col = (lx <= 1 || lx >= 14 || ly <= 1 || ly >= 14) ? GC.matB : (((lx + ly) % 4 === 0) ? lit(GC.mat, 0.15) : GC.mat);
     } else if (m === '#') {

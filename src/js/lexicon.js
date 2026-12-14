@@ -264,6 +264,7 @@ function lookupWord(word) {
     if (k.endsWith('a')) tries.push([k.slice(0, -1) + 'o', 'weibliche Form']);
     for (const [l, n] of tries) if (LEX[l]) { lemma = l; note = n; e = LEX[l]; break; }
   }
+  if (!e && typeof S !== 'undefined' && S && S.myLex && S.myLex[k]) return { word, lemma: k, de: S.myLex[k], pos: 'eigene Übersetzung', note: 'Von dir eingetragen' };
   if (!e) return { word, unknown: true };
   return { word, lemma, de: e[0], pos: e[1], note };
 }

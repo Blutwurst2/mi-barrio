@@ -57,7 +57,20 @@ const PROP_TYPES = {
   cartelOfertas: { art: () => posterArt(), fw: 2, fh: 1, wall: true, lift: 2, solid: false, es: 'el cartel de ofertas', de: 'das Angebotsplakat', sign: 'ofertas' },
   pizarraOfertas: { art: () => chalkArt(), fw: 1, fh: 1, es: 'la pizarra de ofertas', de: 'die Angebotstafel', sign: 'ofertas', sh: [6, 2] },
   cestas: { art: () => basketsArt(), fw: 1, fh: 1, es: 'las cestas', de: 'die Einkaufskörbe', sh: [7, 2] },
-  pasillo: { art: v => aisleSignArt(v), fw: 1, fh: 1, lift: 30, solid: false, hang: true, es: v => 'el pasillo ' + numES(v), de: v => 'Gang ' + v, sign: v => 'pasillo' + v }
+  pasillo: { art: v => aisleSignArt(v), fw: 1, fh: 1, lift: 30, solid: false, hang: true, es: v => 'el pasillo ' + numES(v), de: v => 'Gang ' + v, sign: v => 'pasillo' + v },
+  // Bibliothek
+  libShelf: { art: v => libShelfArt(v), fw: 3, fh: 1, wall: true, solid: false, reach: 1.8, es: v => v === 'mis' ? 'mis textos' : 'los libros de nivel ' + v, de: v => v === 'mis' ? 'meine Texte (eigenes Regal)' : 'die Bücher für Niveau ' + v, lib: v => v, verb: 'Leer' },
+  mesaLect: { art: v => readTableArt(v), fw: 2, fh: 1, es: 'la mesa de lectura', de: 'der Lesetisch', sh: [16, 3] },
+  sillon: { art: v => armchairArt(v), fw: 1, fh: 1, es: 'el sillón', de: 'der Sessel', sh: [9, 2] },
+  lampara: { art: () => floorLampArt(), fw: 1, fh: 1, es: 'la lámpara', de: 'die Lampe', sh: [5, 2] },
+  mesita: { art: () => sideTableArt(), fw: 1, fh: 1, es: 'la mesita', de: 'das Tischchen', sh: [7, 2] },
+  revistero: { art: () => newsRackArt(), fw: 1, fh: 1, es: 'los periódicos', de: 'die Zeitungen', lib: 'prensa', verb: 'Leer', sh: [9, 2] },
+  mostradorBib: { art: () => libDeskArt(5), fw: 5, fh: 1, es: 'el mostrador de préstamo', de: 'die Ausleihtheke' },
+  ordenador: { art: () => libPcArt(), fw: 1, fh: 1, lift: 26, solid: false, onCounter: true, es: 'el ordenador', de: 'der Computer' },
+  librosPila: { art: () => libStackArt(), fw: 1, fh: 1, lift: 26, solid: false, onCounter: true, es: 'una pila de libros', de: 'ein Bücherstapel' },
+  globo: { art: () => globeArt(), fw: 1, fh: 1, es: 'el globo terráqueo', de: 'der Globus', sh: [6, 2] },
+  tablon: { art: () => corkBoardArt(), fw: 2, fh: 1, wall: true, lift: 8, solid: false, es: 'el tablón de anuncios', de: 'die Pinnwand', sign: 'tablonBib' },
+  relojBib: { art: () => clockArt(), fw: 1, fh: 1, wall: true, lift: 10, solid: false, es: 'el reloj', de: 'die Uhr', sign: 'reloj' }
 };
 
 // ---------- Gebäude ----------
@@ -65,7 +78,7 @@ const PROP_TYPES = {
 const BUILDINGS = {
   cafe: { kind: 'cafe', es: 'el Café El Rincón', de: 'das Café El Rincón', enter: { map: 'cafe', tx: 7, ty: 10, dir: 2 } },
   super: { kind: 'super', es: 'el supermercado', de: 'der Supermarkt', enter: { map: 'super', tx: 9, ty: 14, dir: 2 } },
-  library: { kind: 'library', es: 'la biblioteca', de: 'die Bibliothek', sign: 'biblioteca' },
+  library: { kind: 'library', es: 'la biblioteca', de: 'die Bibliothek', enter: { map: 'biblio', tx: 10, ty: 14, dir: 2 } },
   cinema: { kind: 'cinema', es: 'el cine', de: 'das Kino', sign: 'cine', fps: 2 },
   home: { kind: 'house', es: 'tu casa', de: 'dein Zuhause', sign: 'casa', opts: { home: true, doorBay: 1 } },
   house: { kind: 'house', es: 'una casa', de: 'ein Haus', sign: 'vecinos' }
@@ -217,14 +230,48 @@ function buildSuper() {
     npcs: ['pilar', 'javier', 'paco']
   };
 }
-const MAP_DEFS = { town: buildTown, cafe: buildCafe, super: buildSuper };
+// Bibliothek: Regale nach Niveau an der Rückwand, Lesetische, Leseecke, Ausleihtheke vorne rechts
+function buildBiblio() {
+  const W = 22, H = 16, rows = [];
+  for (let y = 0; y < H; y++) {
+    let r = '';
+    for (let x = 0; x < W; x++) r += (y === 0 || x === 0 || x === W - 1) ? '#' : y <= 3 ? 'Y' : y === 4 ? 'Q' : y === H - 1 ? (x === 10 || x === 11 ? 'D' : '#') : (x >= 15 && x <= 20 && y >= 6 && y <= 9) ? 'R' : 'H';
+    rows.push(r);
+  }
+  return {
+    id: 'biblio', w: W, h: H, tiles: rows.map(r => r.split('')), edge: '#', title: 'Biblioteca Municipal', titleDe: 'Stadtbibliothek', outdoor: false,
+    solidTiles: '#YQ',
+    exits: [10, 11].map(tx => ({ tx, ty: H - 1, to: { map: 'town', tx: tx + 19, ty: 8, dir: 0 } })),
+    buildings: [],
+    props: [
+      // Rückwand: Regale A1–B2, Fenster, Pinnwand, Uhr, eigenes Regal
+      ['libShelf', 1, 4, 'A1'], ['libShelf', 4, 4, 'A2'], ['libShelf', 7, 4, 'B1'], ['libShelf', 10, 4, 'B2'],
+      ['ventana', 13, 3], ['tablon', 15, 3], ['relojBib', 17, 3], ['libShelf', 18, 4, 'mis'],
+      // Lesetische
+      ['silla', 2, 8], ['mesaLect', 3, 8, 0], ['silla', 5, 8], ['silla', 7, 8], ['mesaLect', 8, 8, 1], ['silla', 10, 8],
+      ['silla', 2, 11], ['mesaLect', 3, 11, 1], ['silla', 5, 11], ['silla', 9, 10], ['mesaLect', 8, 11, 0], ['silla', 10, 11],
+      ['globo', 13, 7],
+      // Leseecke
+      ['lampara', 15, 6], ['sillon', 16, 7, 0], ['mesita', 17, 7], ['sillon', 18, 7, 1], ['revistero', 20, 7], ['macetaG', 20, 9, 3],
+      // Ausleihe
+      ['mostradorBib', 14, 12], ['ordenador', 15, 12], ['librosPila', 17, 12],
+      ['planta', 1, 14], ['planta', 20, 14]
+    ],
+    areas: [
+      [15, 5, 6, 5, 'Rincón de lectura', 'Leseecke'],
+      [13, 11, 8, 4, 'Préstamo', 'Ausleihe']
+    ],
+    npcs: ['carmen', 'lucia']
+  };
+}
+const MAP_DEFS = { town: buildTown, cafe: buildCafe, super: buildSuper, biblio: buildBiblio };
 
 // ---------- Stadtkarte ----------
 // Orte auf dem Stadtplan: Gebäude (über die Tür) oder Bereich (Zielkachel go)
 const PLACES = [
   { id: 'cafe', es: 'el Café El Rincón', short: 'Café', de: 'das Café „Die Ecke"', bld: 'cafe', map: 'cafe', kind: 'b' },
   { id: 'super', es: 'el supermercado', short: 'Supermercado', de: 'der Supermarkt', bld: 'super', map: 'super', kind: 'b' },
-  { id: 'biblioteca', es: 'la biblioteca', short: 'Biblioteca', de: 'die Bibliothek', bld: 'library', kind: 'b', soon: 'Öffnet bald (Block 5).' },
+  { id: 'biblioteca', es: 'la biblioteca', short: 'Biblioteca', de: 'die Bibliothek', bld: 'library', map: 'biblio', kind: 'b' },
   { id: 'cine', es: 'el cine', short: 'Cine', de: 'das Kino', bld: 'cinema', kind: 'b', soon: 'Öffnet bald (Block 6).' },
   { id: 'casa', es: 'tu casa', short: 'Tu casa', de: 'dein Zuhause', bld: 'home', kind: 'h', soon: 'Deine Wohnung kommt in Block 7.' },
   { id: 'plaza', es: 'la Plaza de la Fuente', short: 'Plaza', de: 'der Brunnenplatz', go: [38, 21], kind: 'a' },
@@ -235,7 +282,7 @@ const PLACES = [
 // Straßennamen: [es, de, x, y (Kacheln, Mitte), senkrecht]
 const STREETS = [['Calle Mayor', 'Hauptstraße', 7, 11, false], ['Calle de las Flores', 'Blumenstraße', 9, 34, false], ['Calle del Sol', 'Sonnenstraße', 23, 4, true]];
 // Wer wohnt/arbeitet wo (für die Karte)
-const PLACE_NPCS = { cafe: ['marta', 'ernesto'], super: ['pilar', 'javier', 'paco'] };
+const PLACE_NPCS = { cafe: ['marta', 'ernesto'], super: ['pilar', 'javier', 'paco'], biblioteca: ['carmen', 'lucia'] };
 
 // ---------- Figuren ----------
 const NPCS = {
@@ -273,6 +320,16 @@ const NPCS = {
     name: 'Paco', role: 'charcutero', roleDe: 'Verkäufer an der Frischetheke', place: 'Supermercado', mood: 'bromista', moodDe: 'zu Späßen aufgelegt',
     look: { skin: SKIN[0], hair: HAIR.gray, hairStyle: 'bald', top: '#f4f1ea', pants: '#3a3a44', apron: '#e9e2d2', apronBib: true, beard: HAIR.gray },
     map: 'super', tx: 15, ty: 3, dir: 0, reach: 2.6, voice: { pitch: 0.85 }, dlg: 'paco'
+  },
+  carmen: {
+    name: 'Carmen', role: 'bibliotecaria', roleDe: 'Bibliothekarin', place: 'Biblioteca', mood: 'tranquila', moodDe: 'ruhig',
+    look: { skin: SKIN[0], hair: HAIR.gray, hairStyle: 'bun', top: '#6a4f7a', skirt: '#3a3a4a', shoes: '#3a2a22', glasses: true, scarf: '#c9a24a' },
+    map: 'biblio', tx: 16, ty: 11, dir: 0, reach: 2.4, voice: { pitch: 0.95, female: true }, dlg: 'carmen'
+  },
+  lucia: {
+    name: 'Lucía', role: 'estudiante', roleDe: 'Studentin', place: 'Biblioteca', mood: 'concentrada', moodDe: 'konzentriert',
+    look: { skin: SKIN[2], hair: HAIR.black, hairStyle: 'long', top: '#3f6aa8', pants: '#2f3348' },
+    map: 'biblio', tx: 9, ty: 10, dir: 0, sit: true, reach: 1.9, voice: { pitch: 1.2, female: true }, dlg: 'lucia'
   }
 };
 const PLAYER_LOOKS = [
@@ -350,7 +407,15 @@ const SIGNS = {
   charcuteria: () => Shop.deliSign(),
   pasillo1: () => Shop.aisleSign(1), pasillo2: () => Shop.aisleSign(2), pasillo3: () => Shop.aisleSign(3), pasillo4: () => Shop.aisleSign(4),
   reloj: () => { const d = new Date(), h = d.getHours(), m = d.getMinutes(), one = (m < 35 ? h : h + 1) % 12 === 1; return { title: 'El reloj', lines: [[(one ? 'Es ' : 'Son ') + timeES(h, m) + '.', 'Es ist ' + h + ':' + pad2(m) + ' Uhr.']] }; },
-  biblioteca: { title: 'Biblioteca', lines: [['La biblioteca está cerrada. Abre muy pronto.', 'Die Bibliothek ist geschlossen. Sie öffnet sehr bald.']] },
+  tablonBib: {
+    title: 'Tablón de anuncios', lines: [
+      ['Biblioteca Municipal. Horario: de lunes a sábado, de nueve de la mañana a nueve de la noche.', 'Stadtbibliothek. Öffnungszeiten: Montag bis Samstag, von neun Uhr morgens bis neun Uhr abends.'],
+      ['En la biblioteca hablamos en voz baja, por favor.', 'In der Bibliothek sprechen wir bitte leise.'],
+      ['Los libros están ordenados por niveles: A1, A2, B1 y B2.', 'Die Bücher sind nach Niveaus sortiert: A1, A2, B1 und B2.'],
+      ['Club de lectura: los jueves a las siete de la tarde. ¡Todos son bienvenidos!', 'Lesekreis: donnerstags um sieben Uhr abends. Alle sind willkommen!'],
+      ['¿Has visto a este gato? Es gris y duerme en la Calle de las Flores. ¡No está perdido, solo es muy perezoso!', 'Hast du diese Katze gesehen? Sie ist grau und schläft in der Calle de las Flores. Sie ist nicht verloren, nur sehr faul!']
+    ]
+  },
   cine: { title: 'Cine', lines: [['El cine está cerrado.', 'Das Kino ist geschlossen.'], ['Próximamente: películas en español para todos los niveles.', 'Demnächst: Filme auf Spanisch für alle Niveaus.']] },
   casa: { title: 'Calle de las Flores, 7', lines: [['Tu casa. Todavía no tienes las llaves.', 'Dein Zuhause. Du hast noch keine Schlüssel.']] },
   vecinos: { title: 'Una casa', lines: [['Aquí vive una familia. La puerta está cerrada.', 'Hier wohnt eine Familie. Die Tür ist geschlossen.']] },
@@ -383,7 +448,8 @@ const QUESTS = {
   cosas: { es: 'Descubre cinco cosas en el barrio.', de: 'Entdecke fünf Dinge im Viertel (z. B. Bank, Brunnen, Katze).', count: () => Math.min(ACT_TOTAL, Object.keys(S.acts || {}).length), total: ACT_TOTAL, next: 'deberes', doneDe: 'Du kennst dich jetzt im Viertel aus!' },
   deberes: { es: 'Ayuda a Leo con los deberes de alemán.', de: 'Hilf Leo bei seinen Deutsch-Hausaufgaben (Parque de los Niños).', count: () => Math.min(1, (S.job && S.job.total) || 0), total: 1, next: 'repasa', doneDe: 'Du hast dein erstes Geld verdient!' },
   repasa: { es: 'Repasa palabras en tu cuaderno de vocabulario.', de: 'Speichere Wörter mit „+" und übe sie im Vokabelheft.', count: () => Math.min(1, (S.srs && S.srs.sessions) || 0), total: 1, next: 'compra', doneDe: 'Deine erste Übungsrunde ist geschafft!' },
-  compra: { es: 'Haz la compra para Rosa.', de: 'Erledige den Einkauf für Rosa – sie wartet auf der Plaza de la Fuente.', count: () => Math.min(1, (S.shop && S.shop.lists) || 0), total: 1, next: 'libre', doneDe: 'Rosa ist begeistert!' },
+  compra: { es: 'Haz la compra para Rosa.', de: 'Erledige den Einkauf für Rosa – sie wartet auf der Plaza de la Fuente.', count: () => Math.min(1, (S.shop && S.shop.lists) || 0), total: 1, next: 'biblio', doneDe: 'Rosa ist begeistert!' },
+  biblio: { es: 'Saca el carné de la biblioteca y lee un libro.', de: 'Hol dir in der Bibliothek (Calle Mayor) einen Ausweis und lies ein Buch.', count: () => Library.questCount(), total: 2, next: 'libre', doneDe: 'Dein erster Stempel im Bibliotheksausweis!' },
   libre: { es: 'Explora el barrio. ¡Pronto abren más lugares!', de: 'Erkunde das Viertel. Bald öffnen weitere Orte!' }
 };
 
@@ -629,6 +695,76 @@ const DIALOGS = {
       },
       d4: { s: 'A usted. Lo paga todo junto en la caja.', d: 'Ich danke Ihnen. Sie bezahlen alles zusammen an der Kasse.', g: { junto: 'zusammen' }, end: true },
       dno: { s: 'Vale, ¡hasta luego!', d: 'Okay, bis später!', end: true }
+    }
+  },
+  // ---------- Bibliothek ----------
+  carmen: {
+    start: () => Library.carmenStart(),
+    nodes: {
+      c0: {
+        s: '{Saludo}. Bienvenid[o|a] a la biblioteca. Soy Carmen, la bibliotecaria. ¿En qué puedo ayudarle?', d: '{SaludoDe}. Willkommen in der Bibliothek. Ich bin Carmen, die Bibliothekarin. Womit kann ich Ihnen helfen? (Carmen siezt dich.)',
+        g: { ayudarle: 'Ihnen helfen – ayudar + le (usted)', bibliotecaria: 'die Bibliothekarin' }, fx: () => meet('carmen'),
+        opts: [
+          { t: 'Quiero leer libros en español.', d: 'Ich möchte Bücher auf Spanisch lesen.', go: 'c1' },
+          { t: 'Solo quiero mirar, gracias.', d: 'Ich möchte mich nur umsehen, danke.', go: 'cmirar' }
+        ]
+      },
+      cmirar: { s: 'Claro, mire con calma. Para leer, necesita el carné de la biblioteca. Es gratis.', d: 'Natürlich, schauen Sie in Ruhe. Zum Lesen brauchen Sie einen Bibliotheksausweis. Er ist kostenlos.', g: { mire: 'schauen Sie – Höflichkeitsform von „mirar"', calma: 'die Ruhe – „con calma" = in Ruhe', carné: 'der Ausweis', gratis: 'kostenlos' }, end: true },
+      c1: {
+        s: '¡Qué bien! Primero necesita el carné de la biblioteca. Es gratis. Solo tiene que rellenar este formulario.', d: 'Wie schön! Zuerst brauchen Sie einen Bibliotheksausweis. Er ist kostenlos. Sie müssen nur dieses Formular ausfüllen.',
+        g: { rellenar: 'ausfüllen', formulario: 'das Formular', carné: 'der Ausweis („el carné de biblioteca")', primero: 'zuerst' },
+        opts: [
+          { t: 'Vale, lo relleno ahora.', d: 'Okay, ich fülle es jetzt aus.', go: null, fx: () => { Dlg.after = () => Library.form(); } },
+          { t: 'Ahora no, gracias.', d: 'Jetzt nicht, danke.', go: 'cno' }
+        ]
+      },
+      cform: {
+        s: '¡Hola otra vez! ¿Quiere hacer ahora el carné de la biblioteca?', d: 'Hallo nochmal! Möchten Sie jetzt den Bibliotheksausweis machen?', g: { quiere: 'möchten Sie – Höflichkeitsform von „querer"' },
+        opts: [
+          { t: 'Sí, por favor.', d: 'Ja, bitte.', go: null, fx: () => { Dlg.after = () => Library.form(); } },
+          { t: 'Ahora no, gracias.', d: 'Jetzt nicht, danke.', go: 'cno' }
+        ]
+      },
+      cno: { s: 'No pasa nada. Aquí estoy cuando quiera.', d: 'Kein Problem. Ich bin hier, wann immer Sie wollen.', g: { quiera: 'Sie wollen – Höflichkeitsform von „querer"' }, end: true },
+      // nach dem Formular
+      c2: { s: 'Perfecto, {name}. Aquí tiene su carné.', d: 'Perfekt, {name}. Hier ist Ihr Ausweis.', fx: () => Library.welcome(), go: 'c3' },
+      c3: { s: 'Los libros están ordenados por niveles: A1, A2, B1 y B2. Usted puede empezar con el nivel {nivel}.', d: 'Die Bücher sind nach Niveaus sortiert: A1, A2, B1 und B2. Sie können mit Niveau {nivel} anfangen.', g: { ordenados: 'sortiert, geordnet – von „ordenar"', niveles: 'die Niveaus, Stufen – von „el nivel"', empezar: 'anfangen' }, go: 'c4' },
+      c4: { s: 'Al final de cada libro hay unas preguntas. Si las contesta bien, le pongo un sello en el carné.', d: 'Am Ende jedes Buches gibt es ein paar Fragen. Wenn Sie sie richtig beantworten, bekommen Sie einen Stempel in Ihren Ausweis.', g: { sello: 'der Stempel', contesta: 'Sie beantworten – von „contestar"', pongo: '(ich) setze, gebe – von „poner"', las: 'sie (die Fragen)' }, go: 'c5' },
+      c5: { s: 'Y con tres sellos… ¡hay una sorpresa! Buena lectura.', d: 'Und mit drei Stempeln … gibt es eine Überraschung! Viel Spaß beim Lesen.', g: { sorpresa: 'die Überraschung', lectura: 'das Lesen – „buena lectura" = viel Spaß beim Lesen' }, end: true },
+      again: { s: '¡Hola otra vez, {name}! ¿Qué tal la lectura?', d: 'Hallo nochmal, {name}! Wie läuft das Lesen?', opts: () => Library.carmenOpts() },
+      rec: { s: () => Library.recES(), d: () => Library.recDe(), fx: () => Library.point(), go: 'more' },
+      sellos: { s: () => Library.stampsES(), d: () => Library.stampsDe(), go: 'more' },
+      mis: { s: 'Sí, claro. Puede poner sus textos en la estantería «Mis textos», al fondo a la derecha.', d: 'Ja, natürlich. Sie können Ihre Texte in das Regal „Mis textos" stellen, ganz hinten rechts.', g: { fondo: '„al fondo" = ganz hinten', derecha: 'rechts – „a la derecha"' }, fx: () => Library.point('mis'), go: 'more' },
+      more: { s: '¿Algo más?', d: 'Sonst noch etwas?', opts: () => Library.carmenOpts(true) },
+      bye: { s: 'De nada. ¡Hasta pronto, {name}!', d: 'Gern geschehen. Bis bald, {name}!', end: true },
+      gift: { s: '¡{name}! Ya tiene tres sellos en su carné. Esto es para usted: un libro de regalo.', d: '{name}! Sie haben schon drei Stempel in Ihrem Ausweis. Das ist für Sie: ein Buch als Geschenk.', g: { regalo: 'das Geschenk – „de regalo" = als Geschenk', esto: 'das (hier)' }, go: 'gift2' },
+      gift2: {
+        s: 'Se llama «Cuentos del barrio». Lo he firmado yo. Es para su casa.', d: 'Es heißt „Geschichten aus dem Viertel". Ich habe es signiert. Es ist für Ihre Wohnung.',
+        g: { cuentos: 'die Geschichten – von „el cuento"', firmado: 'unterschrieben, signiert – von „firmar"', he: '(ich) habe – „he firmado" = ich habe unterschrieben' }, fx: () => Library.giveGift(),
+        opts: [
+          { t: '¡Muchísimas gracias, Carmen!', d: 'Tausend Dank, Carmen!', go: 'gift3' },
+          { t: '¡Qué ilusión! Gracias.', d: 'Wie schön, ich freue mich! Danke.', go: 'gift3' }
+        ]
+      },
+      gift3: { s: 'A usted. Me encanta ver a gente que lee. ¡Siga así!', d: 'Ich danke Ihnen. Ich sehe so gern Menschen, die lesen. Machen Sie weiter so!', g: { siga: 'machen Sie weiter – Höflichkeitsform von „seguir"', así: 'so' }, end: true }
+    }
+  },
+  lucia: {
+    start: () => S_met('lucia') ? 'again' : 'u1',
+    nodes: {
+      u1: { s: '¡Hola! Perdona, hablo en voz baja porque estamos en la biblioteca.', d: 'Hallo! Entschuldige, ich spreche leise, weil wir in der Bibliothek sind.', g: { voz: 'die Stimme – „en voz baja" = leise', baja: 'leise, niedrig – von „bajo"' }, go: 'u2' },
+      u2: {
+        s: 'Estudio para un examen de historia. ¿Y tú? ¿Vienes a leer?', d: 'Ich lerne für eine Geschichtsprüfung. Und du? Kommst du zum Lesen?', g: { examen: 'die Prüfung', vienes: 'du kommst – von „venir"' },
+        opts: [
+          { t: 'Sí, quiero practicar español.', d: 'Ja, ich möchte Spanisch üben.', go: 'u3' },
+          { t: 'No sé. Solo miro un poco.', d: 'Ich weiß nicht. Ich schaue mich nur ein bisschen um.', go: 'u3b' }
+        ]
+      },
+      u3: { s: '¡Genial! Habla con Carmen, la bibliotecaria. Te hace el carné en un minuto.', d: 'Super! Sprich mit Carmen, der Bibliothekarin. Sie macht dir den Ausweis in einer Minute.', go: 'u4' },
+      u3b: { s: 'Pues mira los libros de A2. ¡Son cortos y muy divertidos!', d: 'Dann schau dir die A2-Bücher an. Sie sind kurz und sehr lustig!', go: 'u4' },
+      u4: { s: 'Por cierto, me llamo Lucía. ¿Y tú?', d: 'Übrigens, ich heiße Lucía. Und du?', opts: [{ t: 'Me llamo {name}. Encantad[o|a].', d: 'Ich heiße {name}. Freut mich.', go: 'u5' }] },
+      u5: { s: 'Encantada, {name}. ¡Suerte con el español!', d: 'Freut mich, {name}. Viel Glück mit dem Spanisch!', fx: () => meet('lucia'), end: true },
+      again: { s: '¡Hola, {name}! Sigo con mi examen… ¡Qué difícil es la historia!', d: 'Hallo, {name}! Ich lerne weiter für meine Prüfung … Wie schwer Geschichte ist!', g: { sigo: '(ich) mache weiter – von „seguir"' }, end: true }
     }
   },
   leo: {

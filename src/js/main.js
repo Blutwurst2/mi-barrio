@@ -14,9 +14,9 @@ const Game = {
 
   newState(name, gender, look) {
     return {
-      v: 4, name, gender, look, map: 'town', x: START.tx * T + 8, y: START.ty * T + 12, dir: START.dir, mem: {}, tmp: {}, vocab: [], quest: 'cafe', from: null, acts: {},
+      v: 5, name, gender, look, map: 'town', x: START.tx * T + 8, y: START.ty * T + 12, dir: START.dir, mem: {}, tmp: {}, vocab: [], quest: 'cafe', from: null, acts: {},
       money: START_MONEY, job: { day: 0, n: 0, total: 0, earned: 0, seen: {} }, srs: { sessions: 0, answers: 0, streak: 0, last: -1 }, stats: {},
-      cart: [], bag: [], shop: { lists: 0, buys: 0, spent: 0 },
+      cart: [], bag: [], shop: { lists: 0, buys: 0, spent: 0 }, lib: libState(), items: [],
       settings: { tts: true, auto: false, rate: 0.9, voice: '', deHints: true, deAlways: false, ai: false, tod: 'auto' }, introDone: false, created: Date.now(), ts: Date.now()
     };
   },
@@ -39,7 +39,12 @@ const Game = {
     s.bag = Array.isArray(s.bag) ? s.bag.filter(e => PRODUCTS[e.id]) : [];
     s.shop = Object.assign({ lists: 0, buys: 0, spent: 0 }, s.shop || {});
     if ((o.v || 1) < 4 && s.quest === 'libre') s.quest = 'compra';
-    s.v = 4;
+    // Block 5: Bibliothek (Ausweis, Gelesenes, Stempel, Geschenk)
+    s.lib = Object.assign(libState(), s.lib || {});
+    s.items = Array.isArray(s.items) ? s.items : [];
+    s.myLex = s.myLex && typeof s.myLex === 'object' ? s.myLex : {};
+    if ((o.v || 1) < 5 && s.quest === 'libre') s.quest = 'biblio';
+    s.v = 5;
     return s;
   },
   snapshot() { if (!S) return null; const o = Object.assign({}, S); delete o.tmp; return o; },
@@ -141,10 +146,11 @@ const Game = {
       if (it.face != null) p.dir = it.face;
       Dlg.sign(it.sign);
     } else if (it.kind === 'prop') {
-      if (it.shop) { // Regal: hingehen, dann Ware ansehen
+      if (it.shop || it.lib) { // Regal: hingehen, dann Ware bzw. Bücher ansehen
         if (!this.inReach(it)) { this.walkTo(it); return; }
         const dx = it.x - p.x, dy = it.y - p.y; p.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : 3) : (dy < 0 ? 2 : 0);
-        Shop.shelf(it.shop); return;
+        if (it.lib) Library.shelf(it.lib); else Shop.shelf(it.shop);
+        return;
       }
       if (this.pendingAct) { const k = this.pendingAct; this.pendingAct = null; this.doAct(it, k); return; }
       const [sx, sy] = Render.toScreen(it.x, it.rect ? it.rect[1] : it.y - 16);
@@ -465,7 +471,7 @@ function boot(hot) {
   Input.onAction = () => Game.action();
   Input.onMap = () => { if (!S || Game.title || Dlg.active || Trainer.active) return; if (!$('#panel').hidden) { if ($('#panel .mapsheet')) UI.closePanel(); return; } MapUI.open(); };
   Input.onEsc = () => { if (!$('#panel').hidden) UI.closePanel(); else if (!Pop.el.hidden) Pop.hide(); else if (Dlg.active) Dlg.end(); else Say.hide(); };
-  Input.onNum = k => { if (!$('#panel').hidden) { Trainer.num(k); return; } if (!Pop.el.hidden && Pop.num(k)) return; Dlg.num(k); };
+  Input.onNum = k => { if (!$('#panel').hidden) { if (!Reader.num(k)) Trainer.num(k); return; } if (!Pop.el.hidden && Pop.num(k)) return; Dlg.num(k); };
   Game.bindPointer();
   addEventListener('pagehide', () => Game.save(true));
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') Game.save(true); });

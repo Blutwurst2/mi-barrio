@@ -212,7 +212,7 @@ const Pop = {
     this.sel = span; span.classList.add('sel');
     let h = '<div class="pw"><span class="w0">' + esc(word) + '</span><button class="sb" data-a="say" aria-label="Vorlesen">' + ICON_SAY + '</button><button class="sb x" data-a="x" aria-label="Schließen">✕</button></div>';
     if (isName && r.unknown) h += '<div class="de">Dein Name</div>';
-    else if (r.unknown) h += '<div class="de">Noch nicht im Wörterbuch.</div><div class="note">Das Offline-Wörterbuch wächst mit jedem Block.</div>';
+    else if (r.unknown) h += '<div class="de">Noch nicht im Wörterbuch.</div><div class="own"><input data-own maxlength="60" placeholder="Eigene Übersetzung …" autocomplete="off"><button class="btn" data-a="own">Speichern</button></div><div class="note">Deine Übersetzung kommt direkt ins Vokabelheft. Automatisch übersetzen kann später der KI-Modus (Block 9).</div>';
     else {
       if (r.lemma !== lw) h += '<div class="lem">Grundform: <b>' + esc(r.lemma) + '</b> · ' + esc(r.pos) + '</div>';
       else h += '<div class="lem">' + esc(r.pos) + '</div>';
@@ -237,6 +237,8 @@ const Pop = {
     this.el.innerHTML = h;
     this.cur = { word, r, phrase: phrases[0], ctx, box, sent };
     this.bind();
+    const own = this.el.querySelector('[data-own]');
+    if (own) own.addEventListener('keydown', e => { if (e.key === 'Enter') this.el.querySelector('[data-a="own"]').click(); });
     this.place(span.getBoundingClientRect());
     if (S && S.settings.tts) Voice.say(word);
   },
@@ -319,6 +321,12 @@ const Pop = {
       if (a === 'saveo') Vocab.add(c.obj.es, c.obj.de, 'Objekt', '');
       if (a === 'saver') Vocab.add(c.rng.es, c.rng.de, c.rng.pos, c.rng.ctx);
       if (a === 'sent') { this.range(c.box, c.sent[0], c.sent[1]); return; }
+      if (a === 'own') { // eigene Übersetzung für ein unbekanntes Wort
+        const inp = this.el.querySelector('[data-own]'), v = inp && inp.value.trim();
+        if (!v) { inp && inp.focus(); return; }
+        const lw = c.word.toLowerCase(); S.myLex = S.myLex || {}; S.myLex[lw] = v;
+        Vocab.add(lw, v, 'eigene Übersetzung', c.ctx); b.disabled = true; b.textContent = '✓ Gespeichert'; inp.disabled = true; return;
+      }
       if (a.startsWith('save')) { b.disabled = true; b.textContent = '✓ Gespeichert'; }
     });
   },
@@ -544,7 +552,7 @@ const UI = {
   },
   refreshControls() { Game.refreshPrompt && Game.refreshPrompt(true); },
   panel(html) { const p = $('#panel'); p.innerHTML = '<div class="sheet" role="dialog">' + html + '</div>'; p.hidden = false; Pop.hide(); Game.stopWalking(); const c = p.querySelector('[data-close]'); if (c) c.onclick = () => this.closePanel(); return p; },
-  closePanel() { $('#panel').hidden = true; $('#panel').innerHTML = ''; Trainer.active = false; },
+  closePanel() { $('#panel').hidden = true; $('#panel').innerHTML = ''; Trainer.active = false; if (typeof Reader !== 'undefined') Reader.halt(); },
   vocabPanel() {
     const list = S.vocab, due = Srs.dueCount(), sr = S.srs || {};
     const lvl = v => '<span class="lv" title="' + ((v.box || 0) ? 'Stufe ' + v.box + ' von 5' : 'neu') + '">' + [1, 2, 3, 4, 5].map(i => '<i' + (i <= (v.box || 0) ? ' class="on"' : '') + '></i>').join('') + '</span>';

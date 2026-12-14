@@ -21,9 +21,10 @@
 :root{color-scheme:light;--ink:#2a1d17;--cream:#fbf3e2;--cream2:#f3e5c6;--paper:#fffdf6;--blue:#1f5fa8;--terra:#b8452a;--sun:#f2c23c;--green:#2f6b4f;--muted:#76604e;--f:'MB Digits','Pixelify Sans',ui-rounded,'Trebuchet MS',system-ui,sans-serif}
 :root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0;background:#2b1a14;color:var(--ink);font:17px/1.4 var(--f);overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+html,body{height:100%;margin:0;background:#2b1a14;color:var(--ink);font:17px/1.4 var(--f);font-variant-ligatures:none;font-feature-settings:'liga' 0,'clig' 0,'dlig' 0;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 #app{position:fixed;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none}
 #cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:none;cursor:pointer;outline:none}
+button,input,textarea{font-variant-ligatures:none;font-feature-settings:'liga' 0,'clig' 0}
 button{font:inherit;color:inherit;cursor:pointer}
 input,textarea,select{-webkit-user-select:text;user-select:text;color:var(--ink);-webkit-text-fill-color:var(--ink);caret-color:var(--ink);opacity:1}
 select{font:15px var(--f);max-width:58%;padding:8px 10px;border:0;border-radius:4px;box-shadow:inset 0 0 0 2px var(--ink);background:var(--paper)}
@@ -271,6 +272,81 @@ textarea{width:100%;min-height:90px;font:14px/1.3 ui-monospace,Menlo,monospace;b
 .tique .tot{font-weight:700;font-size:20px;border-top:2px dashed #cbbf9f;margin-top:6px;padding-top:6px}
 .tique .rf{text-align:center;margin-top:10px;padding-top:8px;border-top:2px dashed #cbbf9f}
 @media (max-width:480px){.prod .pn{font-size:17px}.pq .sb{min-width:36px}.prod .pic{width:36px;height:36px}}
+/* Bibliothek: Formular, Ausweis, Regal */
+.sheet.libs{width:min(620px,100%)}
+.form{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.fl2{font-weight:700;font-size:18px;margin-top:8px}
+.fl2 small{font-weight:400;color:var(--muted);font-size:14px;margin-left:8px}
+.form input:not([type=file]){width:100%;font:20px/1.3 var(--f);min-height:46px;padding:8px 12px;border:0;border-radius:4px;box-shadow:inset 0 0 0 3px var(--ink);background:var(--paper)}
+.form input[type=file]{font:15px var(--f);max-width:100%}
+.form textarea{font:17px/1.45 var(--f);min-height:150px}
+.form textarea[readonly]{background:#f4ecda}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:0;background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:6px 12px;min-height:42px;font-size:17px;text-align:left}
+.chips button small{display:block;font-size:12px;color:var(--muted)}
+.chips button[aria-pressed=true]{background:var(--sun);box-shadow:0 0 0 3px var(--ink)}
+.sigw{position:relative}
+.sigw canvas{display:block;width:100%;height:auto;aspect-ratio:56/15;background:repeating-linear-gradient(transparent 0 72%,#b9a888 72% 74%,transparent 74%),var(--paper);border-radius:4px;box-shadow:inset 0 0 0 2px var(--ink);touch-action:none;cursor:crosshair}
+.sigw .lnk{position:absolute;right:8px;top:4px;border:0;background:none;color:var(--blue);text-decoration:underline;font-size:15px;padding:4px}
+.fmsg{color:var(--terra);font-weight:700;min-height:1.4em;margin:8px 0 0}
+.carne{background:linear-gradient(135deg,#f4f8ef,#e2ecd9);box-shadow:0 0 0 3px var(--ink),0 5px 0 3px rgba(0,0,0,.2);border-radius:8px;padding:12px 14px;margin:8px 0 4px}
+.carne .ch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;border-bottom:3px solid #2f7a8f;padding-bottom:6px}
+.carne .ch b{color:#2f7a8f;letter-spacing:1px}
+.carne .cb{display:flex;gap:14px;align-items:flex-start;margin-top:10px}
+.carne .cb img{width:72px;height:68px;object-fit:cover;object-position:top;image-rendering:pixelated;background:linear-gradient(#f6e4bd,#e9cf98);box-shadow:0 0 0 2px var(--ink);border-radius:3px;flex:none}
+.carne dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:16px}
+.carne dt{color:var(--muted)}
+.carne dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.carne .cf{text-align:right;margin-top:6px}
+.carne .sig{font:italic 22px/1 'Brush Script MT','Segoe Script',cursive;color:#1f3f88;display:block}
+.carne .cf small{display:inline-block;border-top:2px solid var(--ink);padding-top:1px;font-size:13px;min-width:120px;text-align:center}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:6px}
+.st{aspect-ratio:1;border-radius:6px;display:grid;place-items:center;align-content:center;background:var(--paper);box-shadow:inset 0 0 0 2px #cdbb95;color:#b9a888;font-size:18px;font-weight:700}
+.st.gift{box-shadow:inset 0 0 0 2px var(--sun);font-size:22px}
+.st.on{color:#a8443a;box-shadow:inset 0 0 0 3px #a8443a,inset 0 0 0 6px var(--paper),inset 0 0 0 7px #a8443a;transform:rotate(var(--r,0deg));line-height:1.05;font-size:13px}
+.st.on span{font-size:20px}.st.on small{font-size:10px;font-weight:400}
+.books{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.book{display:flex;align-items:center;gap:10px;background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:8px 9px}
+.book .spine{flex:none;width:30px;min-height:54px;align-self:stretch;border-radius:2px;box-shadow:0 0 0 2px var(--ink),inset -4px 0 0 rgba(0,0,0,.18);color:#fff;font-style:normal;font-weight:700;font-size:12px;display:grid;place-items:center;writing-mode:vertical-rl;text-orientation:mixed}
+.book .bi{flex:1;min-width:0}
+.book .bt{font-size:19px;font-weight:700;display:block;line-height:1.2}
+.book small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.bst{display:inline-block;margin-top:4px;font-size:13px;padding:0 6px;border-radius:3px;background:#e8f0fa;color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.bst.ok{background:#dcefd0;color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.bst.new{background:#fff1c9;color:#8a5a12;box-shadow:0 0 0 1px #c9822a}
+.book .sb{min-width:40px;height:40px}
+.sb.warn{background:#e4826a}
+/* Lesemodus */
+.sheet.reader{width:min(720px,100%);display:flex;flex-direction:column}
+.rbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px;position:sticky;top:-18px;background:var(--cream);padding:6px 0;z-index:2}
+.rbar .btn{min-height:40px;padding:6px 12px}
+.rpage{background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:14px 18px;line-height:1.6;font-size:20px}
+.rpage.f0{font-size:16px}.rpage.f1{font-size:20px}.rpage.f2{font-size:24px}.rpage.f3{font-size:29px}
+.rpage p{margin:0 0 .7em}.rpage p:last-child{margin:0}
+.sn{border-radius:3px;transition:background .2s}
+.sn.cur{background:#fff1a8;box-shadow:0 0 0 3px #fff1a8}
+.rpage.de .sn{display:block}
+.sde{display:block;font-size:.72em;line-height:1.4;color:#5a4636;border-left:4px solid var(--sun);padding-left:8px;margin:2px 0 .55em}
+.rnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.rnav span{color:var(--muted);font-size:15px}
+.rnav .sb{min-width:52px}
+.rnav .sb:disabled{opacity:.35;cursor:default}
+.qq{font-size:22px;line-height:1.45;background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:12px 14px;margin-top:6px}
+.qopts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.qfb{margin-top:12px;background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:10px 12px}
+.qfb .res{font-size:20px;font-weight:700}.qfb .res.ok{color:var(--green)}.qfb .res.no{color:var(--terra)}
+.qfb small{display:block;color:var(--muted);font-size:14px}
+.bigstamp{width:150px;height:150px;margin:14px auto 6px;border-radius:50%;display:grid;place-items:center;align-content:center;color:#a8443a;box-shadow:inset 0 0 0 5px #a8443a,inset 0 0 0 10px var(--cream),inset 0 0 0 12px #a8443a;transform:rotate(-9deg);font-size:26px;line-height:1.05}
+.bigstamp span{font-size:40px;font-weight:700}
+.bigstamp.new{animation:stampIn .5s cubic-bezier(.3,1.6,.6,1)}
+@keyframes stampIn{from{transform:rotate(-30deg) scale(2.2);opacity:0}to{transform:rotate(-9deg) scale(1);opacity:1}}
+.ctr{text-align:center}
+p.ctr{font-size:20px}
+#pop .own{display:flex;gap:8px;margin-top:8px}
+#pop .own input{flex:1;font:17px var(--f);min-height:42px;padding:6px 10px;border:0;border-radius:4px;box-shadow:inset 0 0 0 2px var(--ink);background:#fffdf6}
+#pop .own .btn{min-height:42px;padding:4px 10px;font-size:15px}
+@media (max-width:520px){.rpage{padding:12px}.rpage.f2{font-size:22px}.rpage.f3{font-size:26px}.book .bt{font-size:17px}.carne .cb img{width:56px;height:53px}}
+@media (prefers-reduced-motion:reduce){.bigstamp.new{animation:none}}
 .empty{background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:16px;margin-top:10px}
 .ai{background:#e8f0fa;box-shadow:inset 4px 0 0 var(--blue);padding:10px 12px;border-radius:4px;margin-top:8px;font-size:15px}
 /* Toast & Überblendung */
@@ -402,7 +478,7 @@ textarea{width:100%;min-height:90px;font:14px/1.3 ui-monospace,Menlo,monospace;b
 // ---- core.js ----
 // ---------- Grundlagen ----------
 const T = 16; // Kachelgröße in Pixeln (Pixelart-Einheit)
-const VERSION = '0.4 · Block 4';
+const VERSION = '0.5 · Block 5';
 const $ = (s, r = document) => r.querySelector(s);
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -727,6 +803,7 @@ function tintOf(src, hex, key) {
 //          p Plaza · g Wiese · d Erdweg · f Blumenbeet · b Beet · h Hecke
 //          innen: # Mauer · U Wand · L Fliesensockel · W Fliesenboden · K Holzboden · D Fußmatte
 //          Supermarkt: X Fliesenboden · V Wand mit grünem Streifen
+//          Bibliothek: Y grüne Wand · Q Holzvertäfelung · H Fischgrätparkett · R Teppich
 const SOFT = new Set(['g', 'd', 'p']);
 const STREET = new Set(['c', 'z', 'Z']);
 let _gc = null;
@@ -748,7 +825,9 @@ function groundCols() {
     azBlue: KA('#2f5f98'), azWhite: KA('#eef0ea'), azYel: KA('#e3b13c'),
     hyd: [KA('#c4583a'), KA('#efe3c8'), KA('#2f5f98'), KA('#d9c39a')],
     wallDark: KA('#3a2a24'), mat: KA('#8a3a2e'), matB: KA('#d0a43a'),
-    sFloor: KA('#e2ddd2'), sGrout: KA('#a9a296'), sWall: KA('#f1efe8'), sGreen: KA('#2f7a52')
+    sFloor: KA('#e2ddd2'), sGrout: KA('#a9a296'), sWall: KA('#f1efe8'), sGreen: KA('#2f7a52'),
+    libWall: KA('#9fae8e'), panel: KA('#6b4029'), parquet: ['#b98a58', '#a97a4a', '#c4955f', '#ae8050'].map(KA),
+    rugRed: KA('#8e3a30'), rugBorder: KA('#3a4a6a'), rugGold: KA('#d4a64a'), rugBlue: KA('#2f5f7a'), rugFringe: KA('#efe6cf')
   });
 }
 
@@ -932,6 +1011,36 @@ function paintGround(map) {
       if (top && ly < 3) col = lit(col, -0.1 + ly * 0.03);
       if (!top && ly >= 2 && ly < 6) col = ly === 2 || ly === 5 ? lit(GC.sGreen, -0.2) : GC.sGreen;
       if (below !== 'V' && ly >= 13) col = ly === 13 ? lit(GC.sGrout, 0.1) : lit(GC.sGrout, -0.15);
+    } else if (m === 'Y') { // Bibliothek: salbeigrüne Wand mit Stuckleiste oben
+      col = lit(GC.libWall, (fbm(x, y, 14, 95) - 0.5) * 0.06);
+      if (at(tx, ty - 1) !== 'Y') { if (ly < 2) col = lit(GC.libWall, -0.25); else if (ly < 4) col = ly === 2 ? lit(GC.plaster, 0.05) : GC.plasterD; }
+      if (at(tx, ty + 1) !== 'Y' && ly >= 14) col = ly === 14 ? lit(GC.plaster, -0.05) : lit(GC.libWall, -0.2);
+    } else if (m === 'Q') { // Holzvertäfelung (Sockel)
+      const px = x % 24;
+      col = lit(GC.panel, (vnoise(x * 0.4, y * 2, 4, 7) - 0.5) * 0.12);
+      if (ly < 2) col = ly === 0 ? lit(GC.panel, 0.25) : lit(GC.panel, -0.3);
+      else if (ly >= 14) col = ly === 14 ? lit(GC.panel, -0.15) : lit(GC.panel, -0.4);
+      else if (px === 0) col = lit(GC.panel, -0.35);
+      else if (px > 2 && px < 22 && ly > 3 && ly < 12) { if (ly === 4 || px === 3) col = lit(col, -0.2); else if (ly === 11 || px === 21) col = lit(col, 0.12); else col = lit(col, 0.05); }
+    } else if (m === 'H') { // Parkett im Fischgrätmuster (Chevron)
+      const c8 = x >> 3, l8 = x & 7, diag = y + ((c8 & 1) ? 7 - l8 : l8), k = Math.floor(diag / 5);
+      col = GC.parquet[Math.floor(hash2(c8, k, 15) * GC.parquet.length)];
+      if (l8 === 0) col = lit(col, -0.3);
+      else if (diag % 5 === 0) col = lit(col, -0.22);
+      else if (diag % 5 === 1) col = lit(col, 0.06);
+      else if (vnoise(x * 2, diag, 3, c8) > 0.72) col = lit(col, -0.06);
+    } else if (m === 'R') { // Teppich in der Leseecke
+      const L0 = at(tx - 1, ty) !== 'R', R0 = at(tx + 1, ty) !== 'R', U0 = at(tx, ty - 1) !== 'R', B0 = at(tx, ty + 1) !== 'R';
+      const ex = L0 ? lx : R0 ? 15 - lx : 9, ey = U0 ? ly : B0 ? 15 - ly : 9, e = Math.min(ex, ey);
+      if (e < 2 && (L0 || R0) && ex < 2 && (x & 1)) col = GC.rugFringe;
+      else if (e < 2 && (L0 || R0) && ex < 2) col = lit(GC.rugFringe, -0.2);
+      else if (e < 4) col = GC.rugBorder;
+      else if (e === 4) col = GC.rugGold;
+      else {
+        const d = (Math.abs((x % 12) - 6) + Math.abs((y % 12) - 6));
+        col = d === 5 ? GC.rugGold : d < 2 ? GC.rugBlue : GC.rugRed;
+        if (hash2(x, y, 77) < 0.08) col = lit(col, -0.08);
+      }
     } else if (m === 'D') { // Fußmatte
       col = (lx <= 1 || lx >= 14 || ly <= 1 || ly >= 14) ? GC.matB : (((lx + ly) % 4 === 0) ? lit(GC.mat, 0.15) : GC.mat);
     } else if (m === '#') {
@@ -1361,6 +1470,12 @@ function libraryArt(W, H, seed) {
   for (const x of [18, 54, 124, 160]) rejaWin(P, L, x, gy + 12, 16, 16, { unlit: x === 18 || x === 160, curtain: '#e9dcbf' });
   const dx = 80 + 2, dW = 28;
   archDoor(P, dx, H - 34, dW, 30, '#5b3a26', { stone: '#e6d6b2' });
+  // Tür offen: Blick in den Lesesaal mit Regal
+  const ix = dx + 4, iw = dW - 8, iy = H - 19, ih = 15;
+  for (let y = iy; y < iy + ih; y++) for (let x = ix; x < ix + iw; x++) { P.px(x, y, y >= iy + ih - 3 ? lit(KA('#b98a58'), (x & 3) ? 0 : -0.2) : mixC(KA('#8f9e7e'), KA('#b8c4a4'), (y - iy) / ih)); L.px(x, y, KA('#fff0c8'), 0.6); }
+  P.rect(ix + 2, iy + 1, iw - 4, ih - 4, KA('#5a3826'));
+  for (let r = 0; r < 2; r++) for (let x = ix + 3; x < ix + iw - 3; x++) if ((x + r) % 3) P.rect(x, iy + 2 + r * 5, 1, 4, KA(BOOK_COLS[(x * 5 + r * 3) % BOOK_COLS.length]));
+  for (const s of [0, 1]) { const x = s ? ix + iw : dx; P.rect(x, iy - 1, 4, ih + 1, KA('#4a2e1e')); P.rect(x + (s ? 0 : 3), iy - 1, 1, ih + 1, KA('#6b4029')); P.px(x + (s ? 1 : 2), iy + 7, KA('#d9b24a')); }
   // Stufen
   for (let i = 0; i < 3; i++) { const y = H - 4 + i - 2; P.rect(dx - 8 - i * 3, y, dW + 16 + i * 6, 1, lit(KA('#cdbd9c'), 0.12 - i * 0.08)); }
   lamps.push(wallLamp(P, L, dx - 14, H - 34), wallLamp(P, L, dx + dW + 4, H - 34));
@@ -2127,6 +2242,172 @@ function aisleSignArt(n) { // einzeilig: „PASILLO" + Nummer im weißen Feld
   return c;
 }
 
+// ---- art-lib.js ----
+// =====================================================================
+// Bibliothek: Bücherregale nach Niveau, Lesetische, Leseecke, Theke
+// =====================================================================
+const LEVEL_COL = { A1: '#4f8f4a', A2: '#2f7a8f', B1: '#c9822a', B2: '#a8443a', mis: '#6a4f94' };
+const BOOK_COLS = ['#8a3a2e', '#2f5f6a', '#c9a24a', '#3f6a3a', '#6a4a8a', '#b86a3a', '#2f4a7a', '#e0d6c0', '#7a2a2a', '#4a6a5a', '#9a7a4a', '#3a3a4a'];
+// Bücherreihe auf einem Brett (yb = Oberkante des Bretts)
+function bookRow(P, x0, x1, yb, seed, sticker, sparse) {
+  const r = rng(seed);
+  let x = x0;
+  while (x < x1 - 1) {
+    if (sparse && r() < 0.45) { x += 3 + Math.floor(r() * 4); continue; }
+    if (r() < 0.07) { x += 2 + Math.floor(r() * 3); continue; } // Lücke
+    const w = 2 + (r() < 0.35 ? 1 : 0), h = 6 + Math.floor(r() * 4), col = KA(BOOK_COLS[Math.floor(r() * BOOK_COLS.length)]);
+    if (x + w > x1) break;
+    const lean = r() < 0.06 && x + w + 2 < x1;
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+      const xx = x + i + (lean ? Math.floor(j / 3) - 2 : 0);
+      if (xx < x0 || xx >= x1) continue;
+      P.px(xx, yb - h + j, i === 0 ? lit(col, 0.18) : i === w - 1 ? lit(col, -0.2) : col);
+    }
+    if (h > 7) P.px(x + (w >> 1), yb - h + 2, lit(col, 0.45)); // Titel auf dem Buchrücken
+    if (sticker) P.px(x + (w >> 1), yb - 2, sticker); // Niveau-Aufkleber unten am Rücken
+    x += w + (lean ? 2 : 0);
+  }
+}
+// Hohes Regal an der Wand mit farbigem Niveau-Schild oben
+function libShelfArt(v) {
+  const W = 48, H = 58, P = painter(W, H);
+  const wd = KA('#5a3826'), wl = lit(wd, 0.2), wdd = lit(wd, -0.32), back = KA('#3a261c');
+  const lc = KA(LEVEL_COL[v] || LEVEL_COL.mis), mis = v === 'mis';
+  // Korpus
+  P.rect(0, 12, W, H - 12, wd);
+  for (let y = 15; y < H - 4; y++) for (let x = 3; x < W - 3; x++) P.px(x, y, lit(back, (hash2(x >> 2, y, 7) - 0.5) * 0.06));
+  P.rect(0, 12, 3, H - 12, wl); P.rect(W - 3, 12, 3, H - 12, wdd); P.rect(0, 12, W, 3, wl); P.rect(0, 12, W, 1, lit(wl, 0.15));
+  P.rect(0, H - 4, W, 4, wdd); P.rect(0, H - 4, W, 1, wd);
+  // Bretter und Bücher
+  const boards = [24, 35, 46, H - 4];
+  boards.forEach((y, i) => {
+    if (i < 3) { P.rect(3, y, W - 6, 2, wl); P.rect(3, y + 2, W - 6, 1, wdd); }
+    bookRow(P, 4, W - 4, y, (v.charCodeAt(0) * 31 + (v.charCodeAt(1) || 7)) * 7 + i, mis ? null : lc, mis && i > 0);
+  });
+  if (mis) { // eigene Texte: Ordner und lose Blätter
+    P.rect(6, 41, 9, 5, KA('#f1ece0')); P.rect(6, 41, 9, 1, KA('#ffffff')); P.rect(7, 43, 6, 1, KA('#b9b0a0'));
+    P.rect(30, 49, 5, 9, KA('#6a4f94')); P.rect(31, 51, 3, 2, KA('#f1ece0'));
+  }
+  // Schild
+  P.rect(6, 0, W - 12, 11, lit(lc, -0.3)); P.rect(7, 1, W - 14, 9, lc); P.rect(7, 1, W - 14, 1, lit(lc, 0.25));
+  P.rect(10, 11, 1, 1, wdd); P.rect(W - 11, 11, 1, 1, wdd);
+  const c = outlineSel(P.done()), label = mis ? 'MIS TEXTOS' : v;
+  pixText(c.getContext('2d'), label, 1 + Math.round(W / 2 - textW(label) / 2), 4, '#fbf6ea');
+  return c;
+}
+// Langer Lesetisch mit grüner Leselampe und aufgeschlagenem Buch
+function readTableArt(v) {
+  const P = painter(32, 24), wd = KA('#6b4029'), wl = lit(wd, 0.18), wdd = lit(wd, -0.3);
+  P.rect(0, 9, 32, 4, wd); P.rect(0, 9, 32, 1, wl); P.rect(0, 12, 32, 1, wdd);
+  for (let x = 0; x < 32; x++) if (Math.abs(vnoise(x, 10, 4, 3) - 0.5) < 0.04) P.px(x, 10, lit(wd, -0.1));
+  P.rect(2, 13, 2, 10, wdd); P.rect(28, 13, 2, 10, wdd); P.rect(4, 15, 24, 1, lit(wdd, -0.1));
+  // Lampe
+  const lx = v ? 22 : 5, gr = KA('#2f6b46');
+  P.rect(lx + 2, 6, 1, 4, KA('#c9a24a')); P.rect(lx, 9, 5, 1, KA('#c9a24a'));
+  P.rect(lx - 1, 3, 7, 3, gr); P.rect(lx - 1, 3, 7, 1, lit(gr, 0.25)); P.rect(lx - 1, 5, 7, 1, KA('#f6e7a8'));
+  // aufgeschlagenes Buch
+  const bx = v ? 6 : 15;
+  P.rect(bx, 8, 11, 2, KA('#f4efe2')); P.rect(bx + 5, 8, 1, 2, KA('#c9bfa8'));
+  for (let i = 0; i < 4; i++) { P.px(bx + 1 + i, 8, KA('#9a9080')); P.px(bx + 7 + i, 8, KA('#9a9080')); }
+  P.rect(bx - 1, 10, 13, 1, KA('#8a3a2e'));
+  if (!v) { P.rect(25, 7, 4, 2, KA('#2f4a7a')); P.rect(25, 6, 4, 1, KA('#3a6a8a')); } else P.rect(1, 7, 3, 2, KA('#c9a24a'));
+  return outlineSel(P.done());
+}
+// Lesesessel, von vorne
+function armchairArt(v) {
+  const P = painter(18, 22), c0 = KA(v ? '#3f6a4a' : '#9a3a32'), cl = lit(c0, 0.2), cd = lit(c0, -0.25), wd = KA('#4a2e1e');
+  P.rect(3, 0, 12, 11, c0); P.rect(3, 0, 12, 1, cl); P.rect(4, 1, 1, 9, cl);
+  for (const x of [6, 9, 12]) { P.px(x, 4, cd); P.px(x, 7, cd); }
+  P.rect(0, 6, 4, 11, c0); P.rect(14, 6, 4, 11, cd); P.rect(0, 6, 4, 1, cl); P.rect(14, 6, 4, 1, c0);
+  P.rect(3, 11, 12, 4, cl); P.rect(3, 14, 12, 1, c0); P.rect(3, 15, 12, 3, cd);
+  P.rect(0, 17, 18, 2, cd); P.rect(1, 19, 2, 3, wd); P.rect(15, 19, 2, 3, wd);
+  return outlineSel(P.done());
+}
+// Stehlampe mit Stoffschirm
+function floorLampArt() {
+  const P = painter(14, 42), sh = KA('#efe0b8'), sd = lit(sh, -0.2), m = KA('#3a3238');
+  for (let y = 0; y < 10; y++) { const w = 8 + Math.round(y * 0.5), x0 = 7 - (w >> 1); P.rect(x0, y, w, 1, y === 0 ? lit(sh, 0.15) : sh); P.px(x0 + w - 1, y, sd); }
+  P.rect(2, 10, 11, 1, sd);
+  P.rect(6, 11, 2, 27, m); P.rect(6, 11, 1, 27, lit(m, 0.3));
+  P.rect(3, 38, 8, 2, m); P.rect(2, 40, 10, 2, lit(m, -0.2));
+  return outlineSel(P.done());
+}
+// Beistelltisch mit Bücherstapel und Tasse
+function sideTableArt() {
+  const P = painter(16, 18), wd = KA('#6b4029');
+  P.ell(8, 9, 7, 2, lit(wd, -0.2)); P.ell(8, 8, 7, 2, wd); P.rect(2, 7, 12, 1, lit(wd, 0.2));
+  P.rect(7, 10, 2, 7, lit(wd, -0.3)); P.rect(4, 16, 8, 2, lit(wd, -0.35));
+  P.rect(3, 4, 7, 2, KA('#2f5f6a')); P.rect(4, 2, 6, 2, KA('#c9a24a')); P.rect(3, 1, 6, 1, KA('#8a3a2e'));
+  P.rect(11, 4, 3, 3, KA('#f4efe2')); P.px(14, 5, KA('#f4efe2')); P.px(12, 4, KA('#6b4029'));
+  return outlineSel(P.done());
+}
+// Zeitungsständer
+function newsRackArt() {
+  const P = painter(20, 30), wd = KA('#5a3826'), wl = lit(wd, 0.2), pa = KA('#ece7da'), pd = KA('#bdb5a4');
+  P.rect(1, 2, 2, 28, wl); P.rect(17, 2, 2, 28, wd);
+  for (let r = 0; r < 3; r++) {
+    const y = 4 + r * 9;
+    P.rect(3, y, 14, 8, pa); P.rect(3, y, 14, 1, KA('#ffffff'));
+    P.rect(4, y + 1, 7, 1, KA('#2a2a2e')); P.rect(4, y + 3, 5, 3, pd); for (let i = 0; i < 3; i++) P.rect(10, y + 3 + i, 6, 1, pd);
+    P.rect(2, y + 7, 16, 1, wl);
+  }
+  P.rect(0, 0, 20, 2, wd); P.rect(0, 0, 20, 1, wl);
+  return outlineSel(P.done());
+}
+// Ausleihtheke aus Holz mit Schild
+function libDeskArt(wT) {
+  const w = wT * 16, P = painter(w, 30), wd = KA('#6b4029'), wl = lit(wd, 0.16), wdd = lit(wd, -0.3), top = KA('#8a5a3a');
+  for (let y = 0; y < 6; y++) for (let x = 0; x < w; x++) P.px(x, y, y === 0 ? lit(top, 0.22) : y === 5 ? lit(top, -0.3) : lit(top, (vnoise(x, y * 3, 6, 5) - 0.5) * 0.14));
+  for (let y = 6; y < 30; y++) for (let x = 0; x < w; x++) P.px(x, y, wd);
+  for (let x = 3; x < w - 12; x += 19) { P.rect(x, 9, 15, 15, wdd); P.rect(x + 1, 10, 13, 13, wl); P.rect(x + 2, 11, 11, 11, wd); P.rect(x + 1, 10, 13, 1, lit(wl, 0.15)); }
+  P.rect(0, 26, w, 4, wdd); P.rect(0, 6, w, 1, lit(wd, -0.4));
+  // Schild „PRÉSTAMO"
+  const sw = textW('PRÉSTAMO') + 8, sx = Math.round(w / 2 - sw / 2);
+  P.rect(sx, 11, sw, 10, KA('#efe6cf')); P.rect(sx, 11, sw, 1, KA('#ffffff')); P.rect(sx, 20, sw, 1, KA('#b9a984'));
+  const c = outlineSel(P.done());
+  pixText(c.getContext('2d'), 'PRÉSTAMO', sx + 5, 14, '#5a3826');
+  return c;
+}
+// Computer auf der Theke (von vorn)
+function libPcArt() {
+  const P = painter(18, 16), s = KA('#d8d2c4'), sd = lit(s, -0.25);
+  P.rect(2, 0, 14, 11, s); P.rect(2, 0, 14, 1, lit(s, 0.2)); P.rect(15, 0, 1, 11, sd);
+  P.rect(4, 2, 10, 7, KA('#2f4a5a')); P.rect(5, 3, 5, 1, KA('#9fd0dc')); P.rect(5, 5, 7, 1, KA('#6a9aa8')); P.rect(5, 7, 4, 1, KA('#6a9aa8'));
+  P.rect(8, 11, 2, 2, sd); P.rect(1, 13, 16, 3, s); P.rect(1, 13, 16, 1, lit(s, 0.15));
+  for (let i = 0; i < 7; i++) P.px(2 + i * 2, 14, sd);
+  return outlineSel(P.done());
+}
+// Bücherstapel mit Stempel
+function libStackArt() {
+  const P = painter(18, 14);
+  [['#2f5f6a', 0, 10], ['#c9a24a', 1, 7], ['#8a3a2e', 0, 4]].forEach(([c, dx, y]) => { const k = KA(c); P.rect(dx, y, 11, 3, k); P.rect(dx, y, 11, 1, lit(k, 0.2)); P.rect(dx + 10, y, 1, 3, KA('#f1ece0')); });
+  P.rect(13, 9, 4, 4, KA('#3a3a44')); P.rect(14, 5, 2, 4, KA('#7a4a2c')); P.rect(13, 4, 4, 1, KA('#9a6a42')); P.rect(13, 12, 4, 1, KA('#a8443a'));
+  return outlineSel(P.done());
+}
+// Globus auf Holzständer
+function globeArt() {
+  const P = painter(16, 28), sea = KA('#3f7aa8'), land = KA('#6a9a4a'), wd = KA('#5a3826'), br = KA('#c9a24a');
+  for (let y = -6; y <= 6; y++) for (let x = -6; x <= 6; x++) {
+    if (x * x + y * y > 38) continue;
+    const lon = x + y * 0.3;
+    let c = (vnoise(lon + 20, y + 10, 4, 12) > 0.55) ? land : sea;
+    if (x < -2 && y < -1) c = lit(c, 0.18); else if (x > 3 || y > 4) c = lit(c, -0.22);
+    P.px(8 + x, 8 + y, c);
+  }
+  for (let a = -8; a <= 8; a++) { const t = a / 9; P.px(8 + Math.round(Math.sin(t * 1.5) * 8), 8 + a, br); }
+  P.rect(7, 16, 2, 7, wd); P.rect(4, 23, 8, 2, wd); P.rect(2, 25, 12, 2, lit(wd, -0.2)); P.rect(4, 23, 8, 1, lit(wd, 0.2));
+  return outlineSel(P.done());
+}
+// Pinnwand mit Zetteln
+function corkBoardArt() {
+  const P = painter(30, 24), fr = KA('#7a4a2c'), ck = KA('#c49a62');
+  P.rect(0, 0, 30, 24, fr); P.rect(0, 0, 30, 1, lit(fr, 0.25)); P.rect(0, 23, 30, 1, lit(fr, -0.3));
+  for (let y = 2; y < 22; y++) for (let x = 2; x < 28; x++) P.px(x, y, lit(ck, (hash2(x, y, 41) - 0.5) * 0.16));
+  const note = (x, y, w, h, c, pin) => { P.rect(x, y, w, h, KA(c)); P.rect(x, y, w, 1, lit(KA(c), 0.15)); for (let i = 0; i < h - 3; i += 2) P.rect(x + 1, y + 2 + i, w - 3 + (i % 4 ? 0 : 1), 1, lit(KA(c), -0.35)); P.px(x + (w >> 1), y + 1, KA(pin)); };
+  note(3, 3, 11, 10, '#f4f0e4', '#c8442f'); note(16, 4, 9, 8, '#f2d27a', '#2f5f98'); note(5, 14, 8, 7, '#a8d4c4', '#e3b13c'); note(16, 13, 10, 8, '#f4f0e4', '#3f8a3e');
+  return outlineSel(P.done());
+}
+
 // ---- art-people.js ----
 // =====================================================================
 // Figuren 16×32 (Fassung 1): vorn, hinten, seitlich, sitzend, Kinder
@@ -2489,7 +2770,20 @@ const PROP_TYPES = {
   cartelOfertas: { art: () => posterArt(), fw: 2, fh: 1, wall: true, lift: 2, solid: false, es: 'el cartel de ofertas', de: 'das Angebotsplakat', sign: 'ofertas' },
   pizarraOfertas: { art: () => chalkArt(), fw: 1, fh: 1, es: 'la pizarra de ofertas', de: 'die Angebotstafel', sign: 'ofertas', sh: [6, 2] },
   cestas: { art: () => basketsArt(), fw: 1, fh: 1, es: 'las cestas', de: 'die Einkaufskörbe', sh: [7, 2] },
-  pasillo: { art: v => aisleSignArt(v), fw: 1, fh: 1, lift: 30, solid: false, hang: true, es: v => 'el pasillo ' + numES(v), de: v => 'Gang ' + v, sign: v => 'pasillo' + v }
+  pasillo: { art: v => aisleSignArt(v), fw: 1, fh: 1, lift: 30, solid: false, hang: true, es: v => 'el pasillo ' + numES(v), de: v => 'Gang ' + v, sign: v => 'pasillo' + v },
+  // Bibliothek
+  libShelf: { art: v => libShelfArt(v), fw: 3, fh: 1, wall: true, solid: false, reach: 1.8, es: v => v === 'mis' ? 'mis textos' : 'los libros de nivel ' + v, de: v => v === 'mis' ? 'meine Texte (eigenes Regal)' : 'die Bücher für Niveau ' + v, lib: v => v, verb: 'Leer' },
+  mesaLect: { art: v => readTableArt(v), fw: 2, fh: 1, es: 'la mesa de lectura', de: 'der Lesetisch', sh: [16, 3] },
+  sillon: { art: v => armchairArt(v), fw: 1, fh: 1, es: 'el sillón', de: 'der Sessel', sh: [9, 2] },
+  lampara: { art: () => floorLampArt(), fw: 1, fh: 1, es: 'la lámpara', de: 'die Lampe', sh: [5, 2] },
+  mesita: { art: () => sideTableArt(), fw: 1, fh: 1, es: 'la mesita', de: 'das Tischchen', sh: [7, 2] },
+  revistero: { art: () => newsRackArt(), fw: 1, fh: 1, es: 'los periódicos', de: 'die Zeitungen', lib: 'prensa', verb: 'Leer', sh: [9, 2] },
+  mostradorBib: { art: () => libDeskArt(5), fw: 5, fh: 1, es: 'el mostrador de préstamo', de: 'die Ausleihtheke' },
+  ordenador: { art: () => libPcArt(), fw: 1, fh: 1, lift: 26, solid: false, onCounter: true, es: 'el ordenador', de: 'der Computer' },
+  librosPila: { art: () => libStackArt(), fw: 1, fh: 1, lift: 26, solid: false, onCounter: true, es: 'una pila de libros', de: 'ein Bücherstapel' },
+  globo: { art: () => globeArt(), fw: 1, fh: 1, es: 'el globo terráqueo', de: 'der Globus', sh: [6, 2] },
+  tablon: { art: () => corkBoardArt(), fw: 2, fh: 1, wall: true, lift: 8, solid: false, es: 'el tablón de anuncios', de: 'die Pinnwand', sign: 'tablonBib' },
+  relojBib: { art: () => clockArt(), fw: 1, fh: 1, wall: true, lift: 10, solid: false, es: 'el reloj', de: 'die Uhr', sign: 'reloj' }
 };
 
 // ---------- Gebäude ----------
@@ -2497,7 +2791,7 @@ const PROP_TYPES = {
 const BUILDINGS = {
   cafe: { kind: 'cafe', es: 'el Café El Rincón', de: 'das Café El Rincón', enter: { map: 'cafe', tx: 7, ty: 10, dir: 2 } },
   super: { kind: 'super', es: 'el supermercado', de: 'der Supermarkt', enter: { map: 'super', tx: 9, ty: 14, dir: 2 } },
-  library: { kind: 'library', es: 'la biblioteca', de: 'die Bibliothek', sign: 'biblioteca' },
+  library: { kind: 'library', es: 'la biblioteca', de: 'die Bibliothek', enter: { map: 'biblio', tx: 10, ty: 14, dir: 2 } },
   cinema: { kind: 'cinema', es: 'el cine', de: 'das Kino', sign: 'cine', fps: 2 },
   home: { kind: 'house', es: 'tu casa', de: 'dein Zuhause', sign: 'casa', opts: { home: true, doorBay: 1 } },
   house: { kind: 'house', es: 'una casa', de: 'ein Haus', sign: 'vecinos' }
@@ -2649,14 +2943,48 @@ function buildSuper() {
     npcs: ['pilar', 'javier', 'paco']
   };
 }
-const MAP_DEFS = { town: buildTown, cafe: buildCafe, super: buildSuper };
+// Bibliothek: Regale nach Niveau an der Rückwand, Lesetische, Leseecke, Ausleihtheke vorne rechts
+function buildBiblio() {
+  const W = 22, H = 16, rows = [];
+  for (let y = 0; y < H; y++) {
+    let r = '';
+    for (let x = 0; x < W; x++) r += (y === 0 || x === 0 || x === W - 1) ? '#' : y <= 3 ? 'Y' : y === 4 ? 'Q' : y === H - 1 ? (x === 10 || x === 11 ? 'D' : '#') : (x >= 15 && x <= 20 && y >= 6 && y <= 9) ? 'R' : 'H';
+    rows.push(r);
+  }
+  return {
+    id: 'biblio', w: W, h: H, tiles: rows.map(r => r.split('')), edge: '#', title: 'Biblioteca Municipal', titleDe: 'Stadtbibliothek', outdoor: false,
+    solidTiles: '#YQ',
+    exits: [10, 11].map(tx => ({ tx, ty: H - 1, to: { map: 'town', tx: tx + 19, ty: 8, dir: 0 } })),
+    buildings: [],
+    props: [
+      // Rückwand: Regale A1–B2, Fenster, Pinnwand, Uhr, eigenes Regal
+      ['libShelf', 1, 4, 'A1'], ['libShelf', 4, 4, 'A2'], ['libShelf', 7, 4, 'B1'], ['libShelf', 10, 4, 'B2'],
+      ['ventana', 13, 3], ['tablon', 15, 3], ['relojBib', 17, 3], ['libShelf', 18, 4, 'mis'],
+      // Lesetische
+      ['silla', 2, 8], ['mesaLect', 3, 8, 0], ['silla', 5, 8], ['silla', 7, 8], ['mesaLect', 8, 8, 1], ['silla', 10, 8],
+      ['silla', 2, 11], ['mesaLect', 3, 11, 1], ['silla', 5, 11], ['silla', 9, 10], ['mesaLect', 8, 11, 0], ['silla', 10, 11],
+      ['globo', 13, 7],
+      // Leseecke
+      ['lampara', 15, 6], ['sillon', 16, 7, 0], ['mesita', 17, 7], ['sillon', 18, 7, 1], ['revistero', 20, 7], ['macetaG', 20, 9, 3],
+      // Ausleihe
+      ['mostradorBib', 14, 12], ['ordenador', 15, 12], ['librosPila', 17, 12],
+      ['planta', 1, 14], ['planta', 20, 14]
+    ],
+    areas: [
+      [15, 5, 6, 5, 'Rincón de lectura', 'Leseecke'],
+      [13, 11, 8, 4, 'Préstamo', 'Ausleihe']
+    ],
+    npcs: ['carmen', 'lucia']
+  };
+}
+const MAP_DEFS = { town: buildTown, cafe: buildCafe, super: buildSuper, biblio: buildBiblio };
 
 // ---------- Stadtkarte ----------
 // Orte auf dem Stadtplan: Gebäude (über die Tür) oder Bereich (Zielkachel go)
 const PLACES = [
   { id: 'cafe', es: 'el Café El Rincón', short: 'Café', de: 'das Café „Die Ecke"', bld: 'cafe', map: 'cafe', kind: 'b' },
   { id: 'super', es: 'el supermercado', short: 'Supermercado', de: 'der Supermarkt', bld: 'super', map: 'super', kind: 'b' },
-  { id: 'biblioteca', es: 'la biblioteca', short: 'Biblioteca', de: 'die Bibliothek', bld: 'library', kind: 'b', soon: 'Öffnet bald (Block 5).' },
+  { id: 'biblioteca', es: 'la biblioteca', short: 'Biblioteca', de: 'die Bibliothek', bld: 'library', map: 'biblio', kind: 'b' },
   { id: 'cine', es: 'el cine', short: 'Cine', de: 'das Kino', bld: 'cinema', kind: 'b', soon: 'Öffnet bald (Block 6).' },
   { id: 'casa', es: 'tu casa', short: 'Tu casa', de: 'dein Zuhause', bld: 'home', kind: 'h', soon: 'Deine Wohnung kommt in Block 7.' },
   { id: 'plaza', es: 'la Plaza de la Fuente', short: 'Plaza', de: 'der Brunnenplatz', go: [38, 21], kind: 'a' },
@@ -2667,7 +2995,7 @@ const PLACES = [
 // Straßennamen: [es, de, x, y (Kacheln, Mitte), senkrecht]
 const STREETS = [['Calle Mayor', 'Hauptstraße', 7, 11, false], ['Calle de las Flores', 'Blumenstraße', 9, 34, false], ['Calle del Sol', 'Sonnenstraße', 23, 4, true]];
 // Wer wohnt/arbeitet wo (für die Karte)
-const PLACE_NPCS = { cafe: ['marta', 'ernesto'], super: ['pilar', 'javier', 'paco'] };
+const PLACE_NPCS = { cafe: ['marta', 'ernesto'], super: ['pilar', 'javier', 'paco'], biblioteca: ['carmen', 'lucia'] };
 
 // ---------- Figuren ----------
 const NPCS = {
@@ -2705,6 +3033,16 @@ const NPCS = {
     name: 'Paco', role: 'charcutero', roleDe: 'Verkäufer an der Frischetheke', place: 'Supermercado', mood: 'bromista', moodDe: 'zu Späßen aufgelegt',
     look: { skin: SKIN[0], hair: HAIR.gray, hairStyle: 'bald', top: '#f4f1ea', pants: '#3a3a44', apron: '#e9e2d2', apronBib: true, beard: HAIR.gray },
     map: 'super', tx: 15, ty: 3, dir: 0, reach: 2.6, voice: { pitch: 0.85 }, dlg: 'paco'
+  },
+  carmen: {
+    name: 'Carmen', role: 'bibliotecaria', roleDe: 'Bibliothekarin', place: 'Biblioteca', mood: 'tranquila', moodDe: 'ruhig',
+    look: { skin: SKIN[0], hair: HAIR.gray, hairStyle: 'bun', top: '#6a4f7a', skirt: '#3a3a4a', shoes: '#3a2a22', glasses: true, scarf: '#c9a24a' },
+    map: 'biblio', tx: 16, ty: 11, dir: 0, reach: 2.4, voice: { pitch: 0.95, female: true }, dlg: 'carmen'
+  },
+  lucia: {
+    name: 'Lucía', role: 'estudiante', roleDe: 'Studentin', place: 'Biblioteca', mood: 'concentrada', moodDe: 'konzentriert',
+    look: { skin: SKIN[2], hair: HAIR.black, hairStyle: 'long', top: '#3f6aa8', pants: '#2f3348' },
+    map: 'biblio', tx: 9, ty: 10, dir: 0, sit: true, reach: 1.9, voice: { pitch: 1.2, female: true }, dlg: 'lucia'
   }
 };
 const PLAYER_LOOKS = [
@@ -2782,7 +3120,15 @@ const SIGNS = {
   charcuteria: () => Shop.deliSign(),
   pasillo1: () => Shop.aisleSign(1), pasillo2: () => Shop.aisleSign(2), pasillo3: () => Shop.aisleSign(3), pasillo4: () => Shop.aisleSign(4),
   reloj: () => { const d = new Date(), h = d.getHours(), m = d.getMinutes(), one = (m < 35 ? h : h + 1) % 12 === 1; return { title: 'El reloj', lines: [[(one ? 'Es ' : 'Son ') + timeES(h, m) + '.', 'Es ist ' + h + ':' + pad2(m) + ' Uhr.']] }; },
-  biblioteca: { title: 'Biblioteca', lines: [['La biblioteca está cerrada. Abre muy pronto.', 'Die Bibliothek ist geschlossen. Sie öffnet sehr bald.']] },
+  tablonBib: {
+    title: 'Tablón de anuncios', lines: [
+      ['Biblioteca Municipal. Horario: de lunes a sábado, de nueve de la mañana a nueve de la noche.', 'Stadtbibliothek. Öffnungszeiten: Montag bis Samstag, von neun Uhr morgens bis neun Uhr abends.'],
+      ['En la biblioteca hablamos en voz baja, por favor.', 'In der Bibliothek sprechen wir bitte leise.'],
+      ['Los libros están ordenados por niveles: A1, A2, B1 y B2.', 'Die Bücher sind nach Niveaus sortiert: A1, A2, B1 und B2.'],
+      ['Club de lectura: los jueves a las siete de la tarde. ¡Todos son bienvenidos!', 'Lesekreis: donnerstags um sieben Uhr abends. Alle sind willkommen!'],
+      ['¿Has visto a este gato? Es gris y duerme en la Calle de las Flores. ¡No está perdido, solo es muy perezoso!', 'Hast du diese Katze gesehen? Sie ist grau und schläft in der Calle de las Flores. Sie ist nicht verloren, nur sehr faul!']
+    ]
+  },
   cine: { title: 'Cine', lines: [['El cine está cerrado.', 'Das Kino ist geschlossen.'], ['Próximamente: películas en español para todos los niveles.', 'Demnächst: Filme auf Spanisch für alle Niveaus.']] },
   casa: { title: 'Calle de las Flores, 7', lines: [['Tu casa. Todavía no tienes las llaves.', 'Dein Zuhause. Du hast noch keine Schlüssel.']] },
   vecinos: { title: 'Una casa', lines: [['Aquí vive una familia. La puerta está cerrada.', 'Hier wohnt eine Familie. Die Tür ist geschlossen.']] },
@@ -2815,7 +3161,8 @@ const QUESTS = {
   cosas: { es: 'Descubre cinco cosas en el barrio.', de: 'Entdecke fünf Dinge im Viertel (z. B. Bank, Brunnen, Katze).', count: () => Math.min(ACT_TOTAL, Object.keys(S.acts || {}).length), total: ACT_TOTAL, next: 'deberes', doneDe: 'Du kennst dich jetzt im Viertel aus!' },
   deberes: { es: 'Ayuda a Leo con los deberes de alemán.', de: 'Hilf Leo bei seinen Deutsch-Hausaufgaben (Parque de los Niños).', count: () => Math.min(1, (S.job && S.job.total) || 0), total: 1, next: 'repasa', doneDe: 'Du hast dein erstes Geld verdient!' },
   repasa: { es: 'Repasa palabras en tu cuaderno de vocabulario.', de: 'Speichere Wörter mit „+" und übe sie im Vokabelheft.', count: () => Math.min(1, (S.srs && S.srs.sessions) || 0), total: 1, next: 'compra', doneDe: 'Deine erste Übungsrunde ist geschafft!' },
-  compra: { es: 'Haz la compra para Rosa.', de: 'Erledige den Einkauf für Rosa – sie wartet auf der Plaza de la Fuente.', count: () => Math.min(1, (S.shop && S.shop.lists) || 0), total: 1, next: 'libre', doneDe: 'Rosa ist begeistert!' },
+  compra: { es: 'Haz la compra para Rosa.', de: 'Erledige den Einkauf für Rosa – sie wartet auf der Plaza de la Fuente.', count: () => Math.min(1, (S.shop && S.shop.lists) || 0), total: 1, next: 'biblio', doneDe: 'Rosa ist begeistert!' },
+  biblio: { es: 'Saca el carné de la biblioteca y lee un libro.', de: 'Hol dir in der Bibliothek (Calle Mayor) einen Ausweis und lies ein Buch.', count: () => Library.questCount(), total: 2, next: 'libre', doneDe: 'Dein erster Stempel im Bibliotheksausweis!' },
   libre: { es: 'Explora el barrio. ¡Pronto abren más lugares!', de: 'Erkunde das Viertel. Bald öffnen weitere Orte!' }
 };
 
@@ -3063,6 +3410,76 @@ const DIALOGS = {
       dno: { s: 'Vale, ¡hasta luego!', d: 'Okay, bis später!', end: true }
     }
   },
+  // ---------- Bibliothek ----------
+  carmen: {
+    start: () => Library.carmenStart(),
+    nodes: {
+      c0: {
+        s: '{Saludo}. Bienvenid[o|a] a la biblioteca. Soy Carmen, la bibliotecaria. ¿En qué puedo ayudarle?', d: '{SaludoDe}. Willkommen in der Bibliothek. Ich bin Carmen, die Bibliothekarin. Womit kann ich Ihnen helfen? (Carmen siezt dich.)',
+        g: { ayudarle: 'Ihnen helfen – ayudar + le (usted)', bibliotecaria: 'die Bibliothekarin' }, fx: () => meet('carmen'),
+        opts: [
+          { t: 'Quiero leer libros en español.', d: 'Ich möchte Bücher auf Spanisch lesen.', go: 'c1' },
+          { t: 'Solo quiero mirar, gracias.', d: 'Ich möchte mich nur umsehen, danke.', go: 'cmirar' }
+        ]
+      },
+      cmirar: { s: 'Claro, mire con calma. Para leer, necesita el carné de la biblioteca. Es gratis.', d: 'Natürlich, schauen Sie in Ruhe. Zum Lesen brauchen Sie einen Bibliotheksausweis. Er ist kostenlos.', g: { mire: 'schauen Sie – Höflichkeitsform von „mirar"', calma: 'die Ruhe – „con calma" = in Ruhe', carné: 'der Ausweis', gratis: 'kostenlos' }, end: true },
+      c1: {
+        s: '¡Qué bien! Primero necesita el carné de la biblioteca. Es gratis. Solo tiene que rellenar este formulario.', d: 'Wie schön! Zuerst brauchen Sie einen Bibliotheksausweis. Er ist kostenlos. Sie müssen nur dieses Formular ausfüllen.',
+        g: { rellenar: 'ausfüllen', formulario: 'das Formular', carné: 'der Ausweis („el carné de biblioteca")', primero: 'zuerst' },
+        opts: [
+          { t: 'Vale, lo relleno ahora.', d: 'Okay, ich fülle es jetzt aus.', go: null, fx: () => { Dlg.after = () => Library.form(); } },
+          { t: 'Ahora no, gracias.', d: 'Jetzt nicht, danke.', go: 'cno' }
+        ]
+      },
+      cform: {
+        s: '¡Hola otra vez! ¿Quiere hacer ahora el carné de la biblioteca?', d: 'Hallo nochmal! Möchten Sie jetzt den Bibliotheksausweis machen?', g: { quiere: 'möchten Sie – Höflichkeitsform von „querer"' },
+        opts: [
+          { t: 'Sí, por favor.', d: 'Ja, bitte.', go: null, fx: () => { Dlg.after = () => Library.form(); } },
+          { t: 'Ahora no, gracias.', d: 'Jetzt nicht, danke.', go: 'cno' }
+        ]
+      },
+      cno: { s: 'No pasa nada. Aquí estoy cuando quiera.', d: 'Kein Problem. Ich bin hier, wann immer Sie wollen.', g: { quiera: 'Sie wollen – Höflichkeitsform von „querer"' }, end: true },
+      // nach dem Formular
+      c2: { s: 'Perfecto, {name}. Aquí tiene su carné.', d: 'Perfekt, {name}. Hier ist Ihr Ausweis.', fx: () => Library.welcome(), go: 'c3' },
+      c3: { s: 'Los libros están ordenados por niveles: A1, A2, B1 y B2. Usted puede empezar con el nivel {nivel}.', d: 'Die Bücher sind nach Niveaus sortiert: A1, A2, B1 und B2. Sie können mit Niveau {nivel} anfangen.', g: { ordenados: 'sortiert, geordnet – von „ordenar"', niveles: 'die Niveaus, Stufen – von „el nivel"', empezar: 'anfangen' }, go: 'c4' },
+      c4: { s: 'Al final de cada libro hay unas preguntas. Si las contesta bien, le pongo un sello en el carné.', d: 'Am Ende jedes Buches gibt es ein paar Fragen. Wenn Sie sie richtig beantworten, bekommen Sie einen Stempel in Ihren Ausweis.', g: { sello: 'der Stempel', contesta: 'Sie beantworten – von „contestar"', pongo: '(ich) setze, gebe – von „poner"', las: 'sie (die Fragen)' }, go: 'c5' },
+      c5: { s: 'Y con tres sellos… ¡hay una sorpresa! Buena lectura.', d: 'Und mit drei Stempeln … gibt es eine Überraschung! Viel Spaß beim Lesen.', g: { sorpresa: 'die Überraschung', lectura: 'das Lesen – „buena lectura" = viel Spaß beim Lesen' }, end: true },
+      again: { s: '¡Hola otra vez, {name}! ¿Qué tal la lectura?', d: 'Hallo nochmal, {name}! Wie läuft das Lesen?', opts: () => Library.carmenOpts() },
+      rec: { s: () => Library.recES(), d: () => Library.recDe(), fx: () => Library.point(), go: 'more' },
+      sellos: { s: () => Library.stampsES(), d: () => Library.stampsDe(), go: 'more' },
+      mis: { s: 'Sí, claro. Puede poner sus textos en la estantería «Mis textos», al fondo a la derecha.', d: 'Ja, natürlich. Sie können Ihre Texte in das Regal „Mis textos" stellen, ganz hinten rechts.', g: { fondo: '„al fondo" = ganz hinten', derecha: 'rechts – „a la derecha"' }, fx: () => Library.point('mis'), go: 'more' },
+      more: { s: '¿Algo más?', d: 'Sonst noch etwas?', opts: () => Library.carmenOpts(true) },
+      bye: { s: 'De nada. ¡Hasta pronto, {name}!', d: 'Gern geschehen. Bis bald, {name}!', end: true },
+      gift: { s: '¡{name}! Ya tiene tres sellos en su carné. Esto es para usted: un libro de regalo.', d: '{name}! Sie haben schon drei Stempel in Ihrem Ausweis. Das ist für Sie: ein Buch als Geschenk.', g: { regalo: 'das Geschenk – „de regalo" = als Geschenk', esto: 'das (hier)' }, go: 'gift2' },
+      gift2: {
+        s: 'Se llama «Cuentos del barrio». Lo he firmado yo. Es para su casa.', d: 'Es heißt „Geschichten aus dem Viertel". Ich habe es signiert. Es ist für Ihre Wohnung.',
+        g: { cuentos: 'die Geschichten – von „el cuento"', firmado: 'unterschrieben, signiert – von „firmar"', he: '(ich) habe – „he firmado" = ich habe unterschrieben' }, fx: () => Library.giveGift(),
+        opts: [
+          { t: '¡Muchísimas gracias, Carmen!', d: 'Tausend Dank, Carmen!', go: 'gift3' },
+          { t: '¡Qué ilusión! Gracias.', d: 'Wie schön, ich freue mich! Danke.', go: 'gift3' }
+        ]
+      },
+      gift3: { s: 'A usted. Me encanta ver a gente que lee. ¡Siga así!', d: 'Ich danke Ihnen. Ich sehe so gern Menschen, die lesen. Machen Sie weiter so!', g: { siga: 'machen Sie weiter – Höflichkeitsform von „seguir"', así: 'so' }, end: true }
+    }
+  },
+  lucia: {
+    start: () => S_met('lucia') ? 'again' : 'u1',
+    nodes: {
+      u1: { s: '¡Hola! Perdona, hablo en voz baja porque estamos en la biblioteca.', d: 'Hallo! Entschuldige, ich spreche leise, weil wir in der Bibliothek sind.', g: { voz: 'die Stimme – „en voz baja" = leise', baja: 'leise, niedrig – von „bajo"' }, go: 'u2' },
+      u2: {
+        s: 'Estudio para un examen de historia. ¿Y tú? ¿Vienes a leer?', d: 'Ich lerne für eine Geschichtsprüfung. Und du? Kommst du zum Lesen?', g: { examen: 'die Prüfung', vienes: 'du kommst – von „venir"' },
+        opts: [
+          { t: 'Sí, quiero practicar español.', d: 'Ja, ich möchte Spanisch üben.', go: 'u3' },
+          { t: 'No sé. Solo miro un poco.', d: 'Ich weiß nicht. Ich schaue mich nur ein bisschen um.', go: 'u3b' }
+        ]
+      },
+      u3: { s: '¡Genial! Habla con Carmen, la bibliotecaria. Te hace el carné en un minuto.', d: 'Super! Sprich mit Carmen, der Bibliothekarin. Sie macht dir den Ausweis in einer Minute.', go: 'u4' },
+      u3b: { s: 'Pues mira los libros de A2. ¡Son cortos y muy divertidos!', d: 'Dann schau dir die A2-Bücher an. Sie sind kurz und sehr lustig!', go: 'u4' },
+      u4: { s: 'Por cierto, me llamo Lucía. ¿Y tú?', d: 'Übrigens, ich heiße Lucía. Und du?', opts: [{ t: 'Me llamo {name}. Encantad[o|a].', d: 'Ich heiße {name}. Freut mich.', go: 'u5' }] },
+      u5: { s: 'Encantada, {name}. ¡Suerte con el español!', d: 'Freut mich, {name}. Viel Glück mit dem Spanisch!', fx: () => meet('lucia'), end: true },
+      again: { s: '¡Hola, {name}! Sigo con mi examen… ¡Qué difícil es la historia!', d: 'Hallo, {name}! Ich lerne weiter für meine Prüfung … Wie schwer Geschichte ist!', g: { sigo: '(ich) mache weiter – von „seguir"' }, end: true }
+    }
+  },
   leo: {
     start: () => !(S.mem.leo && S.mem.leo.met) ? 'l1' : (S.job && S.job.total) ? 'again2' : 'again',
     nodes: {
@@ -3161,6 +3578,216 @@ const TUTOR_OK = ['¡Correcto!', '¡Exacto!', '¡Muy bien!', '¡Genial, gracias!
 const TUTOR_NO = ['Mmm, creo que no.', 'Uy, no es correcto.', 'Ay, mi libro dice otra cosa.'];
 const TUTOR_DE_OK = { '¡Correcto!': 'Richtig!', '¡Exacto!': 'Genau!', '¡Muy bien!': 'Sehr gut!', '¡Genial, gracias!': 'Super, danke!', '¡Sí, eso es!': 'Ja, so ist es!' };
 const TUTOR_DE_NO = { 'Mmm, creo que no.': 'Hmm, ich glaube nicht.', 'Uy, no es correcto.': 'Oh, das ist nicht richtig.', 'Ay, mi libro dice otra cosa.': 'Oh, mein Buch sagt etwas anderes.' };
+
+// ---- texts.js ----
+// =====================================================================
+// Lesetexte der Bibliothek (alle eigens geschrieben)
+// p: Absätze → Sätze [spanisch, deutsch] · q: [Frage, Frage deutsch, [richtige Antwort, falsch, falsch]]
+// =====================================================================
+const TEXT_KINDS = {
+  cuento: ['Cuento', 'Geschichte'], nota: ['Nota', 'Notiz'], receta: ['Receta', 'Rezept'], noticia: ['Noticia', 'Zeitungsmeldung'],
+  carta: ['Carta', 'Brief'], diario: ['Diario', 'Tagebuch'], opinion: ['Opinión', 'Meinungsartikel']
+};
+const READINGS = [
+  // ---------------- A1 ----------------
+  {
+    id: 'a1-gato', lvl: 'A1', kind: 'cuento', title: 'El gato perezoso', titleDe: 'Der faule Kater',
+    p: [
+      [['En la Calle de las Flores vive un gato gris.', 'In der Calle de las Flores wohnt ein grauer Kater.'], ['Se llama Lunes.', 'Er heißt Lunes (Montag).'], ['No tiene casa, pero tiene muchos amigos.', 'Er hat kein Zuhause, aber er hat viele Freunde.']],
+      [['Por la mañana, Lunes duerme al sol.', 'Morgens schläft Lunes in der Sonne.'], ['Duerme mucho.', 'Er schläft viel.'], ['A las once, Rosa le da un poco de leche.', 'Um elf gibt Rosa ihm ein bisschen Milch.'], ['Por la tarde, Leo juega con él en la calle.', 'Nachmittags spielt Leo mit ihm auf der Straße.'], ['Pero Lunes no corre.', 'Aber Lunes rennt nicht.'], ['Solo mira la pelota.', 'Er schaut nur den Ball an.']],
+      [['Por la noche, Lunes come pescado en la puerta del supermercado.', 'Abends frisst Lunes Fisch an der Tür des Supermarkts.'], ['Paco siempre tiene algo para él.', 'Paco hat immer etwas für ihn.'], ['Después, Lunes vuelve a la Calle de las Flores y duerme otra vez.', 'Danach geht Lunes zurück in die Calle de las Flores und schläft wieder.'], ['Es el gato más perezoso del barrio.', 'Er ist der faulste Kater im Viertel.'], ['¡Y el más feliz!', 'Und der glücklichste!']]
+    ],
+    q: [
+      ['¿De qué color es Lunes?', 'Welche Farbe hat Lunes?', ['Gris.', 'Negro.', 'Blanco.']],
+      ['¿Quién le da leche?', 'Wer gibt ihm Milch?', ['Rosa.', 'Leo.', 'Paco.']],
+      ['¿Qué hace Lunes cuando Leo juega con él?', 'Was macht Lunes, wenn Leo mit ihm spielt?', ['Mira la pelota.', 'Corre mucho.', 'Come pescado.']]
+    ]
+  },
+  {
+    id: 'a1-marta', lvl: 'A1', kind: 'cuento', title: 'Un día con Marta', titleDe: 'Ein Tag mit Marta',
+    p: [
+      [['Marta es camarera.', 'Marta ist Kellnerin.'], ['Trabaja en el Café El Rincón, en la Calle Mayor.', 'Sie arbeitet im Café El Rincón in der Calle Mayor.'], ['Se levanta a las seis de la mañana.', 'Sie steht um sechs Uhr morgens auf.'], ['Abre el café a las siete.', 'Sie öffnet das Café um sieben.']],
+      [['Por la mañana hay mucha gente.', 'Morgens sind viele Leute da.'], ['Todos quieren un café con leche y un cruasán.', 'Alle wollen einen Milchkaffee und ein Croissant.'], ['Ernesto viene todos los días y lee el periódico.', 'Ernesto kommt jeden Tag und liest die Zeitung.'], ['Siempre pide un cortado.', 'Er bestellt immer einen Cortado.']],
+      [['A las tres, Marta come en casa.', 'Um drei isst Marta zu Hause.'], ['Por la tarde, el café está tranquilo.', 'Nachmittags ist es im Café ruhig.'], ['Marta habla con los clientes y limpia las mesas.', 'Marta spricht mit den Gästen und putzt die Tische.'], ['Cierra a las ocho.', 'Sie schließt um acht.'], ['Está cansada, pero contenta.', 'Sie ist müde, aber zufrieden.'], ['Le gusta mucho su trabajo.', 'Ihre Arbeit gefällt ihr sehr.']]
+    ],
+    q: [
+      ['¿Dónde trabaja Marta?', 'Wo arbeitet Marta?', ['En el Café El Rincón.', 'En el supermercado.', 'En la biblioteca.']],
+      ['¿A qué hora abre el café?', 'Um wie viel Uhr öffnet das Café?', ['A las siete.', 'A las seis.', 'A las ocho.']],
+      ['¿Qué pide Ernesto?', 'Was bestellt Ernesto?', ['Un cortado.', 'Un café con leche.', 'Un zumo de naranja.']]
+    ]
+  },
+  {
+    id: 'a1-nota', lvl: 'A1', kind: 'nota', title: 'Una nota para Leo', titleDe: 'Ein Zettel für Leo',
+    p: [
+      [['Hola, Leo:', 'Hallo Leo,'], ['Hoy trabajo hasta las siete.', 'Heute arbeite ich bis sieben.'], ['En la nevera hay leche, queso y tomates.', 'Im Kühlschrank sind Milch, Käse und Tomaten.'], ['El pan está en la mesa de la cocina.', 'Das Brot liegt auf dem Küchentisch.']],
+      [['Por favor, haz los deberes de alemán.', 'Bitte mach die Deutsch-Hausaufgaben.'], ['Luego puedes jugar en el parque, pero vuelve a casa a las seis.', 'Danach kannst du im Park spielen, aber komm um sechs nach Hause.'], ['Tu abuela Rosa viene a las seis y media.', 'Deine Oma Rosa kommt um halb sieben.'], ['Ella hace la cena.', 'Sie macht das Abendessen.']],
+      [['Y una cosa más: ¡el gato no come jamón!', 'Und noch etwas: Der Kater frisst keinen Schinken!'], ['Un beso muy grande.', 'Einen ganz dicken Kuss.'], ['Mamá', 'Mama']]
+    ],
+    q: [
+      ['¿Hasta qué hora trabaja la madre de Leo?', 'Bis wann arbeitet Leos Mutter?', ['Hasta las siete.', 'Hasta las seis.', 'Hasta las seis y media.']],
+      ['¿Dónde está el pan?', 'Wo ist das Brot?', ['En la mesa de la cocina.', 'En la nevera.', 'En el parque.']],
+      ['¿Quién hace la cena?', 'Wer macht das Abendessen?', ['La abuela Rosa.', 'Leo.', 'La madre de Leo.']]
+    ]
+  },
+  // ---------------- A2 ----------------
+  {
+    id: 'a2-partido', lvl: 'A2', kind: 'cuento', title: 'El partido de Leo', titleDe: 'Leos Fußballspiel',
+    p: [
+      [['El sábado por la mañana, Leo se despertó muy temprano.', 'Am Samstagmorgen wachte Leo sehr früh auf.'], ['Estaba nervioso porque a las diez tenía un partido de fútbol en el Parque de los Niños.', 'Er war nervös, weil er um zehn ein Fußballspiel im Kinderpark hatte.'], ['Desayunó rápido, cogió su balón y salió de casa.', 'Er frühstückte schnell, nahm seinen Ball und ging aus dem Haus.']],
+      [['En el parque ya estaban sus amigos, pero faltaba Hugo, el portero.', 'Im Park waren schon seine Freunde, aber Hugo, der Torwart, fehlte.'], ['«¿Y ahora qué hacemos?», preguntó Sara.', '„Und was machen wir jetzt?", fragte Sara.'], ['Nadie quería jugar en la portería.', 'Niemand wollte ins Tor.'], ['Entonces Leo dijo: «Yo juego de portero».', 'Da sagte Leo: „Ich spiele Torwart."']],
+      [['El partido fue difícil.', 'Das Spiel war schwierig.'], ['Los otros niños eran mayores y corrían mucho.', 'Die anderen Kinder waren älter und rannten viel.'], ['Pero Leo paró todos los balones, ¡incluso un penalti!', 'Aber Leo hielt alle Bälle, sogar einen Elfmeter!'], ['Al final ganaron dos a uno.', 'Am Ende gewannen sie zwei zu eins.']],
+      [['Por la tarde, Leo le contó todo a su abuela Rosa en la plaza.', 'Am Nachmittag erzählte Leo seiner Oma Rosa auf der Plaza alles.'], ['«¡Qué orgullosa estoy de ti!», dijo ella.', '„Wie stolz ich auf dich bin!", sagte sie.'], ['Y las palomas, como siempre, comieron pan para celebrarlo.', 'Und die Tauben fraßen wie immer Brot, um es zu feiern.']]
+    ],
+    q: [
+      ['¿A qué hora era el partido?', 'Um wie viel Uhr war das Spiel?', ['A las diez.', 'A las once.', 'Por la tarde.']],
+      ['¿Por qué jugó Leo de portero?', 'Warum spielte Leo Torwart?', ['Porque faltaba Hugo.', 'Porque no sabe correr.', 'Porque Sara no quería jugar.']],
+      ['¿Cómo terminó el partido?', 'Wie ging das Spiel aus?', ['Ganaron dos a uno.', 'Perdieron dos a uno.', 'Nadie ganó.']],
+      ['¿A quién le contó Leo el partido?', 'Wem erzählte Leo von dem Spiel?', ['A su abuela.', 'A su madre.', 'A Hugo.']]
+    ]
+  },
+  {
+    id: 'a2-mermelada', lvl: 'A2', kind: 'receta', title: 'La mermelada de naranja de Rosa', titleDe: 'Rosas Orangenmarmelade',
+    p: [
+      [['En las calles de nuestro barrio hay muchos naranjos.', 'In den Straßen unseres Viertels gibt es viele Orangenbäume.'], ['Sus naranjas son muy bonitas, pero amargas: no se pueden comer crudas.', 'Ihre Orangen sind sehr hübsch, aber bitter: Man kann sie nicht roh essen.'], ['Sin embargo, con ellas se hace una mermelada riquísima.', 'Doch man macht daraus eine köstliche Marmelade.'], ['Esta es la receta de Rosa.', 'Das ist Rosas Rezept.']],
+      [['Ingredientes: un kilo de naranjas amargas, un limón, un kilo de azúcar y un litro de agua.', 'Zutaten: ein Kilo Bitterorangen, eine Zitrone, ein Kilo Zucker und ein Liter Wasser.']],
+      [['Primero, lava bien las naranjas.', 'Zuerst wasch die Orangen gut.'], ['Después, córtalas por la mitad y quita las semillas.', 'Danach schneide sie in der Mitte durch und nimm die Kerne heraus.'], ['Guarda las semillas en un trapo pequeño, porque ayudan a la mermelada a espesar.', 'Leg die Kerne in ein kleines Tuch, denn sie helfen der Marmelade, fest zu werden.'], ['Corta la piel en tiras muy finas.', 'Schneide die Schale in sehr feine Streifen.']],
+      [['Pon las naranjas, el agua y el trapo con las semillas en una olla grande.', 'Gib die Orangen, das Wasser und das Tuch mit den Kernen in einen großen Topf.'], ['Cocina todo a fuego lento durante una hora.', 'Koche alles eine Stunde lang bei schwacher Hitze.'], ['Luego añade el azúcar y el zumo del limón.', 'Dann gib den Zucker und den Saft der Zitrone dazu.'], ['Cocina otros cuarenta minutos y remueve de vez en cuando.', 'Koche weitere vierzig Minuten und rühre ab und zu um.']],
+      [['Al final, pon la mermelada en tarros limpios.', 'Zum Schluss füll die Marmelade in saubere Gläser.'], ['Rosa dice: «El secreto es tener paciencia… ¡y hablar con las palomas mientras cocinas!»', 'Rosa sagt: „Das Geheimnis ist Geduld … und mit den Tauben zu reden, während man kocht!"']]
+    ],
+    q: [
+      ['¿Cómo son las naranjas del barrio?', 'Wie sind die Orangen im Viertel?', ['Amargas.', 'Muy dulces.', 'Pequeñas y verdes.']],
+      ['¿Para qué sirven las semillas?', 'Wofür sind die Kerne gut?', ['Ayudan a la mermelada a espesar.', 'Dan color a la mermelada.', 'Son para las palomas.']],
+      ['¿Cuándo se añade el azúcar?', 'Wann kommt der Zucker dazu?', ['Después de una hora.', 'Al principio.', 'Al final, en los tarros.']],
+      ['Según Rosa, ¿cuál es el secreto?', 'Was ist laut Rosa das Geheimnis?', ['Tener paciencia.', 'Usar mucho azúcar.', 'Cocinar muy rápido.']]
+    ]
+  },
+  {
+    id: 'a2-fiesta', lvl: 'A2', kind: 'noticia', title: '¡Fiesta en la Plaza de la Fuente!', titleDe: 'Fest auf der Plaza de la Fuente!',
+    p: [
+      [['El próximo sábado, el barrio celebra su fiesta de verano en la Plaza de la Fuente.', 'Am kommenden Samstag feiert das Viertel sein Sommerfest auf der Plaza de la Fuente.'], ['La fiesta empieza a las cinco de la tarde y termina a medianoche.', 'Das Fest beginnt um fünf Uhr nachmittags und endet um Mitternacht.'], ['La entrada es gratis.', 'Der Eintritt ist frei.']],
+      [['Por la tarde hay juegos para los niños en el Parque de los Niños y un concurso de dibujo.', 'Am Nachmittag gibt es Spiele für die Kinder im Kinderpark und einen Malwettbewerb.'], ['El tema de este año es «Mi barrio».', 'Das Thema dieses Jahr ist „Mein Viertel".'], ['A las ocho, el Café El Rincón prepara una paella gigante para todos los vecinos.', 'Um acht macht das Café El Rincón eine riesige Paella für alle Nachbarn.'], ['«Necesitamos ayuda para cortar las verduras», dice Marta, la camarera.', '„Wir brauchen Hilfe beim Gemüseschneiden", sagt Marta, die Kellnerin.']],
+      [['Después de la cena hay música en directo y baile.', 'Nach dem Abendessen gibt es Livemusik und Tanz.'], ['Toca un grupo de jóvenes del barrio.', 'Es spielt eine Band junger Leute aus dem Viertel.'], ['La biblioteca también participa: Carmen, la bibliotecaria, va a leer cuentos para los niños a las seis.', 'Auch die Bibliothek macht mit: Carmen, die Bibliothekarin, liest um sechs Uhr Geschichten für die Kinder vor.']],
+      [['Los organizadores piden a los vecinos traer su propio vaso para no usar plástico.', 'Die Veranstalter bitten die Nachbarn, ihr eigenes Glas mitzubringen, damit kein Plastik benutzt wird.'], ['Si llueve, la fiesta se celebra el domingo.', 'Wenn es regnet, findet das Fest am Sonntag statt.']]
+    ],
+    q: [
+      ['¿Cuándo es la fiesta?', 'Wann ist das Fest?', ['El sábado.', 'El domingo.', 'El viernes.']],
+      ['¿Quién prepara la paella?', 'Wer macht die Paella?', ['El Café El Rincón.', 'La biblioteca.', 'El supermercado.']],
+      ['¿Qué hace Carmen en la fiesta?', 'Was macht Carmen beim Fest?', ['Lee cuentos para los niños.', 'Toca música.', 'Corta las verduras.']],
+      ['¿Qué deben traer los vecinos?', 'Was sollen die Nachbarn mitbringen?', ['Su propio vaso.', 'Un dibujo.', 'Comida para todos.']]
+    ]
+  },
+  {
+    id: 'a2-carta', lvl: 'A2', kind: 'carta', title: 'Una carta para Berlín', titleDe: 'Ein Brief nach Berlin',
+    p: [
+      [['Querido Pablo:', 'Lieber Pablo,'], ['¿Qué tal estás?', 'Wie geht es dir?'], ['¿Hace mucho frío en Berlín?', 'Ist es sehr kalt in Berlin?'], ['Aquí ya hace calor y la gente pasa las tardes en la plaza.', 'Hier ist es schon warm, und die Leute verbringen die Nachmittage auf dem Platz.']],
+      [['Te escribo porque tengo una noticia: ¡el café va muy bien!', 'Ich schreibe dir, weil ich eine Neuigkeit habe: Das Café läuft sehr gut!'], ['Desde enero vienen más clientes, y ahora también tenemos zumo de naranja natural.', 'Seit Januar kommen mehr Gäste, und jetzt haben wir auch frisch gepressten Orangensaft.'], ['Ernesto sigue viniendo todas las mañanas con su periódico.', 'Ernesto kommt weiterhin jeden Morgen mit seiner Zeitung.'], ['Dice que mi café es el mejor del barrio, pero creo que solo quiere un cruasán gratis.', 'Er sagt, mein Kaffee ist der beste im Viertel, aber ich glaube, er will nur ein Croissant umsonst.']],
+      [['La semana pasada conocí a una persona nueva en el barrio.', 'Letzte Woche habe ich eine neue Person im Viertel kennengelernt.'], ['Es de un país donde se habla alemán y está aprendiendo español.', 'Sie kommt aus einem Land, in dem man Deutsch spricht, und lernt gerade Spanisch.'], ['Habla un poco despacio, pero aprende muy rápido.', 'Sie spricht ein bisschen langsam, aber sie lernt sehr schnell.'], ['¡Me recuerda a ti cuando llegaste a Alemania!', 'Sie erinnert mich an dich, als du nach Deutschland gekommen bist!']],
+      [['¿Cuándo vienes de vacaciones?', 'Wann kommst du in den Ferien?'], ['Mamá pregunta por ti todos los días.', 'Mama fragt jeden Tag nach dir.'], ['Escríbeme pronto.', 'Schreib mir bald.'], ['Un abrazo muy fuerte.', 'Eine ganz feste Umarmung.'], ['Marta', 'Marta']]
+    ],
+    q: [
+      ['¿Dónde vive Pablo?', 'Wo wohnt Pablo?', ['En Berlín.', 'En el barrio.', 'En Austria.']],
+      ['¿Qué hay de nuevo en el café?', 'Was gibt es Neues im Café?', ['Zumo de naranja natural.', 'Una camarera nueva.', 'Periódicos gratis.']],
+      ['Según Marta, ¿qué quiere Ernesto?', 'Was will Ernesto laut Marta?', ['Un cruasán gratis.', 'Un periódico nuevo.', 'Ir a Berlín.']],
+      ['¿Cómo aprende español la persona nueva?', 'Wie lernt die neue Person Spanisch?', ['Muy rápido.', 'Muy despacio.', 'Con un libro.']]
+    ]
+  },
+  // ---------------- B1 ----------------
+  {
+    id: 'b1-ernesto', lvl: 'B1', kind: 'cuento', title: 'Cuarenta años de periódicos', titleDe: 'Vierzig Jahre Zeitungen',
+    p: [
+      [['Ernesto llegó al barrio en 1984, cuando tenía treinta años y todavía tenía pelo.', 'Ernesto kam 1984 ins Viertel, als er dreißig Jahre alt war und noch Haare hatte.'], ['Trabajaba en una imprenta de la Calle de las Flores, justo donde hoy está el supermercado.', 'Er arbeitete in einer Druckerei in der Calle de las Flores, genau dort, wo heute der Supermarkt ist.'], ['Cada mañana, antes de entrar a trabajar, se tomaba un café en El Rincón y leía el periódico.', 'Jeden Morgen, bevor er zur Arbeit ging, trank er einen Kaffee im El Rincón und las die Zeitung.']],
+      [['En aquella época, el café era de don Tomás, un señor muy serio que nunca sonreía.', 'Damals gehörte das Café Don Tomás, einem sehr ernsten Herrn, der nie lächelte.'], ['«Pero hacía el mejor café de la ciudad», recuerda Ernesto.', '„Aber er machte den besten Kaffee der Stadt", erinnert sich Ernesto.'], ['Cuando don Tomás se jubiló, su sobrina Marta se quedó con el negocio.', 'Als Don Tomás in Rente ging, übernahm seine Nichte Marta das Geschäft.'], ['Ernesto siguió viniendo, y Marta le guardaba siempre la misma mesa, la que está junto a la ventana.', 'Ernesto kam weiterhin, und Marta hielt ihm immer denselben Tisch frei, den am Fenster.']],
+      [['En cuarenta años, Ernesto ha visto muchos cambios.', 'In vierzig Jahren hat Ernesto viele Veränderungen gesehen.'], ['Cerraron la imprenta, abrieron el cine y plantaron los naranjos de la plaza.', 'Die Druckerei wurde geschlossen, das Kino eröffnet und die Orangenbäume auf dem Platz gepflanzt.'], ['Los periódicos también han cambiado: ahora son más finos y tienen más fotos.', 'Auch die Zeitungen haben sich verändert: Jetzt sind sie dünner und haben mehr Fotos.'], ['Su nieta le dice que puede leer las noticias en el móvil, pero él no quiere.', 'Seine Enkelin sagt ihm, dass er die Nachrichten auf dem Handy lesen kann, aber er will nicht.']],
+      [['«El papel tiene olor, hace ruido y se puede doblar», explica.', '„Papier hat einen Geruch, es raschelt und man kann es falten", erklärt er.'], ['«Además, con el móvil nadie te pregunta qué noticia estás leyendo.»', '„Außerdem fragt dich beim Handy niemand, welche Nachricht du gerade liest."'], ['Para Ernesto, el periódico no es solo información: es una excusa para hablar con los vecinos.', 'Für Ernesto ist die Zeitung nicht nur Information: Sie ist ein Vorwand, um mit den Nachbarn zu reden.'], ['Y en este barrio, eso es lo más importante.', 'Und in diesem Viertel ist das das Wichtigste.']]
+    ],
+    q: [
+      ['¿Dónde trabajaba Ernesto?', 'Wo arbeitete Ernesto?', ['En una imprenta.', 'En el cine.', 'En el Café El Rincón.']],
+      ['¿Quién era don Tomás?', 'Wer war Don Tomás?', ['El antiguo dueño del café.', 'El abuelo de Ernesto.', 'Un periodista.']],
+      ['¿Por qué no lee Ernesto las noticias en el móvil?', 'Warum liest Ernesto die Nachrichten nicht auf dem Handy?', ['Prefiere el papel y hablar con la gente.', 'No tiene móvil.', 'Su nieta no le deja.']],
+      ['Para Ernesto, ¿qué es el periódico?', 'Was ist die Zeitung für Ernesto?', ['Una excusa para hablar con los vecinos.', 'Solo información.', 'Su trabajo.']]
+    ]
+  },
+  {
+    id: 'b1-centenario', lvl: 'B1', kind: 'noticia', title: 'La biblioteca del barrio cumple cien años', titleDe: 'Die Bibliothek des Viertels wird hundert',
+    p: [
+      [['La Biblioteca Municipal de nuestro barrio celebra este mes su centenario.', 'Die Stadtbibliothek unseres Viertels feiert diesen Monat ihr hundertjähriges Bestehen.'], ['Se inauguró en 1925 en una pequeña sala del antiguo ayuntamiento, con apenas trescientos libros.', 'Sie wurde 1925 in einem kleinen Saal des alten Rathauses eröffnet, mit kaum dreihundert Büchern.'], ['Hoy ocupa un edificio de piedra en la Calle Mayor y tiene más de veinte mil.', 'Heute ist sie in einem Steingebäude in der Calle Mayor und hat mehr als zwanzigtausend.']],
+      [['Durante estos cien años, la biblioteca ha cerrado solo dos veces.', 'In diesen hundert Jahren war die Bibliothek nur zweimal geschlossen.'], ['La primera, durante la guerra; la segunda, en 1998, cuando una tormenta rompió el tejado.', 'Das erste Mal während des Krieges; das zweite Mal 1998, als ein Sturm das Dach beschädigte.'], ['Ese año, los vecinos organizaron una cadena humana para sacar los libros del edificio.', 'In jenem Jahr bildeten die Nachbarn eine Menschenkette, um die Bücher aus dem Gebäude zu holen.'], ['«Nadie se fue a casa hasta que el último libro estuvo seco», recuerda Carmen Ruiz, bibliotecaria desde hace veintidós años.', '„Niemand ging nach Hause, bis das letzte Buch trocken war", erinnert sich Carmen Ruiz, seit zweiundzwanzig Jahren Bibliothekarin.']],
+      [['Hoy la biblioteca ofrece mucho más que libros.', 'Heute bietet die Bibliothek viel mehr als Bücher.'], ['Hay un club de lectura los jueves, clases de informática para mayores y una sección de libros por niveles para personas que aprenden español.', 'Es gibt donnerstags einen Lesekreis, Computerkurse für Senioren und eine Abteilung mit Büchern nach Niveaus für Menschen, die Spanisch lernen.'], ['«Cada vez vienen más extranjeros», explica Carmen.', '„Es kommen immer mehr Menschen aus dem Ausland", erklärt Carmen.'], ['«Muchos llegan sin conocer a nadie y aquí encuentran un lugar tranquilo y gente con quien hablar.»', '„Viele kommen an, ohne jemanden zu kennen, und finden hier einen ruhigen Ort und Menschen zum Reden."']],
+      [['Para celebrar el aniversario, la biblioteca prepara una exposición de fotos antiguas del barrio.', 'Zum Jubiläum bereitet die Bibliothek eine Ausstellung mit alten Fotos des Viertels vor.'], ['Los vecinos que tengan fotos de su familia pueden llevarlas a la biblioteca antes del día quince.', 'Nachbarn, die Fotos ihrer Familie haben, können sie bis zum Fünfzehnten in die Bibliothek bringen.']]
+    ],
+    q: [
+      ['¿Cuántos libros tenía la biblioteca al principio?', 'Wie viele Bücher hatte die Bibliothek am Anfang?', ['Unos trescientos.', 'Más de veinte mil.', 'Cien.']],
+      ['¿Qué pasó en 1998?', 'Was passierte 1998?', ['Una tormenta rompió el tejado.', 'Hubo una guerra.', 'Se abrió el club de lectura.']],
+      ['¿Qué hicieron los vecinos ese año?', 'Was machten die Nachbarn in jenem Jahr?', ['Sacaron los libros del edificio.', 'Compraron libros nuevos.', 'Cerraron la biblioteca.']],
+      ['¿Qué pueden llevar los vecinos a la biblioteca?', 'Was können die Nachbarn in die Bibliothek bringen?', ['Fotos antiguas.', 'Libros viejos.', 'Comida para la fiesta.']]
+    ]
+  },
+  {
+    id: 'b1-diario', lvl: 'B1', kind: 'diario', title: 'Mis primeras semanas en el barrio', titleDe: 'Meine ersten Wochen im Viertel',
+    p: [
+      [['Lunes, 3 de marzo.', 'Montag, 3. März.'], ['Hace dos semanas que vivo en este barrio y por fin tengo tiempo para escribir.', 'Ich wohne seit zwei Wochen in diesem Viertel und habe endlich Zeit zum Schreiben.'], ['Al principio todo me parecía extraño: las calles estrechas, el ruido de las terrazas por la noche, las cenas a las diez.', 'Am Anfang kam mir alles seltsam vor: die engen Straßen, der Lärm der Terrassen in der Nacht, das Abendessen um zehn.'], ['Ahora empiezo a acostumbrarme.', 'Jetzt gewöhne ich mich langsam daran.']],
+      [['El primer día cometí un error muy gracioso.', 'Am ersten Tag habe ich einen sehr lustigen Fehler gemacht.'], ['Vi los naranjos de la plaza llenos de fruta y pensé: «¡Qué suerte, naranjas gratis!»', 'Ich sah die Orangenbäume auf dem Platz voller Früchte und dachte: „Was für ein Glück, Orangen umsonst!"'], ['Cogí una y me la comí delante de todo el mundo.', 'Ich pflückte eine und aß sie vor allen Leuten.'], ['Era tan amarga que hice una cara horrible, y una señora mayor empezó a reírse.', 'Sie war so bitter, dass ich ein schreckliches Gesicht machte, und eine ältere Dame fing an zu lachen.'], ['Así conocí a Rosa.', 'So habe ich Rosa kennengelernt.']],
+      [['Rosa me explicó que esas naranjas solo sirven para hacer mermelada.', 'Rosa erklärte mir, dass man aus diesen Orangen nur Marmelade machen kann.'], ['Después me invitó a un café y me presentó a medio barrio.', 'Danach lud sie mich auf einen Kaffee ein und stellte mich dem halben Viertel vor.'], ['Aquí todo el mundo se saluda por la calle, aunque no se conozca bien.', 'Hier grüßen sich alle auf der Straße, auch wenn sie sich nicht gut kennen.'], ['En mi ciudad anterior no conocía ni a mis vecinos de escalera.', 'In meiner früheren Stadt kannte ich nicht einmal meine Nachbarn im Treppenhaus.']],
+      [['Todavía me cuesta entender a la gente cuando habla rápido, sobre todo a Paco, el de la charcutería.', 'Es fällt mir noch schwer, die Leute zu verstehen, wenn sie schnell sprechen, vor allem Paco von der Frischetheke.'], ['Pero cada día entiendo un poco más.', 'Aber jeden Tag verstehe ich ein bisschen mehr.'], ['Mañana voy a hacerme el carné de la biblioteca: dicen que allí hay libros fáciles para practicar.', 'Morgen hole ich mir einen Bibliotheksausweis: Man sagt, dort gibt es einfache Bücher zum Üben.']]
+    ],
+    q: [
+      ['¿Cuánto tiempo hace que vive en el barrio?', 'Wie lange wohnt sie schon im Viertel?', ['Dos semanas.', 'Dos meses.', 'Un año.']],
+      ['¿Qué error cometió el primer día?', 'Welchen Fehler machte sie am ersten Tag?', ['Se comió una naranja amarga.', 'Se perdió en el barrio.', 'Llegó tarde a la cena.']],
+      ['¿Cómo conoció a Rosa?', 'Wie lernte sie Rosa kennen?', ['Rosa se rió de su cara.', 'En la biblioteca.', 'En el supermercado.']],
+      ['¿Qué le cuesta todavía?', 'Was fällt ihr noch schwer?', ['Entender a la gente que habla rápido.', 'Saludar a los vecinos.', 'Cenar a las diez.']]
+    ]
+  },
+  // ---------------- B2 ----------------
+  {
+    id: 'b2-paco', lvl: 'B2', kind: 'cuento', title: 'El secreto de Paco', titleDe: 'Pacos Geheimnis',
+    p: [
+      [['Todo el barrio conoce a Paco, el charcutero del supermercado.', 'Das ganze Viertel kennt Paco von der Frischetheke im Supermarkt.'], ['Corta el jamón tan fino que, según dicen, se puede leer el periódico a través de las lonchas.', 'Er schneidet den Schinken so dünn, dass man, wie es heißt, durch die Scheiben Zeitung lesen kann.'], ['Lo que casi nadie sabe es que, antes de dedicarse a los embutidos, Paco quiso ser músico.', 'Was kaum jemand weiß: Bevor er sich der Wurst widmete, wollte Paco Musiker werden.']],
+      [['De joven tocaba la trompeta en una orquesta que recorría los pueblos en verano.', 'Als junger Mann spielte er Trompete in einem Orchester, das im Sommer durch die Dörfer zog.'], ['Dormían en furgonetas, comían donde podían y tocaban hasta el amanecer en las fiestas de cada pueblo.', 'Sie schliefen in Kleinbussen, aßen, wo sie konnten, und spielten auf den Festen jedes Dorfes bis zum Morgengrauen.'], ['«Fueron los mejores años de mi vida», confiesa, «aunque nunca tuve un duro en el bolsillo».', '„Es waren die besten Jahre meines Lebens", gesteht er, „auch wenn ich nie einen Pfennig in der Tasche hatte."']],
+      [['Todo cambió cuando su padre enfermó y alguien tuvo que hacerse cargo de la tienda familiar.', 'Alles änderte sich, als sein Vater krank wurde und jemand den Familienladen übernehmen musste.'], ['Paco tenía veinticuatro años y no sabía distinguir un chorizo de un salchichón.', 'Paco war vierundzwanzig und konnte eine Chorizo nicht von einer Salami unterscheiden.'], ['Si su padre no se hubiera puesto enfermo, probablemente seguiría tocando por los pueblos.', 'Wäre sein Vater nicht krank geworden, würde er wahrscheinlich immer noch durch die Dörfer ziehen und spielen.'], ['Sin embargo, le sorprendió descubrir que el oficio tenía algo de música: el ritmo del cuchillo, el silencio de los clientes que esperan, la conversación que va y viene.', 'Doch zu seiner Überraschung entdeckte er, dass der Beruf etwas von Musik hatte: der Rhythmus des Messers, die Stille der wartenden Kunden, das Gespräch, das hin und her geht.']],
+      [['Cuando, años después, la tienda tuvo que cerrar, el supermercado le ofreció un puesto detrás del mostrador.', 'Als der Laden Jahre später schließen musste, bot ihm der Supermarkt eine Stelle hinter der Theke an.'], ['Aceptó con una condición: poder seguir eligiendo él mismo los jamones.', 'Er nahm unter einer Bedingung an: dass er die Schinken weiterhin selbst aussuchen durfte.']],
+      [['La trompeta no ha desaparecido del todo.', 'Die Trompete ist nicht ganz verschwunden.'], ['Cada año, en la fiesta de la Plaza de la Fuente, Paco se sube al escenario con los músicos jóvenes del barrio y toca un pasodoble.', 'Jedes Jahr beim Fest auf der Plaza de la Fuente steigt Paco mit den jungen Musikern aus dem Viertel auf die Bühne und spielt einen Pasodoble.'], ['Quien lo haya escuchado sabe que no ha perdido el talento.', 'Wer ihn gehört hat, weiß, dass er sein Talent nicht verloren hat.'], ['Y quien le pregunte si echa de menos aquella vida recibirá siempre la misma respuesta, acompañada de una loncha de regalo: «Mira, la vida es como el jamón: lo bueno necesita tiempo».', 'Und wer ihn fragt, ob er dieses Leben vermisst, bekommt immer dieselbe Antwort, dazu eine Scheibe gratis: „Schau, das Leben ist wie Schinken: Das Gute braucht Zeit."']]
+    ],
+    q: [
+      ['¿Qué quería ser Paco de joven?', 'Was wollte Paco als junger Mann werden?', ['Músico.', 'Charcutero.', 'Periodista.']],
+      ['¿Por qué empezó a trabajar en la tienda familiar?', 'Warum fing er an, im Familienladen zu arbeiten?', ['Porque su padre enfermó.', 'Porque no tenía dinero.', 'Porque la orquesta ya no existía.']],
+      ['¿Qué condición puso Paco al supermercado?', 'Welche Bedingung stellte Paco dem Supermarkt?', ['Elegir él mismo los jamones.', 'Tocar la trompeta en el trabajo.', 'Trabajar solo por las mañanas.']],
+      ['¿Cuándo toca Paco todavía la trompeta?', 'Wann spielt Paco noch Trompete?', ['En la fiesta de la Plaza de la Fuente.', 'Todos los domingos en el supermercado.', 'Nunca.']]
+    ]
+  },
+  {
+    id: 'b2-opinion', lvl: 'B2', kind: 'opinion', title: '¿Para qué sirve hoy una biblioteca?', titleDe: 'Wozu ist eine Bibliothek heute gut?',
+    p: [
+      [['Cada cierto tiempo alguien pregunta, con más o menos buena intención, si las bibliotecas tienen sentido en la era de internet.', 'Immer wieder fragt jemand, mit mehr oder weniger guter Absicht, ob Bibliotheken im Zeitalter des Internets noch Sinn haben.'], ['Al fin y al cabo, cualquiera puede descargar un libro en segundos desde el sofá de su casa.', 'Schließlich kann jeder in Sekunden ein Buch vom Sofa aus herunterladen.'], ['¿Por qué mantener, entonces, edificios llenos de papel que cuestan dinero público?', 'Warum also Gebäude voller Papier unterhalten, die öffentliches Geld kosten?']],
+      [['Quien plantea esta pregunta probablemente no ha pisado una biblioteca en años.', 'Wer diese Frage stellt, hat wahrscheinlich seit Jahren keine Bibliothek mehr betreten.'], ['Si lo hiciera, descubriría que los libros son solo una parte de lo que ocurre allí.', 'Täte er es, würde er entdecken, dass die Bücher nur ein Teil dessen sind, was dort geschieht.'], ['Una tarde cualquiera, en la biblioteca de nuestro barrio, un estudiante prepara sus exámenes porque en su casa no hay silencio, un jubilado aprende a enviar fotos a sus nietos y una mujer recién llegada lee su primer libro en español.', 'An einem ganz normalen Nachmittag lernt in der Bibliothek unseres Viertels ein Student für seine Prüfungen, weil es bei ihm zu Hause nie still ist, ein Rentner lernt, seinen Enkeln Fotos zu schicken, und eine gerade angekommene Frau liest ihr erstes Buch auf Spanisch.'], ['Ninguno de ellos paga nada, y nadie les pide que consuman.', 'Keiner von ihnen bezahlt etwas, und niemand verlangt von ihnen, etwas zu konsumieren.']],
+      [['Ahí está, precisamente, el valor de una biblioteca: es uno de los pocos lugares donde se puede estar sin tener que comprar.', 'Genau darin liegt der Wert einer Bibliothek: Sie ist einer der wenigen Orte, an denen man sein kann, ohne etwas kaufen zu müssen.'], ['En unas ciudades cada vez más caras, donde casi todos los espacios están pensados para gastar, eso no es poca cosa.', 'In immer teureren Städten, in denen fast alle Räume zum Geldausgeben gedacht sind, ist das keine Kleinigkeit.']],
+      [['Es cierto que las bibliotecas deben adaptarse.', 'Es stimmt, dass Bibliotheken sich anpassen müssen.'], ['Hacen falta más ordenadores, horarios más amplios y actividades que atraigan a los jóvenes.', 'Es braucht mehr Computer, längere Öffnungszeiten und Angebote, die junge Leute anziehen.'], ['Pero sería un error medir su éxito solo por el número de libros prestados.', 'Aber es wäre ein Fehler, ihren Erfolg nur an der Zahl der ausgeliehenen Bücher zu messen.'], ['Una biblioteca también se mide por las conversaciones que provoca, por las amistades que nacen entre sus estanterías y por las personas que, gracias a ella, dejan de sentirse solas.', 'Eine Bibliothek misst sich auch an den Gesprächen, die sie anregt, an den Freundschaften, die zwischen ihren Regalen entstehen, und an den Menschen, die sich dank ihr nicht mehr allein fühlen.']],
+      [['Así que la próxima vez que alguien pregunte para qué sirve una biblioteca, la respuesta es sencilla: vaya y compruébelo usted mismo.', 'Wenn also das nächste Mal jemand fragt, wozu eine Bibliothek gut ist, ist die Antwort einfach: Gehen Sie hin und überzeugen Sie sich selbst.']]
+    ],
+    q: [
+      ['Según el autor, ¿quién pregunta si las bibliotecas tienen sentido?', 'Wer fragt laut dem Autor, ob Bibliotheken Sinn haben?', ['Personas que no van a bibliotecas.', 'Los bibliotecarios.', 'Los estudiantes.']],
+      ['¿Cuál es el valor principal de una biblioteca, según el texto?', 'Was ist laut Text der wichtigste Wert einer Bibliothek?', ['Se puede estar allí sin comprar nada.', 'Tiene libros muy baratos.', 'Tiene internet rápido.']],
+      ['¿Qué deben mejorar las bibliotecas?', 'Was müssen Bibliotheken verbessern?', ['Más ordenadores y horarios más amplios.', 'Menos actividades para jóvenes.', 'Precios más bajos.']],
+      ['¿Qué recomienda el autor al final?', 'Was empfiehlt der Autor am Ende?', ['Ir a una biblioteca y verlo.', 'Descargar libros en casa.', 'Escribir al periódico.']]
+    ]
+  },
+  {
+    id: 'b2-rosa', lvl: 'B2', kind: 'cuento', title: 'Las palomas de Rosa', titleDe: 'Rosas Tauben',
+    p: [
+      [['Rosa llegó al barrio en el invierno de 1962, con diecinueve años, una maleta de cartón y la dirección de una prima lejana escrita en un papel.', 'Rosa kam im Winter 1962 ins Viertel, mit neunzehn Jahren, einem Pappkoffer und der Adresse einer entfernten Cousine auf einem Zettel.'], ['Venía de un pueblo tan pequeño que, según ella, «hasta las gallinas sabían cómo te llamabas».', 'Sie kam aus einem so kleinen Dorf, dass dort, wie sie sagt, „sogar die Hühner wussten, wie man hieß".'], ['La ciudad le pareció enorme, ruidosa y un poco hostil.', 'Die Stadt kam ihr riesig, laut und ein bisschen feindselig vor.']],
+      [['Encontró trabajo en un taller de costura de la Calle del Sol, donde pasaba diez horas diarias cosiendo vestidos que nunca podría permitirse.', 'Sie fand Arbeit in einer Nähwerkstatt in der Calle del Sol, wo sie jeden Tag zehn Stunden lang Kleider nähte, die sie sich nie würde leisten können.'], ['A la hora de comer, salía a la plaza con un bocadillo y se sentaba siempre en el mismo banco, frente a la fuente.', 'In der Mittagspause ging sie mit einem belegten Brötchen auf den Platz und setzte sich immer auf dieselbe Bank, gegenüber dem Brunnen.'], ['Allí conoció a Antonio, un cartero tímido que les dejaba migas de pan a las palomas.', 'Dort lernte sie Antonio kennen, einen schüchternen Briefträger, der den Tauben Brotkrümel hinstreute.']],
+      [['Al principio solo se saludaban con la cabeza.', 'Anfangs grüßten sie sich nur mit einem Nicken.'], ['Luego empezaron a compartir el banco y, poco a poco, también el bocadillo.', 'Dann begannen sie, sich die Bank zu teilen, und nach und nach auch das Brötchen.'], ['Se casaron dos años después, y durante casi cincuenta años no hubo un solo día en que no dieran de comer juntos a las palomas.', 'Zwei Jahre später heirateten sie, und fast fünfzig Jahre lang gab es keinen einzigen Tag, an dem sie die Tauben nicht zusammen fütterten.']],
+      [['Cuando Antonio murió, Rosa dejó de ir a la plaza.', 'Als Antonio starb, ging Rosa nicht mehr auf den Platz.'], ['Le dolía demasiado ver el banco vacío.', 'Es tat ihr zu weh, die leere Bank zu sehen.'], ['Fue su nieto Leo, que entonces tenía cuatro años, quien la convenció de volver: quería ver «los pájaros del abuelo».', 'Es war ihr Enkel Leo, damals vier Jahre alt, der sie überredete zurückzukommen: Er wollte „Opas Vögel" sehen.']],
+      [['Desde entonces, Rosa vuelve cada mañana con una bolsa de pan duro.', 'Seitdem kommt Rosa jeden Morgen mit einer Tüte altem Brot.'], ['Dice que las palomas no son las mismas, claro, pero que se parecen mucho a las de antes.', 'Sie sagt, die Tauben seien natürlich nicht dieselben, aber sie ähnelten denen von früher sehr.'], ['Y a quien le pregunta por qué todas se llaman Paloma, le responde con una sonrisa: «Porque así no tengo que aprenderme ningún nombre nuevo… y porque Antonio las llamaba así».', 'Und wer sie fragt, warum alle Paloma heißen, dem antwortet sie lächelnd: „Weil ich mir so keinen neuen Namen merken muss … und weil Antonio sie so nannte."']]
+    ],
+    q: [
+      ['¿Cómo llegó Rosa a la ciudad?', 'Wie kam Rosa in die Stadt?', ['Sola, con una maleta y una dirección.', 'Con su marido Antonio.', 'Con toda su familia.']],
+      ['¿Dónde trabajaba Rosa?', 'Wo arbeitete Rosa?', ['En un taller de costura.', 'En correos.', 'En el café de la plaza.']],
+      ['¿Quién era Antonio?', 'Wer war Antonio?', ['Un cartero tímido.', 'El dueño del taller.', 'Un primo lejano.']],
+      ['¿Por qué volvió Rosa a la plaza?', 'Warum kam Rosa wieder auf den Platz?', ['Leo quería ver los pájaros del abuelo.', 'Necesitaba trabajo.', 'Las palomas tenían hambre.']]
+    ]
+  }
+];
+const readingById = id => READINGS.find(r => r.id === id) || null;
 
 // ---- lexicon.js ----
 // =====================================================================
@@ -3428,6 +4055,7 @@ function lookupWord(word) {
     if (k.endsWith('a')) tries.push([k.slice(0, -1) + 'o', 'weibliche Form']);
     for (const [l, n] of tries) if (LEX[l]) { lemma = l; note = n; e = LEX[l]; break; }
   }
+  if (!e && typeof S !== 'undefined' && S && S.myLex && S.myLex[k]) return { word, lemma: k, de: S.myLex[k], pos: 'eigene Übersetzung', note: 'Von dir eingetragen' };
   if (!e) return { word, unknown: true };
   return { word, lemma, de: e[0], pos: e[1], note };
 }
@@ -3446,6 +4074,240 @@ function phrasesAt(tokens, idx) {
   }
   return out;
 }
+
+// ---- lexlib.js ----
+// Wörterbuch-Ergänzung für Block 5: Bibliothek, Lesetexte, Carmen und Lucía
+Object.assign(LEX, {
+  // Namen und Buchstaben
+  antonio: ['Antonio', 'Name'], carmen: ['Carmen', 'Name'], hugo: ['Hugo', 'Name'], lucía: ['Lucía', 'Name'], pablo: ['Pablo', 'Name'],
+  ruiz: ['Ruiz (Nachname)', 'Name'], sara: ['Sara', 'Name'], tomás: ['Tomás', 'Name'], b: ['B (Buchstabe) – Niveau B1/B2 = fortgeschritten', 'Buchstabe'],
+  // kleine Wörter
+  o: ['oder', 'Konjunktion'], ni: ['nicht einmal; „ni … ni" = weder … noch', 'Konjunktion'], porque: ['weil', 'Konjunktion'],
+  aunque: ['obwohl, auch wenn', 'Konjunktion'], mientras: ['während (Nebensatz)', 'Konjunktion'], donde: ['wo (im Nebensatz)', 'Relativadverb'],
+  quien: ['wer; der/die (Person, im Nebensatz)', 'Relativpronomen'], cuál: ['welche(r, s)? – „¿cuál es …?" = was ist …?', 'Fragewort'],
+  él: ['er; ihm/ihn (nach Präposition)', 'Pronomen'], ellos: ['sie (Plural, männlich/gemischt)', 'Pronomen'], nuestro: ['unser', 'Possessiv'],
+  aquel: ['jene(r, s) (weiter weg, auch zeitlich) – „en aquella época" = damals', 'Demonstrativ'], mismo: ['derselbe, gleich; selbst („él mismo" = er selbst)', 'Adjektiv'],
+  propio: ['eigen', 'Adjektiv'], cualquiera: ['irgendein(e); jede(r) beliebige', 'Pronomen'], alguien: ['jemand', 'Pronomen'], nadie: ['niemand', 'Pronomen'],
+  ninguno: ['kein(e); keine(r) von …', 'Pronomen'], don: ['Herr (respektvolle Anrede vor dem Vornamen)', 'Anrede'], señor: ['der Herr; Herr …', 'Substantiv m'],
+  señora: ['die Frau, die Dame; Frau …', 'Substantiv f'], tan: ['so (vor Adjektiv/Adverb)', 'Adverb'], casi: ['fast, beinahe', 'Adverb'],
+  nunca: ['nie, niemals', 'Adverb'], apenas: ['kaum', 'Adverb'], incluso: ['sogar', 'Adverb'], además: ['außerdem', 'Adverb'],
+  antes: ['vorher, früher; „antes de" = vor', 'Adverb'], después: ['danach, später; „después de" = nach', 'Adverb'], delante: ['vorne; „delante de" = vor', 'Adverb'],
+  ahí: ['da, dort', 'Adverb'], temprano: ['früh', 'Adverb'], demasiado: ['zu (sehr), zu viel', 'Adverb'], probablemente: ['wahrscheinlich', 'Adverb'],
+  precisamente: ['genau, gerade', 'Adverb'], recién: ['gerade erst, frisch – „recién llegada" = gerade erst angekommen', 'Adverb'], gratis: ['gratis, kostenlos', 'Adverb'],
+  sobre: ['über, auf; „sobre todo" = vor allem', 'Präposition'], entre: ['zwischen, unter', 'Präposition'], durante: ['während (+ Substantiv)', 'Präposition'],
+  según: ['laut, gemäß; „según ella" = ihr zufolge', 'Präposition'], frente: ['die Stirn, die Vorderseite; „frente a" = gegenüber', 'Substantiv m / Adverb'],
+  través: ['„a través de" = durch, hindurch', 'Substantiv m'], cabo: ['das Ende; „al fin y al cabo" = letztendlich', 'Substantiv m'],
+  embargo: ['„sin embargo" = jedoch, trotzdem', 'Substantiv m'], cargo: ['das Amt; „hacerse cargo de" = übernehmen, sich kümmern um', 'Substantiv m'],
+  // Zeit
+  lunes: ['der Montag', 'Substantiv m'], jueves: ['der Donnerstag', 'Substantiv m'], viernes: ['der Freitag', 'Substantiv m'], sábado: ['der Samstag', 'Substantiv m'],
+  domingo: ['der Sonntag', 'Substantiv m'], enero: ['der Januar', 'Substantiv m'], marzo: ['der März', 'Substantiv m'], mes: ['der Monat', 'Substantiv m'],
+  verano: ['der Sommer', 'Substantiv m'], invierno: ['der Winter', 'Substantiv m'], vacaciones: ['die Ferien, der Urlaub', 'Substantiv f Plural'],
+  medianoche: ['die Mitternacht', 'Substantiv f'], amanecer: ['der Sonnenaufgang; dämmern', 'Substantiv m / Verb'], época: ['die Zeit, die Epoche', 'Substantiv f'],
+  aniversario: ['der Jahrestag, das Jubiläum', 'Substantiv m'], centenario: ['der hundertste Geburtstag, die Hundertjahrfeier', 'Substantiv m'],
+  final: ['das Ende; End-, letzte(r) – „al final" = am Ende', 'Substantiv m / Adjektiv'], principio: ['der Anfang; „al principio" = am Anfang', 'Substantiv m'],
+  // Menschen
+  amigo: ['der Freund', 'Substantiv m'], amistad: ['die Freundschaft', 'Substantiv f'], mujer: ['die Frau; die Ehefrau', 'Substantiv f'], marido: ['der Ehemann', 'Substantiv m'],
+  mamá: ['die Mama', 'Substantiv f'], primo: ['der Cousin; „prima" = die Cousine', 'Substantiv m'], sobrino: ['der Neffe; „sobrina" = die Nichte', 'Substantiv m'],
+  persona: ['die Person, der Mensch', 'Substantiv f'], joven: ['jung; der/die Jugendliche', 'Adjektiv / Substantiv'],
+  jubilado: ['der Rentner; pensioniert', 'Substantiv m / Adjektiv'], estudiante: ['der/die Student(in), Schüler(in)', 'Substantiv m/f'],
+  cliente: ['der Kunde, der Gast', 'Substantiv m/f'], dueño: ['der Besitzer, der Inhaber', 'Substantiv m'], cartero: ['der Briefträger', 'Substantiv m'],
+  músico: ['der Musiker', 'Substantiv m'], periodista: ['der/die Journalist(in)', 'Substantiv m/f'], autor: ['der Autor, der Verfasser', 'Substantiv m'],
+  bibliotecario: ['der Bibliothekar', 'Substantiv m'], lector: ['der Leser; Lese-', 'Substantiv m'], organizador: ['der Veranstalter, der Organisator', 'Substantiv m'],
+  portero: ['der Torwart; auch: der Hausmeister', 'Substantiv m'], extranjero: ['der Ausländer; ausländisch, fremd – „en el extranjero" = im Ausland', 'Substantiv m / Adjektiv'],
+  grupo: ['die Gruppe, die Band', 'Substantiv m'], orquesta: ['das Orchester, die Kapelle', 'Substantiv f'], club: ['der Klub, der Verein; „club de lectura" = Lesekreis', 'Substantiv m'],
+  // Körper und Gefühle
+  cabeza: ['der Kopf', 'Substantiv f'], cara: ['das Gesicht – „hacer una cara" = ein Gesicht ziehen', 'Substantiv f'], pelo: ['die Haare', 'Substantiv m'],
+  piel: ['die Haut; die Schale (Obst)', 'Substantiv f'], voz: ['die Stimme – „en voz baja" = leise', 'Substantiv f'], sonrisa: ['das Lächeln', 'Substantiv f'],
+  beso: ['der Kuss', 'Substantiv m'], abrazo: ['die Umarmung – „un abrazo" = liebe Grüße (Briefschluss)', 'Substantiv m'], calma: ['die Ruhe – „con calma" = in Ruhe', 'Substantiv f'],
+  paciencia: ['die Geduld', 'Substantiv f'], ilusión: ['die Vorfreude, die Hoffnung – „¡qué ilusión!" = wie schön, ich freue mich!', 'Substantiv f'],
+  suerte: ['das Glück – „¡qué suerte!" = was für ein Glück!', 'Substantiv f'], sorpresa: ['die Überraschung', 'Substantiv f'], talento: ['das Talent', 'Substantiv m'],
+  intención: ['die Absicht', 'Substantiv f'], sentido: ['der Sinn – „tener sentido" = sinnvoll sein', 'Substantiv m'], valor: ['der Wert; der Mut', 'Substantiv m'],
+  éxito: ['der Erfolg', 'Substantiv m'], error: ['der Fehler', 'Substantiv m'], excusa: ['die Ausrede, der Vorwand', 'Substantiv f'], secreto: ['das Geheimnis; geheim', 'Substantiv m / Adjektiv'],
+  // Adjektive
+  feliz: ['glücklich', 'Adjektiv'], nervioso: ['nervös, aufgeregt', 'Adjektiv'], orgulloso: ['stolz', 'Adjektiv'], tímido: ['schüchtern', 'Adjektiv'], serio: ['ernst', 'Adjektiv'],
+  perezoso: ['faul', 'Adjektiv'], gracioso: ['lustig, witzig', 'Adjektiv'], divertido: ['lustig, unterhaltsam', 'Adjektiv'], enfermo: ['krank', 'Adjektiv'],
+  concentrado: ['konzentriert', 'Adjektiv'], querido: ['lieb(e/r) – Briefanrede; auch: geliebt', 'Adjektiv'], extraño: ['seltsam, fremd', 'Adjektiv'],
+  horrible: ['schrecklich', 'Adjektiv'], hostil: ['feindselig, abweisend', 'Adjektiv'], enorme: ['riesig', 'Adjektiv'], gigante: ['riesig; der Riese', 'Adjektiv / Substantiv m'],
+  ruidoso: ['laut, lärmend', 'Adjektiv'], importante: ['wichtig', 'Adjektiv'], principal: ['Haupt-, wichtigste(r)', 'Adjektiv'], sencillo: ['einfach, schlicht', 'Adjektiv'],
+  fácil: ['leicht, einfach', 'Adjektiv'], rápido: ['schnell', 'Adjektiv / Adverb'], lento: ['langsam – „a fuego lento" = bei schwacher Hitze', 'Adjektiv'],
+  corto: ['kurz', 'Adjektiv'], amplio: ['weit, breit, großzügig', 'Adjektiv'], estrecho: ['eng, schmal', 'Adjektiv'], fino: ['dünn, fein', 'Adjektiv'],
+  duro: ['hart; altbacken (Brot) – „no tener un duro" = keinen Cent haben', 'Adjektiv'], seco: ['trocken', 'Adjektiv'], limpio: ['sauber', 'Adjektiv'], lleno: ['voll', 'Adjektiv'],
+  crudo: ['roh', 'Adjektiv'], dulce: ['süß; die Süßigkeit', 'Adjektiv / Substantiv m'], rico: ['lecker; reich', 'Adjektiv'], caro: ['teuer', 'Adjektiv'], barato: ['billig, günstig', 'Adjektiv'],
+  bajo: ['niedrig, klein; leise („en voz baja")', 'Adjektiv'], blanco: ['weiß', 'Adjektiv'], negro: ['schwarz', 'Adjektiv'], gris: ['grau', 'Adjektiv'],
+  antiguo: ['alt, ehemalig', 'Adjektiv'], anterior: ['vorherig, früher', 'Adjektiv'], último: ['letzte(r)', 'Adjektiv'], primero: ['erste(r); zuerst', 'Adjektiv / Adverb'],
+  segundo: ['zweite(r); die Sekunde', 'Adjektiv / Substantiv m'], pasado: ['vergangen, letzte(r) – „la semana pasada" = letzte Woche', 'Adjektiv'],
+  lejano: ['fern, entfernt', 'Adjektiv'], natural: ['natürlich; frisch gepresst (Saft)', 'Adjektiv'], directo: ['direkt – „en directo" = live', 'Adjektiv'],
+  humano: ['menschlich – „cadena humana" = Menschenkette', 'Adjektiv'], familiar: ['Familien-, familiär', 'Adjektiv'], público: ['öffentlich; das Publikum', 'Adjektiv / Substantiv m'],
+  municipal: ['städtisch, Gemeinde-', 'Adjektiv'], terráqueo: ['Erd- – „globo terráqueo" = der Globus', 'Adjektiv'], relleno: ['ausgefüllt; die Füllung', 'Adjektiv / Substantiv m'],
+  // Orte und Dinge
+  ciudad: ['die Stadt', 'Substantiv f'], pueblo: ['das Dorf', 'Substantiv m'], país: ['das Land', 'Substantiv m'], mundo: ['die Welt – „todo el mundo" = alle', 'Substantiv m'],
+  edificio: ['das Gebäude', 'Substantiv m'], ayuntamiento: ['das Rathaus; die Stadtverwaltung', 'Substantiv m'], sala: ['der Saal, der Raum', 'Substantiv f'],
+  escalera: ['die Treppe – „vecinos de escalera" = Nachbarn im selben Haus', 'Substantiv f'], tejado: ['das Dach', 'Substantiv m'], piedra: ['der Stein', 'Substantiv f'],
+  taller: ['die Werkstatt', 'Substantiv m'], imprenta: ['die Druckerei', 'Substantiv f'], negocio: ['das Geschäft, der Laden', 'Substantiv m'], correo: ['die Post', 'Substantiv m'],
+  escenario: ['die Bühne', 'Substantiv m'], espacio: ['der Raum, der Platz', 'Substantiv m'], sección: ['die Abteilung', 'Substantiv f'], parte: ['der Teil', 'Substantiv f'],
+  mitad: ['die Hälfte – „por la mitad" = in der Mitte durch', 'Substantiv f'], dirección: ['die Adresse; die Richtung', 'Substantiv f'],
+  número: ['die Nummer, die Zahl', 'Substantiv m'], mil: ['tausend', 'Zahl'], historia: ['die Geschichte', 'Substantiv f'], cuento: ['die Geschichte, das Märchen', 'Substantiv m'],
+  texto: ['der Text', 'Substantiv m'], carta: ['der Brief; die Speisekarte', 'Substantiv f'], nota: ['die Notiz, der Zettel; die Note', 'Substantiv f'],
+  diario: ['das Tagebuch; die Tageszeitung; täglich', 'Substantiv m / Adjektiv'], anuncio: ['die Anzeige, der Aushang – „tablón de anuncios" = Schwarzes Brett', 'Substantiv m'],
+  tablón: ['die Tafel, das Brett – „tablón de anuncios" = Schwarzes Brett', 'Substantiv m'], información: ['die Information', 'Substantiv f'], opinión: ['die Meinung', 'Substantiv f'],
+  tema: ['das Thema', 'Substantiv m'], dibujo: ['die Zeichnung, das Malen', 'Substantiv m'], concurso: ['der Wettbewerb', 'Substantiv m'], exposición: ['die Ausstellung', 'Substantiv f'],
+  foto: ['das Foto', 'Substantiv f (la foto)'], clase: ['der Unterricht, der Kurs; die Klasse', 'Substantiv f'], examen: ['die Prüfung', 'Substantiv m'],
+  estudio: ['das Lernen, das Studium; auch: ich lerne („estudiar")', 'Substantiv m / Verbform'], informática: ['die Informatik, der Computer(-kurs)', 'Substantiv f'],
+  internet: ['das Internet', 'Substantiv m'], móvil: ['das Handy', 'Substantiv m'], ordenador: ['der Computer', 'Substantiv m'], lectura: ['das Lesen, die Lektüre', 'Substantiv f'],
+  carné: ['der Ausweis – „carné de biblioteca" = Bibliotheksausweis', 'Substantiv m'], solicitud: ['der Antrag', 'Substantiv f'], formulario: ['das Formular', 'Substantiv m'],
+  firma: ['die Unterschrift', 'Substantiv f'], sello: ['der Stempel; die Briefmarke', 'Substantiv m'], préstamo: ['die Ausleihe, das Ausleihen', 'Substantiv m'],
+  horario: ['die Öffnungszeiten, der Zeitplan', 'Substantiv m'], silencio: ['die Stille, die Ruhe', 'Substantiv m'], ruido: ['der Lärm, das Geräusch', 'Substantiv m'],
+  olor: ['der Geruch', 'Substantiv m'], color: ['die Farbe', 'Substantiv m'], ritmo: ['der Rhythmus', 'Substantiv m'], fuego: ['das Feuer; die Hitze (Herd)', 'Substantiv m'],
+  tormenta: ['das Unwetter, das Gewitter', 'Substantiv f'], guerra: ['der Krieg', 'Substantiv f'], cadena: ['die Kette', 'Substantiv f'], vida: ['das Leben', 'Substantiv f'],
+  actividad: ['die Aktivität, die Veranstaltung', 'Substantiv f'], conversación: ['das Gespräch, die Unterhaltung', 'Substantiv f'],
+  oficio: ['das Handwerk, der Beruf', 'Substantiv m'], puesto: ['die Stelle, der Posten; auch: Partizip von „poner"', 'Substantiv m'], condición: ['die Bedingung', 'Substantiv f'],
+  globo: ['der Globus; der Luftballon', 'Substantiv m'], lámpara: ['die Lampe', 'Substantiv f'], mesita: ['das Tischchen', 'Substantiv f'], sillón: ['der Sessel', 'Substantiv m'],
+  sofá: ['das Sofa', 'Substantiv m'], pila: ['der Stapel; die Batterie', 'Substantiv f'], maleta: ['der Koffer', 'Substantiv f'], cartón: ['die Pappe, der Karton', 'Substantiv m'],
+  bolsillo: ['die Hosentasche', 'Substantiv m'], plástico: ['das Plastik', 'Substantiv m'], vaso: ['das Glas, der Becher', 'Substantiv m'], olla: ['der Kochtopf', 'Substantiv f'],
+  cuchillo: ['das Messer', 'Substantiv m'], trapo: ['das Tuch, der Lappen', 'Substantiv m'], furgoneta: ['der Lieferwagen, der Kleinbus', 'Substantiv f'],
+  vestido: ['das Kleid', 'Substantiv m'], costura: ['das Nähen, die Schneiderei', 'Substantiv f'], trompeta: ['die Trompete', 'Substantiv f'], pasodoble: ['der Pasodoble (spanischer Tanz)', 'Substantiv m'],
+  baile: ['der Tanz', 'Substantiv m'], fiesta: ['das Fest, die Party', 'Substantiv f'], juego: ['das Spiel; auch: ich spiele („jugar")', 'Substantiv m / Verbform'],
+  partido: ['das Spiel, das Match', 'Substantiv m'], pelota: ['der Ball', 'Substantiv f'], portería: ['das Tor (Fußball)', 'Substantiv f'], penalti: ['der Elfmeter', 'Substantiv m'],
+  regalo: ['das Geschenk – „de regalo" = geschenkt, gratis dazu', 'Substantiv m'], gallina: ['das Huhn', 'Substantiv f'], semilla: ['der Kern, der Samen', 'Substantiv f'],
+  // Essen
+  azúcar: ['der Zucker', 'Substantiv m'], cena: ['das Abendessen', 'Substantiv f'], receta: ['das Rezept', 'Substantiv f'], ingrediente: ['die Zutat', 'Substantiv m'],
+  paella: ['die Paella (Reispfanne)', 'Substantiv f'], pescado: ['der Fisch (als Essen)', 'Substantiv m'], bocadillo: ['das belegte Brötchen', 'Substantiv m'],
+  embutido: ['die Wurst(waren)', 'Substantiv m'], salchichón: ['die Salami-Wurst (Salchichón)', 'Substantiv m'], loncha: ['die Scheibe (Wurst, Käse)', 'Substantiv f'],
+  // Verben
+  aceptar: ['annehmen, akzeptieren', 'Verb'], acompañar: ['begleiten', 'Verb'], acostumbrarse: ['sich gewöhnen (an = a)', 'Verb (reflexiv)'], adaptarse: ['sich anpassen', 'Verb (reflexiv)'],
+  añadir: ['hinzufügen', 'Verb'], atraer: ['anziehen, anlocken', 'Verb'], borrar: ['löschen, wegwischen', 'Verb'], casarse: ['heiraten', 'Verb (reflexiv)'],
+  celebrar: ['feiern', 'Verb'], cenar: ['zu Abend essen', 'Verb'], cocinar: ['kochen', 'Verb'], cometer: ['begehen – „cometer un error" = einen Fehler machen', 'Verb'],
+  compartir: ['teilen', 'Verb'], comprobar: ['überprüfen, nachsehen', 'Verb'], confesar: ['gestehen', 'Verb'], conseguir: ['schaffen, erreichen, bekommen', 'Verb'],
+  consumir: ['konsumieren, verzehren', 'Verb'], contar: ['erzählen; zählen', 'Verb'], contestar: ['antworten, beantworten', 'Verb'], convencer: ['überzeugen', 'Verb'],
+  correr: ['laufen, rennen', 'Verb'], cortar: ['schneiden', 'Verb'], coser: ['nähen', 'Verb'], cumplir: ['erfüllen; „cumplir años" = Geburtstag haben', 'Verb'],
+  deber: ['müssen, sollen', 'Verb'], dedicarse: ['sich widmen; beruflich machen („dedicarse a")', 'Verb (reflexiv)'], desaparecer: ['verschwinden', 'Verb'],
+  desayunar: ['frühstücken', 'Verb'], descargar: ['herunterladen', 'Verb'], despertarse: ['aufwachen', 'Verb (reflexiv)'], distinguir: ['unterscheiden', 'Verb'],
+  doblar: ['falten', 'Verb'], echar: ['werfen; „echar de menos" = vermissen', 'Verb'], elegir: ['auswählen, wählen', 'Verb'], empezar: ['anfangen, beginnen', 'Verb'],
+  enfermar: ['krank werden', 'Verb'], entrar: ['hineingehen, eintreten', 'Verb'], enviar: ['schicken, senden', 'Verb'], escuchar: ['hören, zuhören', 'Verb'],
+  espesar: ['eindicken, dick werden', 'Verb'], existir: ['existieren, geben', 'Verb'], explicar: ['erklären', 'Verb'], firmar: ['unterschreiben', 'Verb'],
+  ganar: ['gewinnen; verdienen', 'Verb'], gastar: ['ausgeben (Geld)', 'Verb'], guardar: ['aufbewahren; freihalten', 'Verb'], inaugurar: ['eröffnen, einweihen', 'Verb'],
+  invitar: ['einladen', 'Verb'], jubilarse: ['in Rente gehen', 'Verb (reflexiv)'], lavar: ['waschen', 'Verb'], levantarse: ['aufstehen', 'Verb (reflexiv)'],
+  limpiar: ['putzen, sauber machen', 'Verb'], mantener: ['erhalten, unterhalten', 'Verb'], medir: ['messen', 'Verb'], mejorar: ['verbessern, besser werden', 'Verb'],
+  morir: ['sterben', 'Verb'], nacer: ['geboren werden, entstehen', 'Verb'], ocupar: ['einnehmen, belegen', 'Verb'], ocurrir: ['passieren, geschehen', 'Verb'],
+  ofrecer: ['anbieten', 'Verb'], ordenar: ['ordnen, sortieren', 'Verb'], organizar: ['organisieren', 'Verb'], parar: ['anhalten, halten (auch Ball)', 'Verb'],
+  parecer: ['scheinen, wirken; „parecerse" = sich ähneln', 'Verb'], participar: ['teilnehmen, mitmachen', 'Verb'], pensar: ['denken', 'Verb'], perder: ['verlieren; „perderse" = sich verlaufen', 'Verb'],
+  permitirse: ['sich leisten', 'Verb (reflexiv)'], pisar: ['betreten, treten auf', 'Verb'], plantar: ['pflanzen', 'Verb'], plantear: ['aufwerfen, stellen (Frage)', 'Verb'],
+  practicar: ['üben', 'Verb'], preferir: ['vorziehen, lieber mögen', 'Verb'], preparar: ['vorbereiten, zubereiten', 'Verb'], presentar: ['vorstellen', 'Verb'],
+  prestar: ['(ver)leihen', 'Verb'], provocar: ['hervorrufen, auslösen', 'Verb'], quedar: ['bleiben; „quedarse con" = übernehmen, behalten', 'Verb'], quitar: ['wegnehmen, entfernen', 'Verb'],
+  recibir: ['bekommen, erhalten', 'Verb'], responder: ['antworten', 'Verb'], recomendar: ['empfehlen', 'Verb'], recorrer: ['durchfahren, bereisen', 'Verb'], recordar: ['sich erinnern; erinnern an', 'Verb'],
+  rellenar: ['ausfüllen', 'Verb'], remover: ['umrühren', 'Verb'], reírse: ['lachen („reírse de" = lachen über)', 'Verb (reflexiv)'], romper: ['zerbrechen, kaputt machen', 'Verb'],
+  sacar: ['herausholen; „sacar el carné" = sich den Ausweis ausstellen lassen', 'Verb'], salir: ['hinausgehen, ausgehen', 'Verb'], sonreír: ['lächeln', 'Verb'],
+  sorprender: ['überraschen', 'Verb'], subir: ['hinaufgehen, steigen', 'Verb'], tocar: ['spielen (Instrument); berühren; an der Reihe sein', 'Verb'], tomar: ['nehmen; trinken', 'Verb'],
+  traer: ['(mit)bringen', 'Verb'], usar: ['benutzen, verwenden', 'Verb'], volver: ['zurückkommen, zurückkehren', 'Verb'], enhorabuena: ['herzlichen Glückwunsch!', 'Ausruf']
+});
+
+Object.assign(FORMS, {
+  // ser, estar, haber, ir
+  era: ['ser', 'ich/er/sie/es war – Imperfekt'], eran: ['ser', 'sie waren – Imperfekt'], fue: ['ser', 'er/sie/es war – Indefinido (auch von „ir": ging)'],
+  fueron: ['ser', 'sie waren – Indefinido (auch von „ir": gingen)'], sería: ['ser', 'wäre – Konditional'],
+  estaba: ['estar', 'ich/er/sie war – Imperfekt'], estaban: ['estar', 'sie waren – Imperfekt'], estamos: ['estar', 'wir sind'], estuvo: ['estar', 'er/sie/es war – Indefinido'],
+  he: ['haber', 'ich habe (Hilfsverb)'], han: ['haber', 'sie haben (Hilfsverb)'], haya: ['haber', 'habe – Subjuntivo („quien lo haya escuchado" = wer ihn gehört hat)'],
+  hubo: ['haber', 'es gab – Indefinido von „hay"'], hubiera: ['haber', 'hätte/wäre – Subjuntivo Imperfekt („si no se hubiera puesto enfermo" = wäre er nicht krank geworden)'],
+  van: ['ir', 'sie gehen'], vaya: ['ir', 'gehen Sie! – Imperativ (usted)'],
+  // tener, hacer, poder, querer, saber, decir, poner, venir, ver
+  tenía: ['tener', 'ich/er/sie hatte – Imperfekt'], tenían: ['tener', 'sie hatten – Imperfekt'], tienen: ['tener', 'sie haben'], tengan: ['tener', 'haben – Subjuntivo („los que tengan" = die, die … haben)'],
+  tuve: ['tener', 'ich hatte – Indefinido'], tuvo: ['tener', 'er/sie hatte – Indefinido („tuvo que" = musste)'],
+  hacen: ['hacer', 'sie machen; „hacen falta" = es werden … gebraucht'], hacía: ['hacer', 'er/sie machte – Imperfekt'], hice: ['hacer', 'ich machte – Indefinido'],
+  hicieron: ['hacer', 'sie machten – Indefinido'], hiciera: ['hacer', 'täte – Subjuntivo Imperfekt („si lo hiciera" = wenn er/sie es täte)'],
+  hacerme: ['hacer', '„hacerme el carné" = mir den Ausweis machen lassen'], hacerse: ['hacer', '„hacerse cargo de" = übernehmen, sich kümmern um'],
+  puede: ['poder', 'er/sie kann; Sie können; „se puede" = man kann'], pueden: ['poder', 'sie können; „no se pueden comer" = man kann sie nicht essen'],
+  podían: ['poder', 'sie konnten – Imperfekt'], podría: ['poder', 'könnte – Konditional'],
+  quieren: ['querer', 'sie wollen'], quería: ['querer', 'ich/er/sie wollte – Imperfekt'], quiso: ['querer', 'er/sie wollte – Indefinido'], quiera: ['querer', 'wollen – Subjuntivo („cuando quiera" = wann immer Sie möchten)'],
+  sabe: ['saber', 'er/sie weiß'], sabía: ['saber', 'er/sie wusste; konnte – Imperfekt'], sabían: ['saber', 'sie wussten – Imperfekt'],
+  dicen: ['decir', 'sie sagen; „dicen que" = man sagt, dass'], dijo: ['decir', 'er/sie sagte – Indefinido'],
+  pon: ['poner', 'leg, gib hinein! – Imperativ (du)'], puso: ['poner', 'er/sie stellte – Indefinido'],
+  viene: ['venir', 'er/sie kommt'], vienes: ['venir', 'du kommst'], venía: ['venir', 'er/sie kam – Imperfekt'], viniendo: ['venir', 'Gerundium – „sigue viniendo" = kommt weiterhin'],
+  vi: ['ver', 'ich sah – Indefinido'], visto: ['ver', 'Partizip: gesehen'], verlo: ['ver', 'es/ihn sehen'],
+  dan: ['dar', 'sie geben'], dieran: ['dar', 'gäben – Subjuntivo Imperfekt („dieran de comer" = fütterten)'],
+  // weitere Verben
+  abrieron: ['abrir', 'sie öffneten, eröffneten – Indefinido'], abrió: ['abrir', 'er/sie/es öffnete – Indefinido; „se abrió" = wurde eröffnet'],
+  aceptó: ['aceptar', 'er/sie nahm an – Indefinido'], acompañada: ['acompañar', 'Partizip, weiblich: begleitet'], acostumbrarme: ['acostumbrarse', 'mich gewöhnen'],
+  aprenden: ['aprender', 'sie lernen'], aprenderme: ['aprender', 'mir … merken, auswendig lernen'], aprendiendo: ['aprender', 'Gerundium – „está aprendiendo" = lernt gerade'],
+  atraigan: ['atraer', 'anziehen – Subjuntivo („que atraigan" = die … anziehen)'], ayudan: ['ayudar', 'sie helfen'], añade: ['añadir', 'füge hinzu! – Imperativ (du)'],
+  cambiado: ['cambiar', 'Partizip: verändert'], cambió: ['cambiar', 'es änderte sich – Indefinido'], casaron: ['casarse', '„se casaron" = sie heirateten – Indefinido'],
+  celebra: ['celebrar', 'er/sie/es feiert; „se celebra" = findet statt'], celebrarlo: ['celebrar', 'um es zu feiern'], cerraron: ['cerrar', 'sie schlossen – Indefinido'],
+  cogió: ['coger', 'er/sie nahm – Indefinido'], cogí: ['coger', 'ich nahm – Indefinido'], cometió: ['cometer', 'er/sie machte (Fehler) – Indefinido'], cometí: ['cometer', 'ich machte (einen Fehler) – Indefinido'],
+  comieron: ['comer', 'sie aßen – Indefinido'], comió: ['comer', 'er/sie aß – Indefinido („se comió" = aß auf)'], comí: ['comer', 'ich aß – Indefinido („me la comí" = ich aß sie auf)'],
+  comían: ['comer', 'sie aßen – Imperfekt'], compraron: ['comprar', 'sie kauften – Indefinido'], compruébelo: ['comprobar', 'überprüfen Sie es! – Imperativ (usted)'],
+  concentrada: ['concentrado', 'weibliche Form'], confiesa: ['confesar', 'er/sie gesteht (e → ie)'],
+  conoció: ['conocer', 'er/sie lernte kennen – Indefinido'], conocí: ['conocer', 'ich lernte kennen – Indefinido'], conocía: ['conocer', 'ich/er/sie kannte – Imperfekt'],
+  conozca: ['conocer', 'kenne – Subjuntivo („aunque no se conozca" = auch wenn man sich nicht kennt)'], conseguido: ['conseguir', 'Partizip: geschafft, bekommen'],
+  consuman: ['consumir', 'konsumieren – Subjuntivo („que consuman" = dass sie etwas kaufen)'], contesta: ['contestar', 'Sie beantworten; er/sie antwortet'],
+  conteste: ['contestar', 'beantworten Sie! – Imperativ (usted)'], contó: ['contar', 'er/sie erzählte – Indefinido'], convenció: ['convencer', 'er/sie überzeugte – Indefinido'],
+  conversaciones: ['conversación', 'Plural'], balones: ['balón', 'Plural'], responde: ['responder', 'er/sie antwortet'],
+  sirve: ['servir', 'es dient; „¿para qué sirve?" = wozu ist es gut?'], corre: ['correr', 'er/sie läuft, rennt'], corrían: ['correr', 'sie liefen – Imperfekt'],
+  corta: ['cortar', 'er/sie schneidet; Imperativ (du): schneide!'], córtalas: ['cortar', 'schneide sie! – Imperativ (du) + „las"'],
+  cosiendo: ['coser', 'Gerundium: nähend'], cuestan: ['costar', 'sie kosten (o → ue)'], cumple: ['cumplir', '„cumple cien años" = wird hundert Jahre alt'],
+  deben: ['deber', 'sie müssen, sollen'], deja: ['dejar', 'er/sie lässt; „no le deja" = lässt ihn nicht'], dejaba: ['dejar', 'er/sie ließ, legte hin – Imperfekt'],
+  dejan: ['dejar', '„dejan de" + Infinitiv = sie hören auf zu …'], dejó: ['dejar', '„dejó de ir" = er/sie hörte auf zu gehen – Indefinido'],
+  desaparecido: ['desaparecer', 'Partizip: verschwunden'], desayunó: ['desayunar', 'er/sie frühstückte – Indefinido'], descubriría: ['descubrir', 'würde entdecken – Konditional'],
+  despertó: ['despertarse', '„se despertó" = er/sie wachte auf – Indefinido'], dolía: ['doler', 'es tat weh – Imperfekt'], dormían: ['dormir', 'sie schliefen – Imperfekt'],
+  echa: ['echar', '„echa de menos" = er/sie vermisst'], eligiendo: ['elegir', 'Gerundium: auswählend (e → i)'],
+  empezaron: ['empezar', 'sie fingen an – Indefinido'], empezó: ['empezar', 'er/sie fing an – Indefinido'], empieza: ['empezar', 'er/sie/es beginnt (e → ie)'], empiezo: ['empezar', 'ich fange an (e → ie)'],
+  encontró: ['encontrar', 'er/sie fand – Indefinido'], encuentran: ['encontrar', 'sie finden (o → ue)'], enfermó: ['enfermar', 'er/sie wurde krank – Indefinido'],
+  escribo: ['escribir', 'ich schreibe'], escrita: ['escribir', 'Partizip, weiblich: geschrieben'], escríbeme: ['escribir', 'schreib mir! – Imperativ (du) + „me"'],
+  escuchado: ['escuchar', 'Partizip: gehört'], esperan: ['esperar', 'sie warten'], existía: ['existir', 'es existierte, gab es – Imperfekt'],
+  explica: ['explicar', 'er/sie erklärt'], explicó: ['explicar', 'er/sie erklärte – Indefinido'], faltaba: ['faltar', 'es fehlte – Imperfekt'], firmado: ['firmar', 'Partizip: unterschrieben'],
+  ganaron: ['ganar', 'sie gewannen – Indefinido'], ganó: ['ganar', 'er/sie gewann – Indefinido'], guarda: ['guardar', 'bewahre auf! – Imperativ (du)'],
+  guardaba: ['guardar', 'er/sie hielt frei – Imperfekt'], hablamos: ['hablar', 'wir sprechen'], inauguró: ['inaugurar', '„se inauguró" = wurde eröffnet – Indefinido'],
+  invitó: ['invitar', 'er/sie lud ein – Indefinido'], jubiló: ['jubilarse', '„se jubiló" = ging in Rente – Indefinido'], juega: ['jugar', 'er/sie spielt (u → ue)'],
+  jugó: ['jugar', 'er/sie spielte – Indefinido'], lava: ['lavar', 'wasch! – Imperativ (du)'], lea: ['leer', 'lesen Sie! – Imperativ (usted)'], lee: ['leer', 'er/sie liest; Sie lesen'],
+  leía: ['leer', 'er/sie las – Imperfekt'], leído: ['leer', 'Partizip: gelesen'], levanta: ['levantarse', '„se levanta" = er/sie steht auf'],
+  limpia: ['limpiar', 'er/sie putzt'], llamaba: ['llamar', 'er/sie nannte – Imperfekt'], llamabas: ['llamar', '„cómo te llamabas" = wie du hießt'],
+  llegada: ['llegar', 'Partizip, weiblich: angekommen; „la llegada" = die Ankunft'], llegan: ['llegar', 'sie kommen an'], llegaste: ['llegar', 'du kamst an – Indefinido'],
+  llegó: ['llegar', 'er/sie kam an – Indefinido'], llevarlas: ['llevar', 'sie (Plural f) hinbringen'], mide: ['medir', '„se mide" = wird gemessen (e → i)'],
+  mire: ['mirar', 'schauen Sie! – Imperativ (usted)'], miro: ['mirar', 'ich schaue'], murió: ['morir', 'er/sie starb – Indefinido'], nacen: ['nacer', 'sie entstehen'],
+  necesitaba: ['necesitar', 'ich/er/sie brauchte – Imperfekt'], necesitamos: ['necesitar', 'wir brauchen'], ocupa: ['ocupar', 'es nimmt ein, befindet sich in'],
+  ocurre: ['ocurrir', 'es passiert'], ofrece: ['ofrecer', 'er/sie/es bietet'], ofreció: ['ofrecer', 'bot an – Indefinido'], ordenados: ['ordenar', 'Partizip Plural: geordnet'],
+  organizaron: ['organizar', 'sie organisierten – Indefinido'], parecen: ['parecer', '„se parecen" = sie ähneln sich'], pareció: ['parecer', 'kam ihm/ihr … vor – Indefinido'],
+  parecía: ['parecer', 'kam mir/ihm … vor – Imperfekt'], participa: ['participar', 'er/sie/es macht mit'], paró: ['parar', 'er/sie hielt – Indefinido'],
+  pasaba: ['pasar', 'er/sie verbrachte – Imperfekt'], pasó: ['pasar', 'es passierte – Indefinido'], pensados: ['pensar', 'Partizip Plural – „pensados para" = gedacht für'],
+  pensé: ['pensar', 'ich dachte – Indefinido'], perdido: ['perder', 'Partizip: verloren'], perdieron: ['perder', 'sie verloren – Indefinido'],
+  perdió: ['perder', '„se perdió" = verlief sich – Indefinido'], piden: ['pedir', 'sie bitten (um)'], pisado: ['pisar', 'Partizip: betreten'],
+  plantaron: ['plantar', 'sie pflanzten – Indefinido'], plantea: ['plantear', 'er/sie stellt (eine Frage)'], prefiere: ['preferir', 'er/sie zieht vor (e → ie)'],
+  pregunte: ['preguntar', 'frage – Subjuntivo („quien le pregunte" = wer ihn fragt)'], preguntó: ['preguntar', 'er/sie fragte – Indefinido'],
+  prepara: ['preparar', 'er/sie/es bereitet vor'], presentó: ['presentar', 'er/sie stellte vor – Indefinido'], prestados: ['prestar', 'Partizip Plural: ausgeliehen'],
+  provoca: ['provocar', 'er/sie/es löst aus'], quedó: ['quedar', '„se quedó con" = übernahm – Indefinido'], quita: ['quitar', 'entferne! – Imperativ (du)'],
+  recibirá: ['recibir', 'wird bekommen – Futur'], recomienda: ['recomendar', 'er/sie empfiehlt; Sie empfehlen (e → ie)'], recomiendo: ['recomendar', 'ich empfehle'],
+  recorría: ['recorrer', 'sie zog durch, bereiste – Imperfekt'], recuerda: ['recordar', 'er/sie erinnert sich; „me recuerda a ti" = erinnert mich an dich'],
+  relleno: ['rellenar', 'ich fülle aus – auch: ausgefüllt, die Füllung'], remueve: ['remover', 'rühr um! – Imperativ (du) (o → ue)'],
+  riquísima: ['rico', 'sehr lecker (weiblich) – Superlativ'], rió: ['reírse', '„se rió" = er/sie lachte – Indefinido'], rompió: ['romper', 'zerbrach – Indefinido'],
+  saca: ['sacar', 'hol heraus! – Imperativ (du)'], sacaron: ['sacar', 'sie holten heraus – Indefinido'], salió: ['salir', 'er/sie ging hinaus – Indefinido'],
+  salía: ['salir', 'sie ging hinaus – Imperfekt'], saluda: ['saludar', '„se saluda" = man grüßt sich'], saludaban: ['saludar', '„se saludaban" = sie grüßten sich – Imperfekt'],
+  seguiría: ['seguir', 'würde weiter … – Konditional („seguiría tocando")'], sentaba: ['sentarse', '„se sentaba" = sie setzte sich – Imperfekt'],
+  sentirse: ['sentir', '„sentirse solo" = sich einsam fühlen'], siga: ['seguir', 'machen Sie weiter! – Imperativ (usted)'], sigue: ['seguir', 'er/sie macht weiter'],
+  siguió: ['seguir', 'er/sie machte weiter – Indefinido'], sonreía: ['sonreír', 'er/sie lächelte – Imperfekt'], sorprendió: ['sorprender', 'es überraschte – Indefinido'],
+  sube: ['subir', '„se sube a" = er/sie steigt auf'], termina: ['terminar', 'er/sie/es endet'], terminó: ['terminar', 'es endete – Indefinido'],
+  toca: ['tocar', 'er/sie spielt (Instrument)'], tocaba: ['tocar', 'er/sie spielte – Imperfekt'], tocaban: ['tocar', 'sie spielten – Imperfekt'], tocando: ['tocar', 'Gerundium: spielend'],
+  tomaba: ['tomar', '„se tomaba un café" = er trank einen Kaffee – Imperfekt'], trabaja: ['trabajar', 'er/sie arbeitet'], trabajaba: ['trabajar', 'er/sie arbeitete – Imperfekt'],
+  volvió: ['volver', 'er/sie kehrte zurück – Indefinido'], vuelve: ['volver', 'kehrt zurück; Imperativ (du): komm zurück!'],
+  // Formen von Substantiven und Adjektiven
+  baja: ['bajo', 'weibliche Form – „en voz baja" = leise'], bibliotecaria: ['bibliotecario', 'weibliche Form: die Bibliothekarin'], caras: ['caro', 'weiblich Plural: teuer'],
+  correos: ['correo', '„Correos" = die Post (das Postamt)'], exámenes: ['examen', 'Plural'], fáciles: ['fácil', 'Plural'], jóvenes: ['joven', 'Plural'],
+  muchísimas: ['mucho', 'sehr viele (weiblich) – Superlativ'], ningún: ['ninguno', 'Kurzform vor männlichem Substantiv'], primer: ['primero', 'Kurzform vor männlichem Substantiv'],
+  veces: ['vez', 'Plural – „cada vez más" = immer mehr'], cocinas: ['cocinar', 'du kochst – auch: die Küchen (Plural von „cocina")'],
+  estos: ['este', 'Plural: diese'], esas: ['ese', 'weiblich Plural: diese (da)'], aquella: ['aquel', 'weibliche Form – „en aquella época" = damals']
+});
+
+PHRASES.push(
+  ['sin embargo', 'jedoch, trotzdem'], ['al fin y al cabo', 'letztendlich, schließlich'], ['de vez en cuando', 'ab und zu'], ['echa de menos', 'er/sie vermisst'],
+  ['echar de menos', 'vermissen'], ['hacerse cargo de', 'übernehmen, sich kümmern um'], ['en voz baja', 'leise'], ['sobre todo', 'vor allem'], ['poco a poco', 'nach und nach'],
+  ['todo el mundo', 'alle, jeder'], ['a través de', 'durch'], ['hacen falta', 'es werden … gebraucht'], ['a fuego lento', 'bei schwacher Hitze'], ['por la mitad', 'in der Mitte durch'],
+  ['club de lectura', 'der Lesekreis'], ['carné de biblioteca', 'der Bibliotheksausweis'], ['carné de lector', 'der Leserausweis'], ['tablón de anuncios', 'das Schwarze Brett'],
+  ['cada vez más', 'immer mehr'], ['en directo', 'live'], ['música en directo', 'Livemusik'], ['delante de', 'vor (räumlich)'], ['después de', 'nach'], ['antes de', 'vor (zeitlich)'],
+  ['frente a', 'gegenüber'], ['de joven', 'als junger Mensch'], ['del todo', 'ganz, völlig'], ['tienen sentido', 'sie sind sinnvoll'], ['es cierto que', 'es stimmt, dass'],
+  ['no es poca cosa', 'das ist nicht wenig'], ['se quedó con', 'übernahm, behielt'], ['dejan de', 'hören auf zu'], ['dejó de', 'hörte auf zu'], ['la semana pasada', 'letzte Woche'],
+  ['por niveles', 'nach Niveaus'], ['con calma', 'in Ruhe'], ['qué ilusión', 'wie schön! (ich freue mich)'], ['siga así', 'weiter so!'], ['qué suerte', 'was für ein Glück!'],
+  ['globo terráqueo', 'der Globus'], ['cadena humana', 'die Menschenkette'], ['tienda familiar', 'das Familiengeschäft'], ['un abrazo muy fuerte', 'ganz liebe Grüße'],
+  ['un beso muy grande', 'ein dicker Kuss'], ['vecinos de escalera', 'Nachbarn im selben Haus'], ['me cuesta', 'es fällt mir schwer'], ['tuvo que', 'musste'],
+  ['dieran de comer', 'fütterten'], ['al principio', 'am Anfang'], ['al final', 'am Ende'], ['de regalo', 'als Geschenk, gratis dazu'], ['un duro', 'ein Groschen (alte Münze)'],
+  ['por cierto', 'übrigens'], ['de nuevo', 'wieder'], ['hace dos semanas que', 'seit zwei Wochen']
+);
 
 // ---- world.js ----
 // =====================================================================
@@ -3512,7 +4374,7 @@ function buildMap(def) {
     const val = x => typeof x === 'function' ? x(v) : x; // Texte können von der Variante abhängen (Regale)
     const base = { es: val(PT.es), de: val(PT.de), x: bx, y: by - 6, rect, ent: e, type, tx, ty, fw: PT.fw };
     if (PT.sign) M.inter.push(Object.assign(base, { kind: 'sign', sign: val(PT.sign), verb: 'Leer', reach: PT.wall || PT.hang ? 4.5 : 1.6, tapAnywhere: true }));
-    else M.inter.push(Object.assign(base, { kind: 'prop', verb: PT.verb || (PT.act ? ACTS[PT.act[0]].verb : 'Mirar'), act: PT.act || null, shop: val(PT.shop) || null, side: !!PT.side, reach: PT.wall ? 3.5 : PT.fw >= 4 ? 2.6 : 1.5 }));
+    else M.inter.push(Object.assign(base, { kind: 'prop', verb: PT.verb || (PT.act ? ACTS[PT.act[0]].verb : 'Mirar'), act: PT.act || null, shop: val(PT.shop) || null, lib: val(PT.lib) || null, side: !!PT.side, reach: PT.reach || (PT.wall ? 3.5 : PT.fw >= 4 ? 2.6 : 1.5) }));
     if (type === 'fuente') M.fountainEnt = e;
   }
   // Figuren
@@ -4077,7 +4939,7 @@ const Pop = {
     this.sel = span; span.classList.add('sel');
     let h = '<div class="pw"><span class="w0">' + esc(word) + '</span><button class="sb" data-a="say" aria-label="Vorlesen">' + ICON_SAY + '</button><button class="sb x" data-a="x" aria-label="Schließen">✕</button></div>';
     if (isName && r.unknown) h += '<div class="de">Dein Name</div>';
-    else if (r.unknown) h += '<div class="de">Noch nicht im Wörterbuch.</div><div class="note">Das Offline-Wörterbuch wächst mit jedem Block.</div>';
+    else if (r.unknown) h += '<div class="de">Noch nicht im Wörterbuch.</div><div class="own"><input data-own maxlength="60" placeholder="Eigene Übersetzung …" autocomplete="off"><button class="btn" data-a="own">Speichern</button></div><div class="note">Deine Übersetzung kommt direkt ins Vokabelheft. Automatisch übersetzen kann später der KI-Modus (Block 9).</div>';
     else {
       if (r.lemma !== lw) h += '<div class="lem">Grundform: <b>' + esc(r.lemma) + '</b> · ' + esc(r.pos) + '</div>';
       else h += '<div class="lem">' + esc(r.pos) + '</div>';
@@ -4102,6 +4964,8 @@ const Pop = {
     this.el.innerHTML = h;
     this.cur = { word, r, phrase: phrases[0], ctx, box, sent };
     this.bind();
+    const own = this.el.querySelector('[data-own]');
+    if (own) own.addEventListener('keydown', e => { if (e.key === 'Enter') this.el.querySelector('[data-a="own"]').click(); });
     this.place(span.getBoundingClientRect());
     if (S && S.settings.tts) Voice.say(word);
   },
@@ -4184,6 +5048,12 @@ const Pop = {
       if (a === 'saveo') Vocab.add(c.obj.es, c.obj.de, 'Objekt', '');
       if (a === 'saver') Vocab.add(c.rng.es, c.rng.de, c.rng.pos, c.rng.ctx);
       if (a === 'sent') { this.range(c.box, c.sent[0], c.sent[1]); return; }
+      if (a === 'own') { // eigene Übersetzung für ein unbekanntes Wort
+        const inp = this.el.querySelector('[data-own]'), v = inp && inp.value.trim();
+        if (!v) { inp && inp.focus(); return; }
+        const lw = c.word.toLowerCase(); S.myLex = S.myLex || {}; S.myLex[lw] = v;
+        Vocab.add(lw, v, 'eigene Übersetzung', c.ctx); b.disabled = true; b.textContent = '✓ Gespeichert'; inp.disabled = true; return;
+      }
       if (a.startsWith('save')) { b.disabled = true; b.textContent = '✓ Gespeichert'; }
     });
   },
@@ -4409,7 +5279,7 @@ const UI = {
   },
   refreshControls() { Game.refreshPrompt && Game.refreshPrompt(true); },
   panel(html) { const p = $('#panel'); p.innerHTML = '<div class="sheet" role="dialog">' + html + '</div>'; p.hidden = false; Pop.hide(); Game.stopWalking(); const c = p.querySelector('[data-close]'); if (c) c.onclick = () => this.closePanel(); return p; },
-  closePanel() { $('#panel').hidden = true; $('#panel').innerHTML = ''; Trainer.active = false; },
+  closePanel() { $('#panel').hidden = true; $('#panel').innerHTML = ''; Trainer.active = false; if (typeof Reader !== 'undefined') Reader.halt(); },
   vocabPanel() {
     const list = S.vocab, due = Srs.dueCount(), sr = S.srs || {};
     const lvl = v => '<span class="lv" title="' + ((v.box || 0) ? 'Stufe ' + v.box + ' von 5' : 'neu') + '">' + [1, 2, 3, 4, 5].map(i => '<i' + (i <= (v.box || 0) ? ' class="on"' : '') + '></i>').join('') + '</span>';
@@ -5218,9 +6088,11 @@ const Shop = {
     }
     if (!(S.bag || []).length) h += '<div class="empty">Deine Einkaufstasche ist leer. Was du im Supermarkt kaufst, landet hier.</div>';
     else h += '<div class="prods">' + S.bag.map(e => { const p = PRODUCTS[e.id]; return p ? '<div class="prod"><img class="pic" alt="" src="' + productIcon(p) + '"><div class="pi">' + this.word(cap(qtyES(e.id, e.q)), 'pn') + '<small>' + esc(qtyDe(e.id, e.q)) + '</small></div></div>' : ''; }).join('') + '</div><p class="hint">Deine Einkäufe bleiben in der Tasche – bald kommen sie in deine Wohnung (Kühlschrank, Katzenfutter …).</p>';
-    if (S.shop.last) h += '<div class="row"><button class="btn sec" data-rec>Letzter Kassenbon</button></div>';
+    if ((S.items || []).length) h += '<h3>' + this.word('Mis cosas') + '</h3><div class="prods">' + S.items.map(it => '<div class="prod"><img class="pic" alt="" src="' + itemIcon(it.id) + '"><div class="pi">' + this.word(cap(it.es), 'pn') + '<small>' + esc(it.de) + '</small></div></div>').join('') + '</div>';
+    if (S.shop.last || (S.lib && S.lib.card)) h += '<div class="row">' + (S.shop.last ? '<button class="btn sec" data-rec>Letzter Kassenbon</button>' : '') + (S.lib && S.lib.card ? '<button class="btn sec" data-card>Bibliotheksausweis</button>' : '') + '</div>';
     const P = UI.panel(h); P.querySelector('.sheet').classList.add('shop');
     const r = P.querySelector('[data-rec]'); if (r) r.onclick = () => this.receipt(S.shop.last);
+    const cd = P.querySelector('[data-card]'); if (cd) cd.onclick = () => Library.cardPanel();
   },
   // Kassenbon (alle Wörter antippbar)
   receipt(r) {
@@ -5306,6 +6178,7 @@ const MapUI = {
     }
     if (q === 'deberes') out.push(['@leo', 'Misión']);
     if (q === 'compra' && !act) out.push(['@rosa', 'Misión']);
+    if (q === 'biblio') out.push(['biblioteca', 'Misión']);
     if (act) out.push(Shop.missing().length ? ['super', 'Encargo'] : ['@rosa', 'Encargo']);
     return out;
   },
@@ -5369,6 +6242,506 @@ const MapUI = {
   }
 };
 
+// ---- library.js ----
+// =====================================================================
+// Bibliothek: Ausweis, Regale, Lesemodus (Vorlesen, DE pro Satz,
+// Schriftgröße), Fragen, Stempel, Geschenk und eigene Texte
+// =====================================================================
+const LEVELS = ['A1', 'A2', 'B1', 'B2'];
+const LEVEL_DE = { A1: 'Einstieg', A2: 'Grundlagen', B1: 'Mittelstufe', B2: 'Fortgeschritten', C1: 'sehr anspruchsvoll' };
+const READ_RATES = [[0.7, 'langsam'], [0.9, 'normal'], [1.08, 'schnell']];
+function libState() { return { card: null, welcomed: false, read: {}, prog: {}, gift: false, font: 1, rate: 0.9, de: false }; }
+const wordCount = s => (String(s).match(WORD_RE) || []).length;
+const readMin = n => Math.max(1, Math.round(n / 70)); // Lernende lesen langsam
+const libWord = (t, cls) => Shop.word(t, cls);
+const libHead = (es, de, extra) => '<div class="sh"><h2>' + libWord(es) + '</h2>' + (de ? '<span class="tag">' + esc(de) + '</span>' : '') + (extra || '') + '<button class="sb" data-close aria-label="Schließen">✕</button></div>';
+
+const Library = {
+  stamps() { return READINGS.filter(r => S.lib.read[r.id] && S.lib.read[r.id].ok).length; },
+  questCount() { return (S.lib && S.lib.card ? 1 : 0) + (S.lib && this.stamps() ? 1 : 0); },
+  carmen() { const M = World.get('biblio'); return M.npcs.find(n => n.id === 'carmen'); },
+  // ---------- Carmen ----------
+  carmenStart() {
+    const L = S.lib;
+    if (!S_met('carmen')) return 'c0';
+    if (!L.card) return 'cform';
+    if (!L.welcomed) return 'c2';
+    if (this.stamps() >= 3 && !L.gift) return 'gift';
+    return 'again';
+  },
+  carmenOpts(more) {
+    return [
+      { t: '¿Me recomienda un libro?', d: 'Können Sie mir ein Buch empfehlen?', go: 'rec' },
+      { t: '¿Cuántos sellos tengo?', d: 'Wie viele Stempel habe ich?', go: 'sellos' },
+      { t: '¿Puedo leer mis propios textos?', d: 'Kann ich meine eigenen Texte lesen?', go: 'mis' },
+      { t: more ? 'No, nada más. ¡Hasta luego!' : 'Nada, gracias. ¡Hasta luego!', d: more ? 'Nein, nichts weiter. Bis später!' : 'Nichts, danke. Bis später!', go: 'bye' }
+    ];
+  },
+  welcome() { S.lib.welcomed = true; S.tmp.v = { nivel: S.lib.card.lvl }; Dlg.after = () => this.cardPanel(); },
+  // nächstes ungelesenes Buch, beginnend beim eigenen Niveau
+  next(lvl) {
+    const i = Math.max(0, LEVELS.indexOf(lvl)), order = LEVELS.slice(i).concat(LEVELS.slice(0, i));
+    for (const L of order) { const r = READINGS.find(x => x.lvl === L && !this.isRead(x.id)); if (r) return r; }
+    return null;
+  },
+  isRead(id) { return !!(S.lib.read[id] && S.lib.read[id].ok); },
+  recES() {
+    const r = this.next(S.lib.card ? S.lib.card.lvl : 'A2'); S.tmp.rec = r ? r.id : null;
+    return r ? 'Le recomiendo «' + r.title + '». Está en la estantería del nivel ' + r.lvl + '.' : '¡Ya ha leído todos nuestros libros! Pronto llegan más.';
+  },
+  recDe() { const r = readingById(S.tmp.rec); return r ? 'Ich empfehle Ihnen „' + r.titleDe + '". Es steht im Regal für Niveau ' + r.lvl + '.' : 'Sie haben schon alle unsere Bücher gelesen! Bald kommen neue.'; },
+  stampsES() {
+    const n = this.stamps();
+    if (!n) return 'Todavía no tiene ningún sello. Lea un libro y conteste las preguntas del final.';
+    return (n === 1 ? 'Tiene un sello.' : 'Tiene ' + numES(n) + ' sellos.') + (n < 3 ? ' Con tres sellos hay una sorpresa.' : ' ¡Enhorabuena!');
+  },
+  stampsDe() {
+    const n = this.stamps();
+    if (!n) return 'Sie haben noch keinen Stempel. Lesen Sie ein Buch und beantworten Sie die Fragen am Ende.';
+    return 'Sie haben ' + (n === 1 ? 'einen Stempel.' : n + ' Stempel.') + (n < 3 ? ' Mit drei Stempeln gibt es eine Überraschung.' : ' Herzlichen Glückwunsch!');
+  },
+  // Pfeil über dem Regal (nächstes Buch oder bestimmtes Regal)
+  point(lvl) {
+    const M = Game.M; if (!M) return;
+    if (!lvl) { const r = this.next(S.lib.card ? S.lib.card.lvl : 'A2'); lvl = r ? r.lvl : null; }
+    const it = lvl && M.inter.find(i => i.lib === lvl);
+    if (it) Game.hl = { x: it.x, y: it.rect ? it.rect[1] - 3 : it.y - 20, t: 9 };
+  },
+  giveGift() {
+    if (S.lib.gift) return;
+    S.lib.gift = true;
+    S.items.push({ id: 'cuentos', es: 'el libro «Cuentos del barrio»', de: 'das Buch „Geschichten aus dem Viertel" – ein Geschenk von Carmen. Es kommt später in deine Wohnung.', ts: Date.now() });
+    UI.toast('Geschenk: „Cuentos del barrio" liegt jetzt in deiner Tasche.');
+    Game.save();
+  },
+  needCard() {
+    let h = libHead('El carné de biblioteca', 'Bibliotheksausweis');
+    h += '<div class="empty"><p>' + libWord('Para leer, necesitas el carné de la biblioteca.') + '</p><p class="hint">Zum Lesen brauchst du einen Bibliotheksausweis. Carmen an der Ausleihe macht ihn dir – kostenlos.</p><div class="row"><button class="btn" data-go>Zu Carmen ▸</button></div></div>';
+    const P = UI.panel(h);
+    P.querySelector('[data-go]').onclick = () => { UI.closePanel(); const it = Game.M.inter.find(i => i.kind === 'npc' && i.id === 'carmen'); if (it) Game.walkTo(it); };
+  },
+  // ---------- Formular für den Ausweis ----------
+  form() {
+    const addrs = ['Calle Mayor, 12', 'Calle de las Flores, 7', 'Plaza de la Fuente, 3'], f = { addr: null, lvl: null, ink: 0 };
+    const lab = (es, de) => '<div class="fl2">' + libWord(es) + '<small>' + esc(de) + '</small></div>';
+    let h = libHead('Solicitud de carné', 'Antrag');
+    h += '<p class="hint">Füll das Formular aus. Tippe auf die spanischen Wörter, wenn du etwas nicht verstehst.</p><div class="form">';
+    h += lab('Nombre', 'Name') + '<input id="fName" maxlength="24" autocomplete="off">';
+    h += lab('Dirección', 'Adresse') + '<div class="chips" data-k="addr">' + addrs.map(a => '<button data-v="' + esc(a) + '">' + esc(a) + '</button>').join('') + '</div>';
+    h += lab('Nivel de español', 'Dein Spanischniveau') + '<div class="chips" data-k="lvl">' + LEVELS.map(l => '<button data-v="' + l + '">' + l + '<small>' + LEVEL_DE[l] + '</small></button>').join('') + '</div>';
+    h += lab('Firma', 'Unterschrift – mit Finger oder Maus') + '<div class="sigw"><canvas id="fSig" width="560" height="150"></canvas><button class="lnk" id="fClr">' + 'Borrar' + '</button></div>';
+    h += '</div><p class="fmsg" id="fMsg"></p><div class="row"><button class="btn" id="fOk">Enviar ▸</button><span class="hint" style="align-self:center">Abschicken</span></div>';
+    h += '<p class="hint">Die Unterschrift wird nicht gespeichert – sie gehört nur zum Spiel.</p>';
+    const P = UI.panel(h); P.querySelector('.sheet').classList.add('libs');
+    const name = P.querySelector('#fName'); name.value = S.name || '';
+    P.querySelectorAll('.chips').forEach(c => c.querySelectorAll('button').forEach(b => b.onclick = () => { f[c.dataset.k] = b.dataset.v; c.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
+    // Unterschrift zeichnen
+    const cv = P.querySelector('#fSig'), g = cv.getContext('2d');
+    g.lineWidth = 4; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = '#1f3f88';
+    let last = null;
+    const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+    cv.onpointerdown = e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); last = pt(e); };
+    cv.onpointermove = e => { if (!last) return; const p = pt(e); g.beginPath(); g.moveTo(last[0], last[1]); g.lineTo(p[0], p[1]); g.stroke(); f.ink += Math.hypot(p[0] - last[0], p[1] - last[1]); last = p; };
+    cv.onpointerup = cv.onpointercancel = () => { last = null; };
+    P.querySelector('#fClr').onclick = () => { g.clearRect(0, 0, cv.width, cv.height); f.ink = 0; };
+    const msg = t => { P.querySelector('#fMsg').textContent = t; };
+    P.querySelector('#fOk').onclick = () => {
+      const nm = name.value.trim();
+      if (!nm) return msg('Trag bitte deinen Namen ein (Nombre).');
+      if (!f.addr) return msg('Wähle deine Adresse (Dirección).');
+      if (f.addr !== 'Calle de las Flores, 7') return msg('Hmm … wohnst du wirklich dort? Deine Wohnung ist in der Calle de las Flores, Hausnummer 7.');
+      if (!f.lvl) return msg('Wähle dein Spanischniveau (Nivel de español). Du kannst später jedes Regal lesen.');
+      if (f.ink < 60) return msg('Unterschreib bitte im Feld „Firma".');
+      S.lib.card = { no: String(1000 + Math.floor(Math.random() * 9000)), name: nm, addr: f.addr, lvl: f.lvl, ts: Date.now() };
+      Game.save(); UI.closePanel(); UI.updateHud();
+      Dlg.start('carmen', this.carmen());
+    };
+  },
+  // ---------- Ausweis mit Stempeln ----------
+  cardPanel() {
+    const c = S.lib.card; if (!c) return;
+    const done = READINGS.filter(r => this.isRead(r.id)).sort((a, b) => S.lib.read[a.id].ts - S.lib.read[b.id].ts);
+    let h = libHead('Carné de biblioteca', 'Bibliotheksausweis');
+    h += '<div class="carne"><div class="ch"><b>BIBLIOTECA MUNICIPAL</b><span>' + libWord('Carné de lector') + '</span></div><div class="cb"><img alt="" src="' + Game.portrait('me', S.look) + '"><dl>';
+    for (const [es, v] of [['Nombre', c.name], ['Dirección', c.addr], ['Nivel', c.lvl], ['Número', c.no]]) h += '<dt>' + libWord(es) + '</dt><dd>' + esc(v) + '</dd>';
+    h += '</dl></div><div class="cf"><span class="sig">' + esc(c.name) + '</span><small>' + libWord('Firma') + '</small></div></div>';
+    h += '<h3>' + libWord('Sellos') + ' · ' + done.length + '/' + READINGS.length + '</h3><div class="stamps">';
+    for (let i = 0; i < READINGS.length; i++) {
+      const r = done[i];
+      if (r) { const d = new Date(S.lib.read[r.id].ts); h += '<div class="st on" style="--r:' + ((i * 37) % 13 - 6) + 'deg" title="' + esc(r.title) + '"><b>LEÍDO</b><span>' + r.lvl + '</span><small>' + d.getDate() + '/' + (d.getMonth() + 1) + '</small></div>'; }
+      else h += '<div class="st' + (i === 2 ? ' gift' : '') + '">' + (i === 2 ? (S.lib.gift ? '✓' : '🎁') : i + 1) + '</div>';
+    }
+    h += '</div><p class="hint">' + (S.lib.gift ? 'Carmens Geschenk hast du schon bekommen. Lies weiter – jedes Buch gibt einen Stempel.' : 'Lies ein Buch und beantworte die Fragen am Ende: Dafür gibt es einen Stempel. Nach drei Stempeln hat Carmen eine Überraschung für dich.') + '</p>';
+    UI.panel(h).querySelector('.sheet').classList.add('libs');
+  },
+  // ---------- Regal ----------
+  shelf(key) {
+    if (!S.lib.card) { this.needCard(); return; }
+    if (key === 'mis') { MyTexts.panel(); return; }
+    const press = key === 'prensa';
+    const list = press ? READINGS.filter(r => r.kind === 'noticia' || r.kind === 'opinion') : READINGS.filter(r => r.lvl === key);
+    let h = libHead(press ? 'Los periódicos' : 'Libros de nivel ' + key, press ? 'Zeitungen' : 'Niveau ' + key + ' · ' + LEVEL_DE[key]);
+    h += '<p class="hint">' + (press ? 'Zeitungsartikel aus dem Viertel. ' : '') + 'Tippe auf einen Titel für die Übersetzung oder auf „Lesen".</p><div class="books">';
+    for (const r of list) h += this.bookRow(r);
+    h += '</div>';
+    const P = UI.panel(h); P.querySelector('.sheet').classList.add('libs');
+    P.querySelectorAll('[data-read]').forEach(b => b.onclick = () => Reader.open(Reader.fromReading(readingById(b.dataset.read))));
+  },
+  bookRow(r) {
+    const n = r.p.flat().reduce((a, s) => a + wordCount(s[0]), 0), pg = S.lib.prog[r.id], read = this.isRead(r.id);
+    const st = read ? '<span class="bst ok">' + libWord('Leído') + ' ✓</span>' : pg != null ? '<span class="bst">Seite ' + (pg + 1) + '</span>' : '<span class="bst new">' + libWord('Nuevo') + '</span>';
+    return '<div class="book"><i class="spine" style="background:' + LEVEL_COL[r.lvl] + '">' + r.lvl + '</i><div class="bi">' + libWord(r.title, 'bt') + '<small>' + esc(r.titleDe) + ' · ' + libWord(TEXT_KINDS[r.kind][0]) + ' (' + TEXT_KINDS[r.kind][1] + ') · ' + n + ' Wörter · ca. ' + readMin(n) + ' Min.</small>' + st + '</div><button class="btn' + (read ? ' sec' : '') + '" data-read="' + r.id + '">' + (read ? 'Nochmal' : pg != null ? 'Weiter ▸' : 'Lesen ▸') + '</button></div>';
+  },
+  // Quiz bestanden
+  passed(id, score) {
+    const was = this.isRead(id);
+    S.lib.read[id] = { ok: true, ts: was ? S.lib.read[id].ts : Date.now(), score };
+    delete S.lib.prog[id];
+    Game.save(); UI.updateHud();
+    return !was;
+  }
+};
+
+// =====================================================================
+// Lesemodus
+// =====================================================================
+const Reader = {
+  doc: null, sents: [], pages: [], page: 0, mode: 'read', playing: false, cur: -1, tok: 0, qs: null, qi: 0, ok: 0, keyH: null,
+  fromReading(r) { return { id: r.id, title: r.title, titleDe: r.titleDe, lvl: r.lvl, kind: r.kind, paras: r.p.map(pa => pa.map(([es, de]) => ({ es, de }))), q: r.q }; },
+  open(doc) {
+    this.halt();
+    this.doc = doc; this.mode = 'read';
+    this.sents = []; doc.paras.forEach((pa, pi) => pa.forEach(s => this.sents.push({ es: s.es, de: s.de || '', pi })));
+    this.paginate();
+    const saved = doc.own ? doc.page : S.lib.prog[doc.id];
+    this.page = clamp(saved || 0, 0, this.pages.length - 1);
+    this.cur = -1;
+    this.render();
+    if (!this.keyH) { this.keyH = e => { if (!this.doc || $('#panel').hidden || /INPUT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'ArrowRight') this.go(1); if (e.key === 'ArrowLeft') this.go(-1); }; addEventListener('keydown', this.keyH); }
+  },
+  // Seiten: ganze Sätze, möglichst ganze Absätze; kleinere Schrift = mehr Text pro Seite
+  paginate() {
+    const budget = [150, 115, 85, 62][S.lib.font] || 115, out = [];
+    let start = 0, n = 0;
+    for (let i = 0; i < this.sents.length; i++) {
+      const w = wordCount(this.sents[i].es), newPara = i > start && this.sents[i].pi !== this.sents[i - 1].pi;
+      const paraW = newPara ? this.sents.filter(s => s.pi === this.sents[i].pi).reduce((a, s) => a + wordCount(s.es), 0) : 0;
+      if (i > start && (n + w > budget || (newPara && n > budget * 0.6 && n + paraW > budget))) { out.push([start, i - 1]); start = i; n = 0; }
+      n += w;
+    }
+    if (start < this.sents.length) out.push([start, this.sents.length - 1]);
+    this.pages = out.length ? out : [[0, -1]];
+  },
+  render() {
+    const d = this.doc, [a, b] = this.pages[this.page], last = this.page === this.pages.length - 1, L = S.lib;
+    let h = libHead(d.title, d.lvl ? (d.own ? '≈ ' : '') + d.lvl : '');
+    if (Voice.ok()) h += '<div class="rbar"><button class="btn sec" id="rPlay">' + (this.playing ? '⏸ Pause' : '▶ Vorlesen') + '</button><div class="seg" id="rRate">' + READ_RATES.map(([r, l]) => '<button data-r="' + r + '" aria-pressed="' + (Math.abs(L.rate - r) < 0.01) + '">' + l + '</button>').join('') + '</div>';
+    else h += '<div class="rbar">';
+    h += '<div class="seg"><button id="rDe" aria-pressed="' + (!!L.de && !d.own) + '"' + (d.own ? ' title="Automatische Übersetzung kommt mit dem KI-Modus (Block 9)"' : '') + '>DE</button></div><div class="seg"><button id="rSm" aria-label="Schrift kleiner">A−</button><button id="rLg" aria-label="Schrift größer">A+</button></div></div>';
+    h += '<div class="rpage f' + L.font + (L.de && !d.own ? ' de' : '') + '">';
+    let pi = -1;
+    for (let i = a; i <= b; i++) {
+      const s = this.sents[i];
+      if (s.pi !== pi) { if (pi >= 0) h += '</p>'; h += '<p>'; pi = s.pi; }
+      h += '<span class="sn' + (i === this.cur ? ' cur' : '') + '" data-s="' + i + '" data-ctx="' + esc(s.es) + '" data-de="' + esc(s.de) + '">' + wordsHTML(s.es) + '</span>';
+      if (L.de && !d.own) h += '<span class="sde">' + esc(s.de) + '</span>';
+      h += ' ';
+    }
+    if (pi >= 0) h += '</p>';
+    h += '</div><div class="rnav"><button class="sb" id="rPrev" aria-label="Vorige Seite"' + (this.page ? '' : ' disabled') + '>◀</button><span>Seite ' + (this.page + 1) + ' von ' + this.pages.length + '</span>';
+    if (!last) h += '<button class="sb" id="rNext" aria-label="Nächste Seite">▶</button>';
+    else if (d.q) h += '<button class="btn" id="rQuiz">Fragen ▸</button>';
+    else h += '<button class="btn" id="rDone">Fertig ✓</button>';
+    h += '</div>';
+    if (this.page === 0 && !d.own && !(S.stats.readTip > 2)) { h += '<p class="hint">Tippe auf ein Wort für die Übersetzung · lange drücken oder ziehen für Satzteile · „DE" zeigt jeden Satz auf Deutsch.</p>'; S.stats.readTip = (S.stats.readTip || 0) + 1; }
+    if (d.own && this.page === 0) h += '<p class="hint">Unbekannte Wörter: antippen und eine eigene Übersetzung eintragen – sie landet direkt im Vokabelheft.</p>';
+    const P = UI.panel(h); P.querySelector('.sheet').classList.add('reader');
+    const on = (id, fn) => { const el = P.querySelector(id); if (el) el.onclick = fn; };
+    on('#rPlay', () => this.playing ? this.pause() : this.play());
+    P.querySelectorAll('#rRate button').forEach(x => x.onclick = () => { L.rate = +x.dataset.r; Game.save(); P.querySelectorAll('#rRate button').forEach(y => y.setAttribute('aria-pressed', y === x)); if (this.playing) this.speakCur(); });
+    on('#rDe', () => { if (d.own) { UI.toast('Automatische Übersetzung kommt mit dem KI-Modus (Block 9).'); return; } L.de = !L.de; Game.save(); this.render(); });
+    on('#rSm', () => this.font(-1)); on('#rLg', () => this.font(1));
+    on('#rPrev', () => this.go(-1)); on('#rNext', () => this.go(1));
+    on('#rQuiz', () => this.quiz());
+    on('#rDone', () => this.ownDone());
+    P.querySelector('[data-close]').onclick = () => { this.halt(); UI.closePanel(); };
+    // Wort antippen hält das Vorlesen an (sonst würde die Wortausgabe den Satz abbrechen)
+    P.querySelector('.rpage').addEventListener('pointerdown', e => { if (this.playing && e.target.closest('.w')) this.pause(); });
+    const c = P.querySelector('.sn.cur'); if (c) c.scrollIntoView({ block: 'nearest' });
+  },
+  go(k) {
+    if (this.mode !== 'read') return;
+    const p = clamp(this.page + k, 0, this.pages.length - 1); if (p === this.page) return;
+    this.page = p; this.saveProg();
+    if (this.playing) { this.cur = this.pages[p][0]; this.render(); this.speakCur(); } else { this.cur = -1; this.render(); }
+    const pg = $('#panel .sheet'); if (pg) pg.scrollTop = 0;
+  },
+  font(k) {
+    const L = S.lib, f = clamp(L.font + k, 0, 3); if (f === L.font) return;
+    const first = this.cur >= 0 ? this.cur : this.pages[this.page][0];
+    L.font = f; Game.save(); this.paginate();
+    this.page = Math.max(0, this.pages.findIndex(([a, b]) => a <= first && first <= b));
+    this.render();
+  },
+  saveProg() {
+    const d = this.doc; if (!d) return;
+    if (d.own) { d.page = this.page; MyTexts.progress(d.id, this.page); return; }
+    S.lib.prog[d.id] = this.page; Game.dirty = true;
+  },
+  // ---------- Vorlesen: Satz für Satz mit Markierung ----------
+  play() { if (!Voice.ok()) return; const [a, b] = this.pages[this.page]; if (this.cur < a || this.cur > b) this.cur = a; this.playing = true; this.mark(); this.speakCur(); this.btn(); },
+  pause() { this.playing = false; this.tok++; Voice.stop(); this.btn(); },
+  halt() { if (this.playing) this.pause(); this.cur = -1; },
+  btn() { const b = $('#rPlay'); if (b) b.textContent = this.playing ? '⏸ Pause' : '▶ Vorlesen'; },
+  mark() { document.querySelectorAll('#panel .sn').forEach(s => s.classList.toggle('cur', +s.dataset.s === this.cur)); const c = $('#panel .sn.cur'); if (c) c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); },
+  speakCur() {
+    const s = this.sents[this.cur]; if (!s || !this.playing) { this.pause(); return; }
+    const t = ++this.tok;
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(s.es.replace(/[«»"]/g, ''));
+      const v = Voice.pick(true); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'es-ES';
+      u.rate = S.lib.rate || 0.9;
+      u.onend = () => { if (t !== this.tok || !this.playing) return; this.advance(); };
+      u.onerror = e => { if (t !== this.tok) return; if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; this.pause(); };
+      setTimeout(() => { if (t === this.tok) speechSynthesis.speak(u); }, 60);
+    } catch (e) { this.pause(); }
+  },
+  advance() {
+    this.cur++;
+    const [, b] = this.pages[this.page];
+    if (this.cur >= this.sents.length) { this.playing = false; this.cur = -1; this.mark(); this.btn(); return; }
+    if (this.cur > b) { this.page++; this.saveProg(); this.render(); } else this.mark();
+    this.speakCur();
+  },
+  // ---------- Fragen zum Text ----------
+  quiz() {
+    this.halt(); this.mode = 'quiz'; this.qi = 0; this.ok = 0;
+    const r = rng(Date.now() & 0xffff);
+    this.qs = this.doc.q.map(([q, de, opts]) => { const o = opts.map((t, i) => ({ t, right: i === 0 })); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return { q, de, o }; });
+    this.qShow();
+  },
+  qShow() {
+    const q = this.qs[this.qi], d = this.doc;
+    let h = libHead('Preguntas', d.title);
+    h += '<p class="hint">Frage ' + (this.qi + 1) + ' von ' + this.qs.length + ' · Tippe auf Wörter für die Übersetzung.</p>';
+    h += '<div class="qq" data-ctx="' + esc(q.q) + '" data-de="' + esc(q.de) + '">' + wordsHTML(q.q) + '</div>';
+    h += '<div class="qopts">' + q.o.map((o, i) => '<button class="opt" data-i="' + i + '"><span class="n">' + (i + 1) + '</span><span>' + esc(o.t) + '</span></button>').join('') + '</div><div class="qfb" hidden></div>';
+    h += '<div class="row"><button class="btn sec" id="qBack">◀ Zum Text</button></div>';
+    const P = UI.panel(h); P.querySelector('.sheet').classList.add('reader');
+    P.querySelectorAll('.qopts .opt').forEach(b => b.onclick = () => this.answer(+b.dataset.i));
+    P.querySelector('#qBack').onclick = () => { this.mode = 'read'; this.render(); };
+    P.querySelector('[data-close]').onclick = () => { this.halt(); UI.closePanel(); };
+  },
+  answer(i) {
+    const q = this.qs[this.qi]; if (q.done) return;
+    q.done = true; const right = q.o[i].right; if (right) this.ok++;
+    const P = $('#panel');
+    P.querySelectorAll('.qopts .opt').forEach(b => { const o = q.o[+b.dataset.i]; b.disabled = true; if (o.right) b.classList.add('right'); else if (+b.dataset.i === i) b.classList.add('wrong'); });
+    const fb = P.querySelector('.qfb'), sol = q.o.find(o => o.right).t;
+    const es = right ? '¡Correcto!' : 'No es correcto. La respuesta es: ' + sol, de = right ? 'Richtig!' : 'Leider falsch. Die richtige Antwort ist markiert.';
+    fb.innerHTML = '<div class="res ' + (right ? 'ok' : 'no') + '" data-ctx="' + esc(es) + '">' + wordsHTML(es) + '</div><small>' + esc(de) + '</small><div class="row"><button class="btn" id="qNext">' + (this.qi < this.qs.length - 1 ? 'Weiter ▸' : 'Ergebnis ▸') + '</button></div>';
+    fb.hidden = false;
+    fb.querySelector('#qNext').onclick = () => { if (++this.qi < this.qs.length) this.qShow(); else this.result(); };
+    if (S.settings.tts) Voice.say(right ? '¡Correcto!' : sol);
+  },
+  num(k) { if (this.mode !== 'quiz' || $('#panel').hidden) return false; const b = $('#panel .qopts .opt[data-i="' + (k - 1) + '"]'); if (b && !b.disabled) { b.click(); return true; } const n = $('#qNext'); if (n) { n.click(); return true; } return false; },
+  result() {
+    const d = this.doc, n = this.qs.length, need = Math.ceil(n * 0.66), pass = this.ok >= need;
+    this.mode = 'result';
+    let fresh = false;
+    if (pass) fresh = Library.passed(d.id, this.ok + '/' + n);
+    let h = libHead(pass ? '¡Muy bien!' : '¡Casi!', d.title);
+    if (pass) {
+      h += '<div class="bigstamp' + (fresh ? ' new' : '') + '"><b>LEÍDO</b><span>' + esc(d.lvl) + '</span></div>';
+      const es = fresh ? '¡Has conseguido un sello!' : 'Ya tienes el sello de este libro.';
+      h += '<p class="ctr" data-ctx="' + esc(es) + '">' + wordsHTML(es) + '</p><p class="hint ctr">' + this.ok + ' von ' + n + ' Antworten richtig. ' + (fresh ? 'Der Stempel ist in deinem Bibliotheksausweis.' : 'Für jedes Buch gibt es einen Stempel.') + '</p>';
+      if (Library.stamps() >= 3 && !S.lib.gift) h += '<div class="ai">Drei Stempel! Carmen an der Ausleihe hat eine Überraschung für dich – sprich mit ihr.</div>';
+      h += '<div class="row"><button class="btn" id="zShelf">Zum Regal</button><button class="btn sec" id="zCard">Ausweis ansehen</button></div>';
+    } else {
+      h += '<p>' + this.ok + ' von ' + n + ' Antworten richtig – für den Stempel brauchst du ' + need + '.</p><p class="hint">Lies den Text noch einmal (mit „DE" siehst du jeden Satz auf Deutsch) und versuch es dann erneut.</p>';
+      h += '<div class="row"><button class="btn" id="zText">◀ Zum Text</button><button class="btn sec" id="zAgain">Nochmal versuchen</button></div>';
+    }
+    const P = UI.panel(h); P.querySelector('.sheet').classList.add('reader');
+    const on = (id, fn) => { const el = P.querySelector(id); if (el) el.onclick = fn; };
+    on('#zShelf', () => Library.shelf(d.lvl));
+    on('#zCard', () => Library.cardPanel());
+    on('#zText', () => { this.mode = 'read'; this.page = 0; this.render(); });
+    on('#zAgain', () => this.quiz());
+    if (pass && fresh && S.settings.tts) Voice.say('¡Has conseguido un sello!');
+  },
+  ownDone() { MyTexts.finish(this.doc.id); UI.toast('Gelesen ✓'); MyTexts.panel(); }
+};
+
+// =====================================================================
+// Eigene Texte: nur auf diesem Gerät (IndexedDB, sonst localStorage)
+// =====================================================================
+const TextDB = {
+  db: null, mode: null, mem: {},
+  async init() {
+    if (this.mode) return;
+    try {
+      this.db = await new Promise((ok, no) => {
+        const rq = indexedDB.open('miBarrio', 1);
+        rq.onupgradeneeded = () => rq.result.createObjectStore('texts', { keyPath: 'id' });
+        rq.onsuccess = () => ok(rq.result); rq.onerror = () => no(rq.error);
+      });
+      this.mode = 'idb';
+    } catch (e) {
+      try { localStorage.setItem('miBarrio.t', '1'); localStorage.removeItem('miBarrio.t'); this.mode = 'ls'; } catch (e2) { this.mode = 'mem'; }
+    }
+  },
+  tx(fn, rw) { return new Promise((ok, no) => { const t = this.db.transaction('texts', rw ? 'readwrite' : 'readonly'), st = t.objectStore('texts'), rq = fn(st); t.oncomplete = () => ok(rq && rq.result); t.onerror = () => no(t.error); }); },
+  lsAll() { try { return JSON.parse(localStorage.getItem('miBarrio.texts') || '{}'); } catch (e) { return {}; } },
+  async all() { await this.init(); if (this.mode === 'idb') return this.tx(st => st.getAll()); const o = this.mode === 'ls' ? this.lsAll() : this.mem; return Object.values(o); },
+  async get(id) { await this.init(); if (this.mode === 'idb') return this.tx(st => st.get(id)); return (this.mode === 'ls' ? this.lsAll() : this.mem)[id] || null; },
+  async put(rec) {
+    await this.init();
+    if (this.mode === 'idb') return this.tx(st => st.put(rec), true);
+    if (this.mode === 'ls') { const o = this.lsAll(); o[rec.id] = rec; localStorage.setItem('miBarrio.texts', JSON.stringify(o)); return; }
+    this.mem[rec.id] = rec;
+  },
+  async del(id) {
+    await this.init();
+    if (this.mode === 'idb') return this.tx(st => st.delete(id), true);
+    if (this.mode === 'ls') { const o = this.lsAll(); delete o[id]; localStorage.setItem('miBarrio.texts', JSON.stringify(o)); return; }
+    delete this.mem[id];
+  }
+};
+const MyTexts = {
+  pending: null,
+  // grobe Schätzung: Anteil der Wörter, die das Wörterbuch kennt
+  estimate(text) {
+    const toks = tokensOf(text).slice(0, 5000); if (!toks.length) return { known: 0, lvl: 'B1' };
+    const kn = toks.filter(w => !lookupWord(w).unknown).length / toks.length, k = Math.round(kn * 100);
+    return { known: k, lvl: k >= 92 ? 'A2' : k >= 82 ? 'B1' : k >= 70 ? 'B2' : 'C1' };
+  },
+  toDoc(rec) {
+    let blocks = rec.text.replace(/\r/g, '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+    if (blocks.length < 2) blocks = rec.text.split(/\n/).map(x => x.trim()).filter(Boolean);
+    const paras = blocks.map(b => b.replace(/\s+/g, ' ').split(/(?<=[.!?…])\s+(?=[¿¡«"“—–A-ZÁÉÍÓÚÑ0-9])/).filter(Boolean).map(es => ({ es, de: '' })));
+    return { id: rec.id, own: true, title: rec.title, lvl: rec.lvl, paras, page: rec.page || 0 };
+  },
+  async panel() {
+    let list = [];
+    try { list = (await TextDB.all()).sort((a, b) => b.ts - a.ts); } catch (e) { }
+    let h = libHead('Mis textos', 'Eigene Texte');
+    h += '<p class="hint">Füge eigene spanische Texte ein oder lade eine Datei (.txt oder .epub). Sie bleiben <b>nur auf diesem Gerät</b>.' + (TextDB.mode === 'mem' ? ' <b>Achtung:</b> Hier kann nichts dauerhaft gespeichert werden.' : '') + '</p>';
+    h += '<div class="row"><button class="btn" id="mAdd">＋ Text hinzufügen</button></div><div class="books">';
+    if (!list.length) h += '<div class="empty">Noch keine eigenen Texte.</div>';
+    for (const t of list) h += '<div class="book"><i class="spine" style="background:' + LEVEL_COL.mis + '">' + esc(t.lvl) + '</i><div class="bi"><span class="bt">' + esc(t.title) + '</span><small>' + t.words + ' Wörter · ≈ ' + esc(t.lvl) + ' (' + t.known + ' % der Wörter im Wörterbuch) · ' + (t.src === 'epub' ? 'EPUB' : t.src === 'txt' ? 'Textdatei' : 'eingefügt') + '</small>' + (t.done ? '<span class="bst ok">Gelesen ✓</span>' : t.page ? '<span class="bst">Seite ' + (t.page + 1) + '</span>' : '') + '</div><button class="sb" data-del="' + esc(t.id) + '" aria-label="Löschen">' + ICON_DEL + '</button><button class="btn" data-open="' + esc(t.id) + '">Lesen ▸</button></div>';
+    h += '</div>';
+    const P = UI.panel(h); P.querySelector('.sheet').classList.add('libs');
+    P.querySelector('#mAdd').onclick = () => this.addPanel();
+    P.querySelectorAll('[data-open]').forEach(b => b.onclick = async () => { const rec = await TextDB.get(b.dataset.open); if (rec) Reader.open(this.toDoc(rec)); });
+    P.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
+      if (b.dataset.sure) { await TextDB.del(b.dataset.del); this.panel(); return; }
+      b.dataset.sure = '1'; b.classList.add('warn'); UI.toast('Nochmal tippen zum Löschen.');
+    });
+  },
+  addPanel() {
+    this.pending = null;
+    let h = libHead('Añadir un texto', 'Text hinzufügen');
+    h += '<div class="form"><div class="fl2">Titel</div><input id="aTitle" maxlength="80" autocomplete="off" placeholder="z. B. Mi canción favorita">';
+    h += '<div class="fl2">Text</div><textarea id="aText" placeholder="Füge hier einen spanischen Text ein …"></textarea>';
+    h += '<div class="fl2">oder Datei</div><input type="file" id="aFile" accept=".txt,.epub,text/plain,application/epub+zip"><p class="hint" id="aInfo"></p></div>';
+    h += '<div class="row"><button class="btn sec" id="aBack">Abbrechen</button><button class="btn" id="aOk">Speichern ▸</button></div>';
+    h += '<p class="hint">Unbekannte Wörter kannst du beim Lesen selbst übersetzen. Automatisch übersetzen kann später der KI-Modus (Block 9).</p>';
+    const P = UI.panel(h); P.querySelector('.sheet').classList.add('libs');
+    const info = t => { P.querySelector('#aInfo').textContent = t; };
+    P.querySelector('#aBack').onclick = () => this.panel();
+    P.querySelector('#aFile').onchange = async e => {
+      const f = e.target.files[0]; if (!f) return;
+      info('Lade „' + f.name + '" …');
+      try {
+        const r = /\.epub$/i.test(f.name) ? await parseEpub(await f.arrayBuffer()) : { title: '', text: decodeText(await f.arrayBuffer()) };
+        if (!r.text.trim()) throw new Error('leer');
+        this.pending = { text: r.text, src: /\.epub$/i.test(f.name) ? 'epub' : 'txt' };
+        const t = P.querySelector('#aTitle'); if (!t.value.trim()) t.value = (r.title || f.name.replace(/\.(txt|epub)$/i, '')).slice(0, 80);
+        const ta = P.querySelector('#aText'); ta.value = r.text.length > 4000 ? r.text.slice(0, 4000) + ' …' : r.text; ta.readOnly = true;
+        info('Geladen: ' + wordCount(r.text) + ' Wörter' + (r.text.length > 4000 ? ' (Vorschau gekürzt)' : '') + '.');
+      } catch (err) {
+        this.pending = null;
+        info(err && err.message === 'nostream' ? 'Dieses Gerät kann EPUB-Dateien leider nicht entpacken.' : 'Die Datei konnte nicht gelesen werden.');
+      }
+    };
+    P.querySelector('#aOk').onclick = async () => {
+      const text = this.pending ? this.pending.text : P.querySelector('#aText').value;
+      if (wordCount(text) < 3) { info('Bitte füge zuerst einen Text ein oder wähle eine Datei.'); return; }
+      const est = this.estimate(text), title = P.querySelector('#aTitle').value.trim() || text.trim().split(/\s+/).slice(0, 5).join(' ');
+      const rec = { id: 't' + Date.now().toString(36), title, text, ts: Date.now(), words: wordCount(text), known: est.known, lvl: est.lvl, page: 0, done: false, src: this.pending ? this.pending.src : 'paste' };
+      try { await TextDB.put(rec); } catch (err) { info('Speichern hat nicht geklappt (zu groß?).'); return; }
+      this.pending = null;
+      Reader.open(this.toDoc(rec));
+    };
+  },
+  async progress(id, page) { try { const r = await TextDB.get(id); if (r) { r.page = page; await TextDB.put(r); } } catch (e) { } },
+  async finish(id) { try { const r = await TextDB.get(id); if (r) { r.done = true; r.page = 0; await TextDB.put(r); } } catch (e) { } }
+};
+// Textdatei: UTF-8, sonst Windows-1252
+function decodeText(buf) {
+  const u = new TextDecoder('utf-8').decode(buf);
+  return u.includes('\uFFFD') ? new TextDecoder('windows-1252').decode(buf) : u;
+}
+// ---------- EPUB: ZIP entpacken (DecompressionStream) und Kapitel als Text ----------
+async function unzip(buf) {
+  const dv = new DataView(buf), u8 = new Uint8Array(buf);
+  let e = -1;
+  for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error('zip');
+  const n = dv.getUint16(e + 10, true), files = {};
+  let p = dv.getUint32(e + 16, true);
+  for (let k = 0; k < n && dv.getUint32(p, true) === 0x02014b50; k++) {
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+    files[new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nl))] = { method, csize, off };
+    p += 46 + nl + xl + cl;
+  }
+  return {
+    async read(name) {
+      const f = files[name]; if (!f) return null;
+      const st = f.off + 30 + dv.getUint16(f.off + 26, true) + dv.getUint16(f.off + 28, true), data = u8.subarray(st, st + f.csize);
+      if (f.method === 0) return data;
+      if (f.method !== 8) throw new Error('method');
+      if (typeof DecompressionStream === 'undefined') throw new Error('nostream');
+      return new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    }
+  };
+}
+async function parseEpub(buf) {
+  const z = await unzip(buf), dec = new TextDecoder('utf-8');
+  const txt = async n => { const b = await z.read(n); return b ? dec.decode(b) : null; };
+  const norm = path => { const out = []; for (const s of path.split('/')) { if (s === '..') out.pop(); else if (s && s !== '.') out.push(s); } return out.join('/'); };
+  const cont = await txt('META-INF/container.xml'); if (!cont) throw new Error('epub');
+  const opfPath = (cont.match(/full-path="([^"]+)"/) || [])[1]; if (!opfPath) throw new Error('epub');
+  const opf = new DOMParser().parseFromString(await txt(opfPath) || '', 'application/xml');
+  const base = opfPath.includes('/') ? opfPath.slice(0, opfPath.lastIndexOf('/') + 1) : '';
+  const tEl = opf.getElementsByTagNameNS('*', 'title')[0], title = tEl ? tEl.textContent.trim() : '';
+  const man = {}; for (const it of opf.getElementsByTagNameNS('*', 'item')) man[it.getAttribute('id')] = it.getAttribute('href');
+  const spine = [...opf.getElementsByTagNameNS('*', 'itemref')].map(i => man[i.getAttribute('idref')]).filter(Boolean);
+  const paras = [], BLOCK = 'p,h1,h2,h3,h4,h5,h6,li,blockquote,div';
+  for (const href of spine) {
+    const html = await txt(norm(base + decodeURIComponent(href.split('#')[0]))); if (!html) continue;
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    doc.querySelectorAll('script,style,nav').forEach(x => x.remove());
+    if (!doc.body) continue;
+    for (const el of doc.body.querySelectorAll(BLOCK)) {
+      if (el.querySelector(BLOCK)) continue; // nur innerste Blöcke
+      const t = el.textContent.replace(/\s+/g, ' ').trim();
+      if (t) paras.push(t);
+    }
+  }
+  return { title, text: paras.join('\n\n') };
+}
+// Kleines Bild für Gegenstände in der Tasche
+const _itemIcons = {};
+function itemIcon(id) {
+  if (_itemIcons[id]) return _itemIcons[id];
+  const P = painter(14, 14), c = KA(id === 'cuentos' ? '#8a3a2e' : '#6a4f94');
+  P.rect(2, 1, 10, 12, c); P.rect(2, 1, 2, 12, lit(c, -0.3)); P.rect(11, 2, 1, 10, KA('#f1ece0')); P.rect(5, 4, 5, 1, KA('#e3b13c')); P.rect(5, 6, 4, 1, KA('#e3b13c'));
+  const cv = outlineSel(P.done());
+  return (_itemIcons[id] = cv.toDataURL());
+}
+
 // ---- main.js ----
 // =====================================================================
 // Spiel: Zustand, Schleife, Bewegung, Interaktion, Speichern, Titel
@@ -5385,9 +6758,9 @@ const Game = {
 
   newState(name, gender, look) {
     return {
-      v: 4, name, gender, look, map: 'town', x: START.tx * T + 8, y: START.ty * T + 12, dir: START.dir, mem: {}, tmp: {}, vocab: [], quest: 'cafe', from: null, acts: {},
+      v: 5, name, gender, look, map: 'town', x: START.tx * T + 8, y: START.ty * T + 12, dir: START.dir, mem: {}, tmp: {}, vocab: [], quest: 'cafe', from: null, acts: {},
       money: START_MONEY, job: { day: 0, n: 0, total: 0, earned: 0, seen: {} }, srs: { sessions: 0, answers: 0, streak: 0, last: -1 }, stats: {},
-      cart: [], bag: [], shop: { lists: 0, buys: 0, spent: 0 },
+      cart: [], bag: [], shop: { lists: 0, buys: 0, spent: 0 }, lib: libState(), items: [],
       settings: { tts: true, auto: false, rate: 0.9, voice: '', deHints: true, deAlways: false, ai: false, tod: 'auto' }, introDone: false, created: Date.now(), ts: Date.now()
     };
   },
@@ -5410,7 +6783,12 @@ const Game = {
     s.bag = Array.isArray(s.bag) ? s.bag.filter(e => PRODUCTS[e.id]) : [];
     s.shop = Object.assign({ lists: 0, buys: 0, spent: 0 }, s.shop || {});
     if ((o.v || 1) < 4 && s.quest === 'libre') s.quest = 'compra';
-    s.v = 4;
+    // Block 5: Bibliothek (Ausweis, Gelesenes, Stempel, Geschenk)
+    s.lib = Object.assign(libState(), s.lib || {});
+    s.items = Array.isArray(s.items) ? s.items : [];
+    s.myLex = s.myLex && typeof s.myLex === 'object' ? s.myLex : {};
+    if ((o.v || 1) < 5 && s.quest === 'libre') s.quest = 'biblio';
+    s.v = 5;
     return s;
   },
   snapshot() { if (!S) return null; const o = Object.assign({}, S); delete o.tmp; return o; },
@@ -5512,10 +6890,11 @@ const Game = {
       if (it.face != null) p.dir = it.face;
       Dlg.sign(it.sign);
     } else if (it.kind === 'prop') {
-      if (it.shop) { // Regal: hingehen, dann Ware ansehen
+      if (it.shop || it.lib) { // Regal: hingehen, dann Ware bzw. Bücher ansehen
         if (!this.inReach(it)) { this.walkTo(it); return; }
         const dx = it.x - p.x, dy = it.y - p.y; p.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : 3) : (dy < 0 ? 2 : 0);
-        Shop.shelf(it.shop); return;
+        if (it.lib) Library.shelf(it.lib); else Shop.shelf(it.shop);
+        return;
       }
       if (this.pendingAct) { const k = this.pendingAct; this.pendingAct = null; this.doAct(it, k); return; }
       const [sx, sy] = Render.toScreen(it.x, it.rect ? it.rect[1] : it.y - 16);
@@ -5836,7 +7215,7 @@ function boot(hot) {
   Input.onAction = () => Game.action();
   Input.onMap = () => { if (!S || Game.title || Dlg.active || Trainer.active) return; if (!$('#panel').hidden) { if ($('#panel .mapsheet')) UI.closePanel(); return; } MapUI.open(); };
   Input.onEsc = () => { if (!$('#panel').hidden) UI.closePanel(); else if (!Pop.el.hidden) Pop.hide(); else if (Dlg.active) Dlg.end(); else Say.hide(); };
-  Input.onNum = k => { if (!$('#panel').hidden) { Trainer.num(k); return; } if (!Pop.el.hidden && Pop.num(k)) return; Dlg.num(k); };
+  Input.onNum = k => { if (!$('#panel').hidden) { if (!Reader.num(k)) Trainer.num(k); return; } if (!Pop.el.hidden && Pop.num(k)) return; Dlg.num(k); };
   Game.bindPointer();
   addEventListener('pagehide', () => Game.save(true));
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') Game.save(true); });
