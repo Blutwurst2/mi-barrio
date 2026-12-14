@@ -21,6 +21,11 @@
   2. Speicherung eigener Videos (a: nur Untertitel, b: Video mit speichern).
   3. Belohnung nach 3 Filmen (Vorschlag: Filmplakat für die Wohnung).
 
+## Mini-Block 6b – natürlichere Stimme (entschieden: direkt nach dem Kino)
+
+- Offline-Stimme als Download (~60 MB), klingt deutlich weniger nach Roboter.
+- Wird für Vorlesen, Dialoge und Kino-Figuren genutzt; die Systemstimme bleibt als Ersatz.
+
 ## Zusatz zu Block 5: Musik in der Bibliothek – erledigt (Block 5b)
 
 - Musikecke vorne links in der Bibliothek mit vier Reitern:
@@ -33,4 +38,3 @@
   - Erklärtexte auf Liedkarten und „Sobre la canción" auf Spanisch, Deutsch über „DE".
   - Filter (Niveau bzw. Stil) und Sortierung in jedem Reiter.
   - Eigene MP3 pro Lied (nur auf dem Gerät), Player mit 0,75×/1×, .lrc-Zeiten oder Zeiten selbst setzen (Karaoke).
-- Offen: natürlichere Offline-Stimme (~60 MB) – nach dem Kino oder mit Block 9?
