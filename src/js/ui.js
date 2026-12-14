@@ -130,12 +130,20 @@ const Voice = {
   FEM: /(m[oó]nica|paulina|helena|elvira|laura|luc[ií]a|marisol|sabina|conchita|female|mujer|esperanza|dalia|elena|ximena|paloma|irene|triana|abril|vera|lola|sof[ií]a|isabel)/i,
   MAL: /(jorge|diego|pablo|[aá]lvaro|enrique|juan|carlos|male|hombre|ra[uú]l|alonso|arnau|dario|gerardo|tom[aá]s|jos[eé]|antonio)/i,
   init() {
-    if (!this.ok()) return;
+    const unlock = () => { if (this.ctx || this.neural()) this.audio(); };
+    document.addEventListener('pointerdown', unlock, true); document.addEventListener('keydown', unlock, true);
+    if (!this.sys()) return;
     const load = () => { try { this.list = speechSynthesis.getVoices().filter(v => /^es/i.test(v.lang)).sort((x, y) => this.score(y) - this.score(x)); } catch (e) { } };
     load();
     try { speechSynthesis.addEventListener('voiceschanged', load); } catch (e) { try { speechSynthesis.onvoiceschanged = load; } catch (e2) { } }
   },
-  ok() { return typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined'; },
+  warm() { Neural.check().then(h => { if (h && S && S.settings.engine === 'neural') setTimeout(() => { if (S && S.settings.engine === 'neural' && Neural.state === 'none') Neural.load(); }, 900); }); },
+  sys() { return typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined'; },
+  // kann überhaupt gesprochen werden? (natürliche Stimme geladen oder Gerätestimme vorhanden)
+  ok() { return this.sys() || !!Neural.have; },
+  can() { return !!(S && S.settings.tts) && (this.neural() || (this.sys() && this.list.length > 0)); },
+  // natürliche Offline-Stimme benutzen?
+  neural() { return !!(S && S.settings.engine === 'neural' && Neural.have && Neural.state !== 'error'); },
   // natürliche Stimmen nach oben, Roboter-/Spaßstimmen nach unten
   score(v) {
     const n = v.name || ''; let s = 0;
@@ -156,20 +164,84 @@ const Voice = {
     const other = female ? this.MAL : this.FEM, same = female ? this.FEM : this.MAL;
     return top.find(v => same.test(v.name)) || top.find(v => !other.test(v.name)) || best;
   },
+  tok: 0, src: null, ctx: null,
+  audio() {
+    if (!this.ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; try { this.ctx = new C(); } catch (e) { return null; } }
+    if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => { });
+    return this.ctx;
+  },
+  // Stimme einer Figur → Sprecher, Tempo, Tonhöhe (Tonhöhe über die Abspielrate, Tempo wird ausgeglichen)
+  params(opt = {}) {
+    const fem = opt.female != null ? !!opt.female : opt.pitch == null;
+    const k = opt.strong ? 0.55 : 0.45, r = clamp(1 + ((opt.pitch || 1) - 1) * k, 0.86, 1.24);
+    const rate = opt.rate || (S && S.settings.rate) || 0.9;
+    return { sid: fem ? 1 : 0, r, ls: clamp(0.92 / rate, 0.75, 1.6) * r };
+  },
   say(text, opt = {}) {
     if (!S || !S.settings.tts || !this.ok()) return;
-    try {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(String(text).replace(/Ja, ja\.?/g, 'Ja, ja,'));
-      const v = this.pick(opt.female);
-      if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'es-ES';
-      u.rate = S.settings.rate || 0.9;
-      // nur leichte Tonhöhen-Unterschiede: starke Verstellung klingt blechern
-      u.pitch = clamp(1 + ((opt.pitch || 1) - 1) * 0.35, 0.85, 1.2);
-      speechSynthesis.speak(u);
-    } catch (e) { }
+    this.speak(text, opt);
   },
-  stop() { try { if (this.ok()) speechSynthesis.cancel(); } catch (e) { } }
+  // spricht und meldet sich am Ende: 'end' | 'stop' | 'err'
+  speak(text, opt = {}) {
+    const t = ++this.tok; this.cut();
+    if (this.neural()) return this.speakN(String(text), opt, t).then(r => r === 'err' && t === this.tok ? this.speakS(text, opt, t) : r);
+    return this.speakS(text, opt, t);
+  },
+  // Gerätestimme (Web Speech)
+  speakS(text, opt, t) {
+    if (!this.sys()) return Promise.resolve('err');
+    return new Promise(done => {
+      try {
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(String(text).replace(/[«»"]/g, '').replace(/Ja, ja\.?/g, 'Ja, ja,'));
+        const v = this.pick(opt.female != null ? opt.female : opt.pitch == null);
+        if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'es-ES';
+        u.rate = opt.rate || S.settings.rate || 0.9;
+        // nur leichte Tonhöhen-Unterschiede: starke Verstellung klingt blechern
+        u.pitch = opt.strong ? clamp(1 + ((opt.pitch || 1) - 1) * 0.5, 0.75, 1.35) : clamp(1 + ((opt.pitch || 1) - 1) * 0.35, 0.85, 1.2);
+        u.onend = () => done(t === this.tok ? 'end' : 'stop');
+        u.onerror = e => done(e && (e.error === 'interrupted' || e.error === 'canceled') ? 'stop' : 'err');
+        setTimeout(() => { if (t === this.tok) speechSynthesis.speak(u); else done('stop'); }, 40);
+      } catch (e) { done('err'); }
+    });
+  },
+  // natürliche Stimme: Stücke nacheinander berechnen und abspielen (das nächste wird schon berechnet)
+  async speakN(text, opt, t) {
+    const ctx = this.audio(); if (!ctx) return 'err';
+    if (Neural.state !== 'ready') { const ok = await Neural.load(); if (!ok) return 'err'; if (t !== this.tok) return 'stop'; }
+    const p = this.params(opt), live = () => t === this.tok;
+    const parts = Neural.chunks(text); if (!parts.length) return 'end';
+    const jobs = parts.map(([ph]) => Neural.synth(ph, p, { live }));
+    jobs.forEach(j => j.catch(() => { }));
+    try {
+      for (let i = 0; i < parts.length; i++) {
+        const pcm = await jobs[i]; if (!live()) return 'stop';
+        await this.play(ctx, pcm, p.r, t); if (!live()) return 'stop';
+        if (i < parts.length - 1) await new Promise(r => setTimeout(r, parts[i][1] * 1000));
+      }
+      return live() ? 'end' : 'stop';
+    } catch (e) { return live() ? 'err' : 'stop'; }
+  },
+  play(ctx, pcm, rate, t) {
+    return new Promise(done => {
+      try {
+        const b = ctx.createBuffer(1, pcm.length, VOZ.sr); b.copyToChannel ? b.copyToChannel(pcm, 0) : b.getChannelData(0).set(pcm);
+        const s = ctx.createBufferSource(); s.buffer = b; s.playbackRate.value = rate; s.connect(ctx.destination);
+        const safety = setTimeout(() => fin(), (pcm.length / VOZ.sr / rate) * 1000 + 1500);
+        const fin = () => { clearTimeout(safety); if (this.src === s) this.src = null; done(); };
+        s.onended = fin; this.src = s; s.start();
+        if (t !== this.tok) { try { s.stop(); } catch (e) { } }
+      } catch (e) { done(); }
+    });
+  },
+  // nächsten Satz schon berechnen (nur natürliche Stimme)
+  prep(text, opt = {}) {
+    if (!this.neural() || Neural.state !== 'ready' || !text) return;
+    const p = this.params(opt);
+    for (const [ph] of Neural.chunks(String(text)).slice(0, 2)) Neural.synth(ph, p, { pre: true }).catch(() => { });
+  },
+  cut() { try { if (this.sys()) speechSynthesis.cancel(); } catch (e) { } if (this.src) { try { this.src.stop(); } catch (e) { } this.src = null; } },
+  stop() { this.tok++; this.cut(); }
 };
 
 // ---------- Popup: Wort / Objekt ----------
@@ -571,18 +643,53 @@ const UI = {
     p.querySelectorAll('[data-say]').forEach(b => b.onclick = () => Voice.say(b.dataset.say));
     p.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { Vocab.remove(b.dataset.del); this.vocabPanel(); });
   },
+  // ---------- natürliche Stimme: laden, wählen, löschen ----------
+  vozHTML() {
+    const st = S.settings, N = Neural, mb = VOZ.sizeMB();
+    let h = '<div class="set vz"><label>Natürliche Stimme<small>';
+    if (N.dl) h += 'Wird geladen …</small><span class="vzbar"><i id="vzBar" style="width:' + (N.pct || 0) + '%"></i></span><small id="vzTxt">' + esc(N.ptxt || '') + '</small></label><button class="btn sec" id="vzStop">Abbrechen</button></div>';
+    else if (N.have) {
+      const stx = N.state === 'ready' ? 'bereit' : N.state === 'loading' ? 'startet …' : N.state === 'error' ? 'Fehler: ' + N.err : 'im Gerätespeicher';
+      h += 'Spanien · weiblich und männlich · ' + esc(stx) + '</small></label><div class="seg" id="oEng"><button data-e="neural" aria-pressed="' + (st.engine === 'neural') + '">Natürlich</button><button data-e="system" aria-pressed="' + (st.engine !== 'neural') + '"' + (Voice.sys() ? '' : ' disabled') + '>Gerät</button></div></div>';
+      h += '<div class="row"><button class="btn sec" id="vzTry">▶ Hörprobe</button><button class="btn sec" id="vzDel">Stimme löschen</button></div>';
+    } else {
+      h += 'Klingt viel weniger nach Roboter und läuft danach ohne Internet. Einmalig ca. ' + mb + ' MB, am besten im WLAN.' + (N.err ? '<br><b>' + esc(N.err) + '</b>' : '') + '</small></label><button class="btn" id="vzGet">Laden</button></div>';
+    }
+    h += '<p class="hint vzc">Stimme „sharvard" (Piper, Sharvard-Korpus der Universität Edinburgh, CC BY 3.0) · ONNX Runtime (MIT)</p>';
+    return h;
+  },
+  vozBind(p) {
+    const box = p.querySelector('#oVz'); if (!box) return;
+    const st = S.settings, again = () => { if (box.isConnected) { box.innerHTML = this.vozHTML(); this.vozBind(p); const vr = p.querySelector('#oVoiceRow'); if (vr) vr.hidden = Voice.neural(); } };
+    if (Neural.have == null) { Neural.check().then(again); return; }
+    const g = box.querySelector('#vzGet');
+    if (g) g.onclick = () => {
+      Neural.err = ''; Neural.pct = 0; Neural.ptxt = '';
+      const job = Neural.download((n, t, fin) => {
+        Neural.pct = Math.round(n / t * 100); Neural.ptxt = fin ? 'Gespeichert · Stimme startet …' : (n / 1048576).toFixed(0) + ' von ' + (t / 1048576).toFixed(0) + ' MB';
+        const b = document.getElementById('vzBar'), x = document.getElementById('vzTxt'); if (b) b.style.width = Neural.pct + '%'; if (x) x.textContent = Neural.ptxt;
+      });
+      again();
+      job.then(ok => { if (ok) { st.engine = 'neural'; Game.save(); this.toast('Natürliche Stimme ist bereit.'); Voice.say('¡Hola! Ahora hablo con una voz más natural.', { female: true }); } again(); })
+        .catch(e => { Neural.err = e && e.name === 'AbortError' ? 'Abgebrochen.' : /quota|space/i.test(String(e && (e.name + e.message))) ? 'Nicht genug Speicherplatz auf dem Gerät.' : 'Laden fehlgeschlagen: ' + (e && e.message || e); again(); });
+    };
+    const c = box.querySelector('#vzStop'); if (c) c.onclick = () => Neural.cancel();
+    box.querySelectorAll('#oEng button').forEach(b => b.onclick = () => { st.engine = b.dataset.e; Game.save(); if (st.engine === 'neural') { if (Neural.state === 'error') Neural.state = 'none'; Neural.load().then(again); } again(); Voice.say('Hola, ¿qué tal? Encantada de conocerte.', { female: true }); });
+    const tr = box.querySelector('#vzTry'); if (tr) tr.onclick = () => { if (Neural.state === 'error') Neural.state = 'none'; Voice.speak('Hola, buenos días. Me llamo Marta y trabajo en el café de la Calle Mayor.', { female: true }).then(() => Voice.speak('Y yo soy Ernesto. Encantado de conocerte.', { pitch: 0.8 })).then(again); setTimeout(again, 300); };
+    const d = box.querySelector('#vzDel'); if (d) d.onclick = async () => { if (d.dataset.sure !== '1') { d.dataset.sure = '1'; d.textContent = 'Wirklich löschen?'; return; } await Neural.remove(); st.engine = 'system'; Game.save(); this.toast('Natürliche Stimme gelöscht.'); again(); };
+  },
   optionsPanel(sub) {
     const st = S.settings, inClaude = Store.inClaude();
     const tog = (id, on, label, small, dis) => '<div class="set"><label for="' + id + '">' + label + (small ? '<small>' + small + '</small>' : '') + '</label><input type="checkbox" class="sw" id="' + id + '"' + (on ? ' checked' : '') + (dis ? ' disabled' : '') + '></div>';
     let h = '<div class="sh"><h2>Optionen</h2><button class="sb" data-close aria-label="Schließen">✕</button></div>';
     h += '<h3>Sprache & Hilfen</h3>';
-    h += tog('oTts', st.tts, 'Sprachausgabe', Voice.ok() ? 'Spanische Stimme des Geräts' : 'Auf diesem Gerät nicht verfügbar', !Voice.ok());
-    h += tog('oAuto', st.auto, 'Sätze automatisch vorlesen', 'Figuren sprechen ihre Sätze laut', !Voice.ok());
+    h += tog('oTts', st.tts, 'Sprachausgabe', Voice.neural() ? 'Natürliche Offline-Stimme' : Voice.sys() ? 'Spanische Stimme des Geräts' : 'Lade unten die natürliche Stimme');
+    h += tog('oAuto', st.auto, 'Sätze automatisch vorlesen', 'Figuren sprechen ihre Sätze laut');
     h += '<div class="set"><span>Sprechtempo</span><div class="seg" id="oRate"><button data-r="0.7" aria-pressed="' + (st.rate < 0.8) + '">langsam</button><button data-r="0.9" aria-pressed="' + (st.rate >= 0.8) + '">normal</button></div></div>';
-    if (Voice.ok()) {
+    h += '<div id="oVz">' + this.vozHTML() + '</div>';
+    if (Voice.sys()) {
       const opts = Voice.list.map(v => '<option value="' + esc(v.voiceURI) + '"' + (st.voice === v.voiceURI ? ' selected' : '') + '>' + esc(Voice.label(v)) + '</option>').join('');
-      h += '<div class="set"><label for="oVoice">Stimme<small>' + (Voice.list.length ? Voice.list.length + ' spanische Stimmen auf diesem Gerät' : 'Keine spanische Stimme gefunden') + '</small></label><select id="oVoice"><option value="">Automatisch (beste)</option>' + opts + '</select></div>';
-      h += '<details class="tip"><summary>Klingt die Stimme roboterhaft?</summary><p>Die Stimme kommt vom Gerät. Natürlichere Stimmen bekommst du so:</p><ul><li><b>Mac / iPhone:</b> Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Spanisch → z. B. „Mónica" oder „Paulina" in der Qualität <i>Premium</i> oder <i>Erweitert</i> laden.</li><li><b>Windows:</b> In Microsoft Edge gibt es „Natural"-Stimmen (online).</li><li><b>Chrome:</b> „Google español" klingt deutlich besser (online).</li><li><b>Android:</b> Einstellungen → Text-in-Sprache → Sprachdaten für Spanisch installieren.</li></ul><p>Danach hier unter „Stimme" auswählen.</p></details>';
+      h += '<div class="set" id="oVoiceRow"' + (Voice.neural() ? ' hidden' : '') + '><label for="oVoice">Gerätestimme<small>' + (Voice.list.length ? Voice.list.length + ' spanische Stimmen auf diesem Gerät' : 'Keine spanische Stimme gefunden') + '</small></label><select id="oVoice"><option value="">Automatisch (beste)</option>' + opts + '</select></div>';
     }
     h += tog('oHints', st.deHints, 'Deutsche Hilfe bei Antworten', 'Übersetzung unter jeder Antwortmöglichkeit');
     h += '<h3>Welt</h3>';
@@ -603,6 +710,7 @@ const UI = {
     bindT('oTts', 'tts'); bindT('oAuto', 'auto'); bindT('oHints', 'deHints'); bindT('oDe', 'deAlways');
     const vs = p.querySelector('#oVoice');
     if (vs) vs.onchange = () => { st.voice = vs.value || ''; Game.save(); Voice.say('Hola, ¿qué tal? Encantada de conocerte.', { female: true }); };
+    this.vozBind(p);
     p.querySelectorAll('#oTod button').forEach(b => b.onclick = () => { st.tod = b.dataset.t; Game.updatePhase(true); Game.save(); p.querySelectorAll('#oTod button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
     p.querySelectorAll('#oRate button').forEach(b => b.onclick = () => { st.rate = +b.dataset.r; Game.save(); p.querySelectorAll('#oRate button').forEach(x => x.setAttribute('aria-pressed', x === b)); Voice.say('Hola, ¿qué tal?'); });
     const box = p.querySelector('#oBox');

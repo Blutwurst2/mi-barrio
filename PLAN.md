@@ -1,9 +1,19 @@
 # Offene Planung
 
-## Als Nächstes: Mini-Block 6b – natürlichere Stimme
+## Als Nächstes: Block 7 – Wohnung, Möbel, Haustier
 
-- Offline-Stimme als Download (~60 MB), klingt deutlich weniger nach Roboter.
-- Wird für Vorlesen, Dialoge und Kino-Figuren genutzt; die Systemstimme bleibt als Ersatz.
+- Danach: Block 8 Straßen-NPCs, Block 9 KI-Modus.
+
+## Mini-Block 6b – natürliche Offline-Stimme – erledigt (0.6b)
+
+- **Stimme:** Piper „es_ES-sharvard-medium“ (Spanien, eine Datei mit weiblicher und männlicher Stimme).
+  - Läuft mit ONNX Runtime (WebAssembly) in einem Hintergrund-Worker; einmal in den Optionen laden, danach offline aus dem Gerätespeicher.
+  - Artefakt: ca. 48 MB (Gewichte als fp16 in `voz/`). GitHub Pages: ca. 84 MB von Hugging Face und jsDelivr.
+- **Aussprache:** eigene Regeln (`g2p.js`) statt espeak-ng; 98 % der Spielsätze gleich wie beim Original.
+  - Zahlen, Preise, Uhrzeiten und Niveaus werden ausgeschrieben.
+- **Überall:** Dialoge, Wörter, Vokabeltest, Vorlesen in der Bibliothek, Kino-Figuren.
+  - Jede Figur: weiblich/männlich, Tonhöhe und Tempo leicht verschieden; nächster Satz wird vorberechnet.
+- **Optionen:** Laden mit Fortschritt und Abbrechen, „Natürlich / Gerät“, Hörprobe, Löschen; Gerätestimme bleibt als Ersatz.
 
 ## Block 6 – Kino „Cine Avenida“ – erledigt (0.6)
 

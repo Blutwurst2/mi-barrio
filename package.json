@@ -6,6 +6,10 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "check-words": "node tools/words.mjs",
-    "icons": "node tools/icons.mjs"
+    "icons": "node tools/icons.mjs",
+    "voice-pack": "python3 tools/voice-pack.py"
+  },
+  "devDependencies": {
+    "onnxruntime-web": "1.22.0"
   }
 }

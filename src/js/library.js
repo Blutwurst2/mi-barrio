@@ -274,16 +274,9 @@ const Reader = {
   mark() { document.querySelectorAll('#panel .sn').forEach(s => s.classList.toggle('cur', +s.dataset.s === this.cur)); const c = $('#panel .sn.cur'); if (c) c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); },
   speakCur() {
     const s = this.sents[this.cur]; if (!s || !this.playing) { this.pause(); return; }
-    const t = ++this.tok;
-    try {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(s.es.replace(/[«»"]/g, ''));
-      const v = Voice.pick(true); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'es-ES';
-      u.rate = S.lib.rate || 0.9;
-      u.onend = () => { if (t !== this.tok || !this.playing) return; this.advance(); };
-      u.onerror = e => { if (t !== this.tok) return; if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; this.pause(); };
-      setTimeout(() => { if (t === this.tok) speechSynthesis.speak(u); }, 60);
-    } catch (e) { this.pause(); }
+    const t = ++this.tok, o = { female: true, rate: S.lib.rate || 0.9 };
+    Voice.speak(s.es, o).then(r => { if (t !== this.tok || !this.playing) return; if (r === 'end') this.advance(); else if (r === 'err') this.pause(); });
+    const nx = this.sents[this.cur + 1]; if (nx) Voice.prep(nx.es, o); // nächsten Satz schon berechnen
   },
   advance() {
     this.cur++;
@@ -374,8 +367,8 @@ const TextDB = {
     if (this.mode) return;
     try {
       this.db = await new Promise((ok, no) => {
-        const rq = indexedDB.open('miBarrio', 3);
-        rq.onupgradeneeded = () => { const db = rq.result; for (const n of ['texts', 'audio', 'video']) if (!db.objectStoreNames.contains(n)) db.createObjectStore(n, { keyPath: 'id' }); };
+        const rq = indexedDB.open('miBarrio', 4);
+        rq.onupgradeneeded = () => { const db = rq.result; for (const n of ['texts', 'audio', 'video', 'voice']) if (!db.objectStoreNames.contains(n)) db.createObjectStore(n, { keyPath: 'id' }); };
         rq.onsuccess = () => ok(rq.result); rq.onerror = () => no(rq.error);
       });
       this.mode = 'idb';

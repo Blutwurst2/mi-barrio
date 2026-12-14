@@ -17,7 +17,7 @@ const Game = {
       v: 5, name, gender, look, map: 'town', x: START.tx * T + 8, y: START.ty * T + 12, dir: START.dir, mem: {}, tmp: {}, vocab: [], quest: 'cafe', from: null, acts: {},
       money: START_MONEY, job: { day: 0, n: 0, total: 0, earned: 0, seen: {} }, srs: { sessions: 0, answers: 0, streak: 0, last: -1 }, stats: {},
       cart: [], bag: [], shop: { lists: 0, buys: 0, spent: 0 }, lib: libState(), items: [],
-      settings: { tts: true, auto: false, rate: 0.9, voice: '', deHints: true, deAlways: false, ai: false, tod: 'auto' }, introDone: false, created: Date.now(), ts: Date.now()
+      settings: { tts: true, auto: false, rate: 0.9, voice: '', engine: 'system', deHints: true, deAlways: false, ai: false, tod: 'auto' }, introDone: false, created: Date.now(), ts: Date.now()
     };
   },
   migrate(o) {
@@ -70,6 +70,7 @@ const Game = {
     this.updatePhase(true);
     this.enterMap(S.map, S.x, S.y, S.dir, true);
     UI.updateHud();
+    Voice.warm(); // natürliche Stimme im Hintergrund starten, falls geladen
     if (!S.introDone) { S.introDone = true; setTimeout(() => { Dlg.start('intro', null); UI.toast(UI.touch ? 'Tippe auf den Boden, um zu laufen.' : 'Laufen: WASD oder Pfeiltasten · Sprechen: E'); }, 350); }
     this.save();
   },

@@ -231,7 +231,7 @@ const Trainer = {
   },
   modeFor(v, again) {
     if (again) return 'es';
-    const b = v.box || 0, canHear = S.settings.tts && Voice.ok() && Voice.list.length;
+    const b = v.box || 0, canHear = Voice.can();
     return b <= 1 ? 'es' : b === 2 ? 'de' : b === 3 ? (canHear ? 'hear' : 'de') : 'type';
   },
   total() { return Object.keys(this.first).length + this.list.slice(this.i).filter(x => !(x.v.k in this.first)).length; },

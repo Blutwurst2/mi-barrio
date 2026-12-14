@@ -207,6 +207,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .seg button+button{box-shadow:-2px 0 0 var(--ink)}
 .seg button[aria-pressed=true]{background:var(--sun);font-weight:700}
 .seg.wide button{flex:1}
+.seg button:disabled{opacity:.45}
+.vzbar{display:block;height:12px;margin:6px 0 2px;background:#e2cfa6;border-radius:6px;box-shadow:inset 0 0 0 2px var(--ink);overflow:hidden}.vzbar i{display:block;height:100%;background:var(--green);transition:width .2s}
+.vzc{font-size:13px!important;margin-top:2px!important}
 textarea{width:100%;min-height:90px;font:14px/1.3 ui-monospace,Menlo,monospace;border:0;box-shadow:inset 0 0 0 2px var(--ink);border-radius:4px;padding:8px;background:var(--paper);user-select:text}
 .vl{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .vl li{background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:9px 10px;display:flex;gap:10px;align-items:flex-start}
@@ -594,7 +597,7 @@ p.ctr{font-size:20px}
 // ---- core.js ----
 // ---------- Grundlagen ----------
 const T = 16; // Kachelgröße in Pixeln (Pixelart-Einheit)
-const VERSION = '0.6 · Kino';
+const VERSION = '0.6b · Stimme';
 const $ = (s, r = document) => r.querySelector(s);
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -5960,6 +5963,369 @@ PHRASES.push(
   );
 })();
 
+// ---- g2p.js ----
+// ---------- Aussprache: spanischer Text → Lautschrift (IPA) ----------
+// Die Piper-Stimme wurde mit der Lautschrift von espeak-ng („es") trainiert. Diese Regeln bilden sie nach
+// (Betonung, Doppellaute, b/d/g weich zwischen Vokalen, n vor b/p/g …), damit kein 18-MB-Zusatzpaket nötig ist.
+// Geprüft mit tools/g2p-check.mjs gegen das Original an allen Sätzen des Spiels.
+const G2P = {
+  // unbetonte Wörter (im Satz ohne Akzent) und Funktionswörter mit Nebenakzent
+  UNSTR: new Set('a al con de del e el en la las le les lo los me mi mis nos o os por que se si sin su sus te tu tus u y cual cuales quien quienes'.split(' ')),
+  SEC: new Set('para pero como cuando donde porque sobre hasta desde entre nuestro nuestra nuestros nuestras aunque mientras hacia bajo'.split(' ')),
+  // Wörter, die espeak anders ausspricht als die Regeln
+  EXC: { méxico: 'mˈɛxiko', ser: 'sˈer', pizza: 'pˈitsa', pizzas: 'pˈitsas' },
+  NOSEC: new Set(['cruasán', 'cruasanes']),
+  VOW: 'aeiouáéíóúü',
+  // ---------- Text vorbereiten: Zahlen, Zeichen, Abkürzungen ----------
+  num(n) { return typeof numES === 'function' ? numES(n) : String(n); },
+  norm(t) {
+    t = String(t || '');
+    t = t.replace(/[«»“”"„]/g, '').replace(/[‘’]/g, "'").replace(/…|\.\.\./g, '.').replace(/\s*[·•|]\s*/g, ', ').replace(/\s+[–—-]\s+/g, ', ')
+      .replace(/\((\d+)\/(\d+)\)/g, (m, a, b) => this.num(+a) + ' de ' + this.num(+b) + ',').replace(/[()[\]]/g, ', ');
+    // Geld: 4,50 € · 12 € · 0,80 €
+    t = t.replace(/(\d+)(?:,(\d{1,2}))?\s*€/g, (m, e, c) => typeof eurosES === 'function' ? eurosES(+e * 100 + (c ? +c.padEnd(2, '0') : 0)) : m);
+    t = t.replace(/€/g, ' euros');
+    // Uhrzeit 17:00 / 19:30
+    t = t.replace(/\b(\d{1,2}):(\d{2})\b/g, (m, h, mi) => this.num(+h).replace(/uno$/, 'una') + (+mi ? ' ' + this.num(+mi) : +h === 1 ? ' hora' : ' horas'));
+    // Niveaus A1 … C2
+    t = t.replace(/\b([ABC])([12])\b/g, (m, l, d) => ({ A: 'a', B: 'be', C: 'ce' })[l] + ' ' + this.num(+d));
+    const numM = n => this.num(n).replace(/veintiuno$/, 'veintiún').replace(/uno$/, 'un');
+    t = t.replace(/\s*\/\s*kg\b/g, ' el kilo').replace(/(\d+)\s*kg\b/g, (m, n) => numM(+n) + (n === '1' ? ' kilo' : ' kilos')).replace(/\bkg\b/g, 'kilos');
+    t = t.replace(/(\d+)\s*%/g, (m, n) => this.num(+n) + ' por ciento')
+      .replace(/(\d+)\s*g\b/g, (m, n) => this.num(+n) + ' gramos').replace(/(\d+)\s*km\b/g, (m, n) => this.num(+n) + ' kilómetros');
+    t = t.replace(/(\d+),(\d+)/g, (m, a, b) => this.num(+a) + ' coma ' + this.num(+b)).replace(/(\d+)\.º/g, (m, n) => this.num(+n)).replace(/\d+/g, m => ' ' + this.num(+m) + ' ');
+    const AB = { 'sr.': 'señor', 'sra.': 'señora', 'srta.': 'señorita', 'dr.': 'doctor', 'dra.': 'doctora', 'nº': 'número', 'n.º': 'número', 'etc.': 'etcétera', 'avda.': 'avenida', 'c/': 'calle ', 'ud.': 'usted', 'uds.': 'ustedes' };
+    t = t.replace(/(^|[\s,;:¿¡])(sr|sra|srta|dr|dra|etc|avda|ud|uds)\.(?=\s|$)/gi, (m, p, w) => p + AB[w.toLowerCase() + '.']).replace(/\bn\.?º/gi, 'número').replace(/\bc\//gi, 'calle ');
+    return t.replace(/\s+/g, ' ').replace(/\s+([,.;:?!])/g, '$1').replace(/([,;:])[,;:\s]+/g, '$1 ').replace(/^[\s,;:]+/, '').trim();
+  },
+  // ---------- ein Wort → Laute mit Silben ----------
+  // Rückgabe: Liste von Einheiten {c:'…'} (Konsonant; B/D/G/N = je nach Umgebung) oder {v:'a', st, w:schwach}
+  units(w) {
+    const u = [], V = this.VOW, n = w.length, isV = ch => ch && V.includes(ch), front = ch => 'eiéí'.includes(ch || '');
+    for (let i = 0; i < n; i++) {
+      const ch = w[i], nx = w[i + 1];
+      if (isV(ch)) { const acc = 'áéíóú'.includes(ch), base = 'aeiouaeiouu'['aeiouáéíóúü'.indexOf(ch)]; u.push({ v: base, acc, weak: (base === 'i' || base === 'u') && !acc && ch !== 'ü', uml: ch === 'ü', i }); continue; }
+      switch (ch) {
+        case 'c': if (nx === 'h') { u.push({ c: 'tʃ' }); i++; } else u.push({ c: front(nx) ? 'θ' : 'k' }); break;
+        case 'q': u.push({ c: 'k' }); if (nx === 'u') i++; break;
+        case 'g': if (front(nx)) u.push({ c: 'x' }); else { u.push({ c: 'G' }); if (nx === 'u' && front(w[i + 2])) i++; } break;
+        case 'j': u.push({ c: 'x' }); break;
+        case 'ñ': u.push({ c: 'ɲ' }); break;
+        case 'h': u.push({ h: 1 }); break;
+        case 'b': case 'v': u.push({ c: 'B' }); break;
+        case 'd': u.push({ c: i === n - 1 ? 'd' : 'D' }); break;
+        case 'l': if (nx === 'l') { u.push({ c: 'ʎ' }); i++; } else u.push({ c: 'l' }); break;
+        case 'r': { const pv = w[i - 1]; if (nx === 'r') { u.push({ c: 'r' }); i++; } else u.push({ c: i === 0 || 'nls'.includes(pv) ? 'r' : 'ɾ' }); break; }
+        case 'y': if (n === 1) u.push({ v: 'i', weak: true }); else if (isV(nx)) u.push({ c: 'ʝ' }); else u.push({ v: 'i', weak: true, y: 1 }); break;
+        case 'x': u.push({ c: 'k' }, { c: 's' }); break;
+        case 'z': u.push({ c: 'θ' }); break;
+        case 'w': if (isV(w[i - 1]) && !isV(nx)) u.push({ c: 'w' }); else u.push({ v: 'u', weak: true }); break;
+        case 'n': u.push({ c: 'N' }); break;
+        case 'k': u.push({ c: 'k', kl: 1 }); break;
+        case 'm': case 'p': case 't': case 'f': case 's': u.push({ c: ch }); break;
+        default: if (/[a-zà-ÿ]/.test(ch)) { const m = { à: 'a', è: 'e', ì: 'i', ò: 'o', ù: 'u', ç: 's', â: 'a', ê: 'e', î: 'i', ô: 'o', û: 'u', ä: 'a', ë: 'e', ï: 'i', ö: 'o' }[ch]; if (m) { u.push({ v: m, weak: m === 'i' || m === 'u', i }); } }
+      }
+    }
+    return u;
+  },
+  // Silbenkerne bilden: schwach+stark → Gleitlaut, stark+schwach → Doppellaut, stark+stark → zwei Silben
+  word(w) {
+    if (this.EXC[w]) return { ipa: this.EXC[w] };
+    const m = w.length >= 9 && w.match(/^(.{4,})mente$/); // Adverb auf -mente: zwei Hauptakzente
+    if (m) { const a = this.word(m[1]), b = this.word('mente'); if (a.seq && b.seq) { b.seq.forEach(x => { if (x.p === 'ɛ') x.p = 'e'; }); return { seq: a.seq.concat(b.seq) }; } }
+    const u = this.units(w);
+    const nuclei = []; let k = 0;
+    while (k < u.length) {
+      if (!u[k].v) { k++; continue; }
+      let j = k; while (j + 1 < u.length && u[j + 1].v) j++;
+      const g = u.slice(k, j + 1), pre = u[k - 1], pre2 = u[k - 2];
+      // nach l/r am Wortanfang, nach rr/ll und nach Konsonant+l/r bleibt der Gleitlaut ein Vokal (barrio, biblioteca, luego)
+      const liq = pre && (pre.c === 'ʎ' || pre.c === 'r' || ((pre.c === 'l' || pre.c === 'ɾ') && (k === 1 || (pre2 && pre2.c))));
+      const clus = liq && k > 1;
+      let s = 0;
+      while (s < g.length) {
+        const a = g[s], b = g[s + 1], c = g[s + 2];
+        if (a.weak && b && b.y) { nuclei.push({ v: a, off: b, units: [a, b] }); s += 2; } // muy
+        else if (a.weak && b && a.v !== b.v) {
+          const nu = { on: a.v === 'i' ? 'j' : 'w', ona: a, v: b, units: [a, b] };
+          if (s === 0 && liq) { nu.onv = a.v; nu.split = clus && !this.NOSEC.has(w); }
+          if (c && c.weak && !b.weak) { nu.off = c; nu.units.push(c); s += 3; } else s += 2;
+          nuclei.push(nu);
+        } else if (!a.weak && !a.uml && b && b.weak && !(c && !c.weak && !b.y)) {
+          nuclei.push({ v: a, off: b, units: [a, b] }); s += 2;
+        } else { nuclei.push({ v: a, units: [a] }); s += 1; }
+      }
+      k = j + 1;
+    }
+    // Hauptakzent: Akzentzeichen, sonst vorletzte Silbe (Vokal, n, s am Ende) bzw. letzte
+    let p = nuclei.findIndex(x => x.units.some(y => y.acc));
+    const written = p >= 0;
+    if (p < 0) { const last = w[w.length - 1]; p = nuclei.length < 2 ? 0 : 'aeiouns'.includes(last) ? nuclei.length - 2 : nuclei.length - 1; }
+    // Nebenakzente auf jeder zweiten Vokalstelle vom Wortanfang (bis zwei vor dem Hauptakzent)
+    const slots = []; nuclei.forEach((nu, i) => { if (nu.split) slots.push([i, 'on']); slots.push([i, 'v']); });
+    const P = slots.findIndex(([i, t]) => i === p && t === 'v'), sec = new Set();
+    for (let q = 0; q <= P - 2; q += 2) sec.add(slots[q][0] + ':' + slots[q][1]);
+    // Lautkette bauen
+    const pos = new Map(); nuclei.forEach((nu, i) => nu.units.forEach(x => pos.set(x, i)));
+    const seq = [], done = new Set();
+    for (const x of u) {
+      if (x.h) continue;
+      if (x.c) { seq.push({ p: x.c, kl: x.kl }); continue; }
+      if (done.has(x)) continue;
+      const i = pos.get(x), nu = nuclei[i]; nu.units.forEach(y => done.add(y));
+      if (nu.on) { if (sec.has(i + ':on')) seq.push({ m: 'ˌ' }); seq.push({ p: nu.onv || nu.on, glide: !nu.onv }); }
+      if (i === p) seq.push({ m: 'ˈ' }); else if (sec.has(i + ':v')) seq.push({ m: 'ˌ' });
+      seq.push({ p: nu.v.v, prim: i === p, acc: written });
+      if (nu.off) seq.push({ p: nu.off.y && nu.v.v === 'u' ? 'j' : nu.v.acc ? nu.off.v : nu.off.v === 'i' ? 'ɪ' : 'ʊ' });
+    }
+    // betontes e (ohne Akzentzeichen) vor n + Konsonant → ɛ
+    for (let i = 0; i < seq.length; i++) {
+      const x = seq[i];
+      if (x.prim && !x.acc && x.p === 'e') { const a = seq[i + 1], b = seq[i + 2]; if (a && a.p === 'N' && b && b.p && !this.isVowel(b.p)) x.p = 'ɛ'; }
+    }
+    return { seq };
+  },
+  isVowel(p) { return 'aeiouɛ'.includes(p); },
+  STOPNEXT: ['t', 'D', 'd', 'N', 'n', 'm', 'G', 'ɡ', 'B', 'b', 'k', 'p', 'tʃ', 'ð'],
+  // ---------- Satzteil (zwischen Satzzeichen) ----------
+  clause(words, punct) {
+    const toks = [];
+    words.forEach((w, wi) => {
+      const r = this.word(w), last = wi === words.length - 1;
+      let mode = 'p';
+      if (words.length > 1 && (!last || w === 'y')) mode = this.UNSTR.has(w) ? 'u' : this.SEC.has(w) ? 's' : 'p';
+      if (r.ipa) { toks.push({ raw: r.ipa }); return; }
+      const seq = r.seq.map(x => ({ ...x }));
+      // Akzente je nach Wortart anpassen
+      for (const x of seq) if (x.m) {
+        if (mode === 'u') x.m = '';
+        else if (mode === 's') x.m = x.m === 'ˈ' ? 'ˌ' : '';
+      }
+      // ɛ nur unter Hauptakzent im Satz
+      if (mode !== 'p') for (const x of seq) if (x.p === 'ɛ') x.p = 'e';
+      toks.push({ seq, w });
+    });
+    // Laute über Wortgrenzen hinweg anpassen
+    const flat = []; toks.forEach((t, ti) => { if (t.raw) flat.push({ raw: t.raw, ti }); else t.seq.forEach(x => flat.push({ ...x, ti })); });
+    const ph = i => { for (let j = i; j < flat.length; j++) if (flat[j].p) return flat[j]; return null; };
+    let prev = null; // vorheriger Laut
+    const NAS = 'mnɲŋN';
+    for (let i = 0; i < flat.length; i++) {
+      const x = flat[i];
+      if (x.raw) { prev = { p: x.raw.slice(-1) }; continue; }
+      if (!x.p) continue;
+      if (x.p === 'B' || x.p === 'D' || x.p === 'G') {
+        const nx = flat[i + 1], same = nx && nx.ti === x.ti, q = same && nx.p;
+        // Verschlusslaut: am Satzteilanfang, nach Nasal, vor Konsonant (obtener, magdalena), am Wortende (club), d vor w (dueño)
+        const coda = (x.p !== 'D' && !same) || (q && this.STOPNEXT.includes(q)) || (x.p === 'D' && q === 'w' && nx.glide);
+        const stop = !prev || NAS.includes(prev.p) || coda;
+        x.p = stop ? { B: 'b', D: 'd', G: 'ɡ' }[x.p] : { B: 'β', D: 'ð', G: 'ɣ' }[x.p];
+      } else if (x.p === 'N') {
+        const nx = ph(i + 1); const q = nx && nx.p;
+        x.p = q === 'B' || q === 'b' || q === 'p' ? 'm' : q === 'G' || q === 'ɡ' || q === 'x' || (q === 'k' && nx.kl && toks[x.ti].w === 'un') ? 'ŋ' : 'n';
+      }
+      else if (x.p === 'd' && flat[i + 1] && flat[i + 1].ti !== x.ti) { const nx = ph(i + 1); if (nx && (this.isVowel(nx.p) || nx.glide)) x.p = 'ð'; } // usted es → ustˈeð
+      prev = x;
+    }
+    // zusammensetzen
+    let s = '', ti = -1;
+    for (const x of flat) {
+      if (x.ti !== ti) { if (s) s += ' '; ti = x.ti; }
+      if (x.raw) s += x.raw; else if (x.m) s += x.m; else if (x.p) s += x.p;
+    }
+    return s + (punct || '');
+  },
+  // Text → Liste von Sätzen in Lautschrift (wie Piper: jeder Satz einzeln)
+  sentences(text) {
+    const t = this.norm(text).toLowerCase(), out = [];
+    let cur = '';
+    const re = /([a-záéíóúüñàèìòùçâêîôûäëïö]+)|([,;:])|([.?!]+)/g; let m, words = [];
+    const flush = (p) => { if (words.length) cur += (cur ? ' ' : '') + this.clause(words, p); words = []; };
+    while ((m = re.exec(t))) {
+      if (m[1]) { if (/[aeiouyáéíóúü]/.test(m[1])) words.push(m[1]); } // „mmm“ u. ä. nicht vorlesen
+      else if (m[2]) flush(m[2]);
+      else { flush(m[3][0]); if (cur) out.push(cur); cur = ''; }
+    }
+    flush(''); if (cur) out.push(cur);
+    return out;
+  }
+};
+
+// ---- voz.js ----
+// =====================================================================
+// Natürliche Offline-Stimme: Piper-Stimme „sharvard" (Spanien, weiblich + männlich)
+// läuft mit ONNX Runtime (WebAssembly) in einem Hintergrund-Worker. Einmal laden, dann im Gerätespeicher.
+// =====================================================================
+const ORT_SRC = {"js":"/*!\n * ONNX Runtime Web v1.22.0\n * Copyright (c) Microsoft Corporation. All rights reserved.\n * Licensed under the MIT License.\n */\nvar He=Object.defineProperty;var An=Object.getOwnPropertyDescriptor;var On=Object.getOwnPropertyNames;var In=Object.prototype.hasOwnProperty;var je=(e=>typeof require\u003c\"u\"?require:typeof Proxy\u003c\"u\"?new Proxy(e,{get:(t,n)=>(typeof require\u003c\"u\"?require:t)[n]}):e)(function(e){if(typeof require\u003c\"u\")return require.apply(this,arguments);throw Error('Dynamic require of \"'+e+'\" is not supported')});var E=(e,t)=>()=>(e&&(t=e(e=0)),t);var Ve=(e,t)=>{for(var n in t)He(e,n,{get:t[n],enumerable:!0})},Pn=(e,t,n,o)=>{if(t&&typeof t==\"object\"||typeof t==\"function\")for(let r of On(t))!In.call(e,r)&&r!==n&&He(e,r,{get:()=>t[r],enumerable:!(o=An(t,r))||o.enumerable});return e};var lt=e=>Pn(He({},\"__esModule\",{value:!0}),e);var be,Y,ce,xn,pt,Ye=E(()=>{\"use strict\";be=new Map,Y=[],ce=(e,t,n)=>{if(t&&typeof t.init==\"function\"&&typeof t.createInferenceSessionHandler==\"function\"){let o=be.get(e);if(o===void 0)be.set(e,{backend:t,priority:n});else{if(o.priority>n)return;if(o.priority===n&&o.backend!==t)throw new Error(`cannot register backend \"${e}\" using priority ${n}`)}if(n>=0){let r=Y.indexOf(e);r!==-1&&Y.splice(r,1);for(let i=0;i\u003cY.length;i++)if(be.get(Y[i]).priority\u003c=n){Y.splice(i,0,e);return}Y.push(e)}return}throw new TypeError(\"not a valid backend\")},xn=async e=>{let t=be.get(e);if(!t)return\"backend not found.\";if(t.initialized)return t.backend;if(t.aborted)return t.error;{let n=!!t.initPromise;try{return n||(t.initPromise=t.backend.init(e)),await t.initPromise,t.initialized=!0,t.backend}catch(o){return n||(t.error=`${o}`,t.aborted=!0),t.error}finally{delete t.initPromise}}},pt=async e=>{let t=e.executionProviders||[],n=t.map(u=>typeof u==\"string\"?u:u.name),o=n.length===0?Y:n,r,i=[],a=new Set;for(let u of o){let f=await xn(u);typeof f==\"string\"?i.push({name:u,err:f}):(r||(r=f),r===f&&a.add(u))}if(!r)throw new Error(`no available backend found. ERR: ${i.map(u=>`[${u.name}] ${u.err}`).join(\", \")}`);for(let{name:u,err:f}of i)n.includes(u)&&console.warn(`removing requested execution provider \"${u}\" from session options because it is not available: ${f}`);let s=t.filter(u=>a.has(typeof u==\"string\"?u:u.name));return[r,new Proxy(e,{get:(u,f)=>f===\"executionProviders\"?s:Reflect.get(u,f)})]}});var mt=E(()=>{\"use strict\";Ye()});var wt,ht=E(()=>{\"use strict\";wt=\"1.22.0\"});var yt,C,qe=E(()=>{\"use strict\";ht();yt=\"warning\",C={wasm:{},webgl:{},webgpu:{},versions:{common:wt},set logLevel(e){if(e!==void 0){if(typeof e!=\"string\"||[\"verbose\",\"info\",\"warning\",\"error\",\"fatal\"].indexOf(e)===-1)throw new Error(`Unsupported logging level: ${e}`);yt=e}},get logLevel(){return yt}};Object.defineProperty(C,\"logLevel\",{enumerable:!0})});var I,bt=E(()=>{\"use strict\";qe();I=C});var gt,Et,Tt=E(()=>{\"use strict\";gt=(e,t)=>{let n=typeof document\u003c\"u\"?document.createElement(\"canvas\"):new OffscreenCanvas(1,1);n.width=e.dims[3],n.height=e.dims[2];let o=n.getContext(\"2d\");if(o!=null){let r,i;t?.tensorLayout!==void 0&&t.tensorLayout===\"NHWC\"?(r=e.dims[2],i=e.dims[3]):(r=e.dims[3],i=e.dims[2]);let a=t?.format!==void 0?t.format:\"RGB\",s=t?.norm,u,f;s===void 0||s.mean===void 0?u=[255,255,255,255]:typeof s.mean==\"number\"?u=[s.mean,s.mean,s.mean,s.mean]:(u=[s.mean[0],s.mean[1],s.mean[2],0],s.mean[3]!==void 0&&(u[3]=s.mean[3])),s===void 0||s.bias===void 0?f=[0,0,0,0]:typeof s.bias==\"number\"?f=[s.bias,s.bias,s.bias,s.bias]:(f=[s.bias[0],s.bias[1],s.bias[2],0],s.bias[3]!==void 0&&(f[3]=s.bias[3]));let c=i*r,l=0,d=c,p=c*2,w=-1;a===\"RGBA\"?(l=0,d=c,p=c*2,w=c*3):a===\"RGB\"?(l=0,d=c,p=c*2):a===\"RBG\"&&(l=0,p=c,d=c*2);for(let b=0;b\u003ci;b++)for(let O=0;O\u003cr;O++){let m=(e.data[l++]-f[0])*u[0],h=(e.data[d++]-f[1])*u[1],P=(e.data[p++]-f[2])*u[2],g=w===-1?255:(e.data[w++]-f[3])*u[3];o.fillStyle=\"rgba(\"+m+\",\"+h+\",\"+P+\",\"+g+\")\",o.fillRect(O,b,1,1)}if(\"toDataURL\"in n)return n.toDataURL();throw new Error(\"toDataURL is not supported\")}else throw new Error(\"Can not access image data\")},Et=(e,t)=>{let n=typeof document\u003c\"u\"?document.createElement(\"canvas\").getContext(\"2d\"):new OffscreenCanvas(1,1).getContext(\"2d\"),o;if(n!=null){let r,i,a;t?.tensorLayout!==void 0&&t.tensorLayout===\"NHWC\"?(r=e.dims[2],i=e.dims[1],a=e.dims[3]):(r=e.dims[3],i=e.dims[2],a=e.dims[1]);let s=t!==void 0&&t.format!==void 0?t.format:\"RGB\",u=t?.norm,f,c;u===void 0||u.mean===void 0?f=[255,255,255,255]:typeof u.mean==\"number\"?f=[u.mean,u.mean,u.mean,u.mean]:(f=[u.mean[0],u.mean[1],u.mean[2],255],u.mean[3]!==void 0&&(f[3]=u.mean[3])),u===void 0||u.bias===void 0?c=[0,0,0,0]:typeof u.bias==\"number\"?c=[u.bias,u.bias,u.bias,u.bias]:(c=[u.bias[0],u.bias[1],u.bias[2],0],u.bias[3]!==void 0&&(c[3]=u.bias[3]));let l=i*r;if(t!==void 0&&(t.format!==void 0&&a===4&&t.format!==\"RGBA\"||a===3&&t.format!==\"RGB\"&&t.format!==\"BGR\"))throw new Error(\"Tensor format doesn't match input tensor dims\");let d=4,p=0,w=1,b=2,O=3,m=0,h=l,P=l*2,g=-1;s===\"RGBA\"?(m=0,h=l,P=l*2,g=l*3):s===\"RGB\"?(m=0,h=l,P=l*2):s===\"RBG\"&&(m=0,P=l,h=l*2),o=n.createImageData(r,i);for(let S=0;S\u003ci*r;p+=d,w+=d,b+=d,O+=d,S++)o.data[p]=(e.data[m++]-c[0])*f[0],o.data[w]=(e.data[h++]-c[1])*f[1],o.data[b]=(e.data[P++]-c[2])*f[2],o.data[O]=g===-1?255:(e.data[g++]-c[3])*f[3]}else throw new Error(\"Can not access image data\");return o}});var Je,St,At,Ot,It,Pt,xt=E(()=>{\"use strict\";ge();Je=(e,t)=>{if(e===void 0)throw new Error(\"Image buffer must be defined\");if(t.height===void 0||t.width===void 0)throw new Error(\"Image height and width must be defined\");if(t.tensorLayout===\"NHWC\")throw new Error(\"NHWC Tensor layout is not supported yet\");let{height:n,width:o}=t,r=t.norm??{mean:255,bias:0},i,a;typeof r.mean==\"number\"?i=[r.mean,r.mean,r.mean,r.mean]:i=[r.mean[0],r.mean[1],r.mean[2],r.mean[3]??255],typeof r.bias==\"number\"?a=[r.bias,r.bias,r.bias,r.bias]:a=[r.bias[0],r.bias[1],r.bias[2],r.bias[3]??0];let s=t.format!==void 0?t.format:\"RGBA\",u=t.tensorFormat!==void 0&&t.tensorFormat!==void 0?t.tensorFormat:\"RGB\",f=n*o,c=u===\"RGBA\"?new Float32Array(f*4):new Float32Array(f*3),l=4,d=0,p=1,w=2,b=3,O=0,m=f,h=f*2,P=-1;s===\"RGB\"&&(l=3,d=0,p=1,w=2,b=-1),u===\"RGBA\"?P=f*3:u===\"RBG\"?(O=0,h=f,m=f*2):u===\"BGR\"&&(h=0,m=f,O=f*2);for(let S=0;S\u003cf;S++,d+=l,w+=l,p+=l,b+=l)c[O++]=(e[d]+a[0])/i[0],c[m++]=(e[p]+a[1])/i[1],c[h++]=(e[w]+a[2])/i[2],P!==-1&&b!==-1&&(c[P++]=(e[b]+a[3])/i[3]);return u===\"RGBA\"?new U(\"float32\",c,[1,4,n,o]):new U(\"float32\",c,[1,3,n,o])},St=async(e,t)=>{let n=typeof HTMLImageElement\u003c\"u\"&&e instanceof HTMLImageElement,o=typeof ImageData\u003c\"u\"&&e instanceof ImageData,r=typeof ImageBitmap\u003c\"u\"&&e instanceof ImageBitmap,i=typeof e==\"string\",a,s=t??{},u=()=>{if(typeof document\u003c\"u\")return document.createElement(\"canvas\");if(typeof OffscreenCanvas\u003c\"u\")return new OffscreenCanvas(1,1);throw new Error(\"Canvas is not supported\")},f=c=>typeof HTMLCanvasElement\u003c\"u\"&&c instanceof HTMLCanvasElement||c instanceof OffscreenCanvas?c.getContext(\"2d\"):null;if(n){let c=u();c.width=e.width,c.height=e.height;let l=f(c);if(l!=null){let d=e.height,p=e.width;if(t!==void 0&&t.resizedHeight!==void 0&&t.resizedWidth!==void 0&&(d=t.resizedHeight,p=t.resizedWidth),t!==void 0){if(s=t,t.tensorFormat!==void 0)throw new Error(\"Image input config format must be RGBA for HTMLImageElement\");s.tensorFormat=\"RGBA\",s.height=d,s.width=p}else s.tensorFormat=\"RGBA\",s.height=d,s.width=p;l.drawImage(e,0,0),a=l.getImageData(0,0,p,d).data}else throw new Error(\"Can not access image data\")}else if(o){let c,l;if(t!==void 0&&t.resizedWidth!==void 0&&t.resizedHeight!==void 0?(c=t.resizedHeight,l=t.resizedWidth):(c=e.height,l=e.width),t!==void 0&&(s=t),s.format=\"RGBA\",s.height=c,s.width=l,t!==void 0){let d=u();d.width=l,d.height=c;let p=f(d);if(p!=null)p.putImageData(e,0,0),a=p.getImageData(0,0,l,c).data;else throw new Error(\"Can not access image data\")}else a=e.data}else if(r){if(t===void 0)throw new Error(\"Please provide image config with format for Imagebitmap\");let c=u();c.width=e.width,c.height=e.height;let l=f(c);if(l!=null){let d=e.height,p=e.width;return l.drawImage(e,0,0,p,d),a=l.getImageData(0,0,p,d).data,s.height=d,s.width=p,Je(a,s)}else throw new Error(\"Can not access image data\")}else{if(i)return new Promise((c,l)=>{let d=u(),p=f(d);if(!e||!p)return l();let w=new Image;w.crossOrigin=\"Anonymous\",w.src=e,w.onload=()=>{d.width=w.width,d.height=w.height,p.drawImage(w,0,0,d.width,d.height);let b=p.getImageData(0,0,d.width,d.height);s.height=d.height,s.width=d.width,c(Je(b.data,s))}});throw new Error(\"Input data provided is not supported - aborted tensor creation\")}if(a!==void 0)return Je(a,s);throw new Error(\"Input data provided is not supported - aborted tensor creation\")},At=(e,t)=>{let{width:n,height:o,download:r,dispose:i}=t,a=[1,o,n,4];return new U({location:\"texture\",type:\"float32\",texture:e,dims:a,download:r,dispose:i})},Ot=(e,t)=>{let{dataType:n,dims:o,download:r,dispose:i}=t;return new U({location:\"gpu-buffer\",type:n??\"float32\",gpuBuffer:e,dims:o,download:r,dispose:i})},It=(e,t)=>{let{dataType:n,dims:o,download:r,dispose:i}=t;return new U({location:\"ml-tensor\",type:n??\"float32\",mlTensor:e,dims:o,download:r,dispose:i})},Pt=(e,t,n)=>new U({location:\"cpu-pinned\",type:e,data:t,dims:n??[t.length]})});var q,de,Lt,vt,Bt=E(()=>{\"use strict\";q=new Map([[\"float32\",Float32Array],[\"uint8\",Uint8Array],[\"int8\",Int8Array],[\"uint16\",Uint16Array],[\"int16\",Int16Array],[\"int32\",Int32Array],[\"bool\",Uint8Array],[\"float64\",Float64Array],[\"uint32\",Uint32Array],[\"int4\",Uint8Array],[\"uint4\",Uint8Array]]),de=new Map([[Float32Array,\"float32\"],[Uint8Array,\"uint8\"],[Int8Array,\"int8\"],[Uint16Array,\"uint16\"],[Int16Array,\"int16\"],[Int32Array,\"int32\"],[Float64Array,\"float64\"],[Uint32Array,\"uint32\"]]),Lt=!1,vt=()=>{if(!Lt){Lt=!0;let e=typeof BigInt64Array\u003c\"u\"&&BigInt64Array.from,t=typeof BigUint64Array\u003c\"u\"&&BigUint64Array.from,n=globalThis.Float16Array,o=typeof n\u003c\"u\"&&n.from;e&&(q.set(\"int64\",BigInt64Array),de.set(BigInt64Array,\"int64\")),t&&(q.set(\"uint64\",BigUint64Array),de.set(BigUint64Array,\"uint64\")),o?(q.set(\"float16\",n),de.set(n,\"float16\")):q.set(\"float16\",Uint16Array)}}});var Ut,_t,Mt=E(()=>{\"use strict\";ge();Ut=e=>{let t=1;for(let n=0;n\u003ce.length;n++){let o=e[n];if(typeof o!=\"number\"||!Number.isSafeInteger(o))throw new TypeError(`dims[${n}] must be an integer, got: ${o}`);if(o\u003c0)throw new RangeError(`dims[${n}] must be a non-negative integer, got: ${o}`);t*=o}return t},_t=(e,t)=>{switch(e.location){case\"cpu\":return new U(e.type,e.data,t);case\"cpu-pinned\":return new U({location:\"cpu-pinned\",data:e.data,type:e.type,dims:t});case\"texture\":return new U({location:\"texture\",texture:e.texture,type:e.type,dims:t});case\"gpu-buffer\":return new U({location:\"gpu-buffer\",gpuBuffer:e.gpuBuffer,type:e.type,dims:t});case\"ml-tensor\":return new U({location:\"ml-tensor\",mlTensor:e.mlTensor,type:e.type,dims:t});default:throw new Error(`tensorReshape: tensor location ${e.location} is not supported`)}}});var U,ge=E(()=>{\"use strict\";Tt();xt();Bt();Mt();U=class{constructor(t,n,o){vt();let r,i;if(typeof t==\"object\"&&\"location\"in t)switch(this.dataLocation=t.location,r=t.type,i=t.dims,t.location){case\"cpu-pinned\":{let s=q.get(r);if(!s)throw new TypeError(`unsupported type \"${r}\" to create tensor from pinned buffer`);if(!(t.data instanceof s))throw new TypeError(`buffer should be of type ${s.name}`);this.cpuData=t.data;break}case\"texture\":{if(r!==\"float32\")throw new TypeError(`unsupported type \"${r}\" to create tensor from texture`);this.gpuTextureData=t.texture,this.downloader=t.download,this.disposer=t.dispose;break}case\"gpu-buffer\":{if(r!==\"float32\"&&r!==\"float16\"&&r!==\"int32\"&&r!==\"int64\"&&r!==\"uint32\"&&r!==\"uint8\"&&r!==\"bool\"&&r!==\"uint4\"&&r!==\"int4\")throw new TypeError(`unsupported type \"${r}\" to create tensor from gpu buffer`);this.gpuBufferData=t.gpuBuffer,this.downloader=t.download,this.disposer=t.dispose;break}case\"ml-tensor\":{if(r!==\"float32\"&&r!==\"float16\"&&r!==\"int32\"&&r!==\"int64\"&&r!==\"uint32\"&&r!==\"uint64\"&&r!==\"int8\"&&r!==\"uint8\"&&r!==\"bool\"&&r!==\"uint4\"&&r!==\"int4\")throw new TypeError(`unsupported type \"${r}\" to create tensor from MLTensor`);this.mlTensorData=t.mlTensor,this.downloader=t.download,this.disposer=t.dispose;break}default:throw new Error(`Tensor constructor: unsupported location '${this.dataLocation}'`)}else{let s,u;if(typeof t==\"string\")if(r=t,u=o,t===\"string\"){if(!Array.isArray(n))throw new TypeError(\"A string tensor's data must be a string array.\");s=n}else{let f=q.get(t);if(f===void 0)throw new TypeError(`Unsupported tensor type: ${t}.`);if(Array.isArray(n)){if(t===\"float16\"&&f===Uint16Array||t===\"uint4\"||t===\"int4\")throw new TypeError(`Creating a ${t} tensor from number array is not supported. Please use ${f.name} as data.`);t===\"uint64\"||t===\"int64\"?s=f.from(n,BigInt):s=f.from(n)}else if(n instanceof f)s=n;else if(n instanceof Uint8ClampedArray)if(t===\"uint8\")s=Uint8Array.from(n);else throw new TypeError(\"A Uint8ClampedArray tensor's data must be type of uint8\");else if(t===\"float16\"&&n instanceof Uint16Array&&f!==Uint16Array)s=new globalThis.Float16Array(n.buffer,n.byteOffset,n.length);else throw new TypeError(`A ${r} tensor's data must be type of ${f}`)}else if(u=n,Array.isArray(t)){if(t.length===0)throw new TypeError(\"Tensor type cannot be inferred from an empty array.\");let f=typeof t[0];if(f===\"string\")r=\"string\",s=t;else if(f===\"boolean\")r=\"bool\",s=Uint8Array.from(t);else throw new TypeError(`Invalid element type of data array: ${f}.`)}else if(t instanceof Uint8ClampedArray)r=\"uint8\",s=Uint8Array.from(t);else{let f=de.get(t.constructor);if(f===void 0)throw new TypeError(`Unsupported type for tensor data: ${t.constructor}.`);r=f,s=t}if(u===void 0)u=[s.length];else if(!Array.isArray(u))throw new TypeError(\"A tensor's dims must be a number array\");i=u,this.cpuData=s,this.dataLocation=\"cpu\"}let a=Ut(i);if(this.cpuData&&a!==this.cpuData.length&&!((r===\"uint4\"||r===\"int4\")&&Math.ceil(a/2)===this.cpuData.length))throw new Error(`Tensor's size(${a}) does not match data length(${this.cpuData.length}).`);this.type=r,this.dims=i,this.size=a}static async fromImage(t,n){return St(t,n)}static fromTexture(t,n){return At(t,n)}static fromGpuBuffer(t,n){return Ot(t,n)}static fromMLTensor(t,n){return It(t,n)}static fromPinnedBuffer(t,n,o){return Pt(t,n,o)}toDataURL(t){return gt(this,t)}toImageData(t){return Et(this,t)}get data(){if(this.ensureValid(),!this.cpuData)throw new Error(\"The data is not on CPU. Use `getData()` to download GPU data to CPU, or use `texture` or `gpuBuffer` property to access the GPU data directly.\");return this.cpuData}get location(){return this.dataLocation}get texture(){if(this.ensureValid(),!this.gpuTextureData)throw new Error(\"The data is not stored as a WebGL texture.\");return this.gpuTextureData}get gpuBuffer(){if(this.ensureValid(),!this.gpuBufferData)throw new Error(\"The data is not stored as a WebGPU buffer.\");return this.gpuBufferData}get mlTensor(){if(this.ensureValid(),!this.mlTensorData)throw new Error(\"The data is not stored as a WebNN MLTensor.\");return this.mlTensorData}async getData(t){switch(this.ensureValid(),this.dataLocation){case\"cpu\":case\"cpu-pinned\":return this.data;case\"texture\":case\"gpu-buffer\":case\"ml-tensor\":{if(!this.downloader)throw new Error(\"The current tensor is not created with a specified data downloader.\");if(this.isDownloading)throw new Error(\"The current tensor is being downloaded.\");try{this.isDownloading=!0;let n=await this.downloader();return this.downloader=void 0,this.dataLocation=\"cpu\",this.cpuData=n,t&&this.disposer&&(this.disposer(),this.disposer=void 0),n}finally{this.isDownloading=!1}}default:throw new Error(`cannot get data from location: ${this.dataLocation}`)}}dispose(){if(this.isDownloading)throw new Error(\"The current tensor is being downloaded.\");this.disposer&&(this.disposer(),this.disposer=void 0),this.cpuData=void 0,this.gpuTextureData=void 0,this.gpuBufferData=void 0,this.mlTensorData=void 0,this.downloader=void 0,this.isDownloading=void 0,this.dataLocation=\"none\"}ensureValid(){if(this.dataLocation===\"none\")throw new Error(\"The tensor is disposed.\")}reshape(t){if(this.ensureValid(),this.downloader||this.disposer)throw new Error(\"Cannot reshape a tensor that owns GPU resource.\");return _t(this,t)}}});var W,Ze=E(()=>{\"use strict\";ge();W=U});var Dt,Ct,J,Z,Xe=E(()=>{\"use strict\";qe();Dt=(e,t)=>{(typeof C.trace>\"u\"?!C.wasm.trace:!C.trace)||console.timeStamp(`${e}::ORT::${t}`)},Ct=(e,t)=>{let n=new Error().stack?.split(/\\r\\n|\\r|\\n/g)||[],o=!1;for(let r=0;r\u003cn.length;r++){if(o&&!n[r].includes(\"TRACE_FUNC\")){let i=`FUNC_${e}::${n[r].trim().split(\" \")[1]}`;t&&(i+=`::${t}`),Dt(\"CPU\",i);return}n[r].includes(\"TRACE_FUNC\")&&(o=!0)}},J=e=>{(typeof C.trace>\"u\"?!C.wasm.trace:!C.trace)||Ct(\"BEGIN\",e)},Z=e=>{(typeof C.trace>\"u\"?!C.wasm.trace:!C.trace)||Ct(\"END\",e)}});var Ee,Rt=E(()=>{\"use strict\";Ye();Ze();Xe();Ee=class e{constructor(t){this.handler=t}async run(t,n,o){J();let r={},i={};if(typeof t!=\"object\"||t===null||t instanceof W||Array.isArray(t))throw new TypeError(\"'feeds' must be an object that use input names as keys and OnnxValue as corresponding values.\");let a=!0;if(typeof n==\"object\"){if(n===null)throw new TypeError(\"Unexpected argument[1]: cannot be null.\");if(n instanceof W)throw new TypeError(\"'fetches' cannot be a Tensor\");if(Array.isArray(n)){if(n.length===0)throw new TypeError(\"'fetches' cannot be an empty array.\");a=!1;for(let f of n){if(typeof f!=\"string\")throw new TypeError(\"'fetches' must be a string array or an object.\");if(this.outputNames.indexOf(f)===-1)throw new RangeError(`'fetches' contains invalid output name: ${f}.`);r[f]=null}if(typeof o==\"object\"&&o!==null)i=o;else if(typeof o\u003c\"u\")throw new TypeError(\"'options' must be an object.\")}else{let f=!1,c=Object.getOwnPropertyNames(n);for(let l of this.outputNames)if(c.indexOf(l)!==-1){let d=n[l];(d===null||d instanceof W)&&(f=!0,a=!1,r[l]=d)}if(f){if(typeof o==\"object\"&&o!==null)i=o;else if(typeof o\u003c\"u\")throw new TypeError(\"'options' must be an object.\")}else i=n}}else if(typeof n\u003c\"u\")throw new TypeError(\"Unexpected argument[1]: must be 'fetches' or 'options'.\");for(let f of this.inputNames)if(typeof t[f]>\"u\")throw new Error(`input '${f}' is missing in 'feeds'.`);if(a)for(let f of this.outputNames)r[f]=null;let s=await this.handler.run(t,r,i),u={};for(let f in s)if(Object.hasOwnProperty.call(s,f)){let c=s[f];c instanceof W?u[f]=c:u[f]=new W(c.type,c.data,c.dims)}return Z(),u}async release(){return this.handler.dispose()}static async create(t,n,o,r){J();let i,a={};if(typeof t==\"string\"){if(i=t,typeof n==\"object\"&&n!==null)a=n;else if(typeof n\u003c\"u\")throw new TypeError(\"'options' must be an object.\")}else if(t instanceof Uint8Array){if(i=t,typeof n==\"object\"&&n!==null)a=n;else if(typeof n\u003c\"u\")throw new TypeError(\"'options' must be an object.\")}else if(t instanceof ArrayBuffer||typeof SharedArrayBuffer\u003c\"u\"&&t instanceof SharedArrayBuffer){let c=t,l=0,d=t.byteLength;if(typeof n==\"object\"&&n!==null)a=n;else if(typeof n==\"number\"){if(l=n,!Number.isSafeInteger(l))throw new RangeError(\"'byteOffset' must be an integer.\");if(l\u003c0||l>=c.byteLength)throw new RangeError(`'byteOffset' is out of range [0, ${c.byteLength}).`);if(d=t.byteLength-l,typeof o==\"number\"){if(d=o,!Number.isSafeInteger(d))throw new RangeError(\"'byteLength' must be an integer.\");if(d\u003c=0||l+d>c.byteLength)throw new RangeError(`'byteLength' is out of range (0, ${c.byteLength-l}].`);if(typeof r==\"object\"&&r!==null)a=r;else if(typeof r\u003c\"u\")throw new TypeError(\"'options' must be an object.\")}else if(typeof o\u003c\"u\")throw new TypeError(\"'byteLength' must be a number.\")}else if(typeof n\u003c\"u\")throw new TypeError(\"'options' must be an object.\");i=new Uint8Array(c,l,d)}else throw new TypeError(\"Unexpected argument[0]: must be 'path' or 'buffer'.\");let[s,u]=await pt(a),f=await s.createInferenceSessionHandler(i,u);return Z(),new e(f)}startProfiling(){this.handler.startProfiling()}endProfiling(){this.handler.endProfiling()}get inputNames(){return this.handler.inputNames}get outputNames(){return this.handler.outputNames}get inputMetadata(){return this.handler.inputMetadata}get outputMetadata(){return this.handler.outputMetadata}}});var Ln,Ft=E(()=>{\"use strict\";Rt();Ln=Ee});var kt=E(()=>{\"use strict\"});var Nt=E(()=>{\"use strict\"});var Wt=E(()=>{\"use strict\"});var Gt=E(()=>{\"use strict\"});var Ke={};Ve(Ke,{InferenceSession:()=>Ln,TRACE:()=>Dt,TRACE_FUNC_BEGIN:()=>J,TRACE_FUNC_END:()=>Z,Tensor:()=>W,env:()=>I,registerBackend:()=>ce});var X=E(()=>{\"use strict\";mt();bt();Ft();Ze();kt();Nt();Xe();Wt();Gt()});var Te=E(()=>{\"use strict\"});var jt={};Ve(jt,{default:()=>vn});var zt,Ht,vn,Vt=E(()=>{\"use strict\";Qe();K();Se();zt=\"ort-wasm-proxy-worker\",Ht=globalThis.self?.name===zt;Ht&&(self.onmessage=e=>{let{type:t,in:n}=e.data;try{switch(t){case\"init-wasm\":Ae(n.wasm).then(()=>{Oe(n).then(()=>{postMessage({type:t})},o=>{postMessage({type:t,err:o})})},o=>{postMessage({type:t,err:o})});break;case\"init-ep\":{let{epName:o,env:r}=n;Ie(r,o).then(()=>{postMessage({type:t})},i=>{postMessage({type:t,err:i})});break}case\"copy-from\":{let{buffer:o}=n,r=le(o);postMessage({type:t,out:r});break}case\"create\":{let{model:o,options:r}=n;Pe(o,r).then(i=>{postMessage({type:t,out:i})},i=>{postMessage({type:t,err:i})});break}case\"release\":xe(n),postMessage({type:t});break;case\"run\":{let{sessionId:o,inputIndices:r,inputs:i,outputIndices:a,options:s}=n;Le(o,r,i,a,new Array(a.length).fill(null),s).then(u=>{u.some(f=>f[3]!==\"cpu\")?postMessage({type:t,err:\"Proxy does not support non-cpu tensor location.\"}):postMessage({type:t,out:u},Be([...i,...u]))},u=>{postMessage({type:t,err:u})});break}case\"end-profiling\":ve(n),postMessage({type:t});break;default:}}catch(o){postMessage({type:t,err:o})}});vn=Ht?null:e=>new Worker(e??R,{type:\"module\",name:zt})});var Jt,Bn,Un,R,Ue,et,_n,Mn,Zt,Dn,Yt,Xt,qt,Kt,Se=E(()=>{\"use strict\";Te();Jt=typeof location>\"u\"?void 0:location.origin,Bn=import.meta.url>\"file:\"&&import.meta.url\u003c\"file;\",Un=()=>{if(!!1){if(Bn){let e=URL;return new URL(new e(\"ort.wasm.min.mjs\",import.meta.url).href,Jt).href}return import.meta.url}},R=Un(),Ue=()=>{if(R&&!R.startsWith(\"blob:\"))return R.substring(0,R.lastIndexOf(\"/\")+1)},et=(e,t)=>{try{let n=t??R;return(n?new URL(e,n):new URL(e)).origin===Jt}catch{return!1}},_n=(e,t)=>{let n=t??R;try{return(n?new URL(e,n):new URL(e)).href}catch{return}},Mn=(e,t)=>`${t??\"./\"}${e}`,Zt=async e=>{let n=await(await fetch(e,{credentials:\"same-origin\"})).blob();return URL.createObjectURL(n)},Dn=async e=>(await import(/*webpackIgnore:true*/e)).default,Yt=(Vt(),lt(jt)).default,Xt=async()=>{if(!R)throw new Error(\"Failed to load proxy worker: cannot determine the script source URL.\");if(et(R))return[void 0,Yt()];let e=await Zt(R);return[e,Yt(e)]},qt=void 0,Kt=async(e,t,n)=>{if(!e&&!t&&qt&&R&&et(R))return[void 0,qt];{let o=\"ort-wasm-simd-threaded.mjs\",r=e??_n(o,t),i=!!1&&n&&r&&!et(r,t),a=i?await Zt(r):r??Mn(o,t);return[i?a:void 0,await Dn(a)]}}});var tt,nt,_e,Qt,Cn,Rn,Fn,Ae,A,K=E(()=>{\"use strict\";Se();nt=!1,_e=!1,Qt=!1,Cn=()=>{if(typeof SharedArrayBuffer>\"u\")return!1;try{return typeof MessageChannel\u003c\"u\"&&new MessageChannel().port1.postMessage(new SharedArrayBuffer(1)),WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,3,2,1,0,5,4,1,3,1,1,10,11,1,9,0,65,0,254,16,2,0,26,11]))}catch{return!1}},Rn=()=>{try{return WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,3,2,1,0,10,30,1,28,0,65,0,253,15,253,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,253,186,1,26,11]))}catch{return!1}},Fn=()=>{try{return WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,19,1,17,0,65,1,253,15,65,2,253,15,65,3,253,15,253,147,2,11]))}catch{return!1}},Ae=async e=>{if(nt)return Promise.resolve();if(_e)throw new Error(\"multiple calls to 'initializeWebAssembly()' detected.\");if(Qt)throw new Error(\"previous call to 'initializeWebAssembly()' failed.\");_e=!0;let t=e.initTimeout,n=e.numThreads;if(e.simd!==!1){if(e.simd===\"relaxed\"){if(!Fn())throw new Error(\"Relaxed WebAssembly SIMD is not supported in the current environment.\")}else if(!Rn())throw new Error(\"WebAssembly SIMD is not supported in the current environment.\")}let o=Cn();n>1&&!o&&(typeof self\u003c\"u\"&&!self.crossOriginIsolated&&console.warn(\"env.wasm.numThreads is set to \"+n+\", but this will not work unless you enable crossOriginIsolated mode. See https://web.dev/cross-origin-isolation-guide/ for more info.\"),console.warn(\"WebAssembly multi-threading is not supported in the current environment. Falling back to single-threading.\"),e.numThreads=n=1);let r=e.wasmPaths,i=typeof r==\"string\"?r:void 0,a=r?.mjs,s=a?.href??a,u=r?.wasm,f=u?.href??u,c=e.wasmBinary,[l,d]=await Kt(s,i,n>1),p=!1,w=[];if(t>0&&w.push(new Promise(b=>{setTimeout(()=>{p=!0,b()},t)})),w.push(new Promise((b,O)=>{let m={numThreads:n};if(c)m.wasmBinary=c;else if(f||i)m.locateFile=h=>f??i+h;else if(s&&s.indexOf(\"blob:\")!==0)m.locateFile=h=>new URL(h,s).href;else if(l){let h=Ue();h&&(m.locateFile=P=>h+P)}d(m).then(h=>{_e=!1,nt=!0,tt=h,b(),l&&URL.revokeObjectURL(l)},h=>{_e=!1,Qt=!0,O(h)})})),await Promise.race(w),p)throw new Error(`WebAssembly backend initializing failed due to timeout: ${t}ms`)},A=()=>{if(nt&&tt)return tt;throw new Error(\"WebAssembly is not initialized yet.\")}});var F,pe,T,Me=E(()=>{\"use strict\";K();F=(e,t)=>{let n=A(),o=n.lengthBytesUTF8(e)+1,r=n._malloc(o);return n.stringToUTF8(e,r,o),t.push(r),r},pe=(e,t,n,o)=>{if(typeof e==\"object\"&&e!==null){if(n.has(e))throw new Error(\"Circular reference in options\");n.add(e)}Object.entries(e).forEach(([r,i])=>{let a=t?t+r:r;if(typeof i==\"object\")pe(i,a+\".\",n,o);else if(typeof i==\"string\"||typeof i==\"number\")o(a,i.toString());else if(typeof i==\"boolean\")o(a,i?\"1\":\"0\");else throw new Error(`Can't handle extra config type: ${typeof i}`)})},T=e=>{let t=A(),n=t.stackSave();try{let o=t.PTR_SIZE,r=t.stackAlloc(2*o);t._OrtGetLastError(r,r+o);let i=Number(t.getValue(r,o===4?\"i32\":\"i64\")),a=t.getValue(r+o,\"*\"),s=a?t.UTF8ToString(a):\"\";throw new Error(`${e} ERROR_CODE: ${i}, ERROR_MESSAGE: ${s}`)}finally{t.stackRestore(n)}}});var en,tn=E(()=>{\"use strict\";K();Me();en=e=>{let t=A(),n=0,o=[],r=e||{};try{if(e?.logSeverityLevel===void 0)r.logSeverityLevel=2;else if(typeof e.logSeverityLevel!=\"number\"||!Number.isInteger(e.logSeverityLevel)||e.logSeverityLevel\u003c0||e.logSeverityLevel>4)throw new Error(`log serverity level is not valid: ${e.logSeverityLevel}`);if(e?.logVerbosityLevel===void 0)r.logVerbosityLevel=0;else if(typeof e.logVerbosityLevel!=\"number\"||!Number.isInteger(e.logVerbosityLevel))throw new Error(`log verbosity level is not valid: ${e.logVerbosityLevel}`);e?.terminate===void 0&&(r.terminate=!1);let i=0;return e?.tag!==void 0&&(i=F(e.tag,o)),n=t._OrtCreateRunOptions(r.logSeverityLevel,r.logVerbosityLevel,!!r.terminate,i),n===0&&T(\"Can't create run options.\"),e?.extra!==void 0&&pe(e.extra,\"\",new WeakSet,(a,s)=>{let u=F(a,o),f=F(s,o);t._OrtAddRunConfigEntry(n,u,f)!==0&&T(`Can't set a run config entry: ${a} - ${s}.`)}),[n,o]}catch(i){throw n!==0&&t._OrtReleaseRunOptions(n),o.forEach(a=>t._free(a)),i}}});var kn,Nn,Wn,De,Gn,nn,rn=E(()=>{\"use strict\";K();Me();kn=e=>{switch(e){case\"disabled\":return 0;case\"basic\":return 1;case\"extended\":return 2;case\"all\":return 99;default:throw new Error(`unsupported graph optimization level: ${e}`)}},Nn=e=>{switch(e){case\"sequential\":return 0;case\"parallel\":return 1;default:throw new Error(`unsupported execution mode: ${e}`)}},Wn=e=>{e.extra||(e.extra={}),e.extra.session||(e.extra.session={});let t=e.extra.session;t.use_ort_model_bytes_directly||(t.use_ort_model_bytes_directly=\"1\"),e.executionProviders&&e.executionProviders.some(n=>(typeof n==\"string\"?n:n.name)===\"webgpu\")&&(e.enableMemPattern=!1)},De=(e,t,n,o)=>{let r=F(t,o),i=F(n,o);A()._OrtAddSessionConfigEntry(e,r,i)!==0&&T(`Can't set a session config entry: ${t} - ${n}.`)},Gn=async(e,t,n)=>{for(let o of t){let r=typeof o==\"string\"?o:o.name,i=[];switch(r){case\"webnn\":if(r=\"WEBNN\",typeof o!=\"string\"){let l=o?.deviceType;l&&De(e,\"deviceType\",l,n)}break;case\"webgpu\":if(r=\"JS\",typeof o!=\"string\"){let c=o;if(c?.preferredLayout){if(c.preferredLayout!==\"NCHW\"&&c.preferredLayout!==\"NHWC\")throw new Error(`preferredLayout must be either 'NCHW' or 'NHWC': ${c.preferredLayout}`);De(e,\"preferredLayout\",c.preferredLayout,n)}}break;case\"wasm\":case\"cpu\":continue;default:throw new Error(`not supported execution provider: ${r}`)}let a=F(r,n),s=i.length,u=0,f=0;if(s>0){u=A()._malloc(s*A().PTR_SIZE),n.push(u),f=A()._malloc(s*A().PTR_SIZE),n.push(f);for(let c=0;c\u003cs;c++)A().setValue(u+c*A().PTR_SIZE,i[c][0],\"*\"),A().setValue(f+c*A().PTR_SIZE,i[c][1],\"*\")}await A()._OrtAppendExecutionProvider(e,a,u,f,s)!==0&&T(`Can't append execution provider: ${r}.`)}},nn=async e=>{let t=A(),n=0,o=[],r=e||{};Wn(r);try{let i=kn(r.graphOptimizationLevel??\"all\"),a=Nn(r.executionMode??\"sequential\"),s=typeof r.logId==\"string\"?F(r.logId,o):0,u=r.logSeverityLevel??2;if(!Number.isInteger(u)||u\u003c0||u>4)throw new Error(`log serverity level is not valid: ${u}`);let f=r.logVerbosityLevel??0;if(!Number.isInteger(f)||f\u003c0||f>4)throw new Error(`log verbosity level is not valid: ${f}`);let c=typeof r.optimizedModelFilePath==\"string\"?F(r.optimizedModelFilePath,o):0;if(n=t._OrtCreateSessionOptions(i,!!r.enableCpuMemArena,!!r.enableMemPattern,a,!!r.enableProfiling,0,s,u,f,c),n===0&&T(\"Can't create session options.\"),r.executionProviders&&await Gn(n,r.executionProviders,o),r.enableGraphCapture!==void 0){if(typeof r.enableGraphCapture!=\"boolean\")throw new Error(`enableGraphCapture must be a boolean value: ${r.enableGraphCapture}`);De(n,\"enableGraphCapture\",r.enableGraphCapture.toString(),o)}if(r.freeDimensionOverrides)for(let[l,d]of Object.entries(r.freeDimensionOverrides)){if(typeof l!=\"string\")throw new Error(`free dimension override name must be a string: ${l}`);if(typeof d!=\"number\"||!Number.isInteger(d)||d\u003c0)throw new Error(`free dimension override value must be a non-negative integer: ${d}`);let p=F(l,o);t._OrtAddFreeDimensionOverride(n,p,d)!==0&&T(`Can't set a free dimension override: ${l} - ${d}.`)}return r.extra!==void 0&&pe(r.extra,\"\",new WeakSet,(l,d)=>{De(n,l,d,o)}),[n,o]}catch(i){throw n!==0&&t._OrtReleaseSessionOptions(n)!==0&&T(\"Can't release session options.\"),o.forEach(a=>t._free(a)),i}}});var re,Ce,oe,on,sn,Re,Fe,an,rt=E(()=>{\"use strict\";re=e=>{switch(e){case\"int8\":return 3;case\"uint8\":return 2;case\"bool\":return 9;case\"int16\":return 5;case\"uint16\":return 4;case\"int32\":return 6;case\"uint32\":return 12;case\"float16\":return 10;case\"float32\":return 1;case\"float64\":return 11;case\"string\":return 8;case\"int64\":return 7;case\"uint64\":return 13;case\"int4\":return 22;case\"uint4\":return 21;default:throw new Error(`unsupported data type: ${e}`)}},Ce=e=>{switch(e){case 3:return\"int8\";case 2:return\"uint8\";case 9:return\"bool\";case 5:return\"int16\";case 4:return\"uint16\";case 6:return\"int32\";case 12:return\"uint32\";case 10:return\"float16\";case 1:return\"float32\";case 11:return\"float64\";case 8:return\"string\";case 7:return\"int64\";case 13:return\"uint64\";case 22:return\"int4\";case 21:return\"uint4\";default:throw new Error(`unsupported data type: ${e}`)}},oe=(e,t)=>{let n=[-1,4,1,1,2,2,4,8,-1,1,2,8,4,8,-1,-1,-1,-1,-1,-1,-1,.5,.5][e],o=typeof t==\"number\"?t:t.reduce((r,i)=>r*i,1);return n>0?Math.ceil(o*n):void 0},on=e=>{switch(e){case\"float16\":return typeof Float16Array\u003c\"u\"&&Float16Array.from?Float16Array:Uint16Array;case\"float32\":return Float32Array;case\"uint8\":return Uint8Array;case\"int8\":return Int8Array;case\"uint16\":return Uint16Array;case\"int16\":return Int16Array;case\"int32\":return Int32Array;case\"bool\":return Uint8Array;case\"float64\":return Float64Array;case\"uint32\":return Uint32Array;case\"int64\":return BigInt64Array;case\"uint64\":return BigUint64Array;default:throw new Error(`unsupported type: ${e}`)}},sn=e=>{switch(e){case\"verbose\":return 0;case\"info\":return 1;case\"warning\":return 2;case\"error\":return 3;case\"fatal\":return 4;default:throw new Error(`unsupported logging level: ${e}`)}},Re=e=>e===\"float32\"||e===\"float16\"||e===\"int32\"||e===\"int64\"||e===\"uint32\"||e===\"uint8\"||e===\"bool\"||e===\"uint4\"||e===\"int4\",Fe=e=>e===\"float32\"||e===\"float16\"||e===\"int32\"||e===\"int64\"||e===\"uint32\"||e===\"uint64\"||e===\"int8\"||e===\"uint8\"||e===\"bool\"||e===\"uint4\"||e===\"int4\",an=e=>{switch(e){case\"none\":return 0;case\"cpu\":return 1;case\"cpu-pinned\":return 2;case\"texture\":return 3;case\"gpu-buffer\":return 4;case\"ml-tensor\":return 5;default:throw new Error(`unsupported data location: ${e}`)}}});var me,ot=E(()=>{\"use strict\";Te();me=async e=>{if(typeof e==\"string\")if(!1)try{let{readFile:t}=je(\"node:fs/promises\");return new Uint8Array(await t(e))}catch(t){if(t.code===\"ERR_FS_FILE_TOO_LARGE\"){let{createReadStream:n}=je(\"node:fs\"),o=n(e),r=[];for await(let i of o)r.push(i);return new Uint8Array(Buffer.concat(r))}throw t}else{let t=await fetch(e);if(!t.ok)throw new Error(`failed to load external data file: ${e}`);let n=t.headers.get(\"Content-Length\"),o=n?parseInt(n,10):0;if(o\u003c1073741824)return new Uint8Array(await t.arrayBuffer());{if(!t.body)throw new Error(`failed to load external data file: ${e}, no response body.`);let r=t.body.getReader(),i;try{i=new ArrayBuffer(o)}catch(s){if(s instanceof RangeError){let u=Math.ceil(o/65536);i=new WebAssembly.Memory({initial:u,maximum:u}).buffer}else throw s}let a=0;for(;;){let{done:s,value:u}=await r.read();if(s)break;let f=u.byteLength;new Uint8Array(i,a,f).set(u),a+=f}return new Uint8Array(i,0,o)}}else return e instanceof Blob?new Uint8Array(await e.arrayBuffer()):e instanceof Uint8Array?e:new Uint8Array(e)}});var $n,Oe,Ie,se,zn,un,le,Pe,xe,fn,Le,ve,Be,Qe=E(()=>{\"use strict\";tn();rn();rt();K();Me();ot();$n=(e,t)=>{A()._OrtInit(e,t)!==0&&T(\"Can't initialize onnxruntime.\")},Oe=async e=>{$n(e.wasm.numThreads,sn(e.logLevel))},Ie=async(e,t)=>{A().asyncInit?.()},se=new Map,zn=e=>{let t=A(),n=t.stackSave();try{let o=t.PTR_SIZE,r=t.stackAlloc(2*o);t._OrtGetInputOutputCount(e,r,r+o)!==0&&T(\"Can't get session input/output count.\");let a=o===4?\"i32\":\"i64\";return[Number(t.getValue(r,a)),Number(t.getValue(r+o,a))]}finally{t.stackRestore(n)}},un=(e,t)=>{let n=A(),o=n.stackSave(),r=0;try{let i=n.PTR_SIZE,a=n.stackAlloc(2*i);n._OrtGetInputOutputMetadata(e,t,a,a+i)!==0&&T(\"Can't get session input/output metadata.\");let u=Number(n.getValue(a,\"*\"));r=Number(n.getValue(a+i,\"*\"));let f=n.HEAP32[r/4];if(f===0)return[u,0];let c=n.HEAPU32[r/4+1],l=[];for(let d=0;d\u003cc;d++){let p=Number(n.getValue(r+8+d*i,\"*\"));l.push(p!==0?n.UTF8ToString(p):Number(n.getValue(r+8+(d+c)*i,\"*\")))}return[u,f,l]}finally{n.stackRestore(o),r!==0&&n._OrtFree(r)}},le=e=>{let t=A(),n=t._malloc(e.byteLength);if(n===0)throw new Error(`Can't create a session. failed to allocate a buffer of size ${e.byteLength}.`);return t.HEAPU8.set(e,n),[n,e.byteLength]},Pe=async(e,t)=>{let n,o,r=A();Array.isArray(e)?[n,o]=e:e.buffer===r.HEAPU8.buffer?[n,o]=[e.byteOffset,e.byteLength]:[n,o]=le(e);let i=0,a=0,s=0,u=[],f=[],c=[];try{if([a,u]=await nn(t),t?.externalData&&r.mountExternalData){let g=[];for(let S of t.externalData){let B=typeof S==\"string\"?S:S.path;g.push(me(typeof S==\"string\"?S:S.data).then(D=>{r.mountExternalData(B,D)}))}await Promise.all(g)}for(let g of t?.executionProviders??[])if((typeof g==\"string\"?g:g.name)===\"webnn\"){if(r.shouldTransferToMLTensor=!1,typeof g!=\"string\"){let B=g,D=B?.context,_=B?.gpuDevice,te=B?.deviceType,ue=B?.powerPreference;D?r.currentContext=D:_?r.currentContext=await r.webnnCreateMLContext(_):r.currentContext=await r.webnnCreateMLContext({deviceType:te,powerPreference:ue})}else r.currentContext=await r.webnnCreateMLContext();break}i=await r._OrtCreateSession(n,o,a),r.webgpuOnCreateSession?.(i),i===0&&T(\"Can't create a session.\"),r.jsepOnCreateSession?.(),r.currentContext&&(r.webnnRegisterMLContext(i,r.currentContext),r.currentContext=void 0,r.shouldTransferToMLTensor=!0);let[l,d]=zn(i),p=!!t?.enableGraphCapture,w=[],b=[],O=[],m=[],h=[];for(let g=0;g\u003cl;g++){let[S,B,D]=un(i,g);S===0&&T(\"Can't get an input name.\"),f.push(S);let _=r.UTF8ToString(S);w.push(_),O.push(B===0?{name:_,isTensor:!1}:{name:_,isTensor:!0,type:Ce(B),shape:D})}for(let g=0;g\u003cd;g++){let[S,B,D]=un(i,g+l);S===0&&T(\"Can't get an output name.\"),c.push(S);let _=r.UTF8ToString(S);b.push(_),m.push(B===0?{name:_,isTensor:!1}:{name:_,isTensor:!0,type:Ce(B),shape:D})}return se.set(i,[i,f,c,null,p,!1]),[i,w,b,O,m]}catch(l){throw f.forEach(d=>r._OrtFree(d)),c.forEach(d=>r._OrtFree(d)),s!==0&&r._OrtReleaseBinding(s)!==0&&T(\"Can't release IO binding.\"),i!==0&&r._OrtReleaseSession(i)!==0&&T(\"Can't release session.\"),l}finally{r._free(n),a!==0&&r._OrtReleaseSessionOptions(a)!==0&&T(\"Can't release session options.\"),u.forEach(l=>r._free(l)),r.unmountExternalData?.()}},xe=e=>{let t=A(),n=se.get(e);if(!n)throw new Error(`cannot release session. invalid session id: ${e}`);let[o,r,i,a,s]=n;a&&(s&&t._OrtClearBoundOutputs(a.handle)!==0&&T(\"Can't clear bound outputs.\"),t._OrtReleaseBinding(a.handle)!==0&&T(\"Can't release IO binding.\")),t.jsepOnReleaseSession?.(e),t.webnnOnReleaseSession?.(e),t.webgpuOnReleaseSession?.(e),r.forEach(u=>t._OrtFree(u)),i.forEach(u=>t._OrtFree(u)),t._OrtReleaseSession(o)!==0&&T(\"Can't release session.\"),se.delete(e)},fn=async(e,t,n,o,r,i,a=!1)=>{if(!e){t.push(0);return}let s=A(),u=s.PTR_SIZE,f=e[0],c=e[1],l=e[3],d=l,p,w;if(f===\"string\"&&(l===\"gpu-buffer\"||l===\"ml-tensor\"))throw new Error(\"String tensor is not supported on GPU.\");if(a&&l!==\"gpu-buffer\")throw new Error(`External buffer must be provided for input/output index ${i} when enableGraphCapture is true.`);if(l===\"gpu-buffer\"){let m=e[2].gpuBuffer;w=oe(re(f),c);{let h=s.jsepRegisterBuffer;if(!h)throw new Error('Tensor location \"gpu-buffer\" is not supported without using WebGPU.');p=h(o,i,m,w)}}else if(l===\"ml-tensor\"){let m=e[2].mlTensor;w=oe(re(f),c);let h=s.webnnRegisterMLTensor;if(!h)throw new Error('Tensor location \"ml-tensor\" is not supported without using WebNN.');p=h(o,m,re(f),c)}else{let m=e[2];if(Array.isArray(m)){w=u*m.length,p=s._malloc(w),n.push(p);for(let h=0;h\u003cm.length;h++){if(typeof m[h]!=\"string\")throw new TypeError(`tensor data at index ${h} is not a string`);s.setValue(p+h*u,F(m[h],n),\"*\")}}else{let h=s.webnnIsGraphInput,P=s.webnnIsGraphOutput;if(f!==\"string\"&&h&&P){let g=s.UTF8ToString(r);if(h(o,g)||P(o,g)){let S=re(f);w=oe(S,c),d=\"ml-tensor\";let B=s.webnnCreateTemporaryTensor,D=s.webnnUploadTensor;if(!B||!D)throw new Error('Tensor location \"ml-tensor\" is not supported without using WebNN.');let _=await B(o,S,c);D(_,new Uint8Array(m.buffer,m.byteOffset,m.byteLength)),p=_}else w=m.byteLength,p=s._malloc(w),n.push(p),s.HEAPU8.set(new Uint8Array(m.buffer,m.byteOffset,w),p)}else w=m.byteLength,p=s._malloc(w),n.push(p),s.HEAPU8.set(new Uint8Array(m.buffer,m.byteOffset,w),p)}}let b=s.stackSave(),O=s.stackAlloc(4*c.length);try{c.forEach((h,P)=>s.setValue(O+P*u,h,u===4?\"i32\":\"i64\"));let m=s._OrtCreateTensor(re(f),p,w,O,c.length,an(d));m===0&&T(`Can't create tensor for input/output. session=${o}, index=${i}.`),t.push(m)}finally{s.stackRestore(b)}},Le=async(e,t,n,o,r,i)=>{let a=A(),s=a.PTR_SIZE,u=se.get(e);if(!u)throw new Error(`cannot run inference. invalid session id: ${e}`);let f=u[0],c=u[1],l=u[2],d=u[3],p=u[4],w=u[5],b=t.length,O=o.length,m=0,h=[],P=[],g=[],S=[],B=a.stackSave(),D=a.stackAlloc(b*s),_=a.stackAlloc(b*s),te=a.stackAlloc(O*s),ue=a.stackAlloc(O*s);try{[m,h]=en(i);for(let y=0;y\u003cb;y++)await fn(n[y],P,S,e,c[t[y]],t[y],p);for(let y=0;y\u003cO;y++)await fn(r[y],g,S,e,l[o[y]],b+o[y],p);for(let y=0;y\u003cb;y++)a.setValue(D+y*s,P[y],\"*\"),a.setValue(_+y*s,c[t[y]],\"*\");for(let y=0;y\u003cO;y++)a.setValue(te+y*s,g[y],\"*\"),a.setValue(ue+y*s,l[o[y]],\"*\");a.jsepOnRunStart?.(f),a.webnnOnRunStart?.(f);let k;k=await a._OrtRun(f,_,D,b,ue,O,te,m),k!==0&&T(\"failed to call OrtRun().\");let $=[],ut=[];for(let y=0;y\u003cO;y++){let z=Number(a.getValue(te+y*s,\"*\"));if(z===g[y]){$.push(r[y]);continue}let ft=a.stackSave(),G=a.stackAlloc(4*s),ne=!1,L,M=0;try{a._OrtGetTensorData(z,G,G+s,G+2*s,G+3*s)!==0&&T(`Can't access output tensor data on index ${y}.`);let ze=s===4?\"i32\":\"i64\",he=Number(a.getValue(G,ze));M=a.getValue(G+s,\"*\");let ct=a.getValue(G+s*2,\"*\"),Sn=Number(a.getValue(G+s*3,ze)),H=[];for(let v=0;v\u003cSn;v++)H.push(Number(a.getValue(ct+v*s,ze)));a._OrtFree(ct)!==0&&T(\"Can't free memory for tensor dims.\");let j=H.reduce((v,x)=>v*x,1);L=Ce(he);let fe=d?.outputPreferredLocations[o[y]];if(L===\"string\"){if(fe===\"gpu-buffer\"||fe===\"ml-tensor\")throw new Error(\"String tensor is not supported on GPU.\");let v=[];for(let x=0;x\u003cj;x++){let V=a.getValue(M+x*s,\"*\"),ye=a.getValue(M+(x+1)*s,\"*\"),dt=x===j-1?void 0:ye-V;v.push(a.UTF8ToString(V,dt))}$.push([L,H,v,\"cpu\"])}else if(fe===\"gpu-buffer\"&&j>0){let v=a.jsepGetBuffer;if(!v)throw new Error('preferredLocation \"gpu-buffer\" is not supported without using WebGPU.');let x=v(M),V=oe(he,j);if(V===void 0||!Re(L))throw new Error(`Unsupported data type: ${L}`);ne=!0,$.push([L,H,{gpuBuffer:x,download:a.jsepCreateDownloader(x,V,L),dispose:()=>{a._OrtReleaseTensor(z)!==0&&T(\"Can't release tensor.\")}},\"gpu-buffer\"])}else if(fe===\"ml-tensor\"&&j>0){let v=a.webnnEnsureTensor,x=a.webnnIsGraphInputOutputTypeSupported;if(!v||!x)throw new Error('preferredLocation \"ml-tensor\" is not supported without using WebNN.');if(oe(he,j)===void 0||!Fe(L))throw new Error(`Unsupported data type: ${L}`);if(!x(e,L,!1))throw new Error(`preferredLocation \"ml-tensor\" for ${L} output is not supported by current WebNN Context.`);let ye=await v(e,M,he,H,!1);ne=!0,$.push([L,H,{mlTensor:ye,download:a.webnnCreateMLTensorDownloader(M,L),dispose:()=>{a.webnnReleaseTensorId(M),a._OrtReleaseTensor(z)}},\"ml-tensor\"])}else if(fe===\"ml-tensor-cpu-output\"&&j>0){let v=a.webnnCreateMLTensorDownloader(M,L)(),x=$.length;ne=!0,ut.push((async()=>{let V=[x,await v];return a.webnnReleaseTensorId(M),a._OrtReleaseTensor(z),V})()),$.push([L,H,[],\"cpu\"])}else{let v=on(L),x=new v(j);new Uint8Array(x.buffer,x.byteOffset,x.byteLength).set(a.HEAPU8.subarray(M,M+x.byteLength)),$.push([L,H,x,\"cpu\"])}}finally{a.stackRestore(ft),L===\"string\"&&M&&a._free(M),ne||a._OrtReleaseTensor(z)}}d&&!p&&(a._OrtClearBoundOutputs(d.handle)!==0&&T(\"Can't clear bound outputs.\"),se.set(e,[f,c,l,d,p,!1]));for(let[y,z]of await Promise.all(ut))$[y][2]=z;return $}finally{a.webnnOnRunEnd?.(f),a.stackRestore(B),P.forEach(k=>a._OrtReleaseTensor(k)),g.forEach(k=>a._OrtReleaseTensor(k)),S.forEach(k=>a._free(k)),m!==0&&a._OrtReleaseRunOptions(m),h.forEach(k=>a._free(k))}},ve=e=>{let t=A(),n=se.get(e);if(!n)throw new Error(\"invalid session id\");let o=n[0],r=t._OrtEndProfiling(o);r===0&&T(\"Can't get an profile file name.\"),t._OrtFree(r)},Be=e=>{let t=[];for(let n of e){let o=n[2];!Array.isArray(o)&&\"buffer\"in o&&t.push(o.buffer)}return t}});var ee,N,we,Ne,We,ke,st,at,ae,ie,jn,cn,dn,ln,pn,mn,wn,hn,it=E(()=>{\"use strict\";X();Qe();K();Se();ee=()=>!!I.wasm.proxy&&typeof document\u003c\"u\",we=!1,Ne=!1,We=!1,at=new Map,ae=(e,t)=>{let n=at.get(e);n?n.push(t):at.set(e,[t])},ie=()=>{if(we||!Ne||We||!N)throw new Error(\"worker not ready\")},jn=e=>{switch(e.data.type){case\"init-wasm\":we=!1,e.data.err?(We=!0,st[1](e.data.err)):(Ne=!0,st[0]()),ke&&(URL.revokeObjectURL(ke),ke=void 0);break;case\"init-ep\":case\"copy-from\":case\"create\":case\"release\":case\"run\":case\"end-profiling\":{let t=at.get(e.data.type);e.data.err?t.shift()[1](e.data.err):t.shift()[0](e.data.out);break}default:}},cn=async()=>{if(!Ne){if(we)throw new Error(\"multiple calls to 'initWasm()' detected.\");if(We)throw new Error(\"previous call to 'initWasm()' failed.\");if(we=!0,ee())return new Promise((e,t)=>{N?.terminate(),Xt().then(([n,o])=>{try{N=o,N.onerror=i=>t(i),N.onmessage=jn,st=[e,t];let r={type:\"init-wasm\",in:I};if(!r.in.wasm.wasmPaths&&n){let i=Ue();i&&(r.in.wasm.wasmPaths=i)}N.postMessage(r),ke=n}catch(r){t(r)}},t)});try{await Ae(I.wasm),await Oe(I),Ne=!0}catch(e){throw We=!0,e}finally{we=!1}}},dn=async e=>{if(ee())return ie(),new Promise((t,n)=>{ae(\"init-ep\",[t,n]);let o={type:\"init-ep\",in:{epName:e,env:I}};N.postMessage(o)});await Ie(I,e)},ln=async e=>ee()?(ie(),new Promise((t,n)=>{ae(\"copy-from\",[t,n]);let o={type:\"copy-from\",in:{buffer:e}};N.postMessage(o,[e.buffer])})):le(e),pn=async(e,t)=>{if(ee()){if(t?.preferredOutputLocation)throw new Error('session option \"preferredOutputLocation\" is not supported for proxy.');return ie(),new Promise((n,o)=>{ae(\"create\",[n,o]);let r={type:\"create\",in:{model:e,options:{...t}}},i=[];e instanceof Uint8Array&&i.push(e.buffer),N.postMessage(r,i)})}else return Pe(e,t)},mn=async e=>{if(ee())return ie(),new Promise((t,n)=>{ae(\"release\",[t,n]);let o={type:\"release\",in:e};N.postMessage(o)});xe(e)},wn=async(e,t,n,o,r,i)=>{if(ee()){if(n.some(a=>a[3]!==\"cpu\"))throw new Error(\"input tensor on GPU is not supported for proxy.\");if(r.some(a=>a))throw new Error(\"pre-allocated output tensor is not supported for proxy.\");return ie(),new Promise((a,s)=>{ae(\"run\",[a,s]);let u=n,f={type:\"run\",in:{sessionId:e,inputIndices:t,inputs:u,outputIndices:o,options:i}};N.postMessage(f,Be(u))})}else return Le(e,t,n,o,r,i)},hn=async e=>{if(ee())return ie(),new Promise((t,n)=>{ae(\"end-profiling\",[t,n]);let o={type:\"end-profiling\",in:e};N.postMessage(o)});ve(e)}});var yn,Vn,Ge,bn=E(()=>{\"use strict\";X();it();rt();Te();ot();yn=(e,t)=>{switch(e.location){case\"cpu\":return[e.type,e.dims,e.data,\"cpu\"];case\"gpu-buffer\":return[e.type,e.dims,{gpuBuffer:e.gpuBuffer},\"gpu-buffer\"];case\"ml-tensor\":return[e.type,e.dims,{mlTensor:e.mlTensor},\"ml-tensor\"];default:throw new Error(`invalid data location: ${e.location} for ${t()}`)}},Vn=e=>{switch(e[3]){case\"cpu\":return new W(e[0],e[2],e[1]);case\"gpu-buffer\":{let t=e[0];if(!Re(t))throw new Error(`not supported data type: ${t} for deserializing GPU tensor`);let{gpuBuffer:n,download:o,dispose:r}=e[2];return W.fromGpuBuffer(n,{dataType:t,dims:e[1],download:o,dispose:r})}case\"ml-tensor\":{let t=e[0];if(!Fe(t))throw new Error(`not supported data type: ${t} for deserializing MLTensor tensor`);let{mlTensor:n,download:o,dispose:r}=e[2];return W.fromMLTensor(n,{dataType:t,dims:e[1],download:o,dispose:r})}default:throw new Error(`invalid data location: ${e[3]}`)}},Ge=class{async fetchModelAndCopyToWasmMemory(t){return ln(await me(t))}async loadModel(t,n){J();let o;typeof t==\"string\"?o=await this.fetchModelAndCopyToWasmMemory(t):o=t,[this.sessionId,this.inputNames,this.outputNames,this.inputMetadata,this.outputMetadata]=await pn(o,n),Z()}async dispose(){return mn(this.sessionId)}async run(t,n,o){J();let r=[],i=[];Object.entries(t).forEach(d=>{let p=d[0],w=d[1],b=this.inputNames.indexOf(p);if(b===-1)throw new Error(`invalid input '${p}'`);r.push(w),i.push(b)});let a=[],s=[];Object.entries(n).forEach(d=>{let p=d[0],w=d[1],b=this.outputNames.indexOf(p);if(b===-1)throw new Error(`invalid output '${p}'`);a.push(w),s.push(b)});let u=r.map((d,p)=>yn(d,()=>`input \"${this.inputNames[i[p]]}\"`)),f=a.map((d,p)=>d?yn(d,()=>`output \"${this.outputNames[s[p]]}\"`):null),c=await wn(this.sessionId,i,u,s,f,o),l={};for(let d=0;d\u003cc.length;d++)l[this.outputNames[s[d]]]=a[d]??Vn(c[d]);return Z(),l}startProfiling(){}endProfiling(){hn(this.sessionId)}}});var En={};Ve(En,{OnnxruntimeWebAssemblyBackend:()=>$e,initializeFlags:()=>gn,wasmBackend:()=>Yn});var gn,$e,Yn,Tn=E(()=>{\"use strict\";X();it();bn();gn=()=>{(typeof I.wasm.initTimeout!=\"number\"||I.wasm.initTimeout\u003c0)&&(I.wasm.initTimeout=0);let e=I.wasm.simd;if(typeof e!=\"boolean\"&&e!==void 0&&e!==\"fixed\"&&e!==\"relaxed\"&&(console.warn(`Property \"env.wasm.simd\" is set to unknown value \"${e}\". Reset it to \\`false\\` and ignore SIMD feature checking.`),I.wasm.simd=!1),typeof I.wasm.proxy!=\"boolean\"&&(I.wasm.proxy=!1),typeof I.wasm.trace!=\"boolean\"&&(I.wasm.trace=!1),typeof I.wasm.numThreads!=\"number\"||!Number.isInteger(I.wasm.numThreads)||I.wasm.numThreads\u003c=0)if(typeof self\u003c\"u\"&&!self.crossOriginIsolated)I.wasm.numThreads=1;else{let t=typeof navigator>\"u\"?je(\"node:os\").cpus().length:navigator.hardwareConcurrency;I.wasm.numThreads=Math.min(4,Math.ceil((t||1)/2))}},$e=class{async init(t){gn(),await cn(),await dn(t)}async createInferenceSessionHandler(t,n){let o=new Ge;return await o.loadModel(t,n),o}},Yn=new $e});X();X();X();var $t=\"1.22.0\";var vo=Ke;{let e=(Tn(),lt(En)).wasmBackend;ce(\"cpu\",e,10),ce(\"wasm\",e,10)}Object.defineProperty(I.versions,\"web\",{value:$t,enumerable:!0});export{Ln as InferenceSession,Dt as TRACE,J as TRACE_FUNC_BEGIN,Z as TRACE_FUNC_END,W as Tensor,vo as default,I as env,ce as registerBackend};\n//# sourceMappingURL=ort.wasm.min.mjs.map\n","glue":"var ortWasmThreaded = (() => {\n  var _scriptName = import.meta.url;\n  \n  return (\nasync function(moduleArg = {}) {\n  var moduleRtn;\n\nvar f=moduleArg,aa,ba,ca=new Promise((a,b)=>{aa=a;ba=b}),da=\"object\"==typeof window,k=\"undefined\"!=typeof WorkerGlobalScope,l=\"object\"==typeof process&&\"object\"==typeof process.versions&&\"string\"==typeof process.versions.node&&\"renderer\"!=process.type,m=k&&self.name?.startsWith(\"em-pthread\");if(l){const {createRequire:a}=await import(\"module\");var require=a(import.meta.url),n=require(\"worker_threads\");global.Worker=n.Worker;m=(k=!n.jb)&&\"em-pthread\"==n.workerData}\nf.mountExternalData=(a,b)=>{a.startsWith(\"./\")&&(a=a.substring(2));(f.Sa||(f.Sa=new Map)).set(a,b)};f.unmountExternalData=()=>{delete f.Sa};var SharedArrayBuffer=globalThis.SharedArrayBuffer??(new WebAssembly.Memory({initial:0,maximum:0,lb:!0})).buffer.constructor,ea=Object.assign({},f),fa=\"./this.program\",q=(a,b)=>{throw b;},r=\"\",ha,t;\nif(l){var fs=require(\"fs\"),ia=require(\"path\");import.meta.url.startsWith(\"data:\")||(r=ia.dirname(require(\"url\").fileURLToPath(import.meta.url))+\"/\");t=a=>{a=u(a)?new URL(a):a;return fs.readFileSync(a)};ha=async a=>{a=u(a)?new URL(a):a;return fs.readFileSync(a,void 0)};!f.thisProgram&&1\u003cprocess.argv.length&&(fa=process.argv[1].replace(/\\\\/g,\"/\"));process.argv.slice(2);q=(a,b)=>{process.exitCode=a;throw b;}}else if(da||k)k?r=self.location.href:\"undefined\"!=typeof document&&document.currentScript&&\n(r=document.currentScript.src),_scriptName&&(r=_scriptName),r.startsWith(\"blob:\")?r=\"\":r=r.slice(0,r.replace(/[?#].*/,\"\").lastIndexOf(\"/\")+1),l||(k&&(t=a=>{var b=new XMLHttpRequest;b.open(\"GET\",a,!1);b.responseType=\"arraybuffer\";b.send(null);return new Uint8Array(b.response)}),ha=async a=>{if(u(a))return new Promise((c,d)=>{var e=new XMLHttpRequest;e.open(\"GET\",a,!0);e.responseType=\"arraybuffer\";e.onload=()=>{200==e.status||0==e.status&&e.response?c(e.response):d(e.status)};e.onerror=d;e.send(null)});\nvar b=await fetch(a,{credentials:\"same-origin\"});if(b.ok)return b.arrayBuffer();throw Error(b.status+\" : \"+b.url);});var ja=console.log.bind(console),ka=console.error.bind(console);l&&(ja=(...a)=>fs.writeSync(1,a.join(\" \")+\"\\n\"),ka=(...a)=>fs.writeSync(2,a.join(\" \")+\"\\n\"));var la=ja,w=ka;Object.assign(f,ea);ea=null;var x=f.wasmBinary,y,ma,z=!1,A,B,na,oa,pa,qa,ra,C,sa,u=a=>a.startsWith(\"file://\");function D(){y.buffer!=B.buffer&&E();return B}function F(){y.buffer!=B.buffer&&E();return na}\nfunction ta(){y.buffer!=B.buffer&&E();return oa}function G(){y.buffer!=B.buffer&&E();return pa}function H(){y.buffer!=B.buffer&&E();return qa}function va(){y.buffer!=B.buffer&&E();return ra}function I(){y.buffer!=B.buffer&&E();return sa}\nif(m){var wa;if(l){var xa=n.parentPort;xa.on(\"message\",b=>onmessage({data:b}));Object.assign(globalThis,{self:global,postMessage:b=>xa.postMessage(b)})}var ya=!1;w=function(...b){b=b.join(\" \");l?fs.writeSync(2,b+\"\\n\"):console.error(b)};self.alert=function(...b){postMessage({Ra:\"alert\",text:b.join(\" \"),eb:J()})};self.onunhandledrejection=b=>{throw b.reason||b;};function a(b){try{var c=b.data,d=c.Ra;if(\"load\"===d){let e=[];self.onmessage=g=>e.push(g);self.startWorker=()=>{postMessage({Ra:\"loaded\"});\nfor(let g of e)a(g);self.onmessage=a};for(const g of c.Za)if(!f[g]||f[g].proxy)f[g]=(...h)=>{postMessage({Ra:\"callHandler\",Ya:g,args:h})},\"print\"==g&&(la=f[g]),\"printErr\"==g&&(w=f[g]);y=c.gb;E();wa(c.hb)}else if(\"run\"===d){za(c.Qa);Aa(c.Qa,0,0,1,0,0);Ba();Ca(c.Qa);ya||=!0;try{Da(c.bb,c.Va)}catch(e){if(\"unwind\"!=e)throw e;}}else\"setimmediate\"!==c.target&&(\"checkMailbox\"===d?ya&&K():d&&(w(`worker: received unknown command ${d}`),w(c)))}catch(e){throw Ea(),e;}}self.onmessage=a}\nfunction E(){var a=y.buffer;f.HEAP8=B=new Int8Array(a);f.HEAP16=oa=new Int16Array(a);f.HEAPU8=na=new Uint8Array(a);f.HEAPU16=new Uint16Array(a);f.HEAP32=pa=new Int32Array(a);f.HEAPU32=qa=new Uint32Array(a);f.HEAPF32=ra=new Float32Array(a);f.HEAPF64=sa=new Float64Array(a);f.HEAP64=C=new BigInt64Array(a);f.HEAPU64=new BigUint64Array(a)}m||(y=new WebAssembly.Memory({initial:256,maximum:65536,shared:!0}),E());function Fa(){m?startWorker(f):L.$()}var M=0,N=null;\nfunction Ga(){M--;if(0==M&&N){var a=N;N=null;a()}}function O(a){a=\"Aborted(\"+a+\")\";w(a);z=!0;a=new WebAssembly.RuntimeError(a+\". Build with -sASSERTIONS for more info.\");ba(a);throw a;}var Ha;async function Ia(a){if(!x)try{var b=await ha(a);return new Uint8Array(b)}catch{}if(a==Ha&&x)a=new Uint8Array(x);else if(t)a=t(a);else throw\"both async and sync fetching of the wasm failed\";return a}\nasync function Ja(a,b){try{var c=await Ia(a);return await WebAssembly.instantiate(c,b)}catch(d){w(`failed to asynchronously prepare wasm: ${d}`),O(d)}}async function Ka(a){var b=Ha;if(!x&&\"function\"==typeof WebAssembly.instantiateStreaming&&!u(b)&&!l)try{var c=fetch(b,{credentials:\"same-origin\"});return await WebAssembly.instantiateStreaming(c,a)}catch(d){w(`wasm streaming compile failed: ${d}`),w(\"falling back to ArrayBuffer instantiation\")}return Ja(b,a)}\nfunction La(){Ma={j:Na,b:Oa,E:Pa,f:Qa,U:Ra,A:Sa,C:Ta,V:Ua,S:Va,L:Wa,R:Xa,n:Ya,B:Za,y:$a,T:ab,z:bb,_:cb,O:db,w:eb,F:fb,t:gb,i:hb,N:Ca,X:ib,I:jb,J:kb,K:lb,G:mb,H:nb,u:ob,q:pb,Z:qb,o:rb,k:sb,Y:tb,d:ub,W:vb,x:wb,c:xb,e:yb,h:zb,v:Ab,s:Bb,r:Cb,P:Db,Q:Eb,D:Fb,g:Gb,m:Hb,M:Ib,l:Jb,a:y,p:Kb};return{a:Ma}}\nvar Mb={802156:(a,b,c,d,e)=>{if(\"undefined\"==typeof f||!f.Sa)return 1;a=Lb(Number(a>>>0));a.startsWith(\"./\")&&(a=a.substring(2));a=f.Sa.get(a);if(!a)return 2;b=Number(b>>>0);c=Number(c>>>0);d=Number(d>>>0);if(b+c>a.byteLength)return 3;try{const g=a.subarray(b,b+c);switch(e){case 0:F().set(g,d>>>0);break;case 1:f.ib?f.ib(d,g):f.kb(d,g);break;default:return 4}return 0}catch{return 4}},802980:()=>\"undefined\"!==typeof wasmOffsetConverter};function Na(){return\"undefined\"!==typeof wasmOffsetConverter}\nclass Nb{name=\"ExitStatus\";constructor(a){this.message=`Program terminated with exit(${a})`;this.status=a}}\nvar Ob=a=>{a.terminate();a.onmessage=()=>{}},Pb=[],Sb=a=>{0==Q.length&&(Qb(),Rb(Q[0]));var b=Q.pop();if(!b)return 6;R.push(b);S[a.Qa]=b;b.Qa=a.Qa;var c={Ra:\"run\",bb:a.ab,Va:a.Va,Qa:a.Qa};l&&b.unref();b.postMessage(c,a.Xa);return 0},T=0,V=(a,b,...c)=>{for(var d=2*c.length,e=Tb(),g=Ub(8*d),h=g>>>3,p=0;p\u003cc.length;p++){var v=c[p];\"bigint\"==typeof v?(C[h+2*p]=1n,C[h+2*p+1]=v):(C[h+2*p]=0n,I()[h+2*p+1>>>0]=v)}a=Vb(a,0,d,g,b);U(e);return a};\nfunction Kb(a){if(m)return V(0,1,a);A=a;if(!(0\u003cT)){for(var b of R)Ob(b);for(b of Q)Ob(b);Q=[];R=[];S={};z=!0}q(a,new Nb(a))}function Wb(a){if(m)return V(1,0,a);Fb(a)}var Fb=a=>{A=a;if(m)throw Wb(a),\"unwind\";Kb(a)},Q=[],R=[],Xb=[],S={};function Yb(){for(var a=f.numThreads-1;a--;)Qb();Pb.unshift(()=>{M++;Zb(()=>Ga())})}var ac=a=>{var b=a.Qa;delete S[b];Q.push(a);R.splice(R.indexOf(a),1);a.Qa=0;$b(b)};function Ba(){Xb.forEach(a=>a())}\nvar Rb=a=>new Promise(b=>{a.onmessage=g=>{g=g.data;var h=g.Ra;if(g.Ta&&g.Ta!=J()){var p=S[g.Ta];p?p.postMessage(g,g.Xa):w(`Internal error! Worker sent a message \"${h}\" to target pthread ${g.Ta}, but that thread no longer exists!`)}else if(\"checkMailbox\"===h)K();else if(\"spawnThread\"===h)Sb(g);else if(\"cleanupThread\"===h)ac(S[g.cb]);else if(\"loaded\"===h)a.loaded=!0,l&&!a.Qa&&a.unref(),b(a);else if(\"alert\"===h)alert(`Thread ${g.eb}: ${g.text}`);else if(\"setimmediate\"===g.target)a.postMessage(g);else if(\"callHandler\"===\nh)f[g.Ya](...g.args);else h&&w(`worker sent an unknown command ${h}`)};a.onerror=g=>{w(`${\"worker sent an error!\"} ${g.filename}:${g.lineno}: ${g.message}`);throw g;};l&&(a.on(\"message\",g=>a.onmessage({data:g})),a.on(\"error\",g=>a.onerror(g)));var c=[],d=[],e;for(e of d)f.propertyIsEnumerable(e)&&c.push(e);a.postMessage({Ra:\"load\",Za:c,gb:y,hb:ma})});function Zb(a){m?a():Promise.all(Q.map(Rb)).then(a)}\nfunction Qb(){var a=new Worker(new URL(import.meta.url),{type:\"module\",workerData:\"em-pthread\",name:\"em-pthread\"});Q.push(a)}var za=a=>{E();var b=H()[a+52>>>2>>>0];a=H()[a+56>>>2>>>0];bc(b,b-a);U(b)},W=[],cc,Da=(a,b)=>{T=0;var c=W[a];c||(a>=W.length&&(W.length=a+1),W[a]=c=cc.get(a));a=c(b);0\u003cT?A=a:dc(a)};class ec{constructor(a){this.Ua=a-24}}var fc=0,gc=0;\nfunction Oa(a,b,c){a>>>=0;var d=new ec(a);b>>>=0;c>>>=0;H()[d.Ua+16>>>2>>>0]=0;H()[d.Ua+4>>>2>>>0]=b;H()[d.Ua+8>>>2>>>0]=c;fc=a;gc++;throw fc;}function hc(a,b,c,d){return m?V(2,1,a,b,c,d):Pa(a,b,c,d)}function Pa(a,b,c,d){a>>>=0;b>>>=0;c>>>=0;d>>>=0;if(\"undefined\"==typeof SharedArrayBuffer)return 6;var e=[];if(m&&0===e.length)return hc(a,b,c,d);a={ab:c,Qa:a,Va:d,Xa:e};return m?(a.Ra=\"spawnThread\",postMessage(a,e),0):Sb(a)}\nvar ic=\"undefined\"!=typeof TextDecoder?new TextDecoder:void 0,jc=(a,b=0,c=NaN)=>{b>>>=0;var d=b+c;for(c=b;a[c]&&!(c>=d);)++c;if(16\u003cc-b&&a.buffer&&ic)return ic.decode(a.buffer instanceof ArrayBuffer?a.subarray(b,c):a.slice(b,c));for(d=\"\";b\u003cc;){var e=a[b++];if(e&128){var g=a[b++]&63;if(192==(e&224))d+=String.fromCharCode((e&31)\u003c\u003c6|g);else{var h=a[b++]&63;e=224==(e&240)?(e&15)\u003c\u003c12|g\u003c\u003c6|h:(e&7)\u003c\u003c18|g\u003c\u003c12|h\u003c\u003c6|a[b++]&63;65536>e?d+=String.fromCharCode(e):(e-=65536,d+=String.fromCharCode(55296|e>>10,56320|\ne&1023))}}else d+=String.fromCharCode(e)}return d},Lb=(a,b)=>(a>>>=0)?jc(F(),a,b):\"\";function Qa(a,b,c){return m?V(3,1,a,b,c):0}function Ra(a,b){if(m)return V(4,1,a,b)}\nvar X=(a,b,c)=>{var d=F();b>>>=0;if(0\u003cc){var e=b;c=b+c-1;for(var g=0;g\u003ca.length;++g){var h=a.charCodeAt(g);if(55296\u003c=h&&57343>=h){var p=a.charCodeAt(++g);h=65536+((h&1023)\u003c\u003c10)|p&1023}if(127>=h){if(b>=c)break;d[b++>>>0]=h}else{if(2047>=h){if(b+1>=c)break;d[b++>>>0]=192|h>>6}else{if(65535>=h){if(b+2>=c)break;d[b++>>>0]=224|h>>12}else{if(b+3>=c)break;d[b++>>>0]=240|h>>18;d[b++>>>0]=128|h>>12&63}d[b++>>>0]=128|h>>6&63}d[b++>>>0]=128|h&63}}d[b>>>0]=0;a=b-e}else a=0;return a};\nfunction Sa(a,b){if(m)return V(5,1,a,b)}function Ta(a,b,c){if(m)return V(6,1,a,b,c)}function Ua(a,b,c){return m?V(7,1,a,b,c):0}function Va(a,b){if(m)return V(8,1,a,b)}function Wa(a,b,c){if(m)return V(9,1,a,b,c)}function Xa(a,b,c,d){if(m)return V(10,1,a,b,c,d)}function Ya(a,b,c,d){if(m)return V(11,1,a,b,c,d)}function Za(a,b,c,d){if(m)return V(12,1,a,b,c,d)}function $a(a){if(m)return V(13,1,a)}function ab(a,b){if(m)return V(14,1,a,b)}function bb(a,b,c){if(m)return V(15,1,a,b,c)}var cb=()=>O(\"\");\nfunction db(a){Aa(a>>>0,!k,1,!da,131072,!1);Ba()}var kc=a=>{if(!z)try{if(a(),!(0\u003cT))try{m?dc(A):Fb(A)}catch(b){b instanceof Nb||\"unwind\"==b||q(1,b)}}catch(b){b instanceof Nb||\"unwind\"==b||q(1,b)}};function Ca(a){a>>>=0;\"function\"===typeof Atomics.fb&&(Atomics.fb(G(),a>>>2,a).value.then(K),a+=128,Atomics.store(G(),a>>>2,1))}var K=()=>{var a=J();a&&(Ca(a),kc(lc))};function eb(a,b){a>>>=0;a==b>>>0?setTimeout(K):m?postMessage({Ta:a,Ra:\"checkMailbox\"}):(a=S[a])&&a.postMessage({Ra:\"checkMailbox\"})}\nvar mc=[];function fb(a,b,c,d,e){b>>>=0;d/=2;mc.length=d;c=e>>>0>>>3;for(e=0;e\u003cd;e++)mc[e]=C[c+2*e]?C[c+2*e+1]:I()[c+2*e+1>>>0];return(b?Mb[b]:nc[a])(...mc)}var gb=()=>{T=0};function hb(a){a>>>=0;m?postMessage({Ra:\"cleanupThread\",cb:a}):ac(S[a])}function ib(a){l&&S[a>>>0].ref()}\nfunction jb(a,b){a=-9007199254740992>a||9007199254740992\u003ca?NaN:Number(a);b>>>=0;a=new Date(1E3*a);G()[b>>>2>>>0]=a.getUTCSeconds();G()[b+4>>>2>>>0]=a.getUTCMinutes();G()[b+8>>>2>>>0]=a.getUTCHours();G()[b+12>>>2>>>0]=a.getUTCDate();G()[b+16>>>2>>>0]=a.getUTCMonth();G()[b+20>>>2>>>0]=a.getUTCFullYear()-1900;G()[b+24>>>2>>>0]=a.getUTCDay();a=(a.getTime()-Date.UTC(a.getUTCFullYear(),0,1,0,0,0,0))/864E5|0;G()[b+28>>>2>>>0]=a}\nvar oc=a=>0===a%4&&(0!==a%100||0===a%400),pc=[0,31,60,91,121,152,182,213,244,274,305,335],qc=[0,31,59,90,120,151,181,212,243,273,304,334];\nfunction kb(a,b){a=-9007199254740992>a||9007199254740992\u003ca?NaN:Number(a);b>>>=0;a=new Date(1E3*a);G()[b>>>2>>>0]=a.getSeconds();G()[b+4>>>2>>>0]=a.getMinutes();G()[b+8>>>2>>>0]=a.getHours();G()[b+12>>>2>>>0]=a.getDate();G()[b+16>>>2>>>0]=a.getMonth();G()[b+20>>>2>>>0]=a.getFullYear()-1900;G()[b+24>>>2>>>0]=a.getDay();var c=(oc(a.getFullYear())?pc:qc)[a.getMonth()]+a.getDate()-1|0;G()[b+28>>>2>>>0]=c;G()[b+36>>>2>>>0]=-(60*a.getTimezoneOffset());c=(new Date(a.getFullYear(),6,1)).getTimezoneOffset();\nvar d=(new Date(a.getFullYear(),0,1)).getTimezoneOffset();a=(c!=d&&a.getTimezoneOffset()==Math.min(d,c))|0;G()[b+32>>>2>>>0]=a}\nfunction lb(a){a>>>=0;var b=new Date(G()[a+20>>>2>>>0]+1900,G()[a+16>>>2>>>0],G()[a+12>>>2>>>0],G()[a+8>>>2>>>0],G()[a+4>>>2>>>0],G()[a>>>2>>>0],0),c=G()[a+32>>>2>>>0],d=b.getTimezoneOffset(),e=(new Date(b.getFullYear(),6,1)).getTimezoneOffset(),g=(new Date(b.getFullYear(),0,1)).getTimezoneOffset(),h=Math.min(g,e);0>c?G()[a+32>>>2>>>0]=Number(e!=g&&h==d):0\u003cc!=(h==d)&&(e=Math.max(g,e),b.setTime(b.getTime()+6E4*((0\u003cc?h:e)-d)));G()[a+24>>>2>>>0]=b.getDay();c=(oc(b.getFullYear())?pc:qc)[b.getMonth()]+\nb.getDate()-1|0;G()[a+28>>>2>>>0]=c;G()[a>>>2>>>0]=b.getSeconds();G()[a+4>>>2>>>0]=b.getMinutes();G()[a+8>>>2>>>0]=b.getHours();G()[a+12>>>2>>>0]=b.getDate();G()[a+16>>>2>>>0]=b.getMonth();G()[a+20>>>2>>>0]=b.getYear();a=b.getTime();return BigInt(isNaN(a)?-1:a/1E3)}function mb(a,b,c,d,e,g,h){return m?V(16,1,a,b,c,d,e,g,h):-52}function nb(a,b,c,d,e,g){if(m)return V(17,1,a,b,c,d,e,g)}var Y={},xb=()=>performance.timeOrigin+performance.now();\nfunction ob(a,b){if(m)return V(18,1,a,b);Y[a]&&(clearTimeout(Y[a].id),delete Y[a]);if(!b)return 0;var c=setTimeout(()=>{delete Y[a];kc(()=>rc(a,performance.timeOrigin+performance.now()))},b);Y[a]={id:c,mb:b};return 0}\nfunction pb(a,b,c,d){a>>>=0;b>>>=0;c>>>=0;d>>>=0;var e=(new Date).getFullYear(),g=(new Date(e,0,1)).getTimezoneOffset();e=(new Date(e,6,1)).getTimezoneOffset();var h=Math.max(g,e);H()[a>>>2>>>0]=60*h;G()[b>>>2>>>0]=Number(g!=e);b=p=>{var v=Math.abs(p);return`UTC${0\u003c=p?\"-\":\"+\"}${String(Math.floor(v/60)).padStart(2,\"0\")}${String(v%60).padStart(2,\"0\")}`};a=b(g);b=b(e);e\u003cg?(X(a,c,17),X(b,d,17)):(X(a,d,17),X(b,c,17))}var tb=()=>Date.now(),sc=1;\nfunction qb(a,b,c){if(!(0\u003c=a&&3>=a))return 28;if(0===a)a=Date.now();else if(sc)a=performance.timeOrigin+performance.now();else return 52;C[c>>>0>>>3]=BigInt(Math.round(1E6*a));return 0}var tc=[];function rb(a,b,c){a>>>=0;b>>>=0;c>>>=0;tc.length=0;for(var d;d=F()[b++>>>0];){var e=105!=d;e&=112!=d;c+=e&&c%8?4:0;tc.push(112==d?H()[c>>>2>>>0]:106==d?C[c>>>3]:105==d?G()[c>>>2>>>0]:I()[c>>>3>>>0]);c+=e?8:4}return Mb[a](...tc)}var sb=()=>{};function ub(a,b){return w(Lb(a>>>0,b>>>0))}\nvar vb=()=>{T+=1;throw\"unwind\";};function wb(){return 4294901760}var yb=()=>l?require(\"os\").cpus().length:navigator.hardwareConcurrency;function zb(){O(\"Cannot use emscripten_pc_get_function without -sUSE_OFFSET_CONVERTER\");return 0}\nfunction Ab(a){a>>>=0;var b=F().length;if(a\u003c=b||4294901760\u003ca)return!1;for(var c=1;4>=c;c*=2){var d=b*(1+.2/c);d=Math.min(d,a+100663296);a:{d=(Math.min(4294901760,65536*Math.ceil(Math.max(a,d)/65536))-y.buffer.byteLength+65535)/65536|0;try{y.grow(d);E();var e=1;break a}catch(g){}e=void 0}if(e)return!0}return!1}var uc=()=>{O(\"Cannot use convertFrameToPC (needed by __builtin_return_address) without -sUSE_OFFSET_CONVERTER\");return 0},Z={},vc=a=>{a.forEach(b=>{var c=uc();c&&(Z[c]=b)})};\nfunction Bb(){var a=Error().stack.toString().split(\"\\n\");\"Error\"==a[0]&&a.shift();vc(a);Z.Wa=uc();Z.$a=a;return Z.Wa}function Cb(a,b,c){a>>>=0;b>>>=0;if(Z.Wa==a)var d=Z.$a;else d=Error().stack.toString().split(\"\\n\"),\"Error\"==d[0]&&d.shift(),vc(d);for(var e=3;d[e]&&uc()!=a;)++e;for(a=0;a\u003cc&&d[a+e];++a)G()[b+4*a>>>2>>>0]=uc();return a}\nvar wc={},yc=()=>{if(!xc){var a={USER:\"web_user\",LOGNAME:\"web_user\",PATH:\"/\",PWD:\"/\",HOME:\"/home/web_user\",LANG:(\"object\"==typeof navigator&&navigator.languages&&navigator.languages[0]||\"C\").replace(\"-\",\"_\")+\".UTF-8\",_:fa||\"./this.program\"},b;for(b in wc)void 0===wc[b]?delete a[b]:a[b]=wc[b];var c=[];for(b in a)c.push(`${b}=${a[b]}`);xc=c}return xc},xc;\nfunction Db(a,b){if(m)return V(19,1,a,b);a>>>=0;b>>>=0;var c=0;yc().forEach((d,e)=>{var g=b+c;e=H()[a+4*e>>>2>>>0]=g;for(g=0;g\u003cd.length;++g)D()[e++>>>0]=d.charCodeAt(g);D()[e>>>0]=0;c+=d.length+1});return 0}function Eb(a,b){if(m)return V(20,1,a,b);a>>>=0;b>>>=0;var c=yc();H()[a>>>2>>>0]=c.length;var d=0;c.forEach(e=>d+=e.length+1);H()[b>>>2>>>0]=d;return 0}function Gb(a){return m?V(21,1,a):52}function Hb(a,b,c,d){return m?V(22,1,a,b,c,d):52}function Ib(a,b,c,d){return m?V(23,1,a,b,c,d):70}\nvar zc=[null,[],[]];function Jb(a,b,c,d){if(m)return V(24,1,a,b,c,d);b>>>=0;c>>>=0;d>>>=0;for(var e=0,g=0;g\u003cc;g++){var h=H()[b>>>2>>>0],p=H()[b+4>>>2>>>0];b+=8;for(var v=0;v\u003cp;v++){var P=F()[h+v>>>0],ua=zc[a];0===P||10===P?((1===a?la:w)(jc(ua)),ua.length=0):ua.push(P)}e+=p}H()[d>>>2>>>0]=e;return 0}m||Yb();var nc=[Kb,Wb,hc,Qa,Ra,Sa,Ta,Ua,Va,Wa,Xa,Ya,Za,$a,ab,bb,mb,nb,ob,Db,Eb,Gb,Hb,Ib,Jb],Ma,L;\n(async function(){function a(d,e){L=d.exports;L=Ac();Xb.push(L.Da);cc=L.Ea;ma=e;Ga();return L}M++;var b=La();if(f.instantiateWasm)return new Promise(d=>{f.instantiateWasm(b,(e,g)=>{a(e,g);d(e.exports)})});if(m)return new Promise(d=>{wa=e=>{var g=new WebAssembly.Instance(e,La());d(a(g,e))}});Ha??=f.locateFile?f.locateFile?f.locateFile(\"ort-wasm-simd-threaded.wasm\",r):r+\"ort-wasm-simd-threaded.wasm\":(new URL(\"ort-wasm-simd-threaded.wasm\",import.meta.url)).href;try{var c=await Ka(b);return a(c.instance,\nc.module)}catch(d){return ba(d),Promise.reject(d)}})();f._OrtInit=(a,b)=>(f._OrtInit=L.aa)(a,b);f._OrtGetLastError=(a,b)=>(f._OrtGetLastError=L.ba)(a,b);f._OrtCreateSessionOptions=(a,b,c,d,e,g,h,p,v,P)=>(f._OrtCreateSessionOptions=L.ca)(a,b,c,d,e,g,h,p,v,P);f._OrtAppendExecutionProvider=(a,b,c,d,e)=>(f._OrtAppendExecutionProvider=L.da)(a,b,c,d,e);f._OrtAddFreeDimensionOverride=(a,b,c)=>(f._OrtAddFreeDimensionOverride=L.ea)(a,b,c);\nf._OrtAddSessionConfigEntry=(a,b,c)=>(f._OrtAddSessionConfigEntry=L.fa)(a,b,c);f._OrtReleaseSessionOptions=a=>(f._OrtReleaseSessionOptions=L.ga)(a);f._OrtCreateSession=(a,b,c)=>(f._OrtCreateSession=L.ha)(a,b,c);f._OrtReleaseSession=a=>(f._OrtReleaseSession=L.ia)(a);f._OrtGetInputOutputCount=(a,b,c)=>(f._OrtGetInputOutputCount=L.ja)(a,b,c);f._OrtGetInputOutputMetadata=(a,b,c,d)=>(f._OrtGetInputOutputMetadata=L.ka)(a,b,c,d);f._OrtFree=a=>(f._OrtFree=L.la)(a);\nf._OrtCreateTensor=(a,b,c,d,e,g)=>(f._OrtCreateTensor=L.ma)(a,b,c,d,e,g);f._OrtGetTensorData=(a,b,c,d,e)=>(f._OrtGetTensorData=L.na)(a,b,c,d,e);f._OrtReleaseTensor=a=>(f._OrtReleaseTensor=L.oa)(a);f._OrtCreateRunOptions=(a,b,c,d)=>(f._OrtCreateRunOptions=L.pa)(a,b,c,d);f._OrtAddRunConfigEntry=(a,b,c)=>(f._OrtAddRunConfigEntry=L.qa)(a,b,c);f._OrtReleaseRunOptions=a=>(f._OrtReleaseRunOptions=L.ra)(a);f._OrtCreateBinding=a=>(f._OrtCreateBinding=L.sa)(a);\nf._OrtBindInput=(a,b,c)=>(f._OrtBindInput=L.ta)(a,b,c);f._OrtBindOutput=(a,b,c,d)=>(f._OrtBindOutput=L.ua)(a,b,c,d);f._OrtClearBoundOutputs=a=>(f._OrtClearBoundOutputs=L.va)(a);f._OrtReleaseBinding=a=>(f._OrtReleaseBinding=L.wa)(a);f._OrtRunWithBinding=(a,b,c,d,e)=>(f._OrtRunWithBinding=L.xa)(a,b,c,d,e);f._OrtRun=(a,b,c,d,e,g,h,p)=>(f._OrtRun=L.ya)(a,b,c,d,e,g,h,p);f._OrtEndProfiling=a=>(f._OrtEndProfiling=L.za)(a);var J=()=>(J=L.Aa)();f._free=a=>(f._free=L.Ba)(a);f._malloc=a=>(f._malloc=L.Ca)(a);\nvar Aa=(a,b,c,d,e,g)=>(Aa=L.Fa)(a,b,c,d,e,g),Ea=()=>(Ea=L.Ga)(),Vb=(a,b,c,d,e)=>(Vb=L.Ha)(a,b,c,d,e),$b=a=>($b=L.Ia)(a),dc=a=>(dc=L.Ja)(a),rc=(a,b)=>(rc=L.Ka)(a,b),lc=()=>(lc=L.La)(),bc=(a,b)=>(bc=L.Ma)(a,b),U=a=>(U=L.Na)(a),Ub=a=>(Ub=L.Oa)(a),Tb=()=>(Tb=L.Pa)();function Ac(){var a=L;a=Object.assign({},a);var b=d=>()=>d()>>>0,c=d=>e=>d(e)>>>0;a.Aa=b(a.Aa);a.Ca=c(a.Ca);a.Oa=c(a.Oa);a.Pa=b(a.Pa);a.__cxa_get_exception_ptr=c(a.__cxa_get_exception_ptr);return a}f.stackSave=()=>Tb();f.stackRestore=a=>U(a);\nf.stackAlloc=a=>Ub(a);f.setValue=function(a,b,c=\"i8\"){c.endsWith(\"*\")&&(c=\"*\");switch(c){case \"i1\":D()[a>>>0]=b;break;case \"i8\":D()[a>>>0]=b;break;case \"i16\":ta()[a>>>1>>>0]=b;break;case \"i32\":G()[a>>>2>>>0]=b;break;case \"i64\":C[a>>>3]=BigInt(b);break;case \"float\":va()[a>>>2>>>0]=b;break;case \"double\":I()[a>>>3>>>0]=b;break;case \"*\":H()[a>>>2>>>0]=b;break;default:O(`invalid type for setValue: ${c}`)}};\nf.getValue=function(a,b=\"i8\"){b.endsWith(\"*\")&&(b=\"*\");switch(b){case \"i1\":return D()[a>>>0];case \"i8\":return D()[a>>>0];case \"i16\":return ta()[a>>>1>>>0];case \"i32\":return G()[a>>>2>>>0];case \"i64\":return C[a>>>3];case \"float\":return va()[a>>>2>>>0];case \"double\":return I()[a>>>3>>>0];case \"*\":return H()[a>>>2>>>0];default:O(`invalid type for getValue: ${b}`)}};f.UTF8ToString=Lb;f.stringToUTF8=X;\nf.lengthBytesUTF8=a=>{for(var b=0,c=0;c\u003ca.length;++c){var d=a.charCodeAt(c);127>=d?b++:2047>=d?b+=2:55296\u003c=d&&57343>=d?(b+=4,++c):b+=3}return b};function Bc(){if(0\u003cM)N=Bc;else if(m)aa(f),Fa();else{for(;0\u003cPb.length;)Pb.shift()(f);0\u003cM?N=Bc:(f.calledRun=!0,z||(Fa(),aa(f)))}}Bc();f.PTR_SIZE=4;moduleRtn=ca;\n\n\n  return moduleRtn;\n}\n);\n})();\nexport default ortWasmThreaded;\nvar isPthread = globalThis.self?.name?.startsWith('em-pthread');\nvar isNode = typeof globalThis.process?.versions?.node == 'string';\nif (isNode) isPthread = (await import('worker_threads')).workerData === 'em-pthread';\n\n// When running as a pthread, construct a new instance on startup\nisPthread && ortWasmThreaded();\n"}; // tools/build.mjs setzt { js, glue } aus src/vendor/ ein
+const VOZ = {
+  // Artefakt: Stimme als eigene Dateien (Gewichte halbiert auf fp16, siehe tools/voice-pack.py)
+  pack: { graph: 677700, weights: 19003456, bytes: 38684612, parts: [['voz/sharvard-1.wasm', 19342332], ['voz/sharvard-2.wasm', 19342332]], ort: ['voz/ort.wasm', 11210254] },
+  // GitHub Pages: Original von Hugging Face, Laufzeit von jsDelivr
+  hf: { model: [['https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/es/es_ES/sharvard/medium/es_ES-sharvard-medium.onnx', 'https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/sharvard/medium/es_ES-sharvard-medium.onnx'], 76700000], ort: ['https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort-wasm-simd-threaded.wasm', 11210254] },
+  sr: 22050,
+  // Lautzeichen → Nummer (Position im Text), aus es_ES-sharvard-medium.onnx.json
+  IDS: "_^$ !'(),-.:;?abcdefhijklmnopqrstuvwxyzæçðøħŋœǀǁǂǃɐɑɒɓɔɕɖɗɘəɚɛɜɞɟɠɡɢɣɤɥɦɧɨɪɫɬɭɮɯɰɱɲɳɴɵɶɸɹɺɻɽɾʀʁʂʃʄʈʉʊʋʌʍʎʏʐʑʒʔʕʘʙʛʜʝʟʡʢʲˈˌːˑ˞βθχᵻⱱ0123456789̧̪̯̩̃ʰˤε↓#\"↑̺̻",
+  mode() { return typeof PWA_BUILD !== 'undefined' && PWA_BUILD ? 'hf' : 'pack'; },
+  sizeMB() { const m = this.mode() === 'hf' ? this.hf.model[1] + this.hf.ort[1] : this.pack.parts.reduce((a, p) => a + p[1], 0) + this.pack.ort[1]; return Math.round(m / 1048576); }
+};
+// Code für den Hintergrund-Worker (als Text, wird zu einer blob:-Adresse)
+const VOZ_WORKER = `
+let ort = null, sess = null;
+const T16 = (() => { const t = new Float32Array(65536); for (let h = 0; h < 65536; h++) { const s = h & 0x8000 ? -1 : 1, e = (h >> 10) & 31, f = h & 1023; t[h] = e === 0 ? s * f * 5.960464477539063e-8 : e === 31 ? (f ? NaN : s * Infinity) : s * Math.pow(2, e - 15) * (1 + f / 1024); } return t; })();
+const blobUrl = (data, type) => URL.createObjectURL(new Blob([data], { type }));
+self.onmessage = async (ev) => {
+  const d = ev.data;
+  try {
+    if (d.t === 'init') {
+      ort = await import(blobUrl(d.js, 'text/javascript'));
+      ort.env.wasm.numThreads = 1; ort.env.wasm.proxy = false;
+      ort.env.wasm.wasmPaths = { mjs: blobUrl(d.glue, 'text/javascript'), wasm: blobUrl(d.wasm, 'application/wasm') };
+      const o = { executionProviders: ['wasm'], graphOptimizationLevel: 'all' };
+      if (d.kind === 'pack') {
+        const g = new Uint8Array(d.model, 0, d.graph), h = new Uint16Array(d.model, d.graph, d.weights), f = new Float32Array(d.weights);
+        for (let i = 0; i < h.length; i++) f[i] = T16[h[i]];
+        o.externalData = [{ path: 'w', data: new Uint8Array(f.buffer) }];
+        sess = await ort.InferenceSession.create(g, o);
+      } else sess = await ort.InferenceSession.create(new Uint8Array(d.model), o);
+      postMessage({ t: 'ready' });
+    } else if (d.t === 'syn') {
+      const n = d.ids.length, I = (a) => BigInt64Array.from(a, BigInt);
+      const feed = { input: new ort.Tensor('int64', I(d.ids), [1, n]), input_lengths: new ort.Tensor('int64', I([n]), [1]), scales: new ort.Tensor('float32', Float32Array.from([d.ns, d.ls, d.nw]), [3]) };
+      if (sess.inputNames.includes('sid')) feed.sid = new ort.Tensor('int64', I([d.sid]), [1]);
+      const out = await sess.run(feed), pcm = out[sess.outputNames[0]].data.slice();
+      postMessage({ t: 'pcm', id: d.id, pcm }, [pcm.buffer]);
+    }
+  } catch (e) { postMessage({ t: 'err', id: d.id, m: String(e && e.message || e) }); }
+};`;
+const Neural = {
+  state: 'none', // none | loading | ready | error
+  have: null,     // Stimme im Gerätespeicher?
+  err: '', w: null, q: [], busy: null, seq: 0, cache: new Map(), dl: null, loading: null,
+  // ---------- Speicher ----------
+  async db(fn, rw) { await TextDB.init(); if (TextDB.mode !== 'idb') throw new Error('Kein Gerätespeicher (IndexedDB) verfügbar.'); return TextDB.tx(fn, rw, 'voice'); },
+  async check() {
+    try { const k = await this.db(st => st.getAllKeys()); this.have = k.includes('model') && k.includes('ort'); } catch (e) { this.have = false; }
+    return this.have;
+  },
+  // ---------- Laden aus dem Netz (einmalig) ----------
+  async fetchBlob(url, signal, onp) {
+    const r = await fetch(url, { signal, cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status + ' bei ' + url.split('/').pop());
+    if (!r.body || !r.body.getReader) { const b = await r.blob(); onp(b.size); return b; }
+    const rd = r.body.getReader(), parts = []; let got = 0;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; onp(got); }
+    return new Blob(parts);
+  },
+  // .wasm-Behälter: Kopf überspringen, Nutzdaten (Custom Section „mibarrio.voz") zurückgeben
+  async unwrap(b) {
+    const u = new Uint8Array(await b.slice(0, 64).arrayBuffer());
+    if (u[0] !== 0 || u[1] !== 0x61 || u[2] !== 0x73 || u[3] !== 0x6d) throw new Error('Stimmdatei beschädigt');
+    let p = 9, n = 0, s = 0, x; do { x = u[p++]; n |= (x & 127) << s; s += 7; } while (x & 128);
+    const nl = u[p++]; p += nl; return b.slice(p);
+  },
+  async download(onp) {
+    if (this.dl) return this.dl.p;
+    const ac = typeof AbortController !== 'undefined' ? new AbortController() : null, sig = ac && ac.signal;
+    const run = async () => {
+      try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { }); } catch (e) { }
+      const hf = VOZ.mode() === 'hf', list = hf ? [VOZ.hf.ort, VOZ.hf.model] : [VOZ.pack.ort, ...VOZ.pack.parts];
+      const total = list.reduce((a, f) => a + f[1], 0); let base = 0; const got = [];
+      for (const [src, size] of list) {
+        let b = null, last = null;
+        for (const url of [].concat(src)) { try { b = await this.fetchBlob(url, sig, n => onp && onp(Math.min(total, base + n), total)); break; } catch (e) { if (e && e.name === 'AbortError') throw e; last = e; } } // Ersatzadresse versuchen
+        if (!b) throw last;
+        if (b.size < size * 0.9) throw new Error('Datei unvollständig: ' + [].concat(src)[0].split('/').pop());
+        got.push(b); base += b.size;
+      }
+      const ort = got[0];
+      let model;
+      if (hf) { model = { id: 'model', kind: 'onnx', data: got[1] }; }
+      else { const parts = []; for (const b of got.slice(1)) parts.push(await this.unwrap(b)); const data = new Blob(parts); if (data.size !== VOZ.pack.bytes) throw new Error('Stimmdatei hat die falsche Größe'); model = { id: 'model', kind: 'pack', graph: VOZ.pack.graph, weights: VOZ.pack.weights, data }; }
+      if (onp) onp(total, total, true); // fertig geladen, jetzt speichern und starten
+      await this.db(st => st.put({ id: 'ort', data: ort }), true);
+      await this.db(st => st.put(model), true);
+      this.have = true; this.state = 'none';
+      return this.load();
+    };
+    this.dl = { ac, p: run().finally(() => { this.dl = null; }) };
+    return this.dl.p;
+  },
+  cancel() { if (this.dl && this.dl.ac) this.dl.ac.abort(); },
+  async remove() {
+    this.halt(); try { await this.db(st => st.delete('model'), true); await this.db(st => st.delete('ort'), true); } catch (e) { }
+    this.have = false; this.state = 'none'; this.cache.clear();
+  },
+  halt() { if (this.w) try { this.w.terminate(); } catch (e) { } this.w = null; this.q.forEach(j => j.no(new Error('stop'))); this.q = []; if (this.busy) this.busy.no(new Error('stop')); this.busy = null; this.loading = null; },
+  // ---------- Worker starten ----------
+  load() {
+    if (this.state === 'ready') return Promise.resolve(true);
+    if (this.loading) return this.loading;
+    this.state = 'loading';
+    this.loading = (async () => {
+      try {
+        if (!ORT_SRC) throw new Error('Laufzeit fehlt in diesem Build');
+        const [o, m] = [await this.db(st => st.get('ort')), await this.db(st => st.get('model'))];
+        if (!o || !m) { this.have = false; throw new Error('Stimme nicht im Gerätespeicher'); }
+        const wasm = await o.data.arrayBuffer(), model = await m.data.arrayBuffer();
+        const w = new Worker(URL.createObjectURL(new Blob([VOZ_WORKER], { type: 'text/javascript' })), { type: 'module' });
+        await new Promise((ok, no) => {
+          const to = setTimeout(() => no(new Error('Zeitüberschreitung beim Start')), 90000);
+          w.onmessage = e => { clearTimeout(to); if (e.data.t === 'ready') ok(); else no(new Error(e.data.m || 'Start fehlgeschlagen')); };
+          w.onerror = e => { clearTimeout(to); no(new Error(e.message || 'Worker-Fehler')); };
+          w.postMessage({ t: 'init', js: ORT_SRC.js, glue: ORT_SRC.glue, wasm, kind: m.kind, model, graph: m.graph, weights: m.weights }, [wasm, model]);
+        });
+        w.onmessage = e => this.onMsg(e.data); w.onerror = () => { this.fail('Worker-Fehler'); };
+        this.w = w; this.state = 'ready'; this.err = ''; this.pump();
+        return true;
+      } catch (e) { this.fail(e.message); return false; } finally { this.loading = null; }
+    })();
+    return this.loading;
+  },
+  fail(m) { this.err = m || 'Fehler'; this.state = 'error'; this.halt(); },
+  // ---------- Warteschlange: ein Satz nach dem anderen ----------
+  ids(ph) { const I = VOZ.IDS, out = [1, 0]; for (const c of ph) { const k = I.indexOf(c); if (k >= 0) out.push(k, 0); } out.push(2); return out; },
+  synth(ph, p, job) {
+    const key = ph + '|' + p.sid + '|' + p.ls.toFixed(2);
+    if (this.cache.has(key)) { const v = this.cache.get(key); this.cache.delete(key); this.cache.set(key, v); return Promise.resolve(v); }
+    return new Promise((ok, no) => {
+      const j = { id: ++this.seq, key, ph, p, ok, no, live: (job && job.live) || (() => true), pre: !!(job && job.pre) };
+      // Vorlesen geht vor Vorberechnen
+      if (j.pre) this.q.push(j); else { const i = this.q.findIndex(x => x.pre); i < 0 ? this.q.push(j) : this.q.splice(i, 0, j); }
+      this.pump();
+    });
+  },
+  pump() {
+    if (this.busy || !this.w || this.state !== 'ready') return;
+    while (this.q.length && !this.q[0].live()) this.q.shift().no(new Error('stop'));
+    const j = this.q.shift(); if (!j) return;
+    if (this.cache.has(j.key)) { j.ok(this.cache.get(j.key)); return this.pump(); }
+    this.busy = j;
+    this.w.postMessage({ t: 'syn', id: j.id, ids: this.ids(j.ph), sid: j.p.sid, ls: j.p.ls, ns: 0.667, nw: 0.8 });
+  },
+  onMsg(d) {
+    const j = this.busy; if (!j || d.id !== j.id) return;
+    this.busy = null;
+    if (d.t === 'pcm') {
+      const a = d.pcm; let mx = 0.01; for (let i = 0; i < a.length; i++) { const v = Math.abs(a[i]); if (v > mx) mx = v; }
+      const g = 0.85 / mx; for (let i = 0; i < a.length; i++) a[i] *= g;
+      this.cache.set(j.key, a); while (this.cache.size > 48) this.cache.delete(this.cache.keys().next().value);
+      j.ok(a);
+    } else j.no(new Error(d.m || 'Synthese fehlgeschlagen'));
+    this.pump();
+  },
+  // ---------- Text in Stücke teilen (Sätze; lange Sätze an Kommas) ----------
+  chunks(text) {
+    const out = [];
+    for (const s of G2P.sentences(text)) {
+      if (s.length < 90) { out.push([s, 0.24]); continue; }
+      const parts = s.split(/(?<=[,;:]) /); let cur = '';
+      for (const p of parts) { if (cur && cur.length + p.length > 70) { out.push([cur, 0.06]); cur = p; } else cur = cur ? cur + ' ' + p : p; }
+      if (cur) out.push([cur, 0.24]);
+    }
+    return out;
+  }
+};
+
 // ---- world.js ----
 // =====================================================================
 // Welt: Karten aufbauen, Kollision, Wegfindung, Darstellung mit Tageszeit
@@ -6508,12 +6874,20 @@ const Voice = {
   FEM: /(m[oó]nica|paulina|helena|elvira|laura|luc[ií]a|marisol|sabina|conchita|female|mujer|esperanza|dalia|elena|ximena|paloma|irene|triana|abril|vera|lola|sof[ií]a|isabel)/i,
   MAL: /(jorge|diego|pablo|[aá]lvaro|enrique|juan|carlos|male|hombre|ra[uú]l|alonso|arnau|dario|gerardo|tom[aá]s|jos[eé]|antonio)/i,
   init() {
-    if (!this.ok()) return;
+    const unlock = () => { if (this.ctx || this.neural()) this.audio(); };
+    document.addEventListener('pointerdown', unlock, true); document.addEventListener('keydown', unlock, true);
+    if (!this.sys()) return;
     const load = () => { try { this.list = speechSynthesis.getVoices().filter(v => /^es/i.test(v.lang)).sort((x, y) => this.score(y) - this.score(x)); } catch (e) { } };
     load();
     try { speechSynthesis.addEventListener('voiceschanged', load); } catch (e) { try { speechSynthesis.onvoiceschanged = load; } catch (e2) { } }
   },
-  ok() { return typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined'; },
+  warm() { Neural.check().then(h => { if (h && S && S.settings.engine === 'neural') setTimeout(() => { if (S && S.settings.engine === 'neural' && Neural.state === 'none') Neural.load(); }, 900); }); },
+  sys() { return typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined'; },
+  // kann überhaupt gesprochen werden? (natürliche Stimme geladen oder Gerätestimme vorhanden)
+  ok() { return this.sys() || !!Neural.have; },
+  can() { return !!(S && S.settings.tts) && (this.neural() || (this.sys() && this.list.length > 0)); },
+  // natürliche Offline-Stimme benutzen?
+  neural() { return !!(S && S.settings.engine === 'neural' && Neural.have && Neural.state !== 'error'); },
   // natürliche Stimmen nach oben, Roboter-/Spaßstimmen nach unten
   score(v) {
     const n = v.name || ''; let s = 0;
@@ -6534,20 +6908,84 @@ const Voice = {
     const other = female ? this.MAL : this.FEM, same = female ? this.FEM : this.MAL;
     return top.find(v => same.test(v.name)) || top.find(v => !other.test(v.name)) || best;
   },
+  tok: 0, src: null, ctx: null,
+  audio() {
+    if (!this.ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; try { this.ctx = new C(); } catch (e) { return null; } }
+    if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => { });
+    return this.ctx;
+  },
+  // Stimme einer Figur → Sprecher, Tempo, Tonhöhe (Tonhöhe über die Abspielrate, Tempo wird ausgeglichen)
+  params(opt = {}) {
+    const fem = opt.female != null ? !!opt.female : opt.pitch == null;
+    const k = opt.strong ? 0.55 : 0.45, r = clamp(1 + ((opt.pitch || 1) - 1) * k, 0.86, 1.24);
+    const rate = opt.rate || (S && S.settings.rate) || 0.9;
+    return { sid: fem ? 1 : 0, r, ls: clamp(0.92 / rate, 0.75, 1.6) * r };
+  },
   say(text, opt = {}) {
     if (!S || !S.settings.tts || !this.ok()) return;
-    try {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(String(text).replace(/Ja, ja\.?/g, 'Ja, ja,'));
-      const v = this.pick(opt.female);
-      if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'es-ES';
-      u.rate = S.settings.rate || 0.9;
-      // nur leichte Tonhöhen-Unterschiede: starke Verstellung klingt blechern
-      u.pitch = clamp(1 + ((opt.pitch || 1) - 1) * 0.35, 0.85, 1.2);
-      speechSynthesis.speak(u);
-    } catch (e) { }
+    this.speak(text, opt);
   },
-  stop() { try { if (this.ok()) speechSynthesis.cancel(); } catch (e) { } }
+  // spricht und meldet sich am Ende: 'end' | 'stop' | 'err'
+  speak(text, opt = {}) {
+    const t = ++this.tok; this.cut();
+    if (this.neural()) return this.speakN(String(text), opt, t).then(r => r === 'err' && t === this.tok ? this.speakS(text, opt, t) : r);
+    return this.speakS(text, opt, t);
+  },
+  // Gerätestimme (Web Speech)
+  speakS(text, opt, t) {
+    if (!this.sys()) return Promise.resolve('err');
+    return new Promise(done => {
+      try {
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(String(text).replace(/[«»"]/g, '').replace(/Ja, ja\.?/g, 'Ja, ja,'));
+        const v = this.pick(opt.female != null ? opt.female : opt.pitch == null);
+        if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'es-ES';
+        u.rate = opt.rate || S.settings.rate || 0.9;
+        // nur leichte Tonhöhen-Unterschiede: starke Verstellung klingt blechern
+        u.pitch = opt.strong ? clamp(1 + ((opt.pitch || 1) - 1) * 0.5, 0.75, 1.35) : clamp(1 + ((opt.pitch || 1) - 1) * 0.35, 0.85, 1.2);
+        u.onend = () => done(t === this.tok ? 'end' : 'stop');
+        u.onerror = e => done(e && (e.error === 'interrupted' || e.error === 'canceled') ? 'stop' : 'err');
+        setTimeout(() => { if (t === this.tok) speechSynthesis.speak(u); else done('stop'); }, 40);
+      } catch (e) { done('err'); }
+    });
+  },
+  // natürliche Stimme: Stücke nacheinander berechnen und abspielen (das nächste wird schon berechnet)
+  async speakN(text, opt, t) {
+    const ctx = this.audio(); if (!ctx) return 'err';
+    if (Neural.state !== 'ready') { const ok = await Neural.load(); if (!ok) return 'err'; if (t !== this.tok) return 'stop'; }
+    const p = this.params(opt), live = () => t === this.tok;
+    const parts = Neural.chunks(text); if (!parts.length) return 'end';
+    const jobs = parts.map(([ph]) => Neural.synth(ph, p, { live }));
+    jobs.forEach(j => j.catch(() => { }));
+    try {
+      for (let i = 0; i < parts.length; i++) {
+        const pcm = await jobs[i]; if (!live()) return 'stop';
+        await this.play(ctx, pcm, p.r, t); if (!live()) return 'stop';
+        if (i < parts.length - 1) await new Promise(r => setTimeout(r, parts[i][1] * 1000));
+      }
+      return live() ? 'end' : 'stop';
+    } catch (e) { return live() ? 'err' : 'stop'; }
+  },
+  play(ctx, pcm, rate, t) {
+    return new Promise(done => {
+      try {
+        const b = ctx.createBuffer(1, pcm.length, VOZ.sr); b.copyToChannel ? b.copyToChannel(pcm, 0) : b.getChannelData(0).set(pcm);
+        const s = ctx.createBufferSource(); s.buffer = b; s.playbackRate.value = rate; s.connect(ctx.destination);
+        const safety = setTimeout(() => fin(), (pcm.length / VOZ.sr / rate) * 1000 + 1500);
+        const fin = () => { clearTimeout(safety); if (this.src === s) this.src = null; done(); };
+        s.onended = fin; this.src = s; s.start();
+        if (t !== this.tok) { try { s.stop(); } catch (e) { } }
+      } catch (e) { done(); }
+    });
+  },
+  // nächsten Satz schon berechnen (nur natürliche Stimme)
+  prep(text, opt = {}) {
+    if (!this.neural() || Neural.state !== 'ready' || !text) return;
+    const p = this.params(opt);
+    for (const [ph] of Neural.chunks(String(text)).slice(0, 2)) Neural.synth(ph, p, { pre: true }).catch(() => { });
+  },
+  cut() { try { if (this.sys()) speechSynthesis.cancel(); } catch (e) { } if (this.src) { try { this.src.stop(); } catch (e) { } this.src = null; } },
+  stop() { this.tok++; this.cut(); }
 };
 
 // ---------- Popup: Wort / Objekt ----------
@@ -6949,18 +7387,53 @@ const UI = {
     p.querySelectorAll('[data-say]').forEach(b => b.onclick = () => Voice.say(b.dataset.say));
     p.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { Vocab.remove(b.dataset.del); this.vocabPanel(); });
   },
+  // ---------- natürliche Stimme: laden, wählen, löschen ----------
+  vozHTML() {
+    const st = S.settings, N = Neural, mb = VOZ.sizeMB();
+    let h = '<div class="set vz"><label>Natürliche Stimme<small>';
+    if (N.dl) h += 'Wird geladen …</small><span class="vzbar"><i id="vzBar" style="width:' + (N.pct || 0) + '%"></i></span><small id="vzTxt">' + esc(N.ptxt || '') + '</small></label><button class="btn sec" id="vzStop">Abbrechen</button></div>';
+    else if (N.have) {
+      const stx = N.state === 'ready' ? 'bereit' : N.state === 'loading' ? 'startet …' : N.state === 'error' ? 'Fehler: ' + N.err : 'im Gerätespeicher';
+      h += 'Spanien · weiblich und männlich · ' + esc(stx) + '</small></label><div class="seg" id="oEng"><button data-e="neural" aria-pressed="' + (st.engine === 'neural') + '">Natürlich</button><button data-e="system" aria-pressed="' + (st.engine !== 'neural') + '"' + (Voice.sys() ? '' : ' disabled') + '>Gerät</button></div></div>';
+      h += '<div class="row"><button class="btn sec" id="vzTry">▶ Hörprobe</button><button class="btn sec" id="vzDel">Stimme löschen</button></div>';
+    } else {
+      h += 'Klingt viel weniger nach Roboter und läuft danach ohne Internet. Einmalig ca. ' + mb + ' MB, am besten im WLAN.' + (N.err ? '<br><b>' + esc(N.err) + '</b>' : '') + '</small></label><button class="btn" id="vzGet">Laden</button></div>';
+    }
+    h += '<p class="hint vzc">Stimme „sharvard" (Piper, Sharvard-Korpus der Universität Edinburgh, CC BY 3.0) · ONNX Runtime (MIT)</p>';
+    return h;
+  },
+  vozBind(p) {
+    const box = p.querySelector('#oVz'); if (!box) return;
+    const st = S.settings, again = () => { if (box.isConnected) { box.innerHTML = this.vozHTML(); this.vozBind(p); const vr = p.querySelector('#oVoiceRow'); if (vr) vr.hidden = Voice.neural(); } };
+    if (Neural.have == null) { Neural.check().then(again); return; }
+    const g = box.querySelector('#vzGet');
+    if (g) g.onclick = () => {
+      Neural.err = ''; Neural.pct = 0; Neural.ptxt = '';
+      const job = Neural.download((n, t, fin) => {
+        Neural.pct = Math.round(n / t * 100); Neural.ptxt = fin ? 'Gespeichert · Stimme startet …' : (n / 1048576).toFixed(0) + ' von ' + (t / 1048576).toFixed(0) + ' MB';
+        const b = document.getElementById('vzBar'), x = document.getElementById('vzTxt'); if (b) b.style.width = Neural.pct + '%'; if (x) x.textContent = Neural.ptxt;
+      });
+      again();
+      job.then(ok => { if (ok) { st.engine = 'neural'; Game.save(); this.toast('Natürliche Stimme ist bereit.'); Voice.say('¡Hola! Ahora hablo con una voz más natural.', { female: true }); } again(); })
+        .catch(e => { Neural.err = e && e.name === 'AbortError' ? 'Abgebrochen.' : /quota|space/i.test(String(e && (e.name + e.message))) ? 'Nicht genug Speicherplatz auf dem Gerät.' : 'Laden fehlgeschlagen: ' + (e && e.message || e); again(); });
+    };
+    const c = box.querySelector('#vzStop'); if (c) c.onclick = () => Neural.cancel();
+    box.querySelectorAll('#oEng button').forEach(b => b.onclick = () => { st.engine = b.dataset.e; Game.save(); if (st.engine === 'neural') { if (Neural.state === 'error') Neural.state = 'none'; Neural.load().then(again); } again(); Voice.say('Hola, ¿qué tal? Encantada de conocerte.', { female: true }); });
+    const tr = box.querySelector('#vzTry'); if (tr) tr.onclick = () => { if (Neural.state === 'error') Neural.state = 'none'; Voice.speak('Hola, buenos días. Me llamo Marta y trabajo en el café de la Calle Mayor.', { female: true }).then(() => Voice.speak('Y yo soy Ernesto. Encantado de conocerte.', { pitch: 0.8 })).then(again); setTimeout(again, 300); };
+    const d = box.querySelector('#vzDel'); if (d) d.onclick = async () => { if (d.dataset.sure !== '1') { d.dataset.sure = '1'; d.textContent = 'Wirklich löschen?'; return; } await Neural.remove(); st.engine = 'system'; Game.save(); this.toast('Natürliche Stimme gelöscht.'); again(); };
+  },
   optionsPanel(sub) {
     const st = S.settings, inClaude = Store.inClaude();
     const tog = (id, on, label, small, dis) => '<div class="set"><label for="' + id + '">' + label + (small ? '<small>' + small + '</small>' : '') + '</label><input type="checkbox" class="sw" id="' + id + '"' + (on ? ' checked' : '') + (dis ? ' disabled' : '') + '></div>';
     let h = '<div class="sh"><h2>Optionen</h2><button class="sb" data-close aria-label="Schließen">✕</button></div>';
     h += '<h3>Sprache & Hilfen</h3>';
-    h += tog('oTts', st.tts, 'Sprachausgabe', Voice.ok() ? 'Spanische Stimme des Geräts' : 'Auf diesem Gerät nicht verfügbar', !Voice.ok());
-    h += tog('oAuto', st.auto, 'Sätze automatisch vorlesen', 'Figuren sprechen ihre Sätze laut', !Voice.ok());
+    h += tog('oTts', st.tts, 'Sprachausgabe', Voice.neural() ? 'Natürliche Offline-Stimme' : Voice.sys() ? 'Spanische Stimme des Geräts' : 'Lade unten die natürliche Stimme');
+    h += tog('oAuto', st.auto, 'Sätze automatisch vorlesen', 'Figuren sprechen ihre Sätze laut');
     h += '<div class="set"><span>Sprechtempo</span><div class="seg" id="oRate"><button data-r="0.7" aria-pressed="' + (st.rate < 0.8) + '">langsam</button><button data-r="0.9" aria-pressed="' + (st.rate >= 0.8) + '">normal</button></div></div>';
-    if (Voice.ok()) {
+    h += '<div id="oVz">' + this.vozHTML() + '</div>';
+    if (Voice.sys()) {
       const opts = Voice.list.map(v => '<option value="' + esc(v.voiceURI) + '"' + (st.voice === v.voiceURI ? ' selected' : '') + '>' + esc(Voice.label(v)) + '</option>').join('');
-      h += '<div class="set"><label for="oVoice">Stimme<small>' + (Voice.list.length ? Voice.list.length + ' spanische Stimmen auf diesem Gerät' : 'Keine spanische Stimme gefunden') + '</small></label><select id="oVoice"><option value="">Automatisch (beste)</option>' + opts + '</select></div>';
-      h += '<details class="tip"><summary>Klingt die Stimme roboterhaft?</summary><p>Die Stimme kommt vom Gerät. Natürlichere Stimmen bekommst du so:</p><ul><li><b>Mac / iPhone:</b> Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Spanisch → z. B. „Mónica" oder „Paulina" in der Qualität <i>Premium</i> oder <i>Erweitert</i> laden.</li><li><b>Windows:</b> In Microsoft Edge gibt es „Natural"-Stimmen (online).</li><li><b>Chrome:</b> „Google español" klingt deutlich besser (online).</li><li><b>Android:</b> Einstellungen → Text-in-Sprache → Sprachdaten für Spanisch installieren.</li></ul><p>Danach hier unter „Stimme" auswählen.</p></details>';
+      h += '<div class="set" id="oVoiceRow"' + (Voice.neural() ? ' hidden' : '') + '><label for="oVoice">Gerätestimme<small>' + (Voice.list.length ? Voice.list.length + ' spanische Stimmen auf diesem Gerät' : 'Keine spanische Stimme gefunden') + '</small></label><select id="oVoice"><option value="">Automatisch (beste)</option>' + opts + '</select></div>';
     }
     h += tog('oHints', st.deHints, 'Deutsche Hilfe bei Antworten', 'Übersetzung unter jeder Antwortmöglichkeit');
     h += '<h3>Welt</h3>';
@@ -6981,6 +7454,7 @@ const UI = {
     bindT('oTts', 'tts'); bindT('oAuto', 'auto'); bindT('oHints', 'deHints'); bindT('oDe', 'deAlways');
     const vs = p.querySelector('#oVoice');
     if (vs) vs.onchange = () => { st.voice = vs.value || ''; Game.save(); Voice.say('Hola, ¿qué tal? Encantada de conocerte.', { female: true }); };
+    this.vozBind(p);
     p.querySelectorAll('#oTod button').forEach(b => b.onclick = () => { st.tod = b.dataset.t; Game.updatePhase(true); Game.save(); p.querySelectorAll('#oTod button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
     p.querySelectorAll('#oRate button').forEach(b => b.onclick = () => { st.rate = +b.dataset.r; Game.save(); p.querySelectorAll('#oRate button').forEach(x => x.setAttribute('aria-pressed', x === b)); Voice.say('Hola, ¿qué tal?'); });
     const box = p.querySelector('#oBox');
@@ -7248,7 +7722,7 @@ const Trainer = {
   },
   modeFor(v, again) {
     if (again) return 'es';
-    const b = v.box || 0, canHear = S.settings.tts && Voice.ok() && Voice.list.length;
+    const b = v.box || 0, canHear = Voice.can();
     return b <= 1 ? 'es' : b === 2 ? 'de' : b === 3 ? (canHear ? 'hear' : 'de') : 'type';
   },
   total() { return Object.keys(this.first).length + this.list.slice(this.i).filter(x => !(x.v.k in this.first)).length; },
@@ -8169,16 +8643,9 @@ const Reader = {
   mark() { document.querySelectorAll('#panel .sn').forEach(s => s.classList.toggle('cur', +s.dataset.s === this.cur)); const c = $('#panel .sn.cur'); if (c) c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); },
   speakCur() {
     const s = this.sents[this.cur]; if (!s || !this.playing) { this.pause(); return; }
-    const t = ++this.tok;
-    try {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(s.es.replace(/[«»"]/g, ''));
-      const v = Voice.pick(true); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'es-ES';
-      u.rate = S.lib.rate || 0.9;
-      u.onend = () => { if (t !== this.tok || !this.playing) return; this.advance(); };
-      u.onerror = e => { if (t !== this.tok) return; if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; this.pause(); };
-      setTimeout(() => { if (t === this.tok) speechSynthesis.speak(u); }, 60);
-    } catch (e) { this.pause(); }
+    const t = ++this.tok, o = { female: true, rate: S.lib.rate || 0.9 };
+    Voice.speak(s.es, o).then(r => { if (t !== this.tok || !this.playing) return; if (r === 'end') this.advance(); else if (r === 'err') this.pause(); });
+    const nx = this.sents[this.cur + 1]; if (nx) Voice.prep(nx.es, o); // nächsten Satz schon berechnen
   },
   advance() {
     this.cur++;
@@ -8269,8 +8736,8 @@ const TextDB = {
     if (this.mode) return;
     try {
       this.db = await new Promise((ok, no) => {
-        const rq = indexedDB.open('miBarrio', 3);
-        rq.onupgradeneeded = () => { const db = rq.result; for (const n of ['texts', 'audio', 'video']) if (!db.objectStoreNames.contains(n)) db.createObjectStore(n, { keyPath: 'id' }); };
+        const rq = indexedDB.open('miBarrio', 4);
+        rq.onupgradeneeded = () => { const db = rq.result; for (const n of ['texts', 'audio', 'video', 'voice']) if (!db.objectStoreNames.contains(n)) db.createObjectStore(n, { keyPath: 'id' }); };
         rq.onsuccess = () => ok(rq.result); rq.onerror = () => no(rq.error);
       });
       this.mode = 'idb';
@@ -9386,19 +9853,12 @@ const FilmPlayer = {
     const t = ++this.tok, cast = this.f.cast[l.who], vo = cast.voice || {};
     this.speakT = 0;
     if (S.settings.tts && Voice.ok()) {
-      this.safety = est * 2.2 + 2.5;
+      const o = { female: !!vo.female, pitch: vo.pitch || 1, strong: true, rate: (S.settings.rate || 0.9) * (spd < 1 ? 0.82 : 1) };
+      this.safety = Voice.neural() ? est * 3 + 6 : est * 2.2 + 2.5;
       setTimeout(() => {
         if (t !== this.tok || !this.playing) return;
-        try {
-          speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(l.es.replace(/[«»"]/g, ''));
-          const v = Voice.pick(!!vo.female); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'es-ES';
-          u.rate = (S.settings.rate || 0.9) * (spd < 1 ? 0.82 : 1);
-          u.pitch = clamp(1 + ((vo.pitch || 1) - 1) * 0.5, 0.75, 1.35);
-          u.onend = () => { if (t === this.tok) this.lineDone = true; };
-          u.onerror = e => { if (t !== this.tok) return; if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; this.safety = this.pt + est; };
-          speechSynthesis.speak(u);
-        } catch (e) { this.safety = this.pt + est; }
+        Voice.speak(l.es, o).then(r => { if (t !== this.tok) return; if (r === 'end') this.lineDone = true; else if (r === 'err') this.safety = this.pt + est; });
+        const nx = this.lines[i + 1]; if (nx) { const nv = this.f.cast[nx.who].voice || {}; Voice.prep(nx.es, { female: !!nv.female, pitch: nv.pitch || 1, strong: true, rate: o.rate }); }
       }, 280);
     } else this.safety = est + 0.6;
     this.subs(); this.ui();
@@ -9576,7 +10036,7 @@ const Game = {
       v: 5, name, gender, look, map: 'town', x: START.tx * T + 8, y: START.ty * T + 12, dir: START.dir, mem: {}, tmp: {}, vocab: [], quest: 'cafe', from: null, acts: {},
       money: START_MONEY, job: { day: 0, n: 0, total: 0, earned: 0, seen: {} }, srs: { sessions: 0, answers: 0, streak: 0, last: -1 }, stats: {},
       cart: [], bag: [], shop: { lists: 0, buys: 0, spent: 0 }, lib: libState(), items: [],
-      settings: { tts: true, auto: false, rate: 0.9, voice: '', deHints: true, deAlways: false, ai: false, tod: 'auto' }, introDone: false, created: Date.now(), ts: Date.now()
+      settings: { tts: true, auto: false, rate: 0.9, voice: '', engine: 'system', deHints: true, deAlways: false, ai: false, tod: 'auto' }, introDone: false, created: Date.now(), ts: Date.now()
     };
   },
   migrate(o) {
@@ -9629,6 +10089,7 @@ const Game = {
     this.updatePhase(true);
     this.enterMap(S.map, S.x, S.y, S.dir, true);
     UI.updateHud();
+    Voice.warm(); // natürliche Stimme im Hintergrund starten, falls geladen
     if (!S.introDone) { S.introDone = true; setTimeout(() => { Dlg.start('intro', null); UI.toast(UI.touch ? 'Tippe auf den Boden, um zu laufen.' : 'Laufen: WASD oder Pfeiltasten · Sprechen: E'); }, 350); }
     this.save();
   },

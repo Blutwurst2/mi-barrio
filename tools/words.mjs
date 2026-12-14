@@ -69,3 +69,5 @@ if (X.lookup) { const miss = list.filter(w=>{ const r=X.lookup(w); return !r || 
 else { console.log(list.length); console.log(list.join(' ')); }
 // FB=1 node tools/words.mjs: zeigt Wörter, die nur über die Plural-/Femininum-Regel gefunden werden (zum Prüfen)
 if (process.env.FB && X.lookup) console.log(list.map(w => [w, X.lookup(w)]).filter(([w, r]) => r && !r.unknown && r.lemma !== w && ['Plural', 'weibliche Form', 'weiblich Plural'].includes(r.note)).map(([w, r]) => w + '→' + r.lemma).join(' '));
+// DUMP=datei.json node tools/words.mjs: schreibt alle Spieltexte (für den Aussprache-Test tools/g2p-check.mjs)
+if (process.env.DUMP) fs.writeFileSync(process.env.DUMP, JSON.stringify([...new Set(texts.flatMap(expand).map(t => String(t).trim()).filter(Boolean))], null, 0));

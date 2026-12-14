@@ -470,19 +470,12 @@ const FilmPlayer = {
     const t = ++this.tok, cast = this.f.cast[l.who], vo = cast.voice || {};
     this.speakT = 0;
     if (S.settings.tts && Voice.ok()) {
-      this.safety = est * 2.2 + 2.5;
+      const o = { female: !!vo.female, pitch: vo.pitch || 1, strong: true, rate: (S.settings.rate || 0.9) * (spd < 1 ? 0.82 : 1) };
+      this.safety = Voice.neural() ? est * 3 + 6 : est * 2.2 + 2.5;
       setTimeout(() => {
         if (t !== this.tok || !this.playing) return;
-        try {
-          speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(l.es.replace(/[«»"]/g, ''));
-          const v = Voice.pick(!!vo.female); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'es-ES';
-          u.rate = (S.settings.rate || 0.9) * (spd < 1 ? 0.82 : 1);
-          u.pitch = clamp(1 + ((vo.pitch || 1) - 1) * 0.5, 0.75, 1.35);
-          u.onend = () => { if (t === this.tok) this.lineDone = true; };
-          u.onerror = e => { if (t !== this.tok) return; if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; this.safety = this.pt + est; };
-          speechSynthesis.speak(u);
-        } catch (e) { this.safety = this.pt + est; }
+        Voice.speak(l.es, o).then(r => { if (t !== this.tok) return; if (r === 'end') this.lineDone = true; else if (r === 'err') this.safety = this.pt + est; });
+        const nx = this.lines[i + 1]; if (nx) { const nv = this.f.cast[nx.who].voice || {}; Voice.prep(nx.es, { female: !!nv.female, pitch: nv.pitch || 1, strong: true, rate: o.rate }); }
       }, 280);
     } else this.safety = est + 0.6;
     this.subs(); this.ui();
