@@ -139,4 +139,36 @@
     ['vivir mi vida', 'mein Leben leben'], ['si tú me besas', 'wenn du mich küsst'], ['te quiero', 'ich liebe dich, ich hab dich lieb'], ['te amo', 'ich liebe dich'], ['te extraño', 'ich vermisse dich'],
     ['qué bonita', 'wie schön!'], ['qué linda', 'wie hübsch!'], ['no hay que', 'man muss nicht'], ['un melón de más', 'eine Melone zu viel']
   );
+  // Erklärtexte der Musikecke (Liedinfos und Liedkarten)
+  const lex2 = {
+    ado: ['Endung -ado (Partizip, z. B. „enamorado")', 'Endung'], ao: ['Endung -ao = -ado (Karibik, Reggaeton)', 'Endung'],
+    c: ['c\' = das (Französisch, „c\'est")', 'Französisch'], est: ['ist (Französisch)', 'Französisch'], vie: ['das Leben (Französisch)', 'Französisch'],
+    alegría: ['die Freude', 'Substantiv f'], animal: ['das Tier', 'Substantiv m'], argelino: ['algerisch; der Algerier', 'Adjektiv'], artista: ['der Künstler, die Künstlerin; der/die Interpret(in)', 'Substantiv m/f'],
+    banda: ['die Band, die Musikgruppe', 'Substantiv f'], caribe: ['die Karibik; karibisch', 'Substantiv m'], cariñoso: ['zärtlich, liebevoll', 'Adjektiv'], chico: ['der Junge; klein', 'Substantiv m'], chica: ['das Mädchen, die junge Frau', 'Substantiv f'],
+    concierto: ['das Konzert', 'Substantiv m'], coro: ['der Chor', 'Substantiv m'], cubano: ['kubanisch; der Kubaner', 'Adjektiv'], cumpleaños: ['der Geburtstag', 'Substantiv m'], curioso: ['kurios, interessant; neugierig', 'Adjektiv'],
+    dato: ['die Angabe, die Information; „datos curiosos" = interessante Fakten', 'Substantiv m'], círculo: ['der Kreis', 'Substantiv m'], disco: ['das Album; die Schallplatte', 'Substantiv m'], disfrutar: ['genießen', 'Verb'],
+    ejemplo: ['das Beispiel; „por ejemplo" = zum Beispiel', 'Substantiv m'], estilo: ['der Stil', 'Substantiv m'], gritar: ['schreien, rufen', 'Verb'], guantanamera: ['Frau aus Guantánamo – berühmtes kubanisches Lied', 'Substantiv f'],
+    héroe: ['der Held', 'Substantiv m'], idea: ['die Idee; die Vorstellung', 'Substantiv f'], latino: ['lateinamerikanisch; Latino', 'Adjektiv'], ligar: ['flirten (umgangssprachlich)', 'Verb'],
+    mariachi: ['der Mariachi (mexikanischer Musiker in Tracht)', 'Substantiv m'], nacional: ['national; „héroe nacional" = Nationalheld', 'Adjektiv'], nostálgico: ['nostalgisch, wehmütig', 'Adjektiv'], origen: ['die Herkunft, der Ursprung', 'Substantiv m'],
+    piano: ['das Klavier', 'Substantiv m'], pollito: ['das Küken', 'Substantiv m'], pop: ['der Pop, die Popmusik', 'Substantiv m'], puerto: ['der Hafen; „Puerto Rico" = Karibikinsel', 'Substantiv m'], rapero: ['der Rapper', 'Substantiv m'],
+    reina: ['die Königin', 'Substantiv f'], romántico: ['romantisch', 'Adjektiv'], señalar: ['zeigen (auf)', 'Verb'], típico: ['typisch', 'Adjektiv'], tratar: ['behandeln; „tratar de" = handeln von', 'Verb'],
+    versión: ['die Version, die Fassung', 'Substantiv f'], vídeo: ['das Video', 'Substantiv m'], zona: ['die Zone, die Gegend', 'Substantiv f'], ánimo: ['der Mut, die Stimmung; „dar ánimo" = Mut machen', 'Substantiv m'],
+    estados: ['die Staaten; „Estados Unidos" = die USA', 'Substantiv m Pl'], unidos: ['vereinigt; „Estados Unidos" = die USA', 'Adjektiv Pl'],
+    cuba: ['Kuba', 'Name (Land)'], españa: ['Spanien', 'Name (Land)'], méxico: ['Mexiko', 'Name (Land)'], latinoamérica: ['Lateinamerika', 'Name'], habana: ['Havanna („La Habana"), Hauptstadt Kubas', 'Name (Stadt)'], youtube: ['YouTube (Videoplattform)', 'Name'],
+    anthony: ['Anthony (Name)', 'Name'], bad: ['schlecht, böse (Englisch) – „Bad Bunny"', 'Name'], bunny: ['Häschen (Englisch) – „Bad Bunny" = böses Häschen', 'Name'], celia: ['Celia (Name)', 'Name'], cruz: ['das Kreuz; Cruz (Nachname)', 'Name'],
+    chencho: ['Chencho (Spitzname)', 'Name'], corleone: ['Corleone (Künstlername)', 'Name'], descemer: ['Descemer (Name)', 'Name'], enrique: ['Enrique (Name)', 'Name'], iglesias: ['Iglesias (Nachname); „iglesias" = Kirchen', 'Name'],
+    khaled: ['Khaled (Name)', 'Name'], marc: ['Marc (Name)', 'Name'], josé: ['José (Name)', 'Name'], martí: ['Martí (Nachname)', 'Name']
+  };
+  const forms2 = {
+    debió: ['deber', 'er/sie musste; „debió + Infinitiv" = hätte … sollen'], escribió: ['escribir', 'er/sie schrieb'], hablan: ['hablar', 'sie sprechen; man spricht'], llamaban: ['llamar', 'sie nannten'],
+    nació: ['nacer', 'er/sie wurde geboren'], promete: ['prometer', 'er/sie verspricht'], terminan: ['terminar', 'sie enden'], vivió: ['vivir', 'er/sie lebte'], hizo: ['hacer', 'er/sie machte; „se hizo famoso" = wurde berühmt'],
+    versiones: ['versión', 'Plural'], gritaba: ['gritar', 'er/sie rief (immer wieder)'], señala: ['señalar', 'er/sie zeigt (auf)'], repite: ['repetir', 'er/sie wiederholt'], siente: ['sentir', 'er/sie fühlt, spürt'], trata: ['tratar', '„¿De qué trata?" = Worum geht es?']
+  };
+  for (const k in lex2) if (!LEX[k]) LEX[k] = lex2[k];
+  for (const k in forms2) if (!FORMS[k] && !LEX[k]) FORMS[k] = forms2[k];
+  PHRASES.push(
+    ['por ejemplo', 'zum Beispiel'], ['en lugar de', 'statt, anstelle von'], ['dar ánimo', 'Mut machen'], ['de qué trata', 'worum geht es'], ['datos curiosos', 'interessante Fakten, gut zu wissen'],
+    ['estados unidos', 'die USA'], ['puerto rico', 'Puerto Rico (Karibikinsel)'], ['la habana', 'Havanna'], ['se hizo famoso', 'wurde berühmt'], ['héroe nacional', 'Nationalheld'], ['pop latino', 'Latin Pop'],
+    ['c est la vie', 'so ist das Leben (Französisch)'], ['bad bunny', 'Bad Bunny (Künstlername: „böses Häschen")'], ['sobre la canción', 'über das Lied'], ['tu letra', 'dein Liedtext'], ['palabras importantes', 'wichtige Wörter']
+  );
 })();

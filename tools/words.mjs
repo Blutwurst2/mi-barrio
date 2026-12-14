@@ -48,9 +48,10 @@ for (const k in X.TEXT_KINDS) texts.push(X.TEXT_KINDS[k][0]);
 texts.push('Para leer, necesitas el carné de la biblioteca.', 'El carné de biblioteca', 'Solicitud de carné', 'Nombre', 'Dirección', 'Nivel de español', 'Firma', 'Borrar', 'Enviar', 'Carné de biblioteca', 'Carné de lector', 'Nivel', 'Número', 'Sellos', 'LEÍDO', 'Leído', 'Nuevo', 'Los periódicos', 'Libros de nivel', 'Preguntas', '¡Correcto!', 'No es correcto. La respuesta es:', '¡Muy bien!', '¡Casi!', '¡Has conseguido un sello!', 'Ya tienes el sello de este libro.', 'Mis textos', 'Añadir un texto', 'Mis cosas', 'BIBLIOTECA MUNICIPAL', 'PRÉSTAMO', 'MIS TEXTOS');
 // Block 5b: Musik
 for (const so of X.SONGS) { texts.push(so.title, so.genre); so.p.flat().forEach(l => texts.push(l[0])); so.q.forEach(q => texts.push(q[0], ...q[2])); }
-for (const c of X.SONG_CARDS) { texts.push(c.title); c.words.forEach(w => texts.push(w[0])); }
+for (const c of X.SONG_CARDS) { texts.push(c.title, c.genre, c.from); c.words.forEach(w => texts.push(w[0])); c.es.forEach(x => texts.push(x[0])); c.notes.forEach(x => texts.push(x[0])); }
+for (const so of X.SONGS) (so.info || []).forEach(x => texts.push(x[0]));
 X.SONG_TABS.forEach(t => texts.push(t[1]));
-texts.push('La música', 'Aprendida', 'Nueva', 'Estribillo', 'APRENDIDA', '¡Canción aprendida!', 'Ya conoces esta canción.', 'Añadir una canción', 'MÚSICA');
+texts.push('La música', 'Aprendida', 'Nueva', 'Estribillo', 'APRENDIDA', '¡Canción aprendida!', 'Ya conoces esta canción.', 'Añadir una canción', 'MÚSICA', '¿De qué trata?', 'Datos curiosos', 'Palabras importantes', 'Tu letra', 'Artista', 'Año', 'Estilo', 'Origen', 'Sobre la canción');
 const words = new Map();
 for (const t of texts.flatMap(expand)) for (const w of t.match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g)||[]) { const k=w.toLowerCase(); words.set(k,(words.get(k)||0)+1); }
 const list=[...words.keys()].sort();

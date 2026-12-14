@@ -40,7 +40,7 @@ const SONGS = (() => {
     // ---------------- Bands aus dem Viertel (eigene Lieder) ----------------
     {
       id: 's-plaza', src: 'barrio', lvl: 'A2', title: 'Sábado en la plaza', titleDe: 'Samstag auf der Plaza', artist: 'Orquesta La Fuente', genre: 'Salsa', col: '#c9822a',
-      note: 'Eine erfundene Salsa-Band aus dem Viertel. Salsa kommt aus der Karibik und aus New York: Trompeten, Klavier, Trommeln – und ein Chor, der den Refrain wiederholt.',
+      info: [['La Orquesta La Fuente es una banda del barrio.', 'Das Orquesta La Fuente ist eine Band aus dem Viertel.'], ['Toca salsa: música del Caribe con trompetas, piano y tambores.', 'Sie spielt Salsa: Musik aus der Karibik mit Trompeten, Klavier und Trommeln.'], ['En la salsa, un coro repite el estribillo.', 'Im Salsa wiederholt ein Chor den Refrain.']],
       p: [
         [['El sábado en la plaza, la tarde huele a café,', 'Am Samstag auf der Plaza riecht der Nachmittag nach Kaffee,'], ['Marta canta en la barra, Ernesto mueve el pie.', 'Marta singt an der Theke, Ernesto wippt mit dem Fuß.'], ['Las palomas en la fuente, los niños con el balón,', 'Die Tauben am Brunnen, die Kinder mit dem Ball,'], ['y todo el barrio canta la misma canción.', 'und das ganze Viertel singt dasselbe Lied.']],
         plazaCho,
@@ -57,7 +57,7 @@ const SONGS = (() => {
     },
     {
       id: 's-barrio', src: 'barrio', lvl: 'B1', title: 'To\' el barrio', titleDe: 'Das ganze Viertel', artist: 'MC Lunes', genre: 'Reguetón', col: '#6a4f94',
-      note: 'MC Lunes ist ein erfundener Rapper aus der Calle de las Flores. Im Reggaeton (spanisch: reguetón) hört man viel Umgangssprache aus der Karibik: pa\' = para, to\' = todo, na\' = nada, \'tá = está und -ao/-ío statt -ado/-ido (enamorao = enamorado).',
+      info: [['MC Lunes es un rapero de la Calle de las Flores.', 'MC Lunes ist ein Rapper aus der Calle de las Flores.'], ['En el reguetón se habla como en la calle.', 'Im Reggaeton spricht man wie auf der Straße.'], ['«Pa\'» es «para», «to\'» es «todo» y «na\'» es «nada».', '„Pa\'" ist „para", „to\'" ist „todo" und „na\'" ist „nada".'], ['Muchas palabras terminan en «-ao» en lugar de «-ado», por ejemplo «enamorao».', 'Viele Wörter enden auf „-ao" statt „-ado", zum Beispiel „enamorao".']],
       p: [
         [['¡Dale! MC Lunes, desde la Calle de las Flores pa\'l mundo entero.', 'Los geht\'s! MC Lunes, aus der Calle de las Flores für die ganze Welt.']],
         [['Es viernes por la noche y el barrio \'tá encendío,', 'Es ist Freitagnacht und das Viertel ist in Fahrt (wörtlich: angezündet),'], ['la luna sobre la fuente, el calor no se ha ido.', 'der Mond über dem Brunnen, die Hitze ist noch nicht weg.'], ['Bajé del tercero sin pensar en na\',', 'Ich bin aus dem dritten Stock runter, ohne an irgendwas zu denken,'], ['porque cuando suena el ritmo, nadie se queda atrás.', 'denn wenn der Rhythmus läuft, bleibt niemand zurück.']],
@@ -75,7 +75,7 @@ const SONGS = (() => {
     },
     {
       id: 's-rosa', src: 'barrio', lvl: 'B1', title: 'Canción para Rosa', titleDe: 'Lied für Rosa', artist: 'Lucía Ríos', genre: 'Balada', col: '#2f7a8f',
-      note: 'Diese Ballade hat Lucía geschrieben – die Studentin aus der Bibliothek. Sie erzählt die Geschichte von Rosa und Antonio. Die ganze Geschichte steht im Regal B2: „Las palomas de Rosa".',
+      info: [['Lucía, la estudiante de la biblioteca, escribió esta balada.', 'Lucía, die Studentin aus der Bibliothek, hat diese Ballade geschrieben.'], ['Cuenta la historia de Rosa y Antonio.', 'Sie erzählt die Geschichte von Rosa und Antonio.'], ['La historia completa está en la estantería B2: «Las palomas de Rosa».', 'Die ganze Geschichte steht im Regal B2: „Las palomas de Rosa".']],
       p: [
         [['Cada mañana, en el banco de siempre,', 'Jeden Morgen, auf der gewohnten Bank,'], ['Rosa da de comer a las palomas,', 'füttert Rosa die Tauben,'], ['les habla bajito, como a viejos amigos,', 'sie spricht leise mit ihnen wie mit alten Freunden,'], ['y todas se llaman igual: Paloma.', 'und alle heißen gleich: Paloma.']],
         rosaCho,
@@ -94,7 +94,7 @@ const SONGS = (() => {
     // ---------------- Volkslieder und Gedichte (gemeinfrei) ----------------
     {
       id: 't-arroz', src: 'trad', lvl: 'A1', title: 'Arroz con leche', titleDe: 'Milchreis', artist: 'Tradicional', genre: 'Canción infantil', col: '#4f8f4a',
-      note: 'Ein altes Kinderlied aus Spanien, das man in ganz Lateinamerika kennt. Die Kinder singen es im Kreis; bei „con esta sí, con esta no" zeigt eines auf die anderen. Das Rollenbild darin ist sehr alt – heute gibt es viele neue Varianten.',
+      info: [['Es una canción infantil muy antigua de España.', 'Es ist ein sehr altes Kinderlied aus Spanien.'], ['Los niños la cantan en un círculo.', 'Die Kinder singen es im Kreis.'], ['Con «con esta sí, con esta no», un niño señala a otro.', 'Bei „con esta sí, con esta no" zeigt ein Kind auf ein anderes.'], ['La idea de la mujer en la canción es muy antigua; hoy hay muchas versiones nuevas.', 'Das Frauenbild im Lied ist sehr alt; heute gibt es viele neue Versionen.']],
       p: [
         [['Arroz con leche, me quiero casar', 'Milchreis, ich möchte heiraten'], ['con una señorita de San Nicolás,', 'ein Fräulein aus San Nicolás,'], ['que sepa coser, que sepa bordar,', 'das nähen kann, das sticken kann,'], ['que sepa abrir la puerta para ir a jugar.', 'das die Tür aufmachen kann, um spielen zu gehen.']],
         [['Con esta sí, con esta no,', 'Mit dieser ja, mit dieser nein,'], ['con esta señorita me caso yo.', 'dieses Fräulein heirate ich.']]
@@ -108,7 +108,7 @@ const SONGS = (() => {
     },
     {
       id: 't-pollitos', src: 'trad', lvl: 'A1', title: 'Los pollitos dicen', titleDe: 'Die Küken sagen', artist: 'Tradicional', genre: 'Canción infantil', col: '#4f8f4a',
-      note: 'Eines der bekanntesten Kinderlieder Lateinamerikas. Tiergeräusche auf Spanisch: Küken sagen „pío", Hunde „guau", Katzen „miau".',
+      info: [['Es una de las canciones infantiles más famosas de Latinoamérica.', 'Es ist eines der bekanntesten Kinderlieder Lateinamerikas.'], ['En español, los animales también hablan: el pollito dice «pío», el perro dice «guau» y el gato dice «miau».', 'Auf Spanisch „sprechen" Tiere auch: Das Küken sagt „pío", der Hund „guau" und die Katze „miau".']],
       p: [
         [['Los pollitos dicen «pío, pío, pío»', 'Die Küken sagen „piep, piep, piep",'], ['cuando tienen hambre, cuando tienen frío.', 'wenn sie Hunger haben, wenn ihnen kalt ist.']],
         [['La gallina busca el maíz y el trigo,', 'Die Henne sucht den Mais und den Weizen,'], ['les da la comida y les presta abrigo.', 'sie gibt ihnen Futter und hält sie warm.']],
@@ -123,7 +123,7 @@ const SONGS = (() => {
     },
     {
       id: 't-colores', src: 'trad', lvl: 'A2', title: 'De colores', titleDe: 'In bunten Farben', artist: 'Tradicional', genre: 'Canción popular', col: '#2f7a8f',
-      note: 'Ein Volkslied aus Spanien, das man in Mexiko und auf Festen in ganz Lateinamerika singt. Es feiert den Frühling, die Farben – und die Liebe.',
+      info: [['Es una canción popular de España.', 'Es ist ein Volkslied aus Spanien.'], ['Hoy se canta mucho en México y en fiestas de toda Latinoamérica.', 'Heute singt man es viel in Mexiko und auf Festen in ganz Lateinamerika.'], ['Celebra la primavera, los colores y el amor.', 'Es feiert den Frühling, die Farben und die Liebe.']],
       p: [
         [['De colores, de colores se visten los campos en la primavera,', 'In Farben, in bunten Farben kleiden sich die Felder im Frühling,'], ['de colores, de colores son los pajaritos que vienen de afuera,', 'bunt, ganz bunt sind die Vögelchen, die von draußen kommen,'], ['de colores, de colores es el arco iris que vemos lucir.', 'bunt, ganz bunt ist der Regenbogen, den wir leuchten sehen.']],
         coloresCho,
@@ -139,7 +139,7 @@ const SONGS = (() => {
     },
     {
       id: 't-mananitas', src: 'trad', lvl: 'B1', title: 'Las mañanitas', titleDe: 'Das Morgenständchen', artist: 'Tradicional (México)', genre: 'Canción popular', col: '#c9822a',
-      note: 'Das traditionelle Geburtstagslied in Mexiko. Man singt es oft früh am Morgen als Ständchen, manchmal mit einer Mariachi-Band. „El día de tu santo" ist der Namenstag – heute singt man es meist zum Geburtstag.',
+      info: [['Es la canción de cumpleaños de México.', 'Es ist das Geburtstagslied Mexikos.'], ['Muchas veces se canta muy temprano por la mañana, a veces con mariachis.', 'Oft singt man es ganz früh am Morgen, manchmal mit Mariachis.'], ['«El día de tu santo» es el día de tu nombre.', '„El día de tu santo" ist dein Namenstag.']],
       p: [
         [['Estas son las mañanitas que cantaba el rey David,', 'Das ist das Morgenständchen, das König David sang,'], ['hoy por ser día de tu santo te las cantamos a ti.', 'weil heute dein Namenstag ist, singen wir es für dich.']],
         [['Despierta, mi bien, despierta, mira que ya amaneció,', 'Wach auf, mein Schatz, wach auf, sieh doch, es ist schon Tag geworden,'], ['ya los pajarillos cantan, la luna ya se metió.', 'die Vöglein singen schon, der Mond ist schon untergegangen.']],
@@ -156,7 +156,7 @@ const SONGS = (() => {
     },
     {
       id: 't-marti', src: 'trad', lvl: 'B2', title: 'Versos sencillos', titleDe: 'Einfache Verse (Auswahl)', artist: 'José Martí (1891)', genre: 'Poema', col: '#a8443a',
-      note: 'José Martí (1853–1895) war ein kubanischer Dichter und ist Kubas Nationalheld. Einige dieser Strophen aus seinem Buch „Versos sencillos" singt man im weltberühmten Lied „Guantanamera".',
+      info: [['José Martí fue un poeta cubano. Vivió de 1853 a 1895.', 'José Martí war ein kubanischer Dichter. Er lebte von 1853 bis 1895.'], ['Hoy es el héroe nacional de Cuba.', 'Heute ist er Kubas Nationalheld.'], ['Algunos de estos versos se cantan en la famosa canción «Guantanamera».', 'Einige dieser Verse singt man im berühmten Lied „Guantanamera".']],
       p: [
         [['Yo soy un hombre sincero', 'Ich bin ein aufrichtiger Mensch'], ['de donde crece la palma,', 'von dort, wo die Palme wächst,'], ['y antes de morirme quiero', 'und bevor ich sterbe, möchte ich'], ['echar mis versos del alma.', 'meine Verse aus der Seele hinausschicken.']],
         [['Mi verso es de un verde claro', 'Mein Vers ist von hellem Grün'], ['y de un carmín encendido:', 'und von leuchtendem Karminrot:'], ['mi verso es un ciervo herido', 'mein Vers ist ein verwundeter Hirsch,'], ['que busca en el monte amparo.', 'der im Bergwald Schutz sucht.']],
@@ -178,51 +178,51 @@ const songById = id => SONGS.find(s => s.id === id) || null;
 // Bekannte Lieder: nur Infos und Einzelwörter, kein Liedtext
 const SONG_CARDS = [
   {
-    id: 'c-carnaval', title: 'La vida es un carnaval', artist: 'Celia Cruz', year: 1998, genre: 'Salsa', from: 'Kuba', col: '#c9822a',
-    de: 'Ein Mutmach-Lied: Das Leben hat schwere Zeiten, aber statt zu weinen soll man singen und das Leben feiern.',
-    note: 'Celia Cruz (1925–2003) aus Havanna nannte man „die Königin des Salsa". Ihr Markenzeichen war der Ruf „¡Azúcar!" (Zucker!).',
+    id: 'c-carnaval', title: 'La vida es un carnaval', artist: 'Celia Cruz', year: 1998, genre: 'Salsa', from: 'Cuba', col: '#c9822a',
+    es: [['Es una canción para dar ánimo.', 'Es ist ein Lied, das Mut macht.'], ['La vida a veces es difícil, pero en lugar de llorar, la canción dice que es mejor cantar y celebrar.', 'Das Leben ist manchmal schwer, aber statt zu weinen, sagt das Lied, ist es besser zu singen und zu feiern.']],
+    notes: [['Celia Cruz nació en La Habana, Cuba, en 1925 y murió en 2003.', 'Celia Cruz wurde 1925 in Havanna (Kuba) geboren und starb 2003.'], ['La llamaban «la Reina de la Salsa».', 'Man nannte sie „die Königin des Salsa".'], ['En sus conciertos siempre gritaba: «¡Azúcar!»', 'In ihren Konzerten rief sie immer: „Zucker!"']],
     words: [['la vida', 'das Leben'], ['el carnaval', 'der Karneval'], ['llorar', 'weinen'], ['cantar', 'singen'], ['sufrir', 'leiden'], ['la pena', 'der Kummer'], ['bello', 'schön'], ['azúcar', 'Zucker – Celias berühmter Ruf']]
   },
   {
-    id: 'c-vivir', title: 'Vivir mi vida', artist: 'Marc Anthony', year: 2013, genre: 'Salsa', from: 'USA (Familie aus Puerto Rico)', col: '#c9822a',
-    de: 'Lebensfreude trotz Problemen: lachen, tanzen und den Moment genießen.',
-    note: 'Das Lied ist eine Salsa-Version von „C\'est la vie" des algerischen Sängers Khaled.',
+    id: 'c-vivir', title: 'Vivir mi vida', artist: 'Marc Anthony', year: 2013, genre: 'Salsa', from: 'Estados Unidos (familia de Puerto Rico)', col: '#c9822a',
+    es: [['Es una canción sobre la alegría de vivir.', 'Es ist ein Lied über die Lebensfreude.'], ['Aunque hay problemas, el cantante quiere reír, bailar y disfrutar del momento.', 'Obwohl es Probleme gibt, will der Sänger lachen, tanzen und den Moment genießen.']],
+    notes: [['Marc Anthony nació en Nueva York y su familia es de Puerto Rico.', 'Marc Anthony wurde in New York geboren, seine Familie stammt aus Puerto Rico.'], ['La canción es una versión en salsa de «C\'est la vie», del cantante argelino Khaled.', 'Das Lied ist eine Salsa-Version von „C\'est la vie" des algerischen Sängers Khaled.']],
     words: [['vivir', 'leben'], ['reír', 'lachen'], ['bailar', 'tanzen'], ['gozar', 'genießen, Spaß haben'], ['el momento', 'der Moment'], ['el problema', 'das Problem'], ['seguir', 'weitermachen']]
   },
   {
     id: 'c-titi', title: 'Tití me preguntó', artist: 'Bad Bunny', year: 2022, genre: 'Reguetón', from: 'Puerto Rico', col: '#6a4f94',
-    de: 'Seine Tante fragt ihn, ob er viele Freundinnen hat – er antwortet frech und mit viel Humor.',
-    note: '„Tití" sagen Kinder in Puerto Rico liebevoll zur Tante (= la tía). Das Lied ist auf dem Album „Un verano sin ti" (Ein Sommer ohne dich).',
+    es: [['Su tía le pregunta si tiene muchas novias.', 'Seine Tante fragt ihn, ob er viele Freundinnen hat.'], ['Él contesta con mucho humor.', 'Er antwortet mit viel Humor.']],
+    notes: [['En Puerto Rico, los niños llaman «tití» a su tía.', 'In Puerto Rico nennen Kinder ihre Tante „tití".'], ['La canción está en el disco «Un verano sin ti».', 'Das Lied ist auf dem Album „Un verano sin ti" (Ein Sommer ohne dich).']],
     words: [['tití', 'Tante (Puerto Rico)'], ['la tía', 'die Tante'], ['preguntar', 'fragen'], ['la novia', 'die Freundin'], ['muchas', 'viele'], ['la foto', 'das Foto'], ['el verano', 'der Sommer']]
   },
   {
     id: 'c-bonito', title: 'Me porto bonito', artist: 'Bad Bunny & Chencho Corleone', year: 2022, genre: 'Reguetón', from: 'Puerto Rico', col: '#6a4f94',
-    de: 'Ein Flirt-Lied: Er verspricht, sich „schön zu benehmen" – mit viel Augenzwinkern.',
-    note: '„Portarse bonito" heißt in der Karibik „sich gut benehmen"; in Spanien sagt man „portarse bien". Auch dieses Lied ist auf „Un verano sin ti".',
+    es: [['Es una canción para ligar.', 'Es ist ein Lied zum Flirten.'], ['El cantante promete portarse bien… pero con mucho humor.', 'Der Sänger verspricht, sich gut zu benehmen … aber mit viel Augenzwinkern.']],
+    notes: [['En el Caribe, «portarse bonito» significa «portarse bien».', 'In der Karibik bedeutet „portarse bonito" „sich gut benehmen".'], ['Bad Bunny canta con Chencho Corleone, también de Puerto Rico.', 'Bad Bunny singt mit Chencho Corleone, der auch aus Puerto Rico kommt.'], ['La canción también está en el disco «Un verano sin ti».', 'Auch dieses Lied ist auf dem Album „Un verano sin ti".']],
     words: [['portarse', 'sich benehmen'], ['me porto', 'ich benehme mich'], ['bonito', 'schön, hübsch'], ['la nena', 'das Mädchen (umgangssprachlich)'], ['bailar', 'tanzen'], ['la noche', 'die Nacht']]
   },
   {
     id: 'c-dtmf', title: 'DtMF', artist: 'Bad Bunny', year: 2025, genre: 'Pop latino', from: 'Puerto Rico', col: '#6a4f94',
-    de: 'Ein nostalgisches Lied: Er denkt an schöne Momente mit Menschen, die er liebt, und wünscht sich, er hätte mehr Fotos gemacht.',
-    note: 'DtMF ist die Abkürzung für „Debí tirar más fotos" = „Ich hätte mehr Fotos machen sollen" – so heißt auch das Album. „Tirar fotos" sagt man in der Karibik, in Spanien „hacer fotos".',
+    es: [['Es una canción nostálgica.', 'Es ist ein nostalgisches Lied.'], ['El cantante recuerda momentos bonitos con su familia y sus amigos, y piensa que debió tirar más fotos.', 'Der Sänger erinnert sich an schöne Momente mit Familie und Freunden und denkt, er hätte mehr Fotos machen sollen.']],
+    notes: [['«DtMF» significa «Debí tirar más fotos». Así se llama también el disco.', '„DtMF" bedeutet „Ich hätte mehr Fotos machen sollen". So heißt auch das Album.'], ['En el Caribe se dice «tirar fotos»; en España, «hacer fotos».', 'In der Karibik sagt man „tirar fotos", in Spanien „hacer fotos".']],
     words: [['debí', 'ich hätte … sollen (von deber)'], ['tirar fotos', 'Fotos machen (Karibik)'], ['la foto', 'das Foto'], ['el recuerdo', 'die Erinnerung'], ['extrañar', 'vermissen (Lateinamerika)'], ['la familia', 'die Familie'], ['el momento', 'der Moment']]
   },
   {
     id: 'c-despacito', title: 'Despacito', artist: 'Luis Fonsi & Daddy Yankee', year: 2017, genre: 'Reguetón', from: 'Puerto Rico', col: '#2f7a8f',
-    de: 'Ein romantisches Lied über das Verliebtsein – alles soll ganz langsam gehen.',
-    note: '„Despacito" ist die Verkleinerungsform von „despacio" (langsam). Das Video war jahrelang das meistgesehene auf YouTube.',
+    es: [['Es una canción romántica.', 'Es ist ein romantisches Lied.'], ['Todo tiene que pasar muy despacio, poco a poco.', 'Alles soll ganz langsam gehen, nach und nach.']],
+    notes: [['«Despacito» viene de «despacio»: es más pequeño y más cariñoso.', '„Despacito" kommt von „despacio": Es ist eine Verkleinerung und klingt zärtlicher.'], ['Durante años fue el vídeo más visto de YouTube.', 'Jahrelang war es das meistgesehene Video auf YouTube.']],
     words: [['despacio', 'langsam'], ['despacito', 'ganz langsam'], ['poco a poco', 'nach und nach'], ['el ritmo', 'der Rhythmus'], ['bailar', 'tanzen'], ['el corazón', 'das Herz']]
   },
   {
     id: 'c-gasolina', title: 'Gasolina', artist: 'Daddy Yankee', year: 2004, genre: 'Reguetón', from: 'Puerto Rico', col: '#a8443a',
-    de: 'Ein Partylied über eine junge Frau, die das Nachtleben und schnelle Autos liebt.',
-    note: 'Mit diesem Lied wurde Reggaeton weltweit bekannt. Typisch ist der „Dembow"-Rhythmus, den man in fast jedem Reggaeton hört.',
+    es: [['Es una canción de fiesta.', 'Es ist ein Partylied.'], ['Habla de una chica a la que le gustan los coches rápidos y salir por la noche.', 'Es geht um ein Mädchen, das schnelle Autos und das Nachtleben liebt.']],
+    notes: [['Con esta canción, el reguetón se hizo famoso en todo el mundo.', 'Mit diesem Lied wurde Reggaeton auf der ganzen Welt bekannt.'], ['Su ritmo típico se llama «dembow».', 'Sein typischer Rhythmus heißt „Dembow".']],
     words: [['la gasolina', 'das Benzin'], ['el coche', 'das Auto (Spanien)'], ['el carro', 'das Auto (Lateinamerika)'], ['la noche', 'die Nacht'], ['la discoteca', 'die Disco'], ['gustar', 'gefallen']]
   },
   {
-    id: 'c-bailando', title: 'Bailando', artist: 'Enrique Iglesias, Descemer Bueno & Gente de Zona', year: 2014, genre: 'Pop latino', from: 'Spanien / Kuba', col: '#2f7a8f',
-    de: 'Ein Liebeslied: Beim Tanzen spürt er, wie sein Herz schneller schlägt.',
-    note: 'Enrique Iglesias ist Spanier, Sohn des Sängers Julio Iglesias. Descemer Bueno und die Band Gente de Zona kommen aus Kuba.',
+    id: 'c-bailando', title: 'Bailando', artist: 'Enrique Iglesias, Descemer Bueno & Gente de Zona', year: 2014, genre: 'Pop latino', from: 'España / Cuba', col: '#2f7a8f',
+    es: [['Es una canción de amor.', 'Es ist ein Liebeslied.'], ['Cuando baila con ella, el cantante siente que su corazón va más rápido.', 'Wenn er mit ihr tanzt, spürt der Sänger, wie sein Herz schneller schlägt.']],
+    notes: [['Enrique Iglesias es español; su padre es el cantante Julio Iglesias.', 'Enrique Iglesias ist Spanier; sein Vater ist der Sänger Julio Iglesias.'], ['Descemer Bueno y el grupo Gente de Zona son de Cuba.', 'Descemer Bueno und die Gruppe Gente de Zona kommen aus Kuba.']],
     words: [['bailando', 'tanzend (Gerundium von bailar)'], ['el corazón', 'das Herz'], ['el cuerpo', 'der Körper'], ['la piel', 'die Haut'], ['el ritmo', 'der Rhythmus'], ['la mirada', 'der Blick']]
   }
 ];

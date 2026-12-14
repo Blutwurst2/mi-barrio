@@ -29,3 +29,8 @@
   - Famosas: 8 Liedkarten ohne Liedtext.
   - Mis canciones: eigene Liedtexte.
 - Liedsprache im Wörterbuch: pa', to', na', 'tá, -ao/-ío und regelmäßige Verbformen.
+- Nachbesserung (0.5c):
+  - Erklärtexte auf Liedkarten und „Sobre la canción" auf Spanisch, Deutsch über „DE".
+  - Filter (Niveau bzw. Stil) und Sortierung in jedem Reiter.
+  - Eigene MP3 pro Lied (nur auf dem Gerät), Player mit 0,75×/1×, .lrc-Zeiten oder Zeiten selbst setzen (Karaoke).
+- Offen: natürlichere Offline-Stimme (~60 MB) – nach dem Kino oder mit Block 9?
