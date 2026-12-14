@@ -71,7 +71,7 @@ function flipX(src) { const { c, g } = mkCanvas(src.width, src.height); g.transl
 // ---------- Eingabe ----------
 const Keys = new Set();
 const Input = {
-  onAction: null, onEsc: null, onNum: null,
+  onAction: null, onEsc: null, onNum: null, onMap: null,
   init() {
     addEventListener('keydown', e => {
       if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
@@ -81,6 +81,7 @@ const Input = {
       Keys.add(k);
       if (k === 'e' || k === ' ' || k === 'enter') this.onAction && this.onAction();
       if (k === 'escape') this.onEsc && this.onEsc();
+      if (k === 'm' && !e.ctrlKey && !e.metaKey && !e.altKey) this.onMap && this.onMap();
       if (/^[1-9]$/.test(k)) this.onNum && this.onNum(+k);
     });
     addEventListener('keyup', e => Keys.delete(e.key.toLowerCase()));

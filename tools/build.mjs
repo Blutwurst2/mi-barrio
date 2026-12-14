@@ -1,9 +1,11 @@
 // Baut dist/artifact/index.html (eine Datei für Claude) und docs/ (GitHub Pages: installierbare Offline-Web-App)
 import fs from 'fs'; import path from 'path';
-const ORDER = ['core','font','pix','art-ground','art-build','art-props','art-shop','art-people','content','lexicon','world','ui','learn','shop','main'];
+const ORDER = ['core','font','pix','art-ground','art-build','art-props','art-shop','art-people','content','lexicon','world','ui','learn','shop','map','main'];
 const tpl = fs.readFileSync('src/index.html','utf8');
 const font = w => fs.readFileSync(`src/fonts/pixelify-sans-latin-${w}-normal.woff2`).toString('base64');
-const fonts = [400,700].map(w=>`@font-face{font-family:'Pixelify Sans';src:url(data:font/woff2;base64,${font(w)}) format('woff2');font-weight:${w};font-display:block}`).join('\n');
+const digits = w => fs.readFileSync(`src/fonts/mb-digits-${w}.woff2`).toString('base64'); // eindeutige Ziffern (tools/digits.py)
+const fonts = [400,700].map(w=>`@font-face{font-family:'Pixelify Sans';src:url(data:font/woff2;base64,${font(w)}) format('woff2');font-weight:${w};font-display:block}\n`+
+  `@font-face{font-family:'MB Digits';src:url(data:font/woff2;base64,${digits(w)}) format('woff2');font-weight:${w};font-display:block;unicode-range:U+0030-0039,U+20AC}`).join('\n');
 const js = ORDER.map(f=>`// ---- ${f}.js ----\n`+fs.readFileSync(`src/js/${f}.js`,'utf8').replace(/^'use strict';\n/,'')).join('\n');
 const script = `<script>\n'use strict';\n${js.replace(/<\/script/gi,'<\\/script')}\n</script>`;
 const make = pwa => tpl.replace('/*FONTS*/', fonts)

@@ -142,9 +142,11 @@ const LEX = {
   tarro: ['das (Einmach-)Glas', 'Substantiv m'], tinto: ['rot (beim Wein) – „vino tinto" = Rotwein', 'Adjektiv'], tique: ['der Kassenbon, der Beleg', 'Substantiv m'], tomate: ['die Tomate', 'Substantiv m'],
   total: ['gesamt; die Summe', 'Adjektiv / Substantiv m'], unidad: ['das Stück, die Einheit', 'Substantiv f'], usted: ['Sie (Höflichkeitsform)', 'Pronomen'], vacío: ['leer', 'Adjektiv'],
   vender: ['verkaufen', 'Verb'], ver: ['sehen – „a ver" = mal sehen', 'Verb'], verdura: ['das Gemüse', 'Substantiv f'], vino: ['der Wein', 'Substantiv m'], visita: ['der Besuch', 'Substantiv f'],
-  yogur: ['der Joghurt', 'Substantiv m'], york: ['„jamón de York" = Kochschinken', 'Name'], acercar: ['nähern, (heran)halten', 'Verb'], apuntar: ['aufschreiben, notieren', 'Verb'], atender: ['bedienen; sich kümmern um', 'Verb']
+  yogur: ['der Joghurt', 'Substantiv m'], york: ['„jamón de York" = Kochschinken', 'Name'], acercar: ['nähern, (heran)halten', 'Verb'], apuntar: ['aufschreiben, notieren', 'Verb'], atender: ['bedienen; sich kümmern um', 'Verb'],
+  recoger: ['(ein)sammeln, abholen; wieder an sich nehmen', 'Verb'], encargo: ['der Auftrag, die Besorgung', 'Substantiv m'], llevar: ['bringen, tragen; mitnehmen', 'Verb'], mapa: ['die Karte, der Stadtplan', 'Substantiv m'], quién: ['wer? (Fragewort, mit Akzent)', 'Fragewort']
 };
 const FORMS = {
+  lleva: ['llevar', 'Imperativ (du): bring! – auch: er/sie bringt'],
   acerque: ['acercar', 'halten Sie hin, nähern Sie – Höflichkeitsform (usted), Imperativ'], apunta: ['apuntar', 'Imperativ (du): schreib auf!'], atiende: ['atender', 'er/sie bedient (e → ie)'],
   cambian: ['cambiar', 'sie ändern sich, wechseln – 3. Person Plural'], coja: ['coger', 'nehmen Sie – Höflichkeitsform (usted), Imperativ'], da: ['dar', 'er/sie gibt; Sie geben (usted)'],
   devuelvo: ['devolver', 'ich gebe zurück (o → ue)'], duelen: ['doler', 'sie tun weh (o → ue) – „me duelen las piernas" = mir tun die Beine weh'], encuentras: ['encontrar', 'du findest (o → ue)'],

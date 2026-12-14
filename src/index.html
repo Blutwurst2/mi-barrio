@@ -9,7 +9,7 @@
 <!--PWA-->
 <style>
 /*FONTS*/
-:root{color-scheme:light;--ink:#2a1d17;--cream:#fbf3e2;--cream2:#f3e5c6;--paper:#fffdf6;--blue:#1f5fa8;--terra:#b8452a;--sun:#f2c23c;--green:#2f6b4f;--muted:#76604e;--f:'Pixelify Sans',ui-rounded,'Trebuchet MS',system-ui,sans-serif}
+:root{color-scheme:light;--ink:#2a1d17;--cream:#fbf3e2;--cream2:#f3e5c6;--paper:#fffdf6;--blue:#1f5fa8;--terra:#b8452a;--sun:#f2c23c;--green:#2f6b4f;--muted:#76604e;--f:'MB Digits','Pixelify Sans',ui-rounded,'Trebuchet MS',system-ui,sans-serif}
 :root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;background:#2b1a14;color:var(--ink);font:17px/1.4 var(--f);overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
@@ -30,8 +30,35 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .chip{background:var(--cream);border:0;box-shadow:0 0 0 3px var(--ink),0 5px 0 3px rgba(0,0,0,.28);border-radius:4px;padding:5px 10px;font-size:16px;line-height:1.3;text-align:left}
 #loc{font-weight:700;font-size:18px}
 #loc::before{content:'';display:inline-block;width:10px;height:10px;margin:0 9px 1px 2px;vertical-align:middle;background:var(--terra);box-shadow:0 0 0 2px var(--ink)}
-#quest .qb{color:#fff;background:var(--blue);padding:0 6px;border-radius:3px;margin-right:6px;font-size:14px;display:inline-block}
-#quest .cnt{color:var(--terra);font-weight:700;margin-left:4px}
+#quest .qb,#task .qb{color:#fff;background:var(--blue);padding:0 6px;border-radius:3px;margin-right:6px;font-size:14px;display:inline-block}
+#quest .cnt,#task .cnt{color:var(--terra);font-weight:700;margin-left:4px}
+#task{cursor:pointer}
+#task .qb{background:var(--terra)}
+/* Stadtkarte */
+.sheet.mapsheet{width:min(760px,100%)}
+.map{position:relative;width:100%;border-radius:4px;box-shadow:0 0 0 3px var(--ink);overflow:hidden;background:#34502a;margin-top:4px}
+.map .mimg,.map .mcv{position:absolute;inset:0;width:100%;height:100%}
+.map .mcv{image-rendering:auto}
+.mst{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:700;color:#fff;background:rgba(42,29,23,.72);padding:0 5px;border-radius:3px;white-space:nowrap;line-height:1.35}
+.mst.v{transform:translate(-50%,-50%) rotate(90deg)}
+.mst .w:hover{background:rgba(242,194,60,.7)}
+.pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:1px;border:0;background:none;padding:0;cursor:pointer}
+.pin b{font-size:12px;background:var(--cream);color:var(--ink);padding:0 5px;border-radius:3px;box-shadow:0 0 0 2px var(--ink);white-space:nowrap;line-height:1.35;order:-1}
+.pin i{width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px var(--ink);font-style:normal;font-size:10px;line-height:12px;color:#fff;text-align:center}
+.pin.kb i{background:var(--terra)}.pin.kh i{background:#e08a2e}.pin.ka i{background:var(--green)}.pin.kn i{background:#7a5fb0;border-radius:3px}
+.pin.goal i{width:18px;height:18px;line-height:18px;font-size:14px;background:var(--sun);color:var(--ink);animation:mpulse 1.4s ease-in-out infinite}
+.pin.on b{background:var(--sun)}
+.me{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#e2382a;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink);pointer-events:none}
+.me::after{content:'';position:absolute;inset:-9px;border-radius:50%;border:3px solid #e2382a;animation:mring 1.6s ease-out infinite}
+@keyframes mring{from{transform:scale(.4);opacity:1}to{transform:scale(1.4);opacity:0}}
+@keyframes mpulse{50%{transform:scale(1.18)}}
+.minfo{margin-top:10px;min-height:52px}
+.mrow{display:flex;align-items:center;gap:12px}
+.mrow>div{flex:1;min-width:0}
+.mrow .mn{font-size:20px;font-weight:700}
+.mrow small{display:block;color:var(--muted);font-size:14px}
+.mwhy{margin:8px 0 0;font-size:15px;background:#fff1c9;border-radius:4px;padding:6px 9px}
+@media (max-width:520px){.pin b,.mst{font-size:10px}.mrow .mn{font-size:17px}}
 .hr{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .hb{display:flex;gap:14px}
 #money{font-weight:700;font-size:17px;position:relative;white-space:nowrap}
@@ -53,6 +80,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .w{cursor:pointer;border-radius:3px;padding:0 1px;margin:0 -1px}
 .w:hover{background:rgba(242,194,60,.5)}
 .w.sel{background:var(--sun);box-shadow:0 0 0 2px var(--ink)}
+.w.rs{background:rgba(242,194,60,.75);border-radius:0}
+.fl{text-decoration:underline dotted rgba(42,29,23,.5);text-decoration-thickness:2px;text-underline-offset:4px}
+[data-tr]{cursor:pointer}
 .tw .t:not(.on){visibility:hidden}
 /* Hinweise & Steuerung */
 #prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));background:var(--cream);box-shadow:0 0 0 3px var(--ink),0 5px 0 3px rgba(0,0,0,.28);border-radius:4px;padding:6px 12px;font-size:17px;display:flex;gap:9px;align-items:center;pointer-events:none;white-space:nowrap;z-index:9}
@@ -94,6 +124,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .mb:active:not(:disabled){transform:translateY(2px)}
 .mb kbd{position:absolute;right:-4px;bottom:-4px;background:var(--ink);color:var(--cream);font:12px/1 var(--f);border-radius:3px;padding:2px 4px}
 .prow{display:flex;gap:10px;flex-wrap:wrap}
+.prow .btn small{display:block;font-size:12px;font-weight:400;opacity:.75;line-height:1.1}
 .coin{display:inline-grid;grid-auto-flow:column;place-items:center;place-content:center;gap:1px;border-radius:50%;width:46px;height:46px;font-size:15px;color:#3a2a10;background:#e2b843;box-shadow:0 0 0 2px var(--ink),inset 0 -3px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.45)}
 .coin b{font-size:17px}.coin small{font-size:10px}
 .c200{background:radial-gradient(circle,#e8c24a 56%,#cfd3d8 58%)}
@@ -122,6 +153,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #pop .ph{margin-top:8px;background:#fff1c9;border-radius:4px;padding:6px 9px;font-size:15px}
 #pop .ph b{color:var(--terra)}
 #pop .x{margin-left:auto}
+#pop .w0.rg{font-size:19px;line-height:1.25}
+#pop .wl{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:16px}
+#pop .wl b{color:var(--terra)}
+#pop .lnk{display:block;margin-top:10px;padding:4px 0;border:0;background:none;color:var(--blue);font-size:15px;text-decoration:underline;text-underline-offset:3px}
+#pop .tip{font-size:13px}
 #pop .acts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 #pop .acts .opt{font-size:18px;min-height:44px}
 /* Satz-Blase */
@@ -273,6 +309,7 @@ textarea{width:100%;min-height:90px;font:14px/1.3 ui-monospace,Menlo,monospace;b
     <div class="hl">
       <div id="loc" class="chip"></div>
       <div id="quest" class="chip"></div>
+      <div id="task" class="chip" hidden title="Auftrag"></div>
     </div>
     <div class="hr"><div class="hb">
       <button id="bVocab" class="ib" aria-label="Vokabelheft" title="Vokabelheft">
@@ -282,6 +319,9 @@ textarea{width:100%;min-height:90px;font:14px/1.3 ui-monospace,Menlo,monospace;b
       <button id="bBag" class="ib" aria-label="Einkaufstasche" title="Einkaufstasche">
         <svg viewBox="0 0 16 16"><path fill="#2a1d17" d="M5 1h6v1h1v3h2v10H2V5h2V2h1zm1 1v3h4V2z"/><path fill="#c8442f" d="M3 6h10v8H3z"/><path fill="#e8725a" d="M3 6h10v1H3z"/><path fill="#2a1d17" d="M5 6h1v2H5zm5 0h1v2h-1z"/><path fill="#f2c23c" d="M6 10h4v2H6z"/></svg>
         <span id="bcount" class="badge"></span>
+      </button>
+      <button id="bMap" class="ib" aria-label="Stadtkarte (M)" title="Stadtkarte (M)">
+        <svg viewBox="0 0 16 16"><path fill="#2a1d17" d="M1 3h1V2h4v1h4V2h4v1h1v11h-1v1h-4v-1H6v1H2v-1H1z"/><path fill="#e9dcb8" d="M2 3h4v11H2z"/><path fill="#d3c194" d="M6 3h4v11H6z"/><path fill="#e9dcb8" d="M10 3h4v11h-4z"/><path fill="#2f6b4f" d="M3 5h2v2H3zm8 6h2v2h-2z"/><path fill="#1f5fa8" d="M7 9h2v3H7z"/><path fill="#e2382a" d="M11 4h2v1h1v2h-1v1h-2V7h-1V5h1z"/><path fill="#fff" d="M11 5h2v2h-2z"/></svg>
       </button>
       <button id="bOpts" class="ib" aria-label="Optionen" title="Optionen">
         <svg viewBox="0 0 16 16"><path fill="#2a1d17" d="M7 1h2v2h2v1h1v1h1v2h2v2h-2v2h-1v1h-1v1H9v2H7v-2H5v-1H4v-1H3V9H1V7h2V5h1V4h1V3h2z"/><path fill="#f2c23c" d="M7 4h2v1h1v1h1v4h-1v1H9v1H7v-1H6v-1H5V6h1V5h1z"/><path fill="#2a1d17" d="M7 6h2v1h1v2H9v1H7V9H6V7h1z"/></svg>

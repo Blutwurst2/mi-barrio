@@ -28,24 +28,101 @@ function fill(str) {
 }
 
 // ---------- Text in antippbare Wörter zerlegen ----------
-// Jeder Teil wird ein <span class="t">; Wörter zusätzlich class="w"
+// Jeder Teil wird ein <span class="t">; Wörter zusätzlich class="w"; bekannte Wendungen stehen in <span class="fl">
+const WORD_SPLIT = /([A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)/;
+let PH_TOK = null;
+function phraseRanges(words) { // längste Wendungen zuerst, ohne Überlappung
+  if (!PH_TOK) PH_TOK = PHRASES.map(([p, de]) => [p.split(' '), p, de]).filter(x => x[0].length > 1).sort((a, b) => b[0].length - a[0].length);
+  const used = new Array(words.length).fill(false), out = [];
+  for (const [pt, p, de] of PH_TOK) {
+    for (let s = 0; s + pt.length <= words.length; s++) {
+      let ok = true;
+      for (let j = 0; j < pt.length; j++) if (used[s + j] || words[s + j] !== pt[j]) { ok = false; break; }
+      if (ok) { out.push([s, s + pt.length - 1, p, de]); for (let j = 0; j < pt.length; j++) used[s + j] = true; }
+    }
+  }
+  return out;
+}
 function wordsHTML(text) {
-  const parts = String(text).split(/([A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)/);
+  const parts = String(text).split(WORD_SPLIT);
+  const words = parts.filter((p, i) => i % 2 === 1).map(w => w.toLowerCase());
+  const st = {}, en = {};
+  for (const [a, b] of phraseRanges(words)) { st[a] = true; en[b] = true; }
   let out = '', wi = 0;
   for (let i = 0; i < parts.length; i++) {
     const p = parts[i];
     if (!p) continue;
-    if (i % 2 === 1) out += '<span class="t w" data-i="' + (wi++) + '">' + esc(p) + '</span>';
-    else out += '<span class="t">' + esc(p) + '</span>';
+    if (i % 2 === 1) {
+      if (st[wi]) out += '<span class="fl">';
+      out += '<span class="t w" data-i="' + wi + '">' + esc(p) + '</span>';
+      if (en[wi]) out += '</span>';
+      wi++;
+    } else out += '<span class="t">' + esc(p) + '</span>';
   }
   return out;
 }
-// Ein Container mit Satz-Kontext für die Wortsuche
-function setWords(el, text, gloss) {
+// Ein Container mit Satz-Kontext für die Wortsuche (de = deutsche Übersetzung des ganzen Textes, falls bekannt)
+function setWords(el, text, gloss, de) {
   el.innerHTML = wordsHTML(text);
   el.dataset.ctx = text;
   el._gloss = gloss || null;
+  el._de = de || null;
 }
+// Sätze eines Textes als Wort-Bereiche [erstes, letztes]
+function sentenceRanges(text) {
+  const parts = String(text).split(WORD_SPLIT), out = [];
+  let wi = 0, start = 0;
+  for (let k = 0; k < parts.length; k++) {
+    if (k % 2 === 1) { wi++; continue; }
+    if (/[.!?…\n]/.test(parts[k]) && wi > start) { out.push([start, wi - 1]); start = wi; }
+  }
+  if (wi > start) out.push([start, wi - 1]);
+  return out;
+}
+function splitDe(de) { return String(de || '').split(/\n|(?<=[.!?…])\s+(?=[„"(A-ZÄÖÜ0-9])/).map(x => x.trim()).filter(Boolean); }
+function shortDe(de) { return String(de).split(/\s[–(]|;/)[0].trim(); }
+
+// ---------- Mehrere Wörter markieren (Maus: ziehen · Touch: lange drücken, dann ziehen) ----------
+const Sel = {
+  a: null, b: null, box: null, moved: false, touch: false, timer: 0, skip: 0, lastTouch: 0, x: 0, y: 0,
+  init() {
+    document.addEventListener('mousedown', e => { const w = e.target.closest('.w'); if (!w || e.button !== 0 || w.closest('#pop') || Date.now() - this.lastTouch < 800) return; this.begin(w); }, true); // nach Touch kommen nachgeahmte Maus-Ereignisse
+    document.addEventListener('mousemove', e => { if (this.a && !this.touch) this.extend(document.elementFromPoint(e.clientX, e.clientY)); });
+    document.addEventListener('mouseup', () => { if (this.a && !this.touch) this.finish(); });
+    document.addEventListener('touchstart', e => {
+      const w = e.target.closest && e.target.closest('.w');
+      if (!w || w.closest('#pop') || e.touches.length > 1) return;
+      const t = e.touches[0]; this.x = t.clientX; this.y = t.clientY;
+      clearTimeout(this.timer);
+      this.timer = setTimeout(() => { this.begin(w); this.touch = true; this.paint(); try { navigator.vibrate && navigator.vibrate(12); } catch (er) { } }, 430);
+    }, { passive: true });
+    document.addEventListener('touchmove', e => {
+      const t = e.touches[0];
+      if (this.a && this.touch) { e.preventDefault(); this.extend(document.elementFromPoint(t.clientX, t.clientY)); }
+      else if (Math.hypot(t.clientX - this.x, t.clientY - this.y) > 10) clearTimeout(this.timer);
+    }, { passive: false });
+    document.addEventListener('touchend', () => { this.lastTouch = Date.now(); clearTimeout(this.timer); if (this.a && this.touch) this.finish(); }, { passive: true });
+    document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.w')) e.preventDefault(); });
+  },
+  begin(w) { this.clear(); this.a = this.b = w; this.box = w.closest('[data-ctx]'); this.moved = false; this.touch = false; },
+  extend(el) {
+    const w = el && el.closest && el.closest('.w');
+    if (!w || !this.box || w.closest('[data-ctx]') !== this.box || w === this.b) return;
+    this.b = w; this.moved = true; this.paint();
+  },
+  range() { const i = +this.a.dataset.i, j = +this.b.dataset.i; return [Math.min(i, j), Math.max(i, j)]; },
+  paint() { const [i, j] = this.range(); this.box.querySelectorAll('.w').forEach(s => s.classList.toggle('rs', +s.dataset.i >= i && +s.dataset.i <= j)); },
+  clear() { document.querySelectorAll('.w.rs').forEach(s => s.classList.remove('rs')); },
+  finish() {
+    const box = this.box, [i, j] = this.range(), moved = this.moved, touch = this.touch;
+    this.a = this.b = null; this.touch = false;
+    if (!moved && !touch) { this.clear(); return; } // einfacher Klick: Wort-Popup
+    this.skip = Date.now();
+    if (!box) return;
+    if (!moved) { const s = sentenceRanges(box.dataset.ctx).find(r => r[0] <= i && i <= r[1]) || [i, j]; Pop.range(box, s[0], s[1]); } // nur lange gedrückt: ganzer Satz
+    else Pop.range(box, i, j);
+  }
+};
 
 // ---------- Sprachausgabe ----------
 const Voice = {
@@ -101,6 +178,9 @@ const Pop = {
   init() {
     this.el = $('#pop');
     document.addEventListener('click', e => {
+      if (Date.now() - Sel.skip < 600) { e.stopPropagation(); e.preventDefault(); return; } // Klick nach dem Markieren
+      const tr = e.target.closest('[data-tr]');
+      if (tr && !tr.closest('#pop')) { e.stopPropagation(); this.phrase(tr.dataset.tr, tr.dataset.trde || '', tr.getBoundingClientRect(), tr.dataset.trn || ''); return; }
       const w = e.target.closest('.w');
       if (w && !w.closest('#pop')) { e.stopPropagation(); this.word(w); return; }
       if (!e.target.closest('#pop') && !this.el.hidden && !e.target.closest('.opt')) this.hide();
@@ -148,11 +228,72 @@ const Pop = {
       if (phrases.length) h += '<button class="btn sec" data-a="savep">+ ' + esc(phrases[0][0]) + '</button>';
       h += '</div>';
     }
+    // ganzen Satz übersetzen (wenn der Text mehr als ein Wort hat)
+    const sent = box ? sentenceRanges(ctx).find(s => s[0] <= idx && idx <= s[1]) : null;
+    if (sent && sent[1] - sent[0] >= 2) {
+      h += '<button class="lnk" data-a="sent">Ganzen Satz übersetzen ▸</button>';
+      if (S && (S.stats.selTip || 0) < 4) { h += '<div class="note tip">Tipp: Über mehrere Wörter ziehen – am Handy lange drücken und ziehen – übersetzt Wendungen und Satzteile.</div>'; S.stats.selTip = (S.stats.selTip || 0) + 1; }
+    }
     this.el.innerHTML = h;
-    this.cur = { word, r, phrase: phrases[0], ctx };
+    this.cur = { word, r, phrase: phrases[0], ctx, box, sent };
     this.bind();
     this.place(span.getBoundingClientRect());
     if (S && S.settings.tts) Voice.say(word);
+  },
+  // Mehrere Wörter: Wendung → Satz → Wort für Wort
+  range(box, i, j) {
+    if (Dlg.typing) Dlg.finishTyping();
+    if (this.sel) { this.sel.classList.remove('sel'); this.sel = null; }
+    const ctx = box.dataset.ctx, de = box._de || box.dataset.de || '';
+    const pos = [], re = new RegExp(WORD_SPLIT.source, 'g'); let m;
+    while ((m = re.exec(ctx))) pos.push([m.index, m.index + m[0].length]);
+    if (!pos[i] || !pos[j]) return;
+    let a = pos[i][0], b = pos[j][1];
+    while (a > 0 && /[¿¡]/.test(ctx[a - 1])) a--;
+    const sents = sentenceRanges(ctx), k = sents.findIndex(s => s[0] <= i && i <= s[1]), k2 = sents.findIndex(s => s[0] <= j && j <= s[1]);
+    const whole = k >= 0 && k2 >= 0 && sents[k][0] === i && sents[k2][1] === j;
+    if (whole) while (b < ctx.length && /[.!?…]/.test(ctx[b])) b++;
+    const es = ctx.slice(a, b).replace(/\s*\n\s*/g, ' ');
+    const toks = tokensOf(ctx).slice(i, j + 1);
+    let deS = splitDe(de);
+    if (deS.length !== sents.length) { const alt = splitDe(de.replace(/\s*\([^)]*\)/g, '')); if (alt.length === sents.length) deS = alt; } // Hinweise in Klammern zählen nicht
+    const deFor = (x, y) => de ? (deS.length === sents.length ? deS.slice(x, y + 1).join(' ') : de.replace(/\n/g, ' ')) : '';
+    const ph = PHRASES.find(([p]) => p === toks.join(' '));
+    let label, main = '', h = '';
+    if (ph) { label = 'Redewendung'; main = ph[1]; }
+    else if (whole && de) { label = k === k2 ? 'Satz' : 'Sätze'; main = deFor(k, k2); }
+    const spans = [...box.querySelectorAll('.w')].filter(s => +s.dataset.i >= i && +s.dataset.i <= j).sort((x, y) => x.dataset.i - y.dataset.i);
+    const gl = spans.map(s => { const r = lookupWord(s.textContent); return [s.textContent, r.unknown ? '?' : shortDe(r.de)]; });
+    h += '<div class="pw"><span class="w0 rg">' + esc(es) + '</span><button class="sb" data-a="say" aria-label="Vorlesen">' + ICON_SAY + '</button><button class="sb x" data-a="x" aria-label="Schließen">✕</button></div>';
+    if (main) h += '<div class="lem">' + label + '</div><div class="de">' + esc(main) + '</div>';
+    else {
+      h += '<div class="lem">Wort für Wort</div><div class="wl">' + gl.map(([w, d]) => '<span><b>' + esc(w) + '</b> ' + esc(d) + '</span>').join('') + '</div>';
+      for (const [, , p, pde] of phraseRanges(toks)) h += '<div class="ph"><b>' + esc(p) + '</b> = ' + esc(pde) + '</div>';
+      const sd = k >= 0 ? deFor(k, k2) : '';
+      if (sd) h += '<div class="note">Im Satz: ' + esc(sd) + '</div>';
+    }
+    h += '<div class="row"><button class="btn" data-a="saver">+ Ins Vokabelheft</button></div>';
+    this.el.innerHTML = h;
+    const save = es.replace(/^[¿¡]+|[.,;:!?…]+$/g, '');
+    this.cur = { rng: { es: save, de: main || gl.map(x => x[1]).join(' · '), pos: ph ? 'Ausdruck' : whole ? 'Satz' : 'Ausdruck', ctx }, word: es };
+    this.bind();
+    const r1 = spans[0].getBoundingClientRect(), r2 = spans[spans.length - 1].getBoundingClientRect();
+    const L = Math.min(r1.left, r2.left), T = Math.min(r1.top, r2.top), R = Math.max(r1.right, r2.right), B = Math.max(r1.bottom, r2.bottom);
+    spans.forEach(s => s.classList.add('rs'));
+    this.place({ left: L, top: T, width: R - L, height: B - T, bottom: B });
+    if (S && S.settings.tts) Voice.say(es);
+  },
+  // Kurze Wendung ohne Satz (z. B. Angebotsmarke „2 x 1")
+  phrase(es, de, rect, note) {
+    if (this.sel) { this.sel.classList.remove('sel'); this.sel = null; }
+    let h = '<div class="pw"><span class="w0 rg">' + esc(es) + '</span><button class="sb" data-a="say" aria-label="Vorlesen">' + ICON_SAY + '</button><button class="sb x" data-a="x" aria-label="Schließen">✕</button></div>';
+    h += '<div class="de">' + esc(de) + '</div>' + (note ? '<div class="note">' + esc(note) + '</div>' : '');
+    h += '<div class="row"><button class="btn" data-a="saver">+ Ins Vokabelheft</button></div>';
+    this.el.innerHTML = h;
+    this.cur = { rng: { es, de, pos: 'Ausdruck', ctx: '' }, word: es };
+    this.bind();
+    this.place(rect);
+    if (S && S.settings.tts) Voice.say(es);
   },
   card(es, de, sx, sy, acts, it) {
     if (this.sel) { this.sel.classList.remove('sel'); this.sel = null; }
@@ -176,11 +317,13 @@ const Pop = {
       if (a === 'save') Vocab.add(c.r.lemma, c.r.de, c.r.pos, c.ctx);
       if (a === 'savep') Vocab.add(c.phrase[0], c.phrase[1], 'Ausdruck', c.ctx);
       if (a === 'saveo') Vocab.add(c.obj.es, c.obj.de, 'Objekt', '');
+      if (a === 'saver') Vocab.add(c.rng.es, c.rng.de, c.rng.pos, c.rng.ctx);
+      if (a === 'sent') { this.range(c.box, c.sent[0], c.sent[1]); return; }
       if (a.startsWith('save')) { b.disabled = true; b.textContent = '✓ Gespeichert'; }
     });
   },
   num(k) { const c = this.cur; if (!c || !c.acts || !c.acts[k - 1]) return false; Game.act(c.it, c.acts[k - 1]); return true; },
-  hide() { this.el.hidden = true; this.cur = null; if (this.sel) { this.sel.classList.remove('sel'); this.sel = null; } }
+  hide() { this.el.hidden = true; this.cur = null; Sel.clear(); if (this.sel) { this.sel.classList.remove('sel'); this.sel = null; } }
 };
 
 // ---------- Satz-Blase (Aktionen, blockiert das Spiel nicht) ----------
@@ -188,7 +331,7 @@ const Say = {
   timer: 0,
   show(es, de, note) {
     const el = $('#say');
-    setWords($('#sayEs'), es);
+    setWords($('#sayEs'), es, null, de);
     $('#sayDe').textContent = de || ''; $('#sayDe').hidden = !de;
     $('#sayNote').textContent = note || ''; $('#sayNote').hidden = !note;
     el.hidden = false; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
@@ -275,7 +418,7 @@ const Dlg = {
   show(n, isSign) {
     const text = fill(n.s), de = fill(n.d), val = x => typeof x === 'function' ? x() : x;
     const tx = $('#dtext');
-    setWords(tx, text, n.g);
+    setWords(tx, text, n.g, de);
     tx.style.whiteSpace = isSign ? 'pre-line' : '';
     this.forceDe = !!val(n.showDe);
     const dd = $('#dde');
@@ -366,10 +509,12 @@ const Dlg = {
 const UI = {
   touch: false, toastT: 0,
   init() {
-    Pop.init(); Dlg.init(); Voice.init(); Say.init();
+    Pop.init(); Sel.init(); Dlg.init(); Voice.init(); Say.init();
     $('#bVocab').onclick = () => this.vocabPanel();
     $('#bOpts').onclick = () => this.optionsPanel();
     $('#bBag').onclick = () => Shop.bagPanel();
+    $('#bMap').onclick = () => MapUI.open();
+    $('#task').onclick = e => { if (!e.target.closest('.w')) Shop.bagPanel(); };
     $('#cart').onclick = () => Shop.cartPanel();
     $('#panel').addEventListener('click', e => { if (e.target.id === 'panel') this.closePanel(); });
     addEventListener('pointerdown', e => { const t = e.pointerType === 'touch' || e.pointerType === 'pen'; if (t !== this.touch) { this.touch = t; this.refreshControls(); } }, true);
@@ -389,7 +534,7 @@ const UI = {
     const q = QUESTS[S.quest] || QUESTS.libre;
     const el = $('#quest');
     el.innerHTML = '<span class="qb">Misión</span><span class="qt"></span>' + (q.count ? '<span class="cnt">' + q.count() + '/' + q.total + '</span>' : '');
-    setWords(el.querySelector('.qt'), q.es);
+    setWords(el.querySelector('.qt'), q.es, null, q.de);
     el.title = q.de;
     const due = Srs.dueCount();
     $('#vcount').textContent = due ? String(due) : '';

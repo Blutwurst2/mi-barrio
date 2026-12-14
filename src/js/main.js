@@ -98,10 +98,31 @@ const Game = {
       this.save();
       $('#fade').classList.remove('on');
       setTimeout(() => { this.busy = false; }, 150);
+      if (this.goAfter) { const g = this.goAfter; this.goAfter = null; if (to.map === 'town') setTimeout(() => { if (!this.blocked()) this.mapGo(g); }, 260); }
     }, 230);
   },
   questDone(es, de) { UI.toast(es + ' ' + de); UI.updateHud(); this.save(); },
   stopWalking() { this.path = null; this.pending = null; },
+  // Von der Stadtkarte aus loslaufen (drinnen erst zum Ausgang)
+  mapGo(id) {
+    const M = this.M, p = this.player;
+    if (!id || !p) return;
+    if (this.mapId !== 'town') {
+      const P = PLACES.find(x => x.map === this.mapId);
+      if (P && P.id === id) { UI.toast('Du bist schon hier.'); return; }
+      if (this.mapId === 'super' && Shop.count()) { Shop.blockExit(); return; }
+      let best = null;
+      for (const ti of M.trig.keys()) { const tx = ti % M.w, ty = Math.floor(ti / M.w), d = Math.hypot(tx * T + 8 - p.x, ty * T + 8 - p.y); if (!best || d < best.d) best = { tx, ty, d }; }
+      if (!best) return;
+      this.goAfter = id;
+      this.walkTo(null, best.tx * T + 8, best.ty * T + 10);
+      return;
+    }
+    if (id[0] === '@') { const it = M.inter.find(i => i.kind === 'npc' && i.id === id.slice(1)); if (it) this.walkTo(it); return; }
+    const P = PLACES.find(x => x.id === id); if (!P) return;
+    const door = P.bld && M.inter.find(i => i.bld === P.bld);
+    if (door) this.walkTo(door); else if (P.go) this.walkTo(null, P.go[0] * T + 8, P.go[1] * T + 8);
+  },
   blocked() { return this.title || this.busy || Dlg.active || !$('#panel').hidden; },
 
   // ---------- Interaktion ----------
@@ -442,6 +463,7 @@ function boot(hot) {
   Render.init($('#cv'));
   addEventListener('resize', () => Render.resize());
   Input.onAction = () => Game.action();
+  Input.onMap = () => { if (!S || Game.title || Dlg.active || Trainer.active) return; if (!$('#panel').hidden) { if ($('#panel .mapsheet')) UI.closePanel(); return; } MapUI.open(); };
   Input.onEsc = () => { if (!$('#panel').hidden) UI.closePanel(); else if (!Pop.el.hidden) Pop.hide(); else if (Dlg.active) Dlg.end(); else Say.hide(); };
   Input.onNum = k => { if (!$('#panel').hidden) { Trainer.num(k); return; } if (!Pop.el.hidden && Pop.num(k)) return; Dlg.num(k); };
   Game.bindPointer();

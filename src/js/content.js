@@ -57,7 +57,7 @@ const PROP_TYPES = {
   cartelOfertas: { art: () => posterArt(), fw: 2, fh: 1, wall: true, lift: 2, solid: false, es: 'el cartel de ofertas', de: 'das Angebotsplakat', sign: 'ofertas' },
   pizarraOfertas: { art: () => chalkArt(), fw: 1, fh: 1, es: 'la pizarra de ofertas', de: 'die Angebotstafel', sign: 'ofertas', sh: [6, 2] },
   cestas: { art: () => basketsArt(), fw: 1, fh: 1, es: 'las cestas', de: 'die Einkaufskörbe', sh: [7, 2] },
-  pasillo: { art: v => aisleSignArt(v), fw: 1, fh: 1, lift: 26, solid: false, hang: true, es: v => 'el pasillo ' + numES(v), de: v => 'Gang ' + v, sign: v => 'pasillo' + v }
+  pasillo: { art: v => aisleSignArt(v), fw: 1, fh: 1, lift: 30, solid: false, hang: true, es: v => 'el pasillo ' + numES(v), de: v => 'Gang ' + v, sign: v => 'pasillo' + v }
 };
 
 // ---------- Gebäude ----------
@@ -218,6 +218,24 @@ function buildSuper() {
   };
 }
 const MAP_DEFS = { town: buildTown, cafe: buildCafe, super: buildSuper };
+
+// ---------- Stadtkarte ----------
+// Orte auf dem Stadtplan: Gebäude (über die Tür) oder Bereich (Zielkachel go)
+const PLACES = [
+  { id: 'cafe', es: 'el Café El Rincón', short: 'Café', de: 'das Café „Die Ecke"', bld: 'cafe', map: 'cafe', kind: 'b' },
+  { id: 'super', es: 'el supermercado', short: 'Supermercado', de: 'der Supermarkt', bld: 'super', map: 'super', kind: 'b' },
+  { id: 'biblioteca', es: 'la biblioteca', short: 'Biblioteca', de: 'die Bibliothek', bld: 'library', kind: 'b', soon: 'Öffnet bald (Block 5).' },
+  { id: 'cine', es: 'el cine', short: 'Cine', de: 'das Kino', bld: 'cinema', kind: 'b', soon: 'Öffnet bald (Block 6).' },
+  { id: 'casa', es: 'tu casa', short: 'Tu casa', de: 'dein Zuhause', bld: 'home', kind: 'h', soon: 'Deine Wohnung kommt in Block 7.' },
+  { id: 'plaza', es: 'la Plaza de la Fuente', short: 'Plaza', de: 'der Brunnenplatz', go: [38, 21], kind: 'a' },
+  { id: 'parque', es: 'el Parque de los Niños', short: 'Parque', de: 'der Kinderpark', go: [10, 17], kind: 'a' },
+  { id: 'jardin', es: 'el Jardín de los Vecinos', short: 'Jardín', de: 'der Garten der Nachbarn', go: [11, 39], kind: 'a' },
+  { id: 'sur', es: 'el Parque del Sur', short: 'Parque del Sur', de: 'der Südpark', go: [37, 39], kind: 'a' }
+];
+// Straßennamen: [es, de, x, y (Kacheln, Mitte), senkrecht]
+const STREETS = [['Calle Mayor', 'Hauptstraße', 7, 11, false], ['Calle de las Flores', 'Blumenstraße', 9, 34, false], ['Calle del Sol', 'Sonnenstraße', 23, 4, true]];
+// Wer wohnt/arbeitet wo (für die Karte)
+const PLACE_NPCS = { cafe: ['marta', 'ernesto'], super: ['pilar', 'javier', 'paco'] };
 
 // ---------- Figuren ----------
 const NPCS = {

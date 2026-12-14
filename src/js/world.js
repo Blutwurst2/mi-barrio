@@ -41,9 +41,9 @@ function buildMap(def) {
       const dx = tx + dc, dy = ty + h - 1;
       if (B.enter) {
         setSolid(dx, dy, 0); M.trig.set(dy * W + dx, B.enter);
-        M.inter.push({ kind: 'door', es: B.es, de: B.de, verb: 'Entrar', x: dx * T + 8, y: dy * T + 12, rect: [dx * T, (dy - 1) * T, T, 2 * T], reach: 1.4, goal: { tx: dx, ty: dy, exact: true }, to: B.enter });
+        M.inter.push({ kind: 'door', bld: type, es: B.es, de: B.de, verb: 'Entrar', x: dx * T + 8, y: dy * T + 12, rect: [dx * T, (dy - 1) * T, T, 2 * T], reach: 1.4, goal: { tx: dx, ty: dy, exact: true }, to: B.enter });
       } else {
-        M.inter.push({ kind: 'sign', sign: B.sign, es: 'la puerta', de: 'die Tür', verb: 'Mirar', x: dx * T + 8, y: dy * T + 14, rect: [dx * T, (dy - 1) * T, T, 2 * T], reach: 1.4, goal: { tx: dx, ty: dy + 1, exact: true }, face: 2 });
+        M.inter.push({ kind: 'sign', bld: type, sign: B.sign, es: 'la puerta', de: 'die Tür', verb: 'Mirar', x: dx * T + 8, y: dy * T + 14, rect: [dx * T, (dy - 1) * T, T, 2 * T], reach: 1.4, goal: { tx: dx, ty: dy + 1, exact: true }, face: 2 });
       }
     }
   }

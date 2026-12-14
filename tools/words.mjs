@@ -1,9 +1,9 @@
 // Sammelt alle spanischen Wörter aus den Spielinhalten und prüft das Wörterbuch.
 import fs from 'fs'; import vm from 'vm';
-const src = ['core.js','font.js','pix.js','art-people.js','content.js','lexicon.js','learn.js','shop.js'].filter(f=>fs.existsSync('src/js/'+f)).map(f=>fs.readFileSync('src/js/'+f,'utf8')).join('\n');
+const src = ['core.js','font.js','pix.js','art-people.js','content.js','lexicon.js','learn.js','shop.js','map.js'].filter(f=>fs.existsSync('src/js/'+f)).map(f=>fs.readFileSync('src/js/'+f,'utf8')).join('\n');
 const ctx = { console, $: () => null, document:{createElement:()=>({getContext:()=>new Proxy({},{get:(t,k)=>k==='createImageData'?(()=>({data:[]})):k==='getImageData'?(()=>({data:[]})):(()=>{})})})}, window:{}, addEventListener(){}, S:{mem:{},tmp:{}}, Game:{} };
 vm.createContext(ctx);
-vm.runInContext(src + '\n;S.cart=[];S.bag=[];S.shop={lists:0};globalThis.__x={ctx:globalThis,Shop,shopTexts,PRODUCTS,SECTIONS,ROSA_LIST,DELI,kgES,qtyES,Lesson,eurosES,numES,TUTOR_WORDS,TUTOR_SENTS,TUTOR_OK,TUTOR_NO,ACTS,busSign,DIALOGS,SIGNS,PROP_TYPES,BUILDINGS,NPCS,QUESTS,MENU,MAP_DEFS,typeof_lex: typeof LEX!=="undefined"?LEX:null, forms: typeof FORMS!=="undefined"?FORMS:null, lookup: typeof lookupWord!=="undefined"?lookupWord:null, extra: typeof UI_ES!=="undefined"?UI_ES:[]};', ctx);
+vm.runInContext(src + '\n;S.cart=[];S.bag=[];S.shop={lists:0};globalThis.__x={ctx:globalThis,PLACES,STREETS,Shop,shopTexts,PRODUCTS,SECTIONS,ROSA_LIST,DELI,kgES,qtyES,Lesson,eurosES,numES,TUTOR_WORDS,TUTOR_SENTS,TUTOR_OK,TUTOR_NO,ACTS,busSign,DIALOGS,SIGNS,PROP_TYPES,BUILDINGS,NPCS,QUESTS,MENU,MAP_DEFS,typeof_lex: typeof LEX!=="undefined"?LEX:null, forms: typeof FORMS!=="undefined"?FORMS:null, lookup: typeof lookupWord!=="undefined"?lookupWord:null, extra: typeof UI_ES!=="undefined"?UI_ES:[]};', ctx);
 const X = ctx.__x; const texts = [];
 const expand = s => { let out=[s]; out = out.flatMap(t=>[t.replace(/\[(\w*)\|(\w*)\]/g,'$1'), t.replace(/\[(\w*)\|(\w*)\]/g,'$2')]);
   out = out.flatMap(t=>t.includes('{saludo}')||t.includes('{Saludo}')?['buenos días','buenas tardes','buenas noches'].map(x=>t.replace(/\{[sS]aludo\}/g,x)):[t]);
@@ -33,6 +33,7 @@ for (const n of [1,2,3,4]) { const sg = X.Shop.aisleSign(n); texts.push(sg.title
 X.Shop.deliSign().lines.forEach(l => texts.push(l[0])); texts.push(X.Shop.deliSign().title);
 texts.push('Apunta', 'Luego te devuelvo el dinero, claro.', 'Necesito', 'Me falta', '¡Uy! Pero si tu bolsa está vacía.', '¡Uy, esto no es lo que te pedí!', 'A ver', 'Aquí tiene.', 'La cesta', 'Mi bolsa', 'La lista de Rosa', 'El tique', 'SUPERMERCADO DEL BARRIO', 'Calle de las Flores', 'Oferta dos por uno', 'Oferta veinte por ciento', 'Bolsa', 'TOTAL', 'Total', 'Pagado con tarjeta', 'Entregado', 'Cambio', '¡Gracias por su visita!', 'Comprar', 'vacía', 'unidad', 'kg', 'Es', 'Son', 'el reloj', 'Ofertas', 'Charcutería · Precios', 'el kilo');
 for (const k in X.BUILDINGS) texts.push(X.BUILDINGS[k].es);
+X.PLACES.forEach(p => texts.push(p.es, p.short)); X.STREETS.forEach(st => texts.push(st[0])); texts.push('El mapa del barrio', '¿Quién es?', 'Encargo', 'La compra de Rosa', 'Lleva la compra a Rosa.', 'Misión', 'Pagar', 'Recoger', 'Con tarjeta', 'el kilo', 'la unidad', 'dos por uno', 'veinte por ciento menos', 'Compra dos y paga uno.');
 for (const k in X.NPCS) { const n=X.NPCS[k]; texts.push(n.role,n.mood,n.place); }
 for (const k in X.QUESTS) texts.push(X.QUESTS[k].es);
 for (const k in X.MAP_DEFS) { const m=X.MAP_DEFS[k](); texts.push(m.title); (m.areas||[]).forEach(a=>texts.push(a[4])); }

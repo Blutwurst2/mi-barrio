@@ -301,23 +301,39 @@ const Shop = {
       c.hidden = !(inShop || n);
       c.innerHTML = '<b>La cesta</b> ' + (n ? n + ' · ' + fmtEUR(this.total()) : 'vacía');
     }
+    // Auftrag-Streifen unter der Mission
+    const tk = $('#task'), L = S.shop && S.shop.list;
+    if (tk) {
+      if (L && L.state === 'active') {
+        const it = this.listItems(), have = it.filter(x => this.have(x[0]) >= x[1]).length, all = have === it.length;
+        tk.innerHTML = '<span class="qb">Encargo</span><span class="qt"></span>' + (all ? '' : '<span class="cnt">' + have + '/' + it.length + '</span>');
+        setWords(tk.querySelector('.qt'), all ? 'Lleva la compra a Rosa.' : 'La compra de Rosa', null, all ? 'Bring Rosa den Einkauf.' : 'Rosas Einkauf');
+        tk.title = all ? 'Bring Rosa den Einkauf (Plaza de la Fuente).' : 'Kauf Rosas Liste im Supermarkt – sie steht in deiner Einkaufstasche.';
+        tk.hidden = false;
+      } else tk.hidden = true;
+    }
     const b = $('#bcount');
     if (b) { const L = S.shop && S.shop.list, act = L && L.state === 'active'; b.textContent = act ? '!' : (S.bag || []).length ? String(S.bag.length) : ''; b.classList.toggle('list', !!act); }
   },
   word(text, cls = '') { return '<span class="' + cls + '" data-ctx="' + esc(text) + '">' + wordsHTML(text) + '</span>'; },
   tagHTML(p) {
     const o = p.w ? null : this.offers()[p.id];
-    const unit = p.w ? 'kg' : p.pack ? PACKS[p.pack][0] : 'unidad';
-    let h = '<span class="ptag">' + (o === '-20' ? '<s>' + fmtEUR(p.c) + '</s> ' : '') + fmtEUR(p.w ? p.c : this.unitPrice(p.id)) + '<small> / ' + unit + '</small></span>';
-    if (o) h += '<span class="poff">' + (o === '2x1' ? '2 x 1' : '−20 %') + '</span>';
+    const unit = p.w ? 'el kilo' : p.pack ? PACKS[p.pack][0] : 'la unidad';
+    let h = '<span class="ptag">' + (o === '-20' ? '<s>' + fmtEUR(p.c) + '</s> ' : '') + fmtEUR(p.w ? p.c : this.unitPrice(p.id)) + '<small> / ' + this.word(unit) + '</small></span>';
+    if (o) h += this.offerTag(o);
     return h;
+  },
+  // Angebotsmarke: antippen zeigt die spanische Wendung
+  offerTag(o) {
+    return o === '2x1' ? '<span class="poff" data-tr="dos por uno" data-trde="zwei zum Preis von einem" data-trn="Compra dos y paga uno. = Kauf zwei, zahl eins.">2 x 1</span>'
+      : '<span class="poff" data-tr="veinte por ciento menos" data-trde="20 Prozent billiger" data-trn="„por ciento" = Prozent · „menos" = weniger">−20 %</span>';
   },
   // Regal ansehen und Ware in den Korb legen
   shelf(sec) {
     const s = SECTIONS[sec]; if (!s) return;
     this.st(); this.sec = sec;
     const ids = typeof s.items === 'function' ? s.items() : s.items;
-    let h = '<div class="sh"><h2>' + this.word(s.title) + '</h2><span class="tag">' + (s.aisle ? 'Pasillo ' + s.aisle : '') + '</span><button class="sb" data-close aria-label="Schließen">✕</button></div>';
+    let h = '<div class="sh"><h2>' + this.word(s.title) + '</h2>' + (s.aisle ? '<span class="tag">' + this.word('Pasillo ' + s.aisle) + '</span>' : '') + '<button class="sb" data-close aria-label="Schließen">✕</button></div>';
     h += '<p class="hint">' + esc(cap(s.de)) + (sec === 'ofertas' ? ' · Heute im Angebot – die Preise gelten an der Kasse.' : ' · Tippe auf + oder −, um etwas in den Korb zu legen.') + '</p><div class="prods">';
     for (const id of ids) {
       const p = PRODUCTS[id], q = this.inCart(id);
@@ -347,7 +363,7 @@ const Shop = {
     else {
       h += '<div class="prods">' + b.lines.map(l => {
         const p = PRODUCTS[l.id];
-        return '<div class="prod"><img class="pic" alt="" src="' + productIcon(p) + '"><div class="pi">' + this.word(cap(qtyES(l.id, l.q)), 'pn') + '<small>' + esc(qtyDe(l.id, l.q)) + '</small><div><span class="ptag">' + (l.disc ? '<s>' + fmtEUR(l.full) + '</s> ' : '') + fmtEUR(l.cost) + '</span>' + (l.offer ? '<span class="poff">' + (l.offer === '2x1' ? '2 x 1' : '−20 %') + '</span>' : '') + '</div></div>' +
+        return '<div class="prod"><img class="pic" alt="" src="' + productIcon(p) + '"><div class="pi">' + this.word(cap(qtyES(l.id, l.q)), 'pn') + '<small>' + esc(qtyDe(l.id, l.q)) + '</small><div><span class="ptag">' + (l.disc ? '<s>' + fmtEUR(l.full) + '</s> ' : '') + fmtEUR(l.cost) + '</span>' + (l.offer ? this.offerTag(l.offer) : '') + '</div></div>' +
           '<div class="pq"><button class="sb" data-m="' + l.id + '" aria-label="weniger">−</button><button class="sb" data-p="' + l.id + '" aria-label="mehr">+</button></div></div>';
       }).join('') + '</div>';
       const short = b.total > S.money;
@@ -394,6 +410,7 @@ const Shop = {
   // Spieler will mit vollem Korb hinaus
   blockExit() {
     const p = Game.player, M = Game.M;
+    Game.goAfter = null;
     Game.stopWalking(); Game.marker = null;
     p.y = (M.h - 2) * T + 12; p.dir = 2; Game.lastTile = Game.tileIndex(p.x, p.y);
     Say.show('¡Perdone! Primero tiene que pagar en la caja.', 'Entschuldigung! Sie müssen zuerst an der Kasse bezahlen.', 'Pilar ruft dir nach. Bezahle bei ihr – oder leg im Korb alles zurück.');

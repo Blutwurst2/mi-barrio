@@ -275,13 +275,13 @@ function basketsArt() {
   return outlineSel(P.done());
 }
 // Hängeschild über dem Gang: „PASILLO" + große Nummer
-function aisleSignArt(n) {
-  const W = 38, H = 26, P = painter(W, H), g = KA('#2f7a52');
-  P.rect(6, 0, 1, 6, KA('#6a6e72')); P.rect(W - 7, 0, 1, 6, KA('#6a6e72'));
-  P.rect(0, 6, W, 20, g); P.rect(0, 6, W, 1, lit(g, 0.3)); P.rect(0, 25, W, 1, lit(g, -0.35));
-  P.rect(W / 2 - 7, 13, 14, 11, KA('#fbfaf5'));
+function aisleSignArt(n) { // einzeilig: „PASILLO" + Nummer im weißen Feld
+  const W = 46, H = 14, P = painter(W, H), g = KA('#2f7a52'), rope = KA('#6a6e72');
+  P.rect(6, 0, 1, 4, rope); P.rect(W - 7, 0, 1, 4, rope);
+  P.rect(0, 4, W, 10, g); P.rect(0, 4, W, 1, lit(g, 0.3)); P.rect(0, 13, W, 1, lit(g, -0.35));
+  P.rect(37, 5, 7, 8, KA('#fbfaf5'));
   const c = outlineSel(P.done()), cg = c.getContext('2d');
-  centerText(c, 'PASILLO', 9, '#ffffff');
-  const s = String(n), tw = textW(s) * 2; bigText(cg, s, Math.round((c.width - tw) / 2), 16, cHex(g));
+  pixText(cg, 'PASILLO', 4, 7, '#ffffff');
+  const s = String(n); pixText(cg, s, 38 + Math.round((7 - textW(s)) / 2), 7, cHex(g));
   return c;
 }

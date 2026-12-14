@@ -54,7 +54,8 @@ const Pay = {
     let h = '<div class="pay"><div class="tray">' + (tray.length ? tray.map((c, i) => '<button class="mb" data-rm="' + i + '" aria-label="' + fmtEUR(c) + ' zurücknehmen">' + moneyHTML(c) + '</button>').join('') : '<span class="hint">Leg Münzen oder Scheine auf die Theke.</span>') + '</div>';
     h += '<div class="psum">Auf der Theke: <b>' + fmtEUR(sum) + '</b><span class="hint"> · im Geldbeutel: ' + fmtEUR(left) + '</span></div>';
     h += '<div class="purse">' + DENOMS.map((c, i) => '<button class="mb" data-add="' + c + '"' + (c > left ? ' disabled' : '') + ' aria-label="' + fmtEUR(c) + '">' + moneyHTML(c) + (UI.touch ? '' : '<kbd>' + (i + 1) + '</kbd>') + '</button>').join('') + '</div>';
-    h += '<div class="prow"><button class="btn" data-p="pay"' + (sum ? '' : ' disabled') + '>Pagar ✓</button><button class="btn sec" data-p="back"' + (sum ? '' : ' disabled') + '>Zurücknehmen</button><button class="btn sec" data-p="card" style="margin-left:auto">Con tarjeta</button></div></div>';
+    const hint = d => S.settings.deHints ? '<small>' + d + '</small>' : '';
+    h += '<div class="prow"><button class="btn" data-p="pay"' + (sum ? '' : ' disabled') + '>Pagar ✓' + hint('bezahlen') + '</button><button class="btn sec" data-p="back"' + (sum ? '' : ' disabled') + '>Recoger' + hint('zurücknehmen') + '</button><button class="btn sec" data-p="card" style="margin-left:auto">Con tarjeta' + hint('mit Karte') + '</button></div></div>';
     this.box.innerHTML = h;
     this.box.querySelectorAll('[data-add]').forEach(b => b.onclick = () => this.add(+b.dataset.add));
     this.box.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { tray.splice(+b.dataset.rm, 1); this.draw(); });
