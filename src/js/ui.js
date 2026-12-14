@@ -23,7 +23,8 @@ function fill(str) {
     .replace(/\{saludoDe\}/g, sal[1]).replace(/\{SaludoDe\}/g, cap(sal[1]))
     .replace(/\{order\}/g, ord ? ord.es : '').replace(/\{orderDeNom\}/g, ord ? ord.deNom : '')
     .replace(/\{price\}/g, ord ? ord.pEs : '').replace(/\{priceDe\}/g, ord ? ord.p : '')
-    .replace(/\{last\}/g, last ? last.es : '').replace(/\{lastDeNom\}/g, last ? last.deNom : '');
+    .replace(/\{last\}/g, last ? last.es : '').replace(/\{lastDeNom\}/g, last ? last.deNom : '')
+    .replace(/\{(\w+)\}/g, (m, k) => (S.tmp && S.tmp.v && k in S.tmp.v) ? S.tmp.v[k] : m);
 }
 
 // ---------- Text in antippbare Wörter zerlegen ----------
@@ -208,7 +209,7 @@ const Vocab = {
     const k = es.toLowerCase();
     const i = S.vocab.findIndex(v => v.k === k);
     if (i >= 0) { UI.toast('„' + es + '" ist schon im Vokabelheft.'); return; }
-    S.vocab.unshift({ k, es, de, pos, ex: ex || '', t: Date.now() });
+    S.vocab.unshift({ k, es, de, pos, ex: ex || '', t: Date.now(), box: 0, due: 0 });
     UI.updateHud(); Game.save(); UI.toast('„' + es + '" gespeichert.');
   },
   remove(k) { S.vocab = S.vocab.filter(v => v.k !== k); UI.updateHud(); Game.save(); }
@@ -222,7 +223,7 @@ const Dlg = {
     this.el = $('#dlg');
     $('#dnext').onclick = () => this.next();
     $('#bClose').onclick = () => this.end();
-    $('#bDe').onclick = () => { const on = $('#bDe').getAttribute('aria-pressed') !== 'true'; $('#bDe').setAttribute('aria-pressed', on); $('#dde').hidden = !on || !$('#dde').textContent; };
+    $('#bDe').onclick = () => { const on = $('#bDe').getAttribute('aria-pressed') !== 'true'; $('#bDe').setAttribute('aria-pressed', on); $('#dde').hidden = !(on || this.forceDe) || !$('#dde').textContent; };
     $('#bSay').onclick = () => this.speak(true);
     $('#dtext').addEventListener('click', e => { if (!e.target.closest('.w') && this.typing) this.finishTyping(); });
   },
@@ -263,6 +264,7 @@ const Dlg = {
     UI.refreshControls();
   },
   go(id) {
+    if (typeof id === 'function') id = id();
     if (!id) { this.end(); return; }
     const n = this.def.nodes[id];
     if (!n) { this.end(); return; }
@@ -271,18 +273,21 @@ const Dlg = {
     this.show(n);
   },
   show(n, isSign) {
-    const text = fill(n.s), de = fill(n.d);
+    const text = fill(n.s), de = fill(n.d), val = x => typeof x === 'function' ? x() : x;
     const tx = $('#dtext');
     setWords(tx, text, n.g);
     tx.style.whiteSpace = isSign ? 'pre-line' : '';
-    $('#dde').textContent = de; $('#dde').hidden = !($('#bDe').getAttribute('aria-pressed') === 'true');
-    $('#dde').style.whiteSpace = isSign ? 'pre-line' : '';
+    this.forceDe = !!val(n.showDe);
+    const dd = $('#dde');
+    dd.textContent = de; dd.hidden = !de || !(this.forceDe || $('#bDe').getAttribute('aria-pressed') === 'true');
+    dd.className = val(n.deCls) || '';
+    dd.style.whiteSpace = isSign ? 'pre-line' : '';
     $('#dopts').innerHTML = ''; $('#dopts').hidden = true;
     this.opts = typeof n.opts === 'function' ? n.opts() : (n.opts || []);
     this.endNode = !!n.end || (!n.go && !this.opts.length);
     $('#dnext').hidden = true; $('#dhint').textContent = '';
     this.typeOut(tx);
-    if (!isSign) this.speak(false);
+    if (!isSign) this.speak(!!n.speak);
   },
   typeOut(tx) {
     const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -307,8 +312,9 @@ const Dlg = {
   afterType() {
     this.typing = false;
     const box = $('#dopts');
+    if (this.node && this.node.pay && !this.signKey) { Pay.render(box); return; }
     if (this.opts.length) {
-      const showDe = S.settings.deHints;
+      const showDe = S.settings.deHints && !(this.node && this.node.noHints);
       box.innerHTML = this.opts.map((o, i) => '<button class="opt" data-i="' + i + '"><span class="n">' + (i + 1) + '</span><span>' + esc(fill(o.t)) + (showDe ? '<small>' + esc(fill(o.d)) + '</small>' : '') + '</span></button>').join('');
       box.hidden = false;
       box.querySelectorAll('.opt').forEach(b => b.onclick = () => this.choose(+b.dataset.i));
@@ -324,31 +330,35 @@ const Dlg = {
     if (!o) return;
     Pop.hide();
     if (o.fx) o.fx();
-    const said = fill(o.t);
-    const pv = $('#dprev');
-    pv.innerHTML = '<b>' + esc(S.name || 'Tú') + ':</b> <span></span>';
-    setWords(pv.querySelector('span'), said);
-    pv.querySelectorAll('.t').forEach(s => s.classList.add('on'));
-    pv.hidden = false;
+    this.said(fill(o.t), this.node && this.node.noHints);
     Game.save();
     this.go(o.go);
+  },
+  // Zeile „Du: …" über dem Dialogtext (plain = nicht antippbar, z. B. deutsche Antworten)
+  said(text, plain) {
+    const pv = $('#dprev');
+    pv.innerHTML = '<b>' + esc(S.name || 'Tú') + ':</b> <span></span>';
+    const sp = pv.querySelector('span');
+    if (plain) sp.textContent = text; else { setWords(sp, text); sp.querySelectorAll('.t').forEach(s => s.classList.add('on')); }
+    pv.hidden = false;
   },
   next() {
     if (!this.active) return;
     if (this.typing) { this.finishTyping(); return; }
+    if (Pay.active) { Pay.enter(); return; }
     if (this.opts.length) return;
     if (this.endNode || !this.def) { this.end(); return; }
     this.go(this.node.go);
   },
   end() {
-    clearInterval(this.timer); this.typing = false;
+    clearInterval(this.timer); this.typing = false; Pay.active = false;
     this.active = false; this.el.hidden = true; Pop.hide(); Voice.stop();
     if (!Game.title) $('#hud').hidden = false;
     if (this.npc) this.npc.dir = this.npc.dir0;
     this.npc = null;
     Game.save(); UI.updateHud(); UI.refreshControls();
   },
-  num(k) { if (this.active && !this.typing && this.opts.length >= k) this.choose(k - 1); }
+  num(k) { if (this.active && !this.typing && Pay.active) { Pay.num(k); return; } if (this.active && !this.typing && this.opts.length >= k) this.choose(k - 1); }
 };
 
 // ---------- Allgemeine Oberfläche ----------
@@ -378,20 +388,30 @@ const UI = {
     el.innerHTML = '<span class="qb">Misión</span><span class="qt"></span>' + (q.count ? '<span class="cnt">' + q.count() + '/' + q.total + '</span>' : '');
     setWords(el.querySelector('.qt'), q.es);
     el.title = q.de;
-    $('#vcount').textContent = S.vocab.length ? String(S.vocab.length) : '';
+    const due = Srs.dueCount();
+    $('#vcount').textContent = due ? String(due) : '';
+    $('#bVocab').title = 'Vokabelheft' + (due ? ' · ' + due + ' fällig' : '');
+    Money.show(0);
     if (q.next && q.count && q.count() >= q.total) { S.quest = q.next; Game.questDone('¡Misión cumplida!', q.doneDe || ''); this.updateHud(); }
   },
   refreshControls() { Game.refreshPrompt && Game.refreshPrompt(true); },
   panel(html) { const p = $('#panel'); p.innerHTML = '<div class="sheet" role="dialog">' + html + '</div>'; p.hidden = false; Pop.hide(); Game.stopWalking(); const c = p.querySelector('[data-close]'); if (c) c.onclick = () => this.closePanel(); return p; },
-  closePanel() { $('#panel').hidden = true; $('#panel').innerHTML = ''; },
+  closePanel() { $('#panel').hidden = true; $('#panel').innerHTML = ''; Trainer.active = false; },
   vocabPanel() {
-    const list = S.vocab;
+    const list = S.vocab, due = Srs.dueCount(), sr = S.srs || {};
+    const lvl = v => '<span class="lv" title="' + ((v.box || 0) ? 'Stufe ' + v.box + ' von 5' : 'neu') + '">' + [1, 2, 3, 4, 5].map(i => '<i' + (i <= (v.box || 0) ? ' class="on"' : '') + '></i>').join('') + '</span>';
     let h = '<div class="sh"><h2>Vokabelheft</h2><button class="sb" data-close aria-label="Schließen">✕</button></div>';
-    if (list.length) h += '<p class="hint">' + list.length + (list.length === 1 ? ' Eintrag' : ' Einträge') + ' · Tippe auf den Lautsprecher, um ein Wort zu hören.</p>';
-    if (!list.length) h += '<div class="empty">Noch keine Wörter gespeichert. Tippe im Spiel auf ein spanisches Wort oder ein Objekt und dann auf <b>„+ Ins Vokabelheft"</b>.</div>';
-    else h += '<ul class="vl">' + list.map(v => '<li><span class="vt"><b>' + esc(v.es) + '</b> <span class="tag" style="font-size:12px">' + esc(v.pos || '') + '</span><span class="vd">' + esc(v.de) + '</span>' + (v.ex ? '<span class="vx">„' + esc(v.ex) + '"</span>' : '') + '</span><button class="sb" data-say="' + esc(v.es) + '" aria-label="Vorlesen">' + ICON_SAY + '</button><button class="sb" data-del="' + esc(v.k) + '" aria-label="Löschen">' + ICON_DEL + '</button></li>').join('') + '</ul>';
-    h += '<p class="hint" style="margin-top:14px">Abfrage mit Wiederholung in Abständen kommt in Block 3.</p>';
+    if (!list.length) h += '<div class="empty">Noch keine Wörter gespeichert. Tippe im Spiel auf ein spanisches Wort oder ein Objekt und dann auf <b>„+ Ins Vokabelheft"</b>. Gespeicherte Wörter kannst du hier üben.</div>';
+    else {
+      const nd = Srs.nextDay(), inDays = nd == null ? '' : nd - dayNum() === 1 ? 'morgen' : 'in ' + (nd - dayNum()) + ' Tagen';
+      h += '<div class="train"><div><b>' + (due ? due + (due === 1 ? ' Wort ist' : ' Wörter sind') + ' fällig' : 'Alles wiederholt ✓') + '</b><small>' + (due ? 'Eine Runde hat höchstens ' + SRS_ROUND + ' Wörter.' : inDays ? 'Nächste Wiederholung ' + inDays + '.' : '') + (sr.streak ? ' · Lernserie: ' + sr.streak + (sr.streak === 1 ? ' Tag' : ' Tage') : '') + '</small></div>' + (due ? '<button class="btn" data-t="go">Üben ▸</button>' : '<button class="btn sec" data-t="ahead">Trotzdem üben</button>') + '</div>';
+      h += '<p class="hint">' + list.length + (list.length === 1 ? ' Eintrag' : ' Einträge') + ' · Die Kästchen zeigen die Stufe (5 = sicher gelernt).</p>';
+      h += '<ul class="vl">' + list.map(v => '<li><span class="vt"><b>' + esc(v.es) + '</b> <span class="tag" style="font-size:12px">' + esc(v.pos || '') + '</span>' + lvl(v) + '<span class="vd">' + esc(v.de) + '</span>' + (v.ex ? '<span class="vx">„' + esc(v.ex) + '"</span>' : '') + '</span><button class="sb" data-say="' + esc(v.es) + '" aria-label="Vorlesen">' + ICON_SAY + '</button><button class="sb" data-del="' + esc(v.k) + '" aria-label="Löschen">' + ICON_DEL + '</button></li>').join('') + '</ul>';
+    }
     const p = this.panel(h);
+    const tg = p.querySelector('[data-t="go"]'), ta = p.querySelector('[data-t="ahead"]');
+    if (tg) tg.onclick = () => Trainer.start(false);
+    if (ta) ta.onclick = () => Trainer.start(true);
     p.querySelectorAll('[data-say]').forEach(b => b.onclick = () => Voice.say(b.dataset.say));
     p.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { Vocab.remove(b.dataset.del); this.vocabPanel(); });
   },

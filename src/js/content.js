@@ -198,11 +198,11 @@ const PLAYER_LOOKS = [
 
 // ---------- Café-Karte ----------
 const MENU = [
-  { id: 'cafe', es: 'café con leche', de: 'Milchkaffee', deAcc: 'Einen Milchkaffee', deNom: 'Ein Milchkaffee', p: '1,80 €', pEs: 'un euro con ochenta' },
-  { id: 'cortado', es: 'cortado', de: 'Cortado (Espresso mit etwas Milch)', deAcc: 'Einen Cortado', deNom: 'Ein Cortado', p: '1,50 €', pEs: 'un euro con cincuenta' },
-  { id: 'zumo', es: 'zumo de naranja', de: 'Orangensaft', deAcc: 'Einen Orangensaft', deNom: 'Ein Orangensaft', p: '2,50 €', pEs: 'dos euros con cincuenta' },
-  { id: 'te', es: 'té verde', de: 'grüner Tee', deAcc: 'Einen grünen Tee', deNom: 'Ein grüner Tee', p: '1,60 €', pEs: 'un euro con sesenta' },
-  { id: 'cruasan', es: 'cruasán', de: 'Croissant', deAcc: 'Ein Croissant', deNom: 'Ein Croissant', p: '1,40 €', pEs: 'un euro con cuarenta' }
+  { id: 'cafe', c: 180, es: 'café con leche', de: 'Milchkaffee', deAcc: 'Einen Milchkaffee', deNom: 'Ein Milchkaffee', p: '1,80 €', pEs: 'un euro con ochenta' },
+  { id: 'cortado', c: 150, es: 'cortado', de: 'Cortado (Espresso mit etwas Milch)', deAcc: 'Einen Cortado', deNom: 'Ein Cortado', p: '1,50 €', pEs: 'un euro con cincuenta' },
+  { id: 'zumo', c: 250, es: 'zumo de naranja', de: 'Orangensaft', deAcc: 'Einen Orangensaft', deNom: 'Ein Orangensaft', p: '2,50 €', pEs: 'dos euros con cincuenta' },
+  { id: 'te', c: 160, es: 'té verde', de: 'grüner Tee', deAcc: 'Einen grünen Tee', deNom: 'Ein grüner Tee', p: '1,60 €', pEs: 'un euro con sesenta' },
+  { id: 'cruasan', c: 140, es: 'cruasán', de: 'Croissant', deAcc: 'Ein Croissant', deNom: 'Ein Croissant', p: '1,40 €', pEs: 'un euro con cuarenta' }
 ];
 const menuItem = id => MENU.find(m => m.id === id) || MENU[0];
 
@@ -219,6 +219,29 @@ function timeES(h, m) {
   return HOUR_ES(h + 1) + ' menos ' + NUM_ES[60 - m];
 }
 const pad2 = n => String(n).padStart(2, '0');
+// ---------- Zahlen & Geld auf Spanisch ----------
+const TENS_ES = { 30: 'treinta', 40: 'cuarenta', 50: 'cincuenta', 60: 'sesenta', 70: 'setenta', 80: 'ochenta', 90: 'noventa' };
+const HUND_ES = ['', 'ciento', 'doscientos', 'trescientos', 'cuatrocientos', 'quinientos', 'seiscientos', 'setecientos', 'ochocientos', 'novecientos'];
+function numES(n) {
+  n = Math.floor(n);
+  if (n < 30) return NUM_ES[n];
+  if (n < 100) return TENS_ES[n - n % 10] + (n % 10 ? ' y ' + NUM_ES[n % 10] : '');
+  if (n === 100) return 'cien';
+  if (n < 1000) return HUND_ES[Math.floor(n / 100)] + (n % 100 ? ' ' + numES(n % 100) : '');
+  return (n < 2000 ? 'mil' : numES(Math.floor(n / 1000)) + ' mil') + (n % 1000 ? ' ' + numES(n % 1000) : '');
+}
+// vor männlichem Substantiv: uno → un, veintiuno → veintiún („veintiún euros")
+const numM = n => numES(n).replace(/veintiuno$/, 'veintiún').replace(/uno$/, 'un');
+// Betrag in Cent → „dos euros con cincuenta" (so sagt man es an der Kasse)
+function eurosES(c) {
+  const e = Math.floor(c / 100), ct = c % 100;
+  const eu = e === 1 ? 'un euro' : numM(e) + ' euros';
+  if (!ct) return e ? eu : 'cero euros';
+  if (!e) return ct === 1 ? 'un céntimo' : numM(ct) + ' céntimos';
+  return eu + ' con ' + numES(ct);
+}
+const fmtEUR = c => (c < 0 ? '−' : '') + (Math.abs(c) / 100).toFixed(2).replace('.', ',') + ' €';
+const START_MONEY = 1000;
 // Bus der Linie 3: alle 12 Minuten (zur vollen Stunde, :12, :24 …)
 function busSign(d = new Date()) {
   const h = d.getHours(), m = d.getMinutes(), next = (Math.floor(m / 12) + 1) * 12, nh = h + Math.floor(next / 60), nm = next % 60, wait = next - m;
@@ -266,7 +289,9 @@ const ACT_TOTAL = 5;
 const QUESTS = {
   cafe: { es: 'Ve al Café El Rincón y pide algo.', de: 'Geh ins Café El Rincón und bestell etwas.' },
   vecinos: { es: 'Conoce a los vecinos del barrio.', de: 'Lerne die Nachbarn im Viertel kennen.', count: () => ['marta', 'ernesto', 'rosa', 'leo'].filter(k => S.mem[k] && S.mem[k].met).length, total: 4, next: 'cosas', doneDe: 'Du kennst jetzt alle Nachbarn!' },
-  cosas: { es: 'Descubre cinco cosas en el barrio.', de: 'Entdecke fünf Dinge im Viertel (z. B. Bank, Brunnen, Katze).', count: () => Math.min(ACT_TOTAL, Object.keys(S.acts || {}).length), total: ACT_TOTAL, next: 'libre', doneDe: 'Du kennst dich jetzt im Viertel aus!' },
+  cosas: { es: 'Descubre cinco cosas en el barrio.', de: 'Entdecke fünf Dinge im Viertel (z. B. Bank, Brunnen, Katze).', count: () => Math.min(ACT_TOTAL, Object.keys(S.acts || {}).length), total: ACT_TOTAL, next: 'deberes', doneDe: 'Du kennst dich jetzt im Viertel aus!' },
+  deberes: { es: 'Ayuda a Leo con los deberes de alemán.', de: 'Hilf Leo bei seinen Deutsch-Hausaufgaben (Parque de los Niños).', count: () => Math.min(1, (S.job && S.job.total) || 0), total: 1, next: 'repasa', doneDe: 'Du hast dein erstes Geld verdient!' },
+  repasa: { es: 'Repasa palabras en tu cuaderno de vocabulario.', de: 'Speichere Wörter mit „+" und übe sie im Vokabelheft.', count: () => Math.min(1, (S.srs && S.srs.sessions) || 0), total: 1, next: 'libre', doneDe: 'Deine erste Übungsrunde ist geschafft!' },
   libre: { es: 'Explora el barrio. ¡Pronto abren más lugares!', de: 'Erkunde das Viertel. Bald öffnen weitere Orte!' }
 };
 
@@ -329,7 +354,7 @@ const DIALOGS = {
         s: '¡Hola otra vez, {name}! ¿Lo de siempre? ¿Un {last}?', d: 'Hallo nochmal, {name}! Das Übliche? {lastDeNom}?',
         g: { siempre: 'immer – „lo de siempre" = das Übliche' },
         opts: [
-          { t: 'Sí, por favor.', d: 'Ja, bitte.', go: 'served', fx: () => { S.tmp.order = S.mem.marta.last; } },
+          { t: 'Sí, por favor.', d: 'Ja, bitte.', go: orderGo, fx: () => { S.tmp.order = S.mem.marta.last; } },
           { t: 'No, hoy quiero otra cosa.', d: 'Nein, heute möchte ich etwas anderes.', go: 'm7b' },
           { t: 'Hoy no quiero nada, gracias.', d: 'Heute möchte ich nichts, danke.', go: 'nada' }
         ]
@@ -337,15 +362,25 @@ const DIALOGS = {
       again2: { s: '¡Hola otra vez, {name}! ¿Qué te pongo hoy?', d: 'Hallo nochmal, {name}! Was darf ich dir heute bringen?', opts: () => menuOpts() },
       m7b: { s: 'Muy bien. ¿Qué te pongo?', d: 'Sehr gut. Was darf ich dir bringen?', opts: () => menuOpts() },
       served: { s: '¡Marchando un {order}!', d: '{orderDeNom} kommt sofort!', g: { marchando: 'kommt sofort! (Ausdruck in Bars)' }, go: 'pay' },
+      // Bezahlen: Preis nur auf Spanisch – passend hinlegen oder mit Wechselgeld
       pay: {
-        s: 'Aquí tienes. Son {price}.', d: 'Bitte schön. Das macht {priceDe}.',
-        g: { son: 'das macht (beim Bezahlen) – von „ser"' },
-        opts: [
-          { t: 'Aquí tienes. ¡Gracias!', d: 'Bitte schön. Danke!', go: 'bye' },
-          { t: '¿Puedo pagar con tarjeta?', d: 'Kann ich mit Karte zahlen?', go: 'card' }
-        ]
+        s: 'Aquí tienes. Son {price}.', d: 'Bitte schön. Das macht … – hör genau hin!', speak: true, pay: true,
+        g: { son: 'das macht (beim Bezahlen) – von „ser"' }
+      },
+      payExact: { s: '¡Justo! Muchas gracias.', d: 'Passt genau ({priceDe})! Vielen Dank.', go: 'bye' },
+      payChange: {
+        s: 'Gracias. Me das {given}. Aquí tienes la vuelta: {change}.', d: 'Danke. Du gibst mir {givenDe}. Hier ist dein Wechselgeld: {changeDe}.',
+        g: { vuelta: 'das Wechselgeld – „aquí tienes la vuelta" = hier ist dein Wechselgeld', das: 'du gibst – von „dar"' }, go: 'bye'
+      },
+      payShort: {
+        s: 'Uy, aquí hay {given}. Faltan {missing}.', d: 'Oh, hier liegen {givenDe}. Es fehlen noch {missingDe}.', speak: true, pay: true,
+        g: { faltan: 'es fehlen – von „faltar"' }
       },
       card: { s: 'Claro, sin problema. Ya está. ¡Gracias!', d: 'Klar, kein Problem. Erledigt. Danke!', go: 'bye' },
+      nomoney: {
+        s: 'Uy, no tienes bastante dinero. No pasa nada. Oye, Rosa busca ayuda para su nieto Leo. ¡Habla con ella!',
+        d: 'Oh, du hast nicht genug Geld. Kein Problem. Sag mal, Rosa sucht Hilfe für ihren Enkel Leo. Sprich mit ihr!', end: true
+      },
       bye: { s: '¡Gracias a ti! Que tengas un buen día, {name}.', d: 'Ich danke dir! Hab einen schönen Tag, {name}.', end: true, fx: () => ordered() },
       nada: { s: 'Vale, ¡no pasa nada! Mira el menú en la pizarra.', d: 'Okay, kein Problem! Schau dir die Karte auf der Tafel an.', end: true }
     }
@@ -375,7 +410,7 @@ const DIALOGS = {
     }
   },
   rosa: {
-    start: () => (S.mem.rosa && S.mem.rosa.met) ? 'again' : 'r1',
+    start: () => !(S.mem.rosa && S.mem.rosa.met) ? 'r1' : (S.job && S.job.total) ? 'again2' : !S.mem.rosa.job ? 'rj' : 'again',
     nodes: {
       r1: {
         s: '¡Hola! ¿Te gustan las palomas? Les doy pan todos los días.', d: 'Hallo! Magst du Tauben? Ich gebe ihnen jeden Tag Brot.',
@@ -390,11 +425,23 @@ const DIALOGS = {
       r4: { s: 'El Café El Rincón está en la Calle Mayor, cerca de la biblioteca. ¡Su café es muy bueno!', d: 'Das Café El Rincón ist in der Calle Mayor, in der Nähe der Bibliothek. Der Kaffee dort ist sehr gut!', go: 'r5' },
       r5: { s: 'Por cierto, me llamo Rosa. ¿Y tú?', d: 'Übrigens, ich heiße Rosa. Und du?', opts: [{ t: 'Me llamo {name}. Encantad[o|a].', d: 'Ich heiße {name}. Freut mich.', go: 'r6' }] },
       r6: { s: 'Encantada, {name}. ¡Hasta pronto!', d: 'Freut mich, {name}. Bis bald!', end: true, fx: () => meet('rosa') },
-      again: { s: '¡Hola, {name}! Las palomas y yo te saludamos.', d: 'Hallo, {name}! Die Tauben und ich grüßen dich.', end: true }
+      again: { s: '¡Hola, {name}! Las palomas y yo te saludamos.', d: 'Hallo, {name}! Die Tauben und ich grüßen dich.', end: true },
+      again2: { s: '¡Hola, {name}! Leo dice que eres muy buen[|a] profe. ¡Gracias!', d: 'Hallo, {name}! Leo sagt, du bist ein[|e] sehr gute[r|] Lehrer[|in]. Danke!', end: true },
+      rj: {
+        s: '¡Hola, {name}! Oye, mi nieto Leo aprende alemán en el colegio, pero le cuesta mucho. ¿Puedes ayudarle con los deberes? Te pago, claro.',
+        d: 'Hallo, {name}! Sag mal, mein Enkel Leo lernt in der Schule Deutsch, aber es fällt ihm schwer. Kannst du ihm bei den Hausaufgaben helfen? Ich bezahle dich natürlich.',
+        g: { cuesta: '„le cuesta mucho" = es fällt ihm schwer – von „costar"', ayudarle: 'ihm helfen – ayudar + le' },
+        opts: [
+          { t: '¡Claro que sí!', d: 'Aber klar!', go: 'rj2', fx: () => { S.mem.rosa.job = true; } },
+          { t: 'Ahora no tengo tiempo, lo siento.', d: 'Jetzt habe ich keine Zeit, tut mir leid.', go: 'rj3' }
+        ]
+      },
+      rj2: { s: '¡Qué amable! Leo está en el Parque de los Niños. Te pago un euro por cada respuesta correcta.', d: 'Wie nett! Leo ist im Kinderpark. Ich zahle dir einen Euro für jede richtige Antwort.', end: true },
+      rj3: { s: 'Vale, no pasa nada. ¡Otro día!', d: 'Okay, kein Problem. Ein andermal!', end: true }
     }
   },
   leo: {
-    start: () => (S.mem.leo && S.mem.leo.met) ? 'again' : 'l1',
+    start: () => !(S.mem.leo && S.mem.leo.met) ? 'l1' : (S.job && S.job.total) ? 'again2' : 'again',
     nodes: {
       l1: {
         s: '¡Hola! ¿Quieres jugar al fútbol conmigo?', d: 'Hallo! Willst du mit mir Fußball spielen?',
@@ -405,12 +452,31 @@ const DIALOGS = {
       },
       l2: { s: '¡Genial! Ay, no… mi madre me llama. ¡Otro día! Me llamo Leo. ¡Adiós!', d: 'Super! Oh nein … meine Mutter ruft mich. Ein andermal! Ich heiße Leo. Tschüss!', end: true, fx: () => meet('leo') },
       l3: { s: 'Vale. Me llamo Leo. ¡Hasta luego!', d: 'Okay. Ich heiße Leo. Bis später!', end: true, fx: () => meet('leo') },
-      again: { s: '¡Hola, {name}! ¿Jugamos al fútbol otro día?', d: 'Hallo, {name}! Spielen wir ein andermal Fußball?', end: true }
+      again: { s: '¡Hola, {name}! Uf, tengo deberes de alemán. ¡Qué difícil!', d: 'Hallo, {name}! Puh, ich habe Deutsch-Hausaufgaben. Wie schwer!', opts: () => leoOpts() },
+      again2: { s: '¡Hola, {name}! ¿Hacemos los deberes de alemán?', d: 'Hallo, {name}! Machen wir die Deutsch-Hausaufgaben?', opts: () => leoOpts() },
+      futbol: { s: 'Hoy no puedo, tengo que hacer los deberes. ¡Otro día!', d: 'Heute kann ich nicht, ich muss Hausaufgaben machen. Ein andermal!', end: true },
+      tired: { s: '¡Hoy ya hemos estudiado mucho! Mañana más, ¿vale?', d: 'Heute haben wir schon viel gelernt! Morgen mehr, okay?', end: true },
+      li: {
+        s: '¡Gracias! Son seis preguntas. Mi abuela Rosa te paga un euro por cada respuesta correcta.', d: 'Danke! Es sind sechs Fragen. Meine Oma Rosa zahlt dir einen Euro für jede richtige Antwort.',
+        fx: () => Lesson.start(), go: 'q'
+      },
+      // Fragen der Nachhilfe-Stunde (Text kommt aus Lesson, learn.js)
+      q: { s: () => Lesson.qEs(), d: () => Lesson.qDe(), showDe: () => Lesson.cur().t === 's', deCls: () => Lesson.cur().t === 's' ? 'q' : '', noHints: true, opts: () => Lesson.opts() },
+      fb: { s: () => Lesson.fbEs(), d: () => Lesson.fbDe(), showDe: true, go: () => Lesson.done() ? 'fin' : 'q' },
+      fin: { fx: () => Lesson.finish(), s: () => Lesson.finEs(), d: () => Lesson.finDe(), end: true }
     }
   }
 };
+function orderGo() { return S.money >= menuItem(S.tmp.order).c ? 'served' : 'nomoney'; }
+function leoOpts() {
+  return [
+    { t: '¡Vamos! Te ayudo con los deberes.', d: 'Los geht\'s! Ich helfe dir bei den Hausaufgaben.', go: () => Lesson.left() > 0 ? 'li' : 'tired' },
+    { t: '¿Jugamos al fútbol?', d: 'Spielen wir Fußball?', go: 'futbol' },
+    { t: '¡Hasta luego, Leo!', d: 'Bis später, Leo!', go: null }
+  ];
+}
 function menuOpts() {
-  const o = MENU.map(m => ({ t: (m.id === 'cruasan' ? 'Un ' : 'Un ') + m.es + ', por favor.', d: m.deAcc + ', bitte.', go: 'served', fx: () => { S.tmp.order = m.id; } }));
+  const o = MENU.map(m => ({ t: 'Un ' + m.es + ', por favor.', d: m.deAcc + ', bitte.', go: orderGo, fx: () => { S.tmp.order = m.id; } }));
   o.push({ t: 'Nada, gracias. Solo quiero mirar.', d: 'Nichts, danke. Ich möchte nur schauen.', go: 'nada' });
   return o;
 }
@@ -420,3 +486,55 @@ function ordered() {
   if (S.tmp.order) { S.mem.marta.last = S.tmp.order; S.mem.marta.orders = (S.mem.marta.orders || 0) + 1; }
   if (S.quest === 'cafe' && S.tmp.order) { S.quest = 'vecinos'; Game.questDone('¡Misión cumplida!', 'Mission erfüllt!'); }
 }
+
+// ---------- Nachhilfe bei Leo: Wörter und Sätze ----------
+// Wörter: [spanisch, deutsch, Gruppe] – falsche Antworten kommen bevorzugt aus derselben Gruppe
+const TUTOR_WORDS = [
+  ['el perro', 'der Hund', 'animal'], ['el gato', 'die Katze', 'animal'], ['el pájaro', 'der Vogel', 'animal'], ['el caballo', 'das Pferd', 'animal'], ['el pez', 'der Fisch', 'animal'], ['la vaca', 'die Kuh', 'animal'],
+  ['la cocina', 'die Küche', 'casa'], ['la ventana', 'das Fenster', 'casa'], ['la puerta', 'die Tür', 'casa'], ['la cama', 'das Bett', 'casa'], ['la mesa', 'der Tisch', 'casa'], ['la silla', 'der Stuhl', 'casa'], ['la llave', 'der Schlüssel', 'casa'],
+  ['el pan', 'das Brot', 'comida'], ['la leche', 'die Milch', 'comida'], ['el queso', 'der Käse', 'comida'], ['la manzana', 'der Apfel', 'comida'], ['el agua', 'das Wasser', 'comida'], ['el huevo', 'das Ei', 'comida'], ['la naranja', 'die Orange', 'comida'],
+  ['la calle', 'die Straße', 'ciudad'], ['la plaza', 'der Platz', 'ciudad'], ['la tienda', 'der Laden', 'ciudad'], ['el parque', 'der Park', 'ciudad'], ['el cine', 'das Kino', 'ciudad'], ['la fuente', 'der Brunnen', 'ciudad'], ['el árbol', 'der Baum', 'ciudad'],
+  ['la madre', 'die Mutter', 'familia'], ['el padre', 'der Vater', 'familia'], ['el hermano', 'der Bruder', 'familia'], ['la hermana', 'die Schwester', 'familia'], ['la abuela', 'die Großmutter', 'familia'], ['el abuelo', 'der Großvater', 'familia'], ['el hijo', 'der Sohn', 'familia'], ['la hija', 'die Tochter', 'familia'],
+  ['el libro', 'das Buch', 'colegio'], ['el cuaderno', 'das Heft', 'colegio'], ['el lápiz', 'der Bleistift', 'colegio'], ['la mochila', 'der Rucksack', 'colegio'], ['el profesor', 'der Lehrer', 'colegio'], ['la pregunta', 'die Frage', 'colegio'],
+  ['el día', 'der Tag', 'tiempo'], ['la semana', 'die Woche', 'tiempo'], ['el año', 'das Jahr', 'tiempo'], ['la noche', 'die Nacht', 'tiempo'], ['hoy', 'heute', 'tiempo'], ['mañana', 'morgen', 'tiempo'], ['ayer', 'gestern', 'tiempo'],
+  ['grande', 'groß', 'adj'], ['pequeño', 'klein', 'adj'], ['caliente', 'heiß', 'adj'], ['frío', 'kalt', 'adj'], ['nuevo', 'neu', 'adj'], ['viejo', 'alt', 'adj'], ['bonito', 'schön', 'adj'], ['cansado', 'müde', 'adj'],
+  ['comer', 'essen', 'verbo'], ['beber', 'trinken', 'verbo'], ['dormir', 'schlafen', 'verbo'], ['leer', 'lesen', 'verbo'], ['escribir', 'schreiben', 'verbo'], ['hablar', 'sprechen', 'verbo'], ['jugar', 'spielen', 'verbo'], ['comprar', 'kaufen', 'verbo']
+];
+// Sätze: deutsch → richtiges Spanisch + zwei falsche Antworten (korrektes Spanisch, aber andere Bedeutung)
+const TUTOR_SENTS = [
+  ['Ich habe Hunger.', 'Tengo hambre.', 'Tengo sed.', 'Tengo frío.'],
+  ['Wie spät ist es?', '¿Qué hora es?', '¿Qué día es hoy?', '¿Cuántos años tienes?'],
+  ['Er heißt Leo.', 'Se llama Leo.', 'Me llamo Leo.', 'Te llamas Leo.'],
+  ['Wo ist die Bibliothek?', '¿Dónde está la biblioteca?', '¿Cuándo abre la biblioteca?', '¿Cómo es la biblioteca?'],
+  ['Ich mag Katzen.', 'Me gustan los gatos.', 'Te gustan los gatos.', 'Me gustan los perros.'],
+  ['Wir spielen im Park.', 'Jugamos en el parque.', 'Juegan en el parque.', 'Jugamos en la plaza.'],
+  ['Meine Schwester ist müde.', 'Mi hermana está cansada.', 'Mi madre está cansada.', 'Mi hermana está contenta.'],
+  ['Heute ist es kalt.', 'Hoy hace frío.', 'Hoy hace calor.', 'Mañana hace frío.'],
+  ['Ich möchte Wasser, bitte.', 'Quiero agua, por favor.', 'Quiero un zumo, por favor.', 'Bebo agua todos los días.'],
+  ['Wie viel kostet das?', '¿Cuánto cuesta?', '¿Qué es esto?', '¿Dónde está?'],
+  ['Ich verstehe nicht.', 'No entiendo.', 'No lo sé.', 'No puedo.'],
+  ['Kannst du langsamer sprechen?', '¿Puedes hablar más despacio?', '¿Puedes hablar más alto?', '¿Puedes repetir, por favor?'],
+  ['Der Hund schläft unter dem Tisch.', 'El perro duerme debajo de la mesa.', 'El gato duerme debajo de la mesa.', 'El perro come debajo de la mesa.'],
+  ['Morgen gehe ich ins Kino.', 'Mañana voy al cine.', 'Hoy voy al cine.', 'Mañana voy a la biblioteca.'],
+  ['Ich wohne in der Calle de las Flores.', 'Vivo en la Calle de las Flores.', 'Trabajo en la Calle de las Flores.', 'Vive en la Calle de las Flores.'],
+  ['Wir haben viele Hausaufgaben.', 'Tenemos muchos deberes.', 'Tengo muchos deberes.', 'No tenemos deberes.'],
+  ['Meine Oma macht Marmelade.', 'Mi abuela hace mermelada.', 'Mi abuela compra mermelada.', 'Mi madre hace mermelada.'],
+  ['Ich habe zwei Brüder.', 'Tengo dos hermanos.', 'Tengo dos hermanas.', 'Tengo tres hermanos.'],
+  ['Das Café ist neben der Bibliothek.', 'El café está al lado de la biblioteca.', 'El café está lejos de la biblioteca.', 'El café está detrás de la biblioteca.'],
+  ['Um wie viel Uhr kommt der Bus?', '¿A qué hora llega el autobús?', '¿Dónde para el autobús?', '¿Cuánto cuesta el autobús?'],
+  ['Es regnet.', 'Llueve.', 'Hace sol.', 'Hace viento.'],
+  ['Ich komme aus Deutschland.', 'Soy de Alemania.', 'Estoy en Alemania.', 'Vivo en Alemania.'],
+  ['Ich trinke keinen Kaffee.', 'No bebo café.', 'No como pan.', 'Bebo mucho café.'],
+  ['Was machst du am Wochenende?', '¿Qué haces el fin de semana?', '¿Qué haces hoy?', '¿Dónde estás el fin de semana?'],
+  ['Ich lese gerade ein Buch.', 'Estoy leyendo un libro.', 'Estoy escribiendo un libro.', 'Voy a leer un libro.'],
+  ['Wie alt bist du?', '¿Cuántos años tienes?', '¿Cómo estás?', '¿De dónde eres?'],
+  ['Die Bäckerei öffnet um acht.', 'La panadería abre a las ocho.', 'La panadería cierra a las ocho.', 'La panadería abre a las nueve.'],
+  ['Mir ist heiß.', 'Tengo calor.', 'Tengo frío.', 'Tengo sueño.'],
+  ['Gestern war ich im Park.', 'Ayer estuve en el parque.', 'Mañana voy al parque.', 'Ayer estuve en la plaza.'],
+  ['Ich muss gehen.', 'Tengo que irme.', 'Tengo que comer.', 'Quiero irme.']
+];
+// Rückmeldungen von Leo
+const TUTOR_OK = ['¡Correcto!', '¡Exacto!', '¡Muy bien!', '¡Genial, gracias!', '¡Sí, eso es!'];
+const TUTOR_NO = ['Mmm, creo que no.', 'Uy, no es correcto.', 'Ay, mi libro dice otra cosa.'];
+const TUTOR_DE_OK = { '¡Correcto!': 'Richtig!', '¡Exacto!': 'Genau!', '¡Muy bien!': 'Sehr gut!', '¡Genial, gracias!': 'Super, danke!', '¡Sí, eso es!': 'Ja, so ist es!' };
+const TUTOR_DE_NO = { 'Mmm, creo que no.': 'Hmm, ich glaube nicht.', 'Uy, no es correcto.': 'Oh, das ist nicht richtig.', 'Ay, mi libro dice otra cosa.': 'Oh, mein Buch sagt etwas anderes.' };

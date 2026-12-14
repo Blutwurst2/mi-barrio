@@ -39,7 +39,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #loc::before{content:'';display:inline-block;width:10px;height:10px;margin:0 9px 1px 2px;vertical-align:middle;background:var(--terra);box-shadow:0 0 0 2px var(--ink)}
 #quest .qb{color:#fff;background:var(--blue);padding:0 6px;border-radius:3px;margin-right:6px;font-size:14px;display:inline-block}
 #quest .cnt{color:var(--terra);font-weight:700;margin-left:4px}
-.hr{display:flex;gap:14px}
+.hr{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.hb{display:flex;gap:14px}
+#money{font-weight:700;font-size:17px;position:relative;white-space:nowrap}
+#money::before{content:'';display:inline-block;width:12px;height:12px;border-radius:50%;margin:0 7px 1px 0;vertical-align:middle;background:radial-gradient(circle,#f3d46a 45%,#c99a2e 50%);box-shadow:0 0 0 2px var(--ink)}
+#money.bump{animation:bump .35s ease-out}
+@keyframes bump{40%{transform:scale(1.12)}}
+.mfx{position:absolute;right:0;top:100%;margin-top:6px;font-size:16px;font-weight:700;padding:2px 8px;border-radius:4px;box-shadow:0 0 0 2px var(--ink);animation:mfx 1.6s ease-out forwards;pointer-events:none}
+.mfx.up{background:#bfe3a8}.mfx.down{background:#f3c2b2}
+@keyframes mfx{0%{opacity:0;transform:translateY(-6px)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
 .ib{width:48px;height:48px;display:grid;place-items:center;background:var(--cream);border:0;box-shadow:0 0 0 3px var(--ink),0 5px 0 3px rgba(0,0,0,.28);border-radius:6px;position:relative;padding:0}
 .ib svg{width:28px;height:28px;shape-rendering:crispEdges}
 #vcount{position:absolute;top:-9px;right:-9px;background:var(--terra);color:#fff;font-size:12px;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;box-shadow:0 0 0 2px var(--ink);padding:0 5px}
@@ -76,6 +84,28 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #dprev b{color:var(--green)}
 #dtext{font-size:21px;line-height:1.45;overflow:auto;min-height:1.45em;flex:0 1 auto}
 #dde{font-size:17px;color:#5a4636;border-left:4px solid var(--sun);padding:2px 0 2px 10px}
+#dde.q{font-size:22px;color:var(--ink);background:var(--paper);border:0;box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:8px 12px;font-style:italic}
+/* Bezahlen */
+.pay{display:flex;flex-direction:column;gap:10px}
+.tray{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:56px;padding:6px 8px;border-radius:4px;background:#d9b98a;box-shadow:inset 0 0 0 2px var(--ink),inset 0 4px 0 2px rgba(0,0,0,.12)}
+.tray .hint{color:#5a4636}
+.psum{font-size:17px}
+.purse{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mb{border:0;background:transparent;padding:2px;position:relative;display:grid;place-items:center;border-radius:6px}
+.mb:hover:not(:disabled){background:rgba(242,194,60,.35)}
+.mb:disabled{opacity:.35;cursor:default}
+.mb:active:not(:disabled){transform:translateY(2px)}
+.mb kbd{position:absolute;right:-4px;bottom:-4px;background:var(--ink);color:var(--cream);font:12px/1 var(--f);border-radius:3px;padding:2px 4px}
+.prow{display:flex;gap:10px;flex-wrap:wrap}
+.coin{display:inline-grid;grid-auto-flow:column;place-items:center;place-content:center;gap:1px;border-radius:50%;width:46px;height:46px;font-size:15px;color:#3a2a10;background:#e2b843;box-shadow:0 0 0 2px var(--ink),inset 0 -3px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.45)}
+.coin b{font-size:17px}.coin small{font-size:10px}
+.c200{background:radial-gradient(circle,#e8c24a 56%,#cfd3d8 58%)}
+.c100{background:radial-gradient(circle,#cfd3d8 56%,#e8c24a 58%)}
+.c50{width:42px;height:42px}.c20{width:38px;height:38px}.c10{width:34px;height:34px;font-size:13px}.c10 b{font-size:14px}
+.bill{display:inline-grid;grid-auto-flow:column;place-items:center;place-content:center;gap:2px;width:66px;height:38px;border-radius:3px;font-size:14px;color:#22301f;background:repeating-linear-gradient(90deg,rgba(255,255,255,.15) 0 3px,transparent 3px 9px),#a9bfa0;box-shadow:0 0 0 2px var(--ink),inset 0 0 0 4px rgba(255,255,255,.35)}
+.bill b{font-size:19px}
+.b1000{background:repeating-linear-gradient(90deg,rgba(255,255,255,.15) 0 3px,transparent 3px 9px),#e39a86;color:#3a1a12}
+.tray .coin,.tray .bill{transform:scale(.85)}
 #dopts{display:flex;flex-direction:column;gap:8px;overflow:auto;padding:3px;flex:1 1 auto;min-height:100px}
 #dopts[hidden]{display:none!important}
 .opt{flex:none;display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--paper);border:0;box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:9px 12px;min-height:46px;font-size:19px;width:100%}
@@ -142,6 +172,31 @@ textarea{width:100%;min-height:90px;font:14px/1.3 ui-monospace,Menlo,monospace;b
 .vl .vd{display:block}
 .vl .vx{display:block;font-size:14px;color:var(--muted);margin-top:2px}
 .vl .sb{min-width:40px;height:38px}
+/* Vokabelheft & Üben */
+.train{display:flex;gap:12px;align-items:center;background:#fff1c9;box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:12px;margin:8px 0 6px}
+.train>div{flex:1}.train small{display:block;color:var(--muted);font-size:14px}
+.lv{display:inline-flex;gap:2px;margin-left:8px;vertical-align:middle}
+.lv i{width:8px;height:8px;background:#e6d6b4;box-shadow:0 0 0 1px var(--ink)}
+.lv i.on{background:var(--green)}
+.trainer .bar{height:10px;background:#e6d6b4;border-radius:5px;box-shadow:inset 0 0 0 2px var(--ink);overflow:hidden;margin:6px 0 12px}
+.trainer .bar i{display:block;height:100%;background:var(--green)}
+.trainer .card{background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:16px;text-align:center}
+.trainer .lbl{color:var(--muted);font-size:15px}
+.trainer .big{font-size:32px;font-weight:700;margin-top:4px;line-height:1.2}
+.trainer .big.de{color:var(--blue)}
+.trainer .hear{margin-top:10px;font-size:20px}
+.topts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.opt.right{background:#c9e8b5!important}.opt.wrong{background:#f3c2b2!important}
+.opt:disabled{cursor:default;color:inherit}
+.typ{display:flex;gap:10px;margin-top:14px}
+.typ input{flex:1;font:22px/1.3 var(--f);min-height:50px;padding:8px 12px;border:0;border-radius:4px;box-shadow:inset 0 0 0 3px var(--ink);background:#fffdf6}
+.typ input.right{background:#e2f3d6}.typ input.wrong{background:#fbe0d6}
+.acc{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.acc .sb{min-width:40px;height:38px;font-size:18px}
+.tfb{margin-top:14px;background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:12px}
+.tfb .res{font-size:21px;font-weight:700}.tfb .res.ok{color:var(--green)}.tfb .res.no{color:var(--terra)}
+.tfb .sol{display:flex;align-items:center;gap:10px;font-size:19px;margin-top:4px}.tfb .sol .sb{margin-left:auto;min-width:40px;height:38px}
+.tfb .vx{font-size:14px;color:var(--muted);margin-top:4px}
 .empty{background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:16px;margin-top:10px}
 .ai{background:#e8f0fa;box-shadow:inset 4px 0 0 var(--blue);padding:10px 12px;border-radius:4px;margin-top:8px;font-size:15px}
 /* Toast & Überblendung */
@@ -190,14 +245,15 @@ textarea{width:100%;min-height:90px;font:14px/1.3 ui-monospace,Menlo,monospace;b
       <div id="loc" class="chip"></div>
       <div id="quest" class="chip"></div>
     </div>
-    <div class="hr">
+    <div class="hr"><div class="hb">
       <button id="bVocab" class="ib" aria-label="Vokabelheft" title="Vokabelheft">
         <svg viewBox="0 0 16 16"><path fill="#2a1d17" d="M2 2h5v1h1V2h6v11H9v1H7v-1H2z"/><path fill="#1f5fa8" d="M3 3h4v9H3z"/><path fill="#f2c23c" d="M9 3h4v9H9z"/><path fill="#fbf3e2" d="M4 5h2v1H4zm0 2h2v1H4zm6-2h2v1h-2zm0 2h2v1h-2z"/></svg>
         <span id="vcount"></span>
       </button>
       <button id="bOpts" class="ib" aria-label="Optionen" title="Optionen">
         <svg viewBox="0 0 16 16"><path fill="#2a1d17" d="M7 1h2v2h2v1h1v1h1v2h2v2h-2v2h-1v1h-1v1H9v2H7v-2H5v-1H4v-1H3V9H1V7h2V5h1V4h1V3h2z"/><path fill="#f2c23c" d="M7 4h2v1h1v1h1v4h-1v1H9v1H7v-1H6v-1H5V6h1V5h1z"/><path fill="#2a1d17" d="M7 6h2v1h1v2H9v1H7V9H6V7h1z"/></svg>
-      </button>
+      </button></div>
+      <div id="money" class="chip" title="Geldbeutel"></div>
     </div>
   </div>
   <div id="prompt" hidden></div>
@@ -263,7 +319,7 @@ textarea{width:100%;min-height:90px;font:14px/1.3 ui-monospace,Menlo,monospace;b
 // ---- core.js ----
 // ---------- Grundlagen ----------
 const T = 16; // Kachelgröße in Pixeln (Pixelart-Einheit)
-const VERSION = '0.2 · Block 2';
+const VERSION = '0.3 · Block 3';
 const $ = (s, r = document) => r.querySelector(s);
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2184,11 +2240,11 @@ const PLAYER_LOOKS = [
 
 // ---------- Café-Karte ----------
 const MENU = [
-  { id: 'cafe', es: 'café con leche', de: 'Milchkaffee', deAcc: 'Einen Milchkaffee', deNom: 'Ein Milchkaffee', p: '1,80 €', pEs: 'un euro con ochenta' },
-  { id: 'cortado', es: 'cortado', de: 'Cortado (Espresso mit etwas Milch)', deAcc: 'Einen Cortado', deNom: 'Ein Cortado', p: '1,50 €', pEs: 'un euro con cincuenta' },
-  { id: 'zumo', es: 'zumo de naranja', de: 'Orangensaft', deAcc: 'Einen Orangensaft', deNom: 'Ein Orangensaft', p: '2,50 €', pEs: 'dos euros con cincuenta' },
-  { id: 'te', es: 'té verde', de: 'grüner Tee', deAcc: 'Einen grünen Tee', deNom: 'Ein grüner Tee', p: '1,60 €', pEs: 'un euro con sesenta' },
-  { id: 'cruasan', es: 'cruasán', de: 'Croissant', deAcc: 'Ein Croissant', deNom: 'Ein Croissant', p: '1,40 €', pEs: 'un euro con cuarenta' }
+  { id: 'cafe', c: 180, es: 'café con leche', de: 'Milchkaffee', deAcc: 'Einen Milchkaffee', deNom: 'Ein Milchkaffee', p: '1,80 €', pEs: 'un euro con ochenta' },
+  { id: 'cortado', c: 150, es: 'cortado', de: 'Cortado (Espresso mit etwas Milch)', deAcc: 'Einen Cortado', deNom: 'Ein Cortado', p: '1,50 €', pEs: 'un euro con cincuenta' },
+  { id: 'zumo', c: 250, es: 'zumo de naranja', de: 'Orangensaft', deAcc: 'Einen Orangensaft', deNom: 'Ein Orangensaft', p: '2,50 €', pEs: 'dos euros con cincuenta' },
+  { id: 'te', c: 160, es: 'té verde', de: 'grüner Tee', deAcc: 'Einen grünen Tee', deNom: 'Ein grüner Tee', p: '1,60 €', pEs: 'un euro con sesenta' },
+  { id: 'cruasan', c: 140, es: 'cruasán', de: 'Croissant', deAcc: 'Ein Croissant', deNom: 'Ein Croissant', p: '1,40 €', pEs: 'un euro con cuarenta' }
 ];
 const menuItem = id => MENU.find(m => m.id === id) || MENU[0];
 
@@ -2205,6 +2261,29 @@ function timeES(h, m) {
   return HOUR_ES(h + 1) + ' menos ' + NUM_ES[60 - m];
 }
 const pad2 = n => String(n).padStart(2, '0');
+// ---------- Zahlen & Geld auf Spanisch ----------
+const TENS_ES = { 30: 'treinta', 40: 'cuarenta', 50: 'cincuenta', 60: 'sesenta', 70: 'setenta', 80: 'ochenta', 90: 'noventa' };
+const HUND_ES = ['', 'ciento', 'doscientos', 'trescientos', 'cuatrocientos', 'quinientos', 'seiscientos', 'setecientos', 'ochocientos', 'novecientos'];
+function numES(n) {
+  n = Math.floor(n);
+  if (n < 30) return NUM_ES[n];
+  if (n < 100) return TENS_ES[n - n % 10] + (n % 10 ? ' y ' + NUM_ES[n % 10] : '');
+  if (n === 100) return 'cien';
+  if (n < 1000) return HUND_ES[Math.floor(n / 100)] + (n % 100 ? ' ' + numES(n % 100) : '');
+  return (n < 2000 ? 'mil' : numES(Math.floor(n / 1000)) + ' mil') + (n % 1000 ? ' ' + numES(n % 1000) : '');
+}
+// vor männlichem Substantiv: uno → un, veintiuno → veintiún („veintiún euros")
+const numM = n => numES(n).replace(/veintiuno$/, 'veintiún').replace(/uno$/, 'un');
+// Betrag in Cent → „dos euros con cincuenta" (so sagt man es an der Kasse)
+function eurosES(c) {
+  const e = Math.floor(c / 100), ct = c % 100;
+  const eu = e === 1 ? 'un euro' : numM(e) + ' euros';
+  if (!ct) return e ? eu : 'cero euros';
+  if (!e) return ct === 1 ? 'un céntimo' : numM(ct) + ' céntimos';
+  return eu + ' con ' + numES(ct);
+}
+const fmtEUR = c => (c < 0 ? '−' : '') + (Math.abs(c) / 100).toFixed(2).replace('.', ',') + ' €';
+const START_MONEY = 1000;
 // Bus der Linie 3: alle 12 Minuten (zur vollen Stunde, :12, :24 …)
 function busSign(d = new Date()) {
   const h = d.getHours(), m = d.getMinutes(), next = (Math.floor(m / 12) + 1) * 12, nh = h + Math.floor(next / 60), nm = next % 60, wait = next - m;
@@ -2252,7 +2331,9 @@ const ACT_TOTAL = 5;
 const QUESTS = {
   cafe: { es: 'Ve al Café El Rincón y pide algo.', de: 'Geh ins Café El Rincón und bestell etwas.' },
   vecinos: { es: 'Conoce a los vecinos del barrio.', de: 'Lerne die Nachbarn im Viertel kennen.', count: () => ['marta', 'ernesto', 'rosa', 'leo'].filter(k => S.mem[k] && S.mem[k].met).length, total: 4, next: 'cosas', doneDe: 'Du kennst jetzt alle Nachbarn!' },
-  cosas: { es: 'Descubre cinco cosas en el barrio.', de: 'Entdecke fünf Dinge im Viertel (z. B. Bank, Brunnen, Katze).', count: () => Math.min(ACT_TOTAL, Object.keys(S.acts || {}).length), total: ACT_TOTAL, next: 'libre', doneDe: 'Du kennst dich jetzt im Viertel aus!' },
+  cosas: { es: 'Descubre cinco cosas en el barrio.', de: 'Entdecke fünf Dinge im Viertel (z. B. Bank, Brunnen, Katze).', count: () => Math.min(ACT_TOTAL, Object.keys(S.acts || {}).length), total: ACT_TOTAL, next: 'deberes', doneDe: 'Du kennst dich jetzt im Viertel aus!' },
+  deberes: { es: 'Ayuda a Leo con los deberes de alemán.', de: 'Hilf Leo bei seinen Deutsch-Hausaufgaben (Parque de los Niños).', count: () => Math.min(1, (S.job && S.job.total) || 0), total: 1, next: 'repasa', doneDe: 'Du hast dein erstes Geld verdient!' },
+  repasa: { es: 'Repasa palabras en tu cuaderno de vocabulario.', de: 'Speichere Wörter mit „+" und übe sie im Vokabelheft.', count: () => Math.min(1, (S.srs && S.srs.sessions) || 0), total: 1, next: 'libre', doneDe: 'Deine erste Übungsrunde ist geschafft!' },
   libre: { es: 'Explora el barrio. ¡Pronto abren más lugares!', de: 'Erkunde das Viertel. Bald öffnen weitere Orte!' }
 };
 
@@ -2315,7 +2396,7 @@ const DIALOGS = {
         s: '¡Hola otra vez, {name}! ¿Lo de siempre? ¿Un {last}?', d: 'Hallo nochmal, {name}! Das Übliche? {lastDeNom}?',
         g: { siempre: 'immer – „lo de siempre" = das Übliche' },
         opts: [
-          { t: 'Sí, por favor.', d: 'Ja, bitte.', go: 'served', fx: () => { S.tmp.order = S.mem.marta.last; } },
+          { t: 'Sí, por favor.', d: 'Ja, bitte.', go: orderGo, fx: () => { S.tmp.order = S.mem.marta.last; } },
           { t: 'No, hoy quiero otra cosa.', d: 'Nein, heute möchte ich etwas anderes.', go: 'm7b' },
           { t: 'Hoy no quiero nada, gracias.', d: 'Heute möchte ich nichts, danke.', go: 'nada' }
         ]
@@ -2323,15 +2404,25 @@ const DIALOGS = {
       again2: { s: '¡Hola otra vez, {name}! ¿Qué te pongo hoy?', d: 'Hallo nochmal, {name}! Was darf ich dir heute bringen?', opts: () => menuOpts() },
       m7b: { s: 'Muy bien. ¿Qué te pongo?', d: 'Sehr gut. Was darf ich dir bringen?', opts: () => menuOpts() },
       served: { s: '¡Marchando un {order}!', d: '{orderDeNom} kommt sofort!', g: { marchando: 'kommt sofort! (Ausdruck in Bars)' }, go: 'pay' },
+      // Bezahlen: Preis nur auf Spanisch – passend hinlegen oder mit Wechselgeld
       pay: {
-        s: 'Aquí tienes. Son {price}.', d: 'Bitte schön. Das macht {priceDe}.',
-        g: { son: 'das macht (beim Bezahlen) – von „ser"' },
-        opts: [
-          { t: 'Aquí tienes. ¡Gracias!', d: 'Bitte schön. Danke!', go: 'bye' },
-          { t: '¿Puedo pagar con tarjeta?', d: 'Kann ich mit Karte zahlen?', go: 'card' }
-        ]
+        s: 'Aquí tienes. Son {price}.', d: 'Bitte schön. Das macht … – hör genau hin!', speak: true, pay: true,
+        g: { son: 'das macht (beim Bezahlen) – von „ser"' }
+      },
+      payExact: { s: '¡Justo! Muchas gracias.', d: 'Passt genau ({priceDe})! Vielen Dank.', go: 'bye' },
+      payChange: {
+        s: 'Gracias. Me das {given}. Aquí tienes la vuelta: {change}.', d: 'Danke. Du gibst mir {givenDe}. Hier ist dein Wechselgeld: {changeDe}.',
+        g: { vuelta: 'das Wechselgeld – „aquí tienes la vuelta" = hier ist dein Wechselgeld', das: 'du gibst – von „dar"' }, go: 'bye'
+      },
+      payShort: {
+        s: 'Uy, aquí hay {given}. Faltan {missing}.', d: 'Oh, hier liegen {givenDe}. Es fehlen noch {missingDe}.', speak: true, pay: true,
+        g: { faltan: 'es fehlen – von „faltar"' }
       },
       card: { s: 'Claro, sin problema. Ya está. ¡Gracias!', d: 'Klar, kein Problem. Erledigt. Danke!', go: 'bye' },
+      nomoney: {
+        s: 'Uy, no tienes bastante dinero. No pasa nada. Oye, Rosa busca ayuda para su nieto Leo. ¡Habla con ella!',
+        d: 'Oh, du hast nicht genug Geld. Kein Problem. Sag mal, Rosa sucht Hilfe für ihren Enkel Leo. Sprich mit ihr!', end: true
+      },
       bye: { s: '¡Gracias a ti! Que tengas un buen día, {name}.', d: 'Ich danke dir! Hab einen schönen Tag, {name}.', end: true, fx: () => ordered() },
       nada: { s: 'Vale, ¡no pasa nada! Mira el menú en la pizarra.', d: 'Okay, kein Problem! Schau dir die Karte auf der Tafel an.', end: true }
     }
@@ -2361,7 +2452,7 @@ const DIALOGS = {
     }
   },
   rosa: {
-    start: () => (S.mem.rosa && S.mem.rosa.met) ? 'again' : 'r1',
+    start: () => !(S.mem.rosa && S.mem.rosa.met) ? 'r1' : (S.job && S.job.total) ? 'again2' : !S.mem.rosa.job ? 'rj' : 'again',
     nodes: {
       r1: {
         s: '¡Hola! ¿Te gustan las palomas? Les doy pan todos los días.', d: 'Hallo! Magst du Tauben? Ich gebe ihnen jeden Tag Brot.',
@@ -2376,11 +2467,23 @@ const DIALOGS = {
       r4: { s: 'El Café El Rincón está en la Calle Mayor, cerca de la biblioteca. ¡Su café es muy bueno!', d: 'Das Café El Rincón ist in der Calle Mayor, in der Nähe der Bibliothek. Der Kaffee dort ist sehr gut!', go: 'r5' },
       r5: { s: 'Por cierto, me llamo Rosa. ¿Y tú?', d: 'Übrigens, ich heiße Rosa. Und du?', opts: [{ t: 'Me llamo {name}. Encantad[o|a].', d: 'Ich heiße {name}. Freut mich.', go: 'r6' }] },
       r6: { s: 'Encantada, {name}. ¡Hasta pronto!', d: 'Freut mich, {name}. Bis bald!', end: true, fx: () => meet('rosa') },
-      again: { s: '¡Hola, {name}! Las palomas y yo te saludamos.', d: 'Hallo, {name}! Die Tauben und ich grüßen dich.', end: true }
+      again: { s: '¡Hola, {name}! Las palomas y yo te saludamos.', d: 'Hallo, {name}! Die Tauben und ich grüßen dich.', end: true },
+      again2: { s: '¡Hola, {name}! Leo dice que eres muy buen[|a] profe. ¡Gracias!', d: 'Hallo, {name}! Leo sagt, du bist ein[|e] sehr gute[r|] Lehrer[|in]. Danke!', end: true },
+      rj: {
+        s: '¡Hola, {name}! Oye, mi nieto Leo aprende alemán en el colegio, pero le cuesta mucho. ¿Puedes ayudarle con los deberes? Te pago, claro.',
+        d: 'Hallo, {name}! Sag mal, mein Enkel Leo lernt in der Schule Deutsch, aber es fällt ihm schwer. Kannst du ihm bei den Hausaufgaben helfen? Ich bezahle dich natürlich.',
+        g: { cuesta: '„le cuesta mucho" = es fällt ihm schwer – von „costar"', ayudarle: 'ihm helfen – ayudar + le' },
+        opts: [
+          { t: '¡Claro que sí!', d: 'Aber klar!', go: 'rj2', fx: () => { S.mem.rosa.job = true; } },
+          { t: 'Ahora no tengo tiempo, lo siento.', d: 'Jetzt habe ich keine Zeit, tut mir leid.', go: 'rj3' }
+        ]
+      },
+      rj2: { s: '¡Qué amable! Leo está en el Parque de los Niños. Te pago un euro por cada respuesta correcta.', d: 'Wie nett! Leo ist im Kinderpark. Ich zahle dir einen Euro für jede richtige Antwort.', end: true },
+      rj3: { s: 'Vale, no pasa nada. ¡Otro día!', d: 'Okay, kein Problem. Ein andermal!', end: true }
     }
   },
   leo: {
-    start: () => (S.mem.leo && S.mem.leo.met) ? 'again' : 'l1',
+    start: () => !(S.mem.leo && S.mem.leo.met) ? 'l1' : (S.job && S.job.total) ? 'again2' : 'again',
     nodes: {
       l1: {
         s: '¡Hola! ¿Quieres jugar al fútbol conmigo?', d: 'Hallo! Willst du mit mir Fußball spielen?',
@@ -2391,12 +2494,31 @@ const DIALOGS = {
       },
       l2: { s: '¡Genial! Ay, no… mi madre me llama. ¡Otro día! Me llamo Leo. ¡Adiós!', d: 'Super! Oh nein … meine Mutter ruft mich. Ein andermal! Ich heiße Leo. Tschüss!', end: true, fx: () => meet('leo') },
       l3: { s: 'Vale. Me llamo Leo. ¡Hasta luego!', d: 'Okay. Ich heiße Leo. Bis später!', end: true, fx: () => meet('leo') },
-      again: { s: '¡Hola, {name}! ¿Jugamos al fútbol otro día?', d: 'Hallo, {name}! Spielen wir ein andermal Fußball?', end: true }
+      again: { s: '¡Hola, {name}! Uf, tengo deberes de alemán. ¡Qué difícil!', d: 'Hallo, {name}! Puh, ich habe Deutsch-Hausaufgaben. Wie schwer!', opts: () => leoOpts() },
+      again2: { s: '¡Hola, {name}! ¿Hacemos los deberes de alemán?', d: 'Hallo, {name}! Machen wir die Deutsch-Hausaufgaben?', opts: () => leoOpts() },
+      futbol: { s: 'Hoy no puedo, tengo que hacer los deberes. ¡Otro día!', d: 'Heute kann ich nicht, ich muss Hausaufgaben machen. Ein andermal!', end: true },
+      tired: { s: '¡Hoy ya hemos estudiado mucho! Mañana más, ¿vale?', d: 'Heute haben wir schon viel gelernt! Morgen mehr, okay?', end: true },
+      li: {
+        s: '¡Gracias! Son seis preguntas. Mi abuela Rosa te paga un euro por cada respuesta correcta.', d: 'Danke! Es sind sechs Fragen. Meine Oma Rosa zahlt dir einen Euro für jede richtige Antwort.',
+        fx: () => Lesson.start(), go: 'q'
+      },
+      // Fragen der Nachhilfe-Stunde (Text kommt aus Lesson, learn.js)
+      q: { s: () => Lesson.qEs(), d: () => Lesson.qDe(), showDe: () => Lesson.cur().t === 's', deCls: () => Lesson.cur().t === 's' ? 'q' : '', noHints: true, opts: () => Lesson.opts() },
+      fb: { s: () => Lesson.fbEs(), d: () => Lesson.fbDe(), showDe: true, go: () => Lesson.done() ? 'fin' : 'q' },
+      fin: { fx: () => Lesson.finish(), s: () => Lesson.finEs(), d: () => Lesson.finDe(), end: true }
     }
   }
 };
+function orderGo() { return S.money >= menuItem(S.tmp.order).c ? 'served' : 'nomoney'; }
+function leoOpts() {
+  return [
+    { t: '¡Vamos! Te ayudo con los deberes.', d: 'Los geht\'s! Ich helfe dir bei den Hausaufgaben.', go: () => Lesson.left() > 0 ? 'li' : 'tired' },
+    { t: '¿Jugamos al fútbol?', d: 'Spielen wir Fußball?', go: 'futbol' },
+    { t: '¡Hasta luego, Leo!', d: 'Bis später, Leo!', go: null }
+  ];
+}
 function menuOpts() {
-  const o = MENU.map(m => ({ t: (m.id === 'cruasan' ? 'Un ' : 'Un ') + m.es + ', por favor.', d: m.deAcc + ', bitte.', go: 'served', fx: () => { S.tmp.order = m.id; } }));
+  const o = MENU.map(m => ({ t: 'Un ' + m.es + ', por favor.', d: m.deAcc + ', bitte.', go: orderGo, fx: () => { S.tmp.order = m.id; } }));
   o.push({ t: 'Nada, gracias. Solo quiero mirar.', d: 'Nichts, danke. Ich möchte nur schauen.', go: 'nada' });
   return o;
 }
@@ -2406,6 +2528,58 @@ function ordered() {
   if (S.tmp.order) { S.mem.marta.last = S.tmp.order; S.mem.marta.orders = (S.mem.marta.orders || 0) + 1; }
   if (S.quest === 'cafe' && S.tmp.order) { S.quest = 'vecinos'; Game.questDone('¡Misión cumplida!', 'Mission erfüllt!'); }
 }
+
+// ---------- Nachhilfe bei Leo: Wörter und Sätze ----------
+// Wörter: [spanisch, deutsch, Gruppe] – falsche Antworten kommen bevorzugt aus derselben Gruppe
+const TUTOR_WORDS = [
+  ['el perro', 'der Hund', 'animal'], ['el gato', 'die Katze', 'animal'], ['el pájaro', 'der Vogel', 'animal'], ['el caballo', 'das Pferd', 'animal'], ['el pez', 'der Fisch', 'animal'], ['la vaca', 'die Kuh', 'animal'],
+  ['la cocina', 'die Küche', 'casa'], ['la ventana', 'das Fenster', 'casa'], ['la puerta', 'die Tür', 'casa'], ['la cama', 'das Bett', 'casa'], ['la mesa', 'der Tisch', 'casa'], ['la silla', 'der Stuhl', 'casa'], ['la llave', 'der Schlüssel', 'casa'],
+  ['el pan', 'das Brot', 'comida'], ['la leche', 'die Milch', 'comida'], ['el queso', 'der Käse', 'comida'], ['la manzana', 'der Apfel', 'comida'], ['el agua', 'das Wasser', 'comida'], ['el huevo', 'das Ei', 'comida'], ['la naranja', 'die Orange', 'comida'],
+  ['la calle', 'die Straße', 'ciudad'], ['la plaza', 'der Platz', 'ciudad'], ['la tienda', 'der Laden', 'ciudad'], ['el parque', 'der Park', 'ciudad'], ['el cine', 'das Kino', 'ciudad'], ['la fuente', 'der Brunnen', 'ciudad'], ['el árbol', 'der Baum', 'ciudad'],
+  ['la madre', 'die Mutter', 'familia'], ['el padre', 'der Vater', 'familia'], ['el hermano', 'der Bruder', 'familia'], ['la hermana', 'die Schwester', 'familia'], ['la abuela', 'die Großmutter', 'familia'], ['el abuelo', 'der Großvater', 'familia'], ['el hijo', 'der Sohn', 'familia'], ['la hija', 'die Tochter', 'familia'],
+  ['el libro', 'das Buch', 'colegio'], ['el cuaderno', 'das Heft', 'colegio'], ['el lápiz', 'der Bleistift', 'colegio'], ['la mochila', 'der Rucksack', 'colegio'], ['el profesor', 'der Lehrer', 'colegio'], ['la pregunta', 'die Frage', 'colegio'],
+  ['el día', 'der Tag', 'tiempo'], ['la semana', 'die Woche', 'tiempo'], ['el año', 'das Jahr', 'tiempo'], ['la noche', 'die Nacht', 'tiempo'], ['hoy', 'heute', 'tiempo'], ['mañana', 'morgen', 'tiempo'], ['ayer', 'gestern', 'tiempo'],
+  ['grande', 'groß', 'adj'], ['pequeño', 'klein', 'adj'], ['caliente', 'heiß', 'adj'], ['frío', 'kalt', 'adj'], ['nuevo', 'neu', 'adj'], ['viejo', 'alt', 'adj'], ['bonito', 'schön', 'adj'], ['cansado', 'müde', 'adj'],
+  ['comer', 'essen', 'verbo'], ['beber', 'trinken', 'verbo'], ['dormir', 'schlafen', 'verbo'], ['leer', 'lesen', 'verbo'], ['escribir', 'schreiben', 'verbo'], ['hablar', 'sprechen', 'verbo'], ['jugar', 'spielen', 'verbo'], ['comprar', 'kaufen', 'verbo']
+];
+// Sätze: deutsch → richtiges Spanisch + zwei falsche Antworten (korrektes Spanisch, aber andere Bedeutung)
+const TUTOR_SENTS = [
+  ['Ich habe Hunger.', 'Tengo hambre.', 'Tengo sed.', 'Tengo frío.'],
+  ['Wie spät ist es?', '¿Qué hora es?', '¿Qué día es hoy?', '¿Cuántos años tienes?'],
+  ['Er heißt Leo.', 'Se llama Leo.', 'Me llamo Leo.', 'Te llamas Leo.'],
+  ['Wo ist die Bibliothek?', '¿Dónde está la biblioteca?', '¿Cuándo abre la biblioteca?', '¿Cómo es la biblioteca?'],
+  ['Ich mag Katzen.', 'Me gustan los gatos.', 'Te gustan los gatos.', 'Me gustan los perros.'],
+  ['Wir spielen im Park.', 'Jugamos en el parque.', 'Juegan en el parque.', 'Jugamos en la plaza.'],
+  ['Meine Schwester ist müde.', 'Mi hermana está cansada.', 'Mi madre está cansada.', 'Mi hermana está contenta.'],
+  ['Heute ist es kalt.', 'Hoy hace frío.', 'Hoy hace calor.', 'Mañana hace frío.'],
+  ['Ich möchte Wasser, bitte.', 'Quiero agua, por favor.', 'Quiero un zumo, por favor.', 'Bebo agua todos los días.'],
+  ['Wie viel kostet das?', '¿Cuánto cuesta?', '¿Qué es esto?', '¿Dónde está?'],
+  ['Ich verstehe nicht.', 'No entiendo.', 'No lo sé.', 'No puedo.'],
+  ['Kannst du langsamer sprechen?', '¿Puedes hablar más despacio?', '¿Puedes hablar más alto?', '¿Puedes repetir, por favor?'],
+  ['Der Hund schläft unter dem Tisch.', 'El perro duerme debajo de la mesa.', 'El gato duerme debajo de la mesa.', 'El perro come debajo de la mesa.'],
+  ['Morgen gehe ich ins Kino.', 'Mañana voy al cine.', 'Hoy voy al cine.', 'Mañana voy a la biblioteca.'],
+  ['Ich wohne in der Calle de las Flores.', 'Vivo en la Calle de las Flores.', 'Trabajo en la Calle de las Flores.', 'Vive en la Calle de las Flores.'],
+  ['Wir haben viele Hausaufgaben.', 'Tenemos muchos deberes.', 'Tengo muchos deberes.', 'No tenemos deberes.'],
+  ['Meine Oma macht Marmelade.', 'Mi abuela hace mermelada.', 'Mi abuela compra mermelada.', 'Mi madre hace mermelada.'],
+  ['Ich habe zwei Brüder.', 'Tengo dos hermanos.', 'Tengo dos hermanas.', 'Tengo tres hermanos.'],
+  ['Das Café ist neben der Bibliothek.', 'El café está al lado de la biblioteca.', 'El café está lejos de la biblioteca.', 'El café está detrás de la biblioteca.'],
+  ['Um wie viel Uhr kommt der Bus?', '¿A qué hora llega el autobús?', '¿Dónde para el autobús?', '¿Cuánto cuesta el autobús?'],
+  ['Es regnet.', 'Llueve.', 'Hace sol.', 'Hace viento.'],
+  ['Ich komme aus Deutschland.', 'Soy de Alemania.', 'Estoy en Alemania.', 'Vivo en Alemania.'],
+  ['Ich trinke keinen Kaffee.', 'No bebo café.', 'No como pan.', 'Bebo mucho café.'],
+  ['Was machst du am Wochenende?', '¿Qué haces el fin de semana?', '¿Qué haces hoy?', '¿Dónde estás el fin de semana?'],
+  ['Ich lese gerade ein Buch.', 'Estoy leyendo un libro.', 'Estoy escribiendo un libro.', 'Voy a leer un libro.'],
+  ['Wie alt bist du?', '¿Cuántos años tienes?', '¿Cómo estás?', '¿De dónde eres?'],
+  ['Die Bäckerei öffnet um acht.', 'La panadería abre a las ocho.', 'La panadería cierra a las ocho.', 'La panadería abre a las nueve.'],
+  ['Mir ist heiß.', 'Tengo calor.', 'Tengo frío.', 'Tengo sueño.'],
+  ['Gestern war ich im Park.', 'Ayer estuve en el parque.', 'Mañana voy al parque.', 'Ayer estuve en la plaza.'],
+  ['Ich muss gehen.', 'Tengo que irme.', 'Tengo que comer.', 'Quiero irme.']
+];
+// Rückmeldungen von Leo
+const TUTOR_OK = ['¡Correcto!', '¡Exacto!', '¡Muy bien!', '¡Genial, gracias!', '¡Sí, eso es!'];
+const TUTOR_NO = ['Mmm, creo que no.', 'Uy, no es correcto.', 'Ay, mi libro dice otra cosa.'];
+const TUTOR_DE_OK = { '¡Correcto!': 'Richtig!', '¡Exacto!': 'Genau!', '¡Muy bien!': 'Sehr gut!', '¡Genial, gracias!': 'Super, danke!', '¡Sí, eso es!': 'Ja, so ist es!' };
+const TUTOR_DE_NO = { 'Mmm, creo que no.': 'Hmm, ich glaube nicht.', 'Uy, no es correcto.': 'Oh, das ist nicht richtig.', 'Ay, mi libro dice otra cosa.': 'Oh, mein Buch sagt etwas anderes.' };
 
 // ---- lexicon.js ----
 // =====================================================================
@@ -2497,7 +2671,29 @@ const LEX = {
   once: ['elf', 'Zahl'], doce: ['zwölf', 'Zahl'], trece: ['dreizehn', 'Zahl'], catorce: ['vierzehn', 'Zahl'], quince: ['fünfzehn', 'Zahl'], dieciséis: ['sechzehn', 'Zahl'],
   diecisiete: ['siebzehn', 'Zahl'], dieciocho: ['achtzehn', 'Zahl'], diecinueve: ['neunzehn', 'Zahl'], veinte: ['zwanzig', 'Zahl'], veintiuno: ['einundzwanzig', 'Zahl'],
   veintidós: ['zweiundzwanzig', 'Zahl'], veintitrés: ['dreiundzwanzig', 'Zahl'], veinticuatro: ['vierundzwanzig', 'Zahl'], veinticinco: ['fünfundzwanzig', 'Zahl'],
-  veintiséis: ['sechsundzwanzig', 'Zahl'], veintisiete: ['siebenundzwanzig', 'Zahl'], veintiocho: ['achtundzwanzig', 'Zahl'], veintinueve: ['neunundzwanzig', 'Zahl'], treinta: ['dreißig', 'Zahl']
+  veintiséis: ['sechsundzwanzig', 'Zahl'], veintisiete: ['siebenundzwanzig', 'Zahl'], veintiocho: ['achtundzwanzig', 'Zahl'], veintinueve: ['neunundzwanzig', 'Zahl'], treinta: ['dreißig', 'Zahl'],
+  // Block 3: Geld, Nachhilfe, Vokabeltest
+  cuarenta: ['vierzig', 'Zahl'], cincuenta: ['fünfzig', 'Zahl'], sesenta: ['sechzig', 'Zahl'], setenta: ['siebzig', 'Zahl'], ochenta: ['achtzig', 'Zahl'], noventa: ['neunzig', 'Zahl'],
+  cero: ['null', 'Zahl'], cien: ['hundert (genau 100)', 'Zahl'], ciento: ['hundert (in 101–199: „ciento uno" …)', 'Zahl'], doscientos: ['zweihundert', 'Zahl'], trescientos: ['dreihundert', 'Zahl'],
+  cuatrocientos: ['vierhundert', 'Zahl'], quinientos: ['fünfhundert', 'Zahl'], seiscientos: ['sechshundert', 'Zahl'], setecientos: ['siebenhundert', 'Zahl'], ochocientos: ['achthundert', 'Zahl'], novecientos: ['neunhundert', 'Zahl'],
+  céntimo: ['der Cent', 'Substantiv m'], dinero: ['das Geld', 'Substantiv m'], vuelta: ['das Wechselgeld; auch: die Runde, die Rückkehr', 'Substantiv f'], justo: ['genau, passend; gerecht', 'Adjektiv'], bastante: ['genug; ziemlich', 'Adverb/Adjektiv'],
+  premio: ['der Preis, die Belohnung – „con premio" = mit Bonus', 'Substantiv m'], costar: ['kosten; „le cuesta" = es fällt ihm/ihr schwer', 'Verb'], pagar: ['bezahlen', 'Verb'], buscar: ['suchen', 'Verb'],
+  abuela: ['die Großmutter, die Oma', 'Substantiv f'], abuelo: ['der Großvater, der Opa', 'Substantiv m'], nieto: ['der Enkel', 'Substantiv m'], padre: ['der Vater', 'Substantiv m'], hija: ['die Tochter', 'Substantiv f'], hijo: ['der Sohn', 'Substantiv m'],
+  alemán: ['Deutsch (die Sprache); deutsch', 'Substantiv m / Adjektiv'], colegio: ['die Schule', 'Substantiv m'], deberes: ['die Hausaufgaben', 'Substantiv m Plural'], profe: ['der Lehrer, die Lehrerin (umgangssprachlich)', 'Substantiv m/f'],
+  profesor: ['der Lehrer', 'Substantiv m'], libro: ['das Buch', 'Substantiv m'], cuaderno: ['das Heft – „cuaderno de vocabulario" = Vokabelheft', 'Substantiv m'], lápiz: ['der Bleistift', 'Substantiv m'], mochila: ['der Rucksack', 'Substantiv f'],
+  pregunta: ['die Frage', 'Substantiv f'], respuesta: ['die Antwort', 'Substantiv f'], palabra: ['das Wort', 'Substantiv f'], vocabulario: ['der Wortschatz, die Vokabeln', 'Substantiv m'], ayuda: ['die Hilfe', 'Substantiv f'],
+  ayudar: ['helfen', 'Verb'], estudiar: ['lernen, studieren', 'Verb'], repasar: ['wiederholen, durchgehen (Lernstoff)', 'Verb'], repetir: ['wiederholen', 'Verb'], acertar: ['richtig raten, treffen', 'Verb'], terminar: ['beenden, fertig werden', 'Verb'],
+  entender: ['verstehen', 'Verb'], saber: ['wissen; können (gelernt)', 'Verb'], creer: ['glauben', 'Verb'], decir: ['sagen', 'Verb'], escribir: ['schreiben', 'Verb'], trabajar: ['arbeiten', 'Verb'], comprar: ['kaufen', 'Verb'],
+  comer: ['essen', 'Verb'], beber: ['trinken', 'Verb'], dormir: ['schlafen', 'Verb'], cerrar: ['schließen, zumachen', 'Verb'], llover: ['regnen', 'Verb'],
+  perro: ['der Hund', 'Substantiv m'], caballo: ['das Pferd', 'Substantiv m'], pez: ['der Fisch (lebend)', 'Substantiv m'], vaca: ['die Kuh', 'Substantiv f'], pájaro: ['der Vogel', 'Substantiv m'],
+  cama: ['das Bett', 'Substantiv f'], cocina: ['die Küche', 'Substantiv f'], queso: ['der Käse', 'Substantiv m'], huevo: ['das Ei', 'Substantiv m'], tienda: ['der Laden, das Geschäft', 'Substantiv f'], panadería: ['die Bäckerei', 'Substantiv f'],
+  año: ['das Jahr', 'Substantiv m'], semana: ['die Woche – „fin de semana" = Wochenende', 'Substantiv f'], hora: ['die Stunde; die Uhrzeit', 'Substantiv f'], tiempo: ['die Zeit; das Wetter', 'Substantiv m'], ayer: ['gestern', 'Adverb'],
+  hambre: ['der Hunger – „tengo hambre" = ich habe Hunger', 'Substantiv f (el hambre)'], sed: ['der Durst – „tengo sed" = ich habe Durst', 'Substantiv f'], calor: ['die Hitze, die Wärme – „tengo calor" = mir ist heiß', 'Substantiv m'],
+  frío: ['kalt; die Kälte – „tengo frío" = mir ist kalt', 'Adjektiv / Substantiv m'], sueño: ['der Schlaf; der Traum – „tengo sueño" = ich bin müde', 'Substantiv m'], viento: ['der Wind – „hace viento" = es ist windig', 'Substantiv m'],
+  grande: ['groß', 'Adjektiv'], pequeño: ['klein', 'Adjektiv'], caliente: ['heiß, warm', 'Adjektiv'], viejo: ['alt', 'Adjektiv'], contento: ['froh, zufrieden', 'Adjektiv'], correcto: ['richtig, korrekt', 'Adjektiv'],
+  difícil: ['schwer, schwierig', 'Adjektiv'], amable: ['nett, freundlich', 'Adjektiv'], exacto: ['genau', 'Adjektiv'], alto: ['hoch, groß; laut (Stimme)', 'Adjektiv'], debajo: ['unten – „debajo de" = unter', 'Adverb'],
+  lejos: ['weit weg – „lejos de" = weit weg von', 'Adverb'], así: ['so', 'Adverb'], ella: ['sie', 'Pronomen'], eso: ['das (da)', 'Pronomen'], esto: ['das (hier), dies', 'Pronomen'],
+  cuándo: ['wann?', 'Fragewort'], cuánto: ['wie viel?', 'Fragewort'], uy: ['oh! huch!', 'Ausruf'], mmm: ['hmm', 'Ausruf']
 };
 const FORMS = {
   abre: ['abrir', 'er/sie öffnet – 3. Person Singular Präsens'], abren: ['abrir', 'sie öffnen – 3. Person Plural'], abrimos: ['abrir', 'wir öffnen – 1. Person Plural'],
@@ -2536,7 +2732,19 @@ const FORMS = {
   amargas: ['amargo', 'weiblich Plural'], das: ['dar', 'du gibst – 2. Person Singular'], descubre: ['descubrir', 'Imperativ (du): entdecke!'], falta: ['faltar', '„falta un minuto" = noch eine Minute'],
   faltan: ['faltar', '„faltan … minutos" = noch … Minuten'], migas: ['miga', 'Plural – „migas de pan" = Brotkrümel'], monedas: ['moneda', 'Plural'], pides: ['pedir', 'du bittest / wünschst – „pedir un deseo" = sich etwas wünschen'],
   ronronea: ['ronronear', 'er/sie/es schnurrt – 3. Person Singular'], sientas: ['sentarse', '„te sientas" = du setzt dich'], sirven: ['servir', '„sirven para …" = man kann damit … (wörtlich: sie dienen zu)'],
-  tiras: ['tirar', 'du wirfst – 2. Person Singular'], vienen: ['venir', 'sie kommen – 3. Person Plural (unregelmäßig)']
+  tiras: ['tirar', 'du wirfst – 2. Person Singular'], vienen: ['venir', 'sie kommen – 3. Person Plural (unregelmäßig)'],
+  acertado: ['acertar', 'Partizip – „has acertado" = du hast richtig geantwortet'], ayudarle: ['ayudar', 'ihm/ihr helfen – ayudar + le'], ayudo: ['ayudar', 'ich helfe – 1. Person Singular'],
+  bebo: ['beber', 'ich trinke – 1. Person Singular'], busca: ['buscar', 'er/sie sucht – 3. Person Singular'], cierra: ['cerrar', 'er/sie/es schließt (e → ie)'], come: ['comer', 'er/sie isst – 3. Person Singular'],
+  como: ['comer', 'ich esse – 1. Person Singular; sonst bedeutet „como" = wie / als'], compra: ['comprar', 'er/sie kauft – 3. Person Singular'], creo: ['creer', 'ich glaube – „creo que no" = ich glaube nicht'],
+  cuesta: ['costar', 'es kostet; „le cuesta" = es fällt ihm/ihr schwer (o → ue)'], dice: ['decir', 'er/sie sagt – 3. Person Singular (unregelmäßig)'], duerme: ['dormir', 'er/sie schläft (o → ue)'],
+  entiendo: ['entender', 'ich verstehe (e → ie)'], escribiendo: ['escribir', 'Gerundium – „estoy escribiendo" = ich schreibe gerade'], estudiado: ['estudiar', 'Partizip – „hemos estudiado" = wir haben gelernt'],
+  estuve: ['estar', 'ich war – Indefinido (Vergangenheit)'], estás: ['estar', 'du bist – „¿cómo estás?" = wie geht es dir?'], ha: ['haber', 'hat (Hilfsverb) – „ha ido bien" = es ist gut gelaufen'],
+  has: ['haber', 'du hast (Hilfsverb) – „has acertado" = du hast richtig geantwortet'], hemos: ['haber', 'wir haben (Hilfsverb)'], habla: ['hablar', 'Imperativ (du): sprich! / er/sie spricht'],
+  hacemos: ['hacer', 'wir machen – 1. Person Plural'], haces: ['hacer', 'du machst – 2. Person Singular'], ido: ['ir', 'Partizip: gegangen – „ha ido bien" = es ist gut gelaufen'],
+  irme: ['ir', '„irme" = (ich) weggehen – „tengo que irme" = ich muss gehen'], juegan: ['jugar', 'sie spielen (u → ue)'], llueve: ['llover', 'es regnet (o → ue)'], paga: ['pagar', 'er/sie bezahlt'],
+  pago: ['pagar', 'ich bezahle – 1. Person Singular'], puedes: ['poder', 'du kannst – „¿puedes …?" = kannst du …?'], repasa: ['repasar', 'Imperativ (du): wiederhole!'], sé: ['saber', 'ich weiß – „no lo sé" = ich weiß es nicht'],
+  tenemos: ['tener', 'wir haben – 1. Person Plural'], tengo: ['tener', 'ich habe – „tengo que …" = ich muss …'], terminamos: ['terminar', 'wir sind fertig – 1. Person Plural'], trabajo: ['trabajar', 'ich arbeite – 1. Person Singular; auch: die Arbeit'],
+  veintiún: ['veintiuno', 'Kurzform vor männlichem Substantiv – „veintiún euros"'], voy: ['ir', 'ich gehe – 1. Person Singular (unregelmäßig)']
 };
 // Feste Ausdrücke (werden beim Antippen eines enthaltenen Wortes mit angezeigt)
 const PHRASES = [
@@ -2558,7 +2766,14 @@ const PHRASES = [
   ['dar una patada', 'kicken, einen Tritt geben'], ['le das una patada', 'du kickst (ihn/es)'], ['qué tranquilidad', 'wie ruhig!'], ['qué fuerte', 'wie kräftig! / krass!'],
   ['le gusta', 'es gefällt ihm/ihr'], ['sirven para', 'man kann damit …'], ['en punto', 'genau, Punkt (Uhrzeit)'], ['y cuarto', 'Viertel nach'], ['y media', 'halb (nach der vollen Stunde)'],
   ['menos cuarto', 'Viertel vor'], ['cada doce minutos', 'alle zwölf Minuten'], ['detrás del', 'hinter dem'], ['cerca de', 'in der Nähe von'], ['te sientas', 'du setzt dich'],
-  ['calle del sol', 'Sonnenstraße'], ['calle de las flores', 'Blumenstraße'], ['ahora son', 'jetzt ist es (Uhrzeit)']
+  ['calle del sol', 'Sonnenstraße'], ['calle de las flores', 'Blumenstraße'], ['ahora son', 'jetzt ist es (Uhrzeit)'],
+  ['tengo hambre', 'ich habe Hunger'], ['tengo sed', 'ich habe Durst'], ['tengo frío', 'mir ist kalt'], ['tengo calor', 'mir ist heiß'], ['tengo sueño', 'ich bin müde'], ['tengo que', 'ich muss'],
+  ['hace frío', 'es ist kalt'], ['hace calor', 'es ist heiß'], ['hace sol', 'die Sonne scheint'], ['hace viento', 'es ist windig'], ['qué hora es', 'wie spät ist es?'], ['cuántos años tienes', 'wie alt bist du?'],
+  ['fin de semana', 'das Wochenende'], ['al lado de', 'neben'], ['debajo de', 'unter'], ['lejos de', 'weit weg von'], ['no lo sé', 'ich weiß es nicht'], ['la vuelta', 'das Wechselgeld'],
+  ['aquí tienes la vuelta', 'hier ist dein Wechselgeld'], ['con tarjeta', 'mit Karte'], ['claro que sí', 'aber klar!'], ['le cuesta mucho', 'es fällt ihm/ihr schwer'], ['más despacio', 'langsamer'], ['más alto', 'lauter'],
+  ['creo que no', 'ich glaube nicht'], ['eso es', 'genau so'], ['qué difícil', 'wie schwer!'], ['por cada', 'für jede(n)'], ['cuaderno de vocabulario', 'das Vokabelheft'], ['ha ido bien', 'es ist gut gelaufen'],
+  ['estoy leyendo', 'ich lese gerade'], ['estoy escribiendo', 'ich schreibe gerade'], ['voy a leer', 'ich werde lesen'], ['seis de seis', 'sechs von sechs'], ['con premio', 'mit Bonus'], ['cómo se dice', 'wie sagt man'],
+  ['no tienes bastante dinero', 'du hast nicht genug Geld'], ['qué amable', 'wie nett!']
 ];
 // Spanische Texte der Oberfläche (für die Wörterbuchprüfung)
 const UI_ES = ['Aprende español en tu barrio', '¡Misión cumplida!', 'Misión', '¿Cómo te llamas?', '¡Vamos!', 'Tu nombre', 'Hola'];
@@ -3018,7 +3233,8 @@ function fill(str) {
     .replace(/\{saludoDe\}/g, sal[1]).replace(/\{SaludoDe\}/g, cap(sal[1]))
     .replace(/\{order\}/g, ord ? ord.es : '').replace(/\{orderDeNom\}/g, ord ? ord.deNom : '')
     .replace(/\{price\}/g, ord ? ord.pEs : '').replace(/\{priceDe\}/g, ord ? ord.p : '')
-    .replace(/\{last\}/g, last ? last.es : '').replace(/\{lastDeNom\}/g, last ? last.deNom : '');
+    .replace(/\{last\}/g, last ? last.es : '').replace(/\{lastDeNom\}/g, last ? last.deNom : '')
+    .replace(/\{(\w+)\}/g, (m, k) => (S.tmp && S.tmp.v && k in S.tmp.v) ? S.tmp.v[k] : m);
 }
 
 // ---------- Text in antippbare Wörter zerlegen ----------
@@ -3203,7 +3419,7 @@ const Vocab = {
     const k = es.toLowerCase();
     const i = S.vocab.findIndex(v => v.k === k);
     if (i >= 0) { UI.toast('„' + es + '" ist schon im Vokabelheft.'); return; }
-    S.vocab.unshift({ k, es, de, pos, ex: ex || '', t: Date.now() });
+    S.vocab.unshift({ k, es, de, pos, ex: ex || '', t: Date.now(), box: 0, due: 0 });
     UI.updateHud(); Game.save(); UI.toast('„' + es + '" gespeichert.');
   },
   remove(k) { S.vocab = S.vocab.filter(v => v.k !== k); UI.updateHud(); Game.save(); }
@@ -3217,7 +3433,7 @@ const Dlg = {
     this.el = $('#dlg');
     $('#dnext').onclick = () => this.next();
     $('#bClose').onclick = () => this.end();
-    $('#bDe').onclick = () => { const on = $('#bDe').getAttribute('aria-pressed') !== 'true'; $('#bDe').setAttribute('aria-pressed', on); $('#dde').hidden = !on || !$('#dde').textContent; };
+    $('#bDe').onclick = () => { const on = $('#bDe').getAttribute('aria-pressed') !== 'true'; $('#bDe').setAttribute('aria-pressed', on); $('#dde').hidden = !(on || this.forceDe) || !$('#dde').textContent; };
     $('#bSay').onclick = () => this.speak(true);
     $('#dtext').addEventListener('click', e => { if (!e.target.closest('.w') && this.typing) this.finishTyping(); });
   },
@@ -3258,6 +3474,7 @@ const Dlg = {
     UI.refreshControls();
   },
   go(id) {
+    if (typeof id === 'function') id = id();
     if (!id) { this.end(); return; }
     const n = this.def.nodes[id];
     if (!n) { this.end(); return; }
@@ -3266,18 +3483,21 @@ const Dlg = {
     this.show(n);
   },
   show(n, isSign) {
-    const text = fill(n.s), de = fill(n.d);
+    const text = fill(n.s), de = fill(n.d), val = x => typeof x === 'function' ? x() : x;
     const tx = $('#dtext');
     setWords(tx, text, n.g);
     tx.style.whiteSpace = isSign ? 'pre-line' : '';
-    $('#dde').textContent = de; $('#dde').hidden = !($('#bDe').getAttribute('aria-pressed') === 'true');
-    $('#dde').style.whiteSpace = isSign ? 'pre-line' : '';
+    this.forceDe = !!val(n.showDe);
+    const dd = $('#dde');
+    dd.textContent = de; dd.hidden = !de || !(this.forceDe || $('#bDe').getAttribute('aria-pressed') === 'true');
+    dd.className = val(n.deCls) || '';
+    dd.style.whiteSpace = isSign ? 'pre-line' : '';
     $('#dopts').innerHTML = ''; $('#dopts').hidden = true;
     this.opts = typeof n.opts === 'function' ? n.opts() : (n.opts || []);
     this.endNode = !!n.end || (!n.go && !this.opts.length);
     $('#dnext').hidden = true; $('#dhint').textContent = '';
     this.typeOut(tx);
-    if (!isSign) this.speak(false);
+    if (!isSign) this.speak(!!n.speak);
   },
   typeOut(tx) {
     const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3302,8 +3522,9 @@ const Dlg = {
   afterType() {
     this.typing = false;
     const box = $('#dopts');
+    if (this.node && this.node.pay && !this.signKey) { Pay.render(box); return; }
     if (this.opts.length) {
-      const showDe = S.settings.deHints;
+      const showDe = S.settings.deHints && !(this.node && this.node.noHints);
       box.innerHTML = this.opts.map((o, i) => '<button class="opt" data-i="' + i + '"><span class="n">' + (i + 1) + '</span><span>' + esc(fill(o.t)) + (showDe ? '<small>' + esc(fill(o.d)) + '</small>' : '') + '</span></button>').join('');
       box.hidden = false;
       box.querySelectorAll('.opt').forEach(b => b.onclick = () => this.choose(+b.dataset.i));
@@ -3319,31 +3540,35 @@ const Dlg = {
     if (!o) return;
     Pop.hide();
     if (o.fx) o.fx();
-    const said = fill(o.t);
-    const pv = $('#dprev');
-    pv.innerHTML = '<b>' + esc(S.name || 'Tú') + ':</b> <span></span>';
-    setWords(pv.querySelector('span'), said);
-    pv.querySelectorAll('.t').forEach(s => s.classList.add('on'));
-    pv.hidden = false;
+    this.said(fill(o.t), this.node && this.node.noHints);
     Game.save();
     this.go(o.go);
+  },
+  // Zeile „Du: …" über dem Dialogtext (plain = nicht antippbar, z. B. deutsche Antworten)
+  said(text, plain) {
+    const pv = $('#dprev');
+    pv.innerHTML = '<b>' + esc(S.name || 'Tú') + ':</b> <span></span>';
+    const sp = pv.querySelector('span');
+    if (plain) sp.textContent = text; else { setWords(sp, text); sp.querySelectorAll('.t').forEach(s => s.classList.add('on')); }
+    pv.hidden = false;
   },
   next() {
     if (!this.active) return;
     if (this.typing) { this.finishTyping(); return; }
+    if (Pay.active) { Pay.enter(); return; }
     if (this.opts.length) return;
     if (this.endNode || !this.def) { this.end(); return; }
     this.go(this.node.go);
   },
   end() {
-    clearInterval(this.timer); this.typing = false;
+    clearInterval(this.timer); this.typing = false; Pay.active = false;
     this.active = false; this.el.hidden = true; Pop.hide(); Voice.stop();
     if (!Game.title) $('#hud').hidden = false;
     if (this.npc) this.npc.dir = this.npc.dir0;
     this.npc = null;
     Game.save(); UI.updateHud(); UI.refreshControls();
   },
-  num(k) { if (this.active && !this.typing && this.opts.length >= k) this.choose(k - 1); }
+  num(k) { if (this.active && !this.typing && Pay.active) { Pay.num(k); return; } if (this.active && !this.typing && this.opts.length >= k) this.choose(k - 1); }
 };
 
 // ---------- Allgemeine Oberfläche ----------
@@ -3373,20 +3598,30 @@ const UI = {
     el.innerHTML = '<span class="qb">Misión</span><span class="qt"></span>' + (q.count ? '<span class="cnt">' + q.count() + '/' + q.total + '</span>' : '');
     setWords(el.querySelector('.qt'), q.es);
     el.title = q.de;
-    $('#vcount').textContent = S.vocab.length ? String(S.vocab.length) : '';
+    const due = Srs.dueCount();
+    $('#vcount').textContent = due ? String(due) : '';
+    $('#bVocab').title = 'Vokabelheft' + (due ? ' · ' + due + ' fällig' : '');
+    Money.show(0);
     if (q.next && q.count && q.count() >= q.total) { S.quest = q.next; Game.questDone('¡Misión cumplida!', q.doneDe || ''); this.updateHud(); }
   },
   refreshControls() { Game.refreshPrompt && Game.refreshPrompt(true); },
   panel(html) { const p = $('#panel'); p.innerHTML = '<div class="sheet" role="dialog">' + html + '</div>'; p.hidden = false; Pop.hide(); Game.stopWalking(); const c = p.querySelector('[data-close]'); if (c) c.onclick = () => this.closePanel(); return p; },
-  closePanel() { $('#panel').hidden = true; $('#panel').innerHTML = ''; },
+  closePanel() { $('#panel').hidden = true; $('#panel').innerHTML = ''; Trainer.active = false; },
   vocabPanel() {
-    const list = S.vocab;
+    const list = S.vocab, due = Srs.dueCount(), sr = S.srs || {};
+    const lvl = v => '<span class="lv" title="' + ((v.box || 0) ? 'Stufe ' + v.box + ' von 5' : 'neu') + '">' + [1, 2, 3, 4, 5].map(i => '<i' + (i <= (v.box || 0) ? ' class="on"' : '') + '></i>').join('') + '</span>';
     let h = '<div class="sh"><h2>Vokabelheft</h2><button class="sb" data-close aria-label="Schließen">✕</button></div>';
-    if (list.length) h += '<p class="hint">' + list.length + (list.length === 1 ? ' Eintrag' : ' Einträge') + ' · Tippe auf den Lautsprecher, um ein Wort zu hören.</p>';
-    if (!list.length) h += '<div class="empty">Noch keine Wörter gespeichert. Tippe im Spiel auf ein spanisches Wort oder ein Objekt und dann auf <b>„+ Ins Vokabelheft"</b>.</div>';
-    else h += '<ul class="vl">' + list.map(v => '<li><span class="vt"><b>' + esc(v.es) + '</b> <span class="tag" style="font-size:12px">' + esc(v.pos || '') + '</span><span class="vd">' + esc(v.de) + '</span>' + (v.ex ? '<span class="vx">„' + esc(v.ex) + '"</span>' : '') + '</span><button class="sb" data-say="' + esc(v.es) + '" aria-label="Vorlesen">' + ICON_SAY + '</button><button class="sb" data-del="' + esc(v.k) + '" aria-label="Löschen">' + ICON_DEL + '</button></li>').join('') + '</ul>';
-    h += '<p class="hint" style="margin-top:14px">Abfrage mit Wiederholung in Abständen kommt in Block 3.</p>';
+    if (!list.length) h += '<div class="empty">Noch keine Wörter gespeichert. Tippe im Spiel auf ein spanisches Wort oder ein Objekt und dann auf <b>„+ Ins Vokabelheft"</b>. Gespeicherte Wörter kannst du hier üben.</div>';
+    else {
+      const nd = Srs.nextDay(), inDays = nd == null ? '' : nd - dayNum() === 1 ? 'morgen' : 'in ' + (nd - dayNum()) + ' Tagen';
+      h += '<div class="train"><div><b>' + (due ? due + (due === 1 ? ' Wort ist' : ' Wörter sind') + ' fällig' : 'Alles wiederholt ✓') + '</b><small>' + (due ? 'Eine Runde hat höchstens ' + SRS_ROUND + ' Wörter.' : inDays ? 'Nächste Wiederholung ' + inDays + '.' : '') + (sr.streak ? ' · Lernserie: ' + sr.streak + (sr.streak === 1 ? ' Tag' : ' Tage') : '') + '</small></div>' + (due ? '<button class="btn" data-t="go">Üben ▸</button>' : '<button class="btn sec" data-t="ahead">Trotzdem üben</button>') + '</div>';
+      h += '<p class="hint">' + list.length + (list.length === 1 ? ' Eintrag' : ' Einträge') + ' · Die Kästchen zeigen die Stufe (5 = sicher gelernt).</p>';
+      h += '<ul class="vl">' + list.map(v => '<li><span class="vt"><b>' + esc(v.es) + '</b> <span class="tag" style="font-size:12px">' + esc(v.pos || '') + '</span>' + lvl(v) + '<span class="vd">' + esc(v.de) + '</span>' + (v.ex ? '<span class="vx">„' + esc(v.ex) + '"</span>' : '') + '</span><button class="sb" data-say="' + esc(v.es) + '" aria-label="Vorlesen">' + ICON_SAY + '</button><button class="sb" data-del="' + esc(v.k) + '" aria-label="Löschen">' + ICON_DEL + '</button></li>').join('') + '</ul>';
+    }
     const p = this.panel(h);
+    const tg = p.querySelector('[data-t="go"]'), ta = p.querySelector('[data-t="ahead"]');
+    if (tg) tg.onclick = () => Trainer.start(false);
+    if (ta) ta.onclick = () => Trainer.start(true);
     p.querySelectorAll('[data-say]').forEach(b => b.onclick = () => Voice.say(b.dataset.say));
     p.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { Vocab.remove(b.dataset.del); this.vocabPanel(); });
   },
@@ -3456,6 +3691,342 @@ const UI = {
   }
 };
 
+// ---- learn.js ----
+// =====================================================================
+// Lernen & Geld: Bezahlen mit Münzen, Nachhilfe bei Leo, Vokabeltest
+// =====================================================================
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pickOne = a => a[Math.floor(Math.random() * a.length)];
+// Tagesnummer nach Ortszeit (wechselt um Mitternacht)
+function dayNum(d = new Date()) { return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); }
+// Deutsche Bedeutung kurz fassen: „die Bank (zum Sitzen; auch …)" → „die Bank"
+function cleanDe(de) { return String(de || '').replace(/\s*\([^)]*\)/g, '').split(/[;–]/)[0].replace(/\s+/g, ' ').trim(); }
+
+// ---------- Geld ----------
+const DENOMS = [1000, 500, 200, 100, 50, 20, 10];
+// Art einer Antwort (Nomen mit Artikel / anderes) – falsche Antworten sollen gleich aussehen
+const ART_RE = /^(der|die|das|el|la|los|las) /i;
+const sameKind = (a, b) => ART_RE.test(a) === ART_RE.test(b);
+function moneyHTML(c, attrs = '') {
+  if (c >= 500) return '<span class="bill b' + c + '"' + attrs + '><b>' + (c / 100) + '</b> €</span>';
+  return '<span class="coin c' + c + '"' + attrs + '>' + (c >= 100 ? '<b>' + (c / 100) + '</b>€' : '<b>' + c + '</b><small>ct</small>') + '</span>';
+}
+const Money = {
+  // Kontostand ändern und kurz anzeigen
+  add(delta) {
+    S.money = Math.max(0, (S.money || 0) + delta);
+    this.show(delta);
+    Game.dirty = true;
+  },
+  show(delta) {
+    const el = $('#money');
+    if (!el || !S) return;
+    el.textContent = fmtEUR(S.money);
+    if (!delta) return;
+    const fx = document.createElement('span');
+    fx.className = 'mfx ' + (delta > 0 ? 'up' : 'down'); fx.textContent = (delta > 0 ? '+' : '−') + fmtEUR(Math.abs(delta));
+    el.appendChild(fx); setTimeout(() => fx.remove(), 1600);
+    el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+  }
+};
+
+// ---------- Bezahlen im Café (läuft im Dialog) ----------
+const Pay = {
+  active: false, box: null,
+  price() { return menuItem(S.tmp.order).c; },
+  sum() { return (S.tmp.tray || []).reduce((a, b) => a + b, 0); },
+  render(box) {
+    this.active = true; this.box = box; S.tmp.tray = S.tmp.tray || [];
+    box.hidden = false;
+    $('#dnext').hidden = true;
+    $('#dhint').textContent = UI.touch ? 'Tippe auf Münzen und Scheine.' : 'Münzen: Tasten 1–7 · Bezahlen: Enter';
+    this.draw();
+  },
+  draw() {
+    const tray = S.tmp.tray, sum = this.sum(), left = S.money - sum;
+    let h = '<div class="pay"><div class="tray">' + (tray.length ? tray.map((c, i) => '<button class="mb" data-rm="' + i + '" aria-label="' + fmtEUR(c) + ' zurücknehmen">' + moneyHTML(c) + '</button>').join('') : '<span class="hint">Leg Münzen oder Scheine auf die Theke.</span>') + '</div>';
+    h += '<div class="psum">Auf der Theke: <b>' + fmtEUR(sum) + '</b><span class="hint"> · im Geldbeutel: ' + fmtEUR(left) + '</span></div>';
+    h += '<div class="purse">' + DENOMS.map((c, i) => '<button class="mb" data-add="' + c + '"' + (c > left ? ' disabled' : '') + ' aria-label="' + fmtEUR(c) + '">' + moneyHTML(c) + (UI.touch ? '' : '<kbd>' + (i + 1) + '</kbd>') + '</button>').join('') + '</div>';
+    h += '<div class="prow"><button class="btn" data-p="pay"' + (sum ? '' : ' disabled') + '>Pagar ✓</button><button class="btn sec" data-p="back"' + (sum ? '' : ' disabled') + '>Zurücknehmen</button><button class="btn sec" data-p="card" style="margin-left:auto">Con tarjeta</button></div></div>';
+    this.box.innerHTML = h;
+    this.box.querySelectorAll('[data-add]').forEach(b => b.onclick = () => this.add(+b.dataset.add));
+    this.box.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { tray.splice(+b.dataset.rm, 1); this.draw(); });
+    this.box.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const a = b.dataset.p; if (a === 'pay') this.submit(); else if (a === 'back') { S.tmp.tray = []; this.draw(); } else this.card(); });
+  },
+  add(c) {
+    if (c > S.money - this.sum()) { UI.toast('So viel Geld hast du nicht.'); return; }
+    S.tmp.tray.push(c); S.tmp.tray.sort((a, b) => b - a); this.draw();
+  },
+  num(k) { if (!this.active) return false; const c = DENOMS[k - 1]; if (c) this.add(c); return true; },
+  enter() { if (!this.active) return false; if (this.sum()) this.submit(); return true; },
+  submit() {
+    const given = this.sum(), price = this.price();
+    if (!given) return;
+    this.active = false;
+    const v = S.tmp.v = { given: eurosES(given), givenDe: fmtEUR(given) };
+    if (given < price) {
+      v.missing = eurosES(price - given); v.missingDe = fmtEUR(price - given);
+      Dlg.said('Aquí tienes.'); Dlg.go('payShort'); return;
+    }
+    Money.add(-price); S.tmp.tray = [];
+    S.stats.pay = (S.stats.pay || 0) + 1;
+    if (given === price) { S.stats.payExact = (S.stats.payExact || 0) + 1; Dlg.said('Aquí tienes.'); Dlg.go('payExact'); return; }
+    v.change = eurosES(given - price); v.changeDe = fmtEUR(given - price);
+    Dlg.said('Aquí tienes.'); Dlg.go('payChange');
+  },
+  card() {
+    this.active = false; S.tmp.tray = [];
+    Money.add(-this.price());
+    Dlg.said('¿Puedo pagar con tarjeta?'); Dlg.go('card');
+  }
+};
+
+// ---------- Nachhilfe bei Leo ----------
+const JOB_MAX = 3; // Stunden pro Tag
+const Lesson = {
+  qs: [], i: 0, ok: 0, last: null,
+  job() {
+    const j = S.job = S.job || { day: 0, n: 0, total: 0, earned: 0, seen: {} };
+    if (j.day !== dayNum()) { j.day = dayNum(); j.n = 0; }
+    j.seen = j.seen || {};
+    return j;
+  },
+  left() { return JOB_MAX - this.job().n; },
+  // am seltensten gefragte zuerst (mit etwas Zufall)
+  least(items, key, n) {
+    const seen = this.job().seen;
+    return shuffle(items).sort((a, b) => (seen[key(a)] || 0) - (seen[key(b)] || 0)).slice(0, n);
+  },
+  wordQ(es, de, grp) {
+    const same = shuffle(TUTOR_WORDS.filter(w => w[2] === grp && w[1] !== de)).map(w => w[1]);
+    const other = shuffle(TUTOR_WORDS.filter(w => w[2] !== grp && w[1] !== de)).map(w => w[1]).sort((a, b) => sameKind(b, de) - sameKind(a, de));
+    const wrong = [...new Set(same.concat(other))].slice(0, 3);
+    const opts = shuffle([de].concat(wrong));
+    return { t: 'w', es, de, opts, ans: opts.indexOf(de) };
+  },
+  sentQ(s) {
+    const opts = shuffle([s[1], s[2], s[3]]);
+    return { t: 's', de: s[0], es: s[1], opts, ans: opts.indexOf(s[1]), id: TUTOR_SENTS.indexOf(s) };
+  },
+  start() {
+    const seen = this.job().seen;
+    const words = this.least(TUTOR_WORDS, w => 'w:' + w[0], 3).map(w => this.wordQ(w[0], w[1], w[2]));
+    // bis zu zwei Wörter aus dem eigenen Vokabelheft einmischen
+    const own = shuffle((S.vocab || []).filter(v => { const d = cleanDe(v.de); return d && d.length <= 28 && v.es.length <= 28 && !TUTOR_WORDS.some(w => w[0] === v.k); })).slice(0, 2);
+    own.forEach((v, i) => { words[i] = this.wordQ(v.es, cleanDe(v.de), ''); words[i].own = true; });
+    const sents = this.least(TUTOR_SENTS, s => 's:' + s[1], 3).map(s => this.sentQ(s));
+    this.qs = [words[0], sents[0], words[1], sents[1], words[2], sents[2]];
+    this.qs.forEach(q => { const k = q.t === 'w' ? 'w:' + q.es : 's:' + q.es; seen[k] = (seen[k] || 0) + 1; });
+    this.i = 0; this.ok = 0; this.last = null;
+  },
+  cur() { return this.qs[this.i] || { t: 'w', es: '', de: '', opts: [] }; },
+  qEs() {
+    const q = this.cur(), n = '(' + (this.i + 1) + '/6) ';
+    return q.t === 'w' ? n + '¿Cómo se dice «' + q.es + '» en alemán?' : n + 'Mira mi cuaderno. ¿Cómo se dice esto en español?';
+  },
+  qDe() { const q = this.cur(); return q.t === 'w' ? 'Wie sagt man „' + q.es + '" auf Deutsch?' : '„' + q.de + '"'; },
+  opts() { return this.cur().opts.map((t, i) => ({ t, d: '', go: 'fb', fx: () => this.answer(i) })); },
+  answer(i) {
+    const q = this.cur(), right = i === q.ans;
+    if (right) this.ok++;
+    this.last = { q, right, ok: pickOne(TUTOR_OK), no: pickOne(TUTOR_NO) };
+  },
+  fbEs() {
+    const L = this.last; if (!L) return '';
+    if (L.q.t === 'w') return L.right ? L.ok : L.no;
+    return L.right ? L.ok + ' «' + L.q.es + '»' : L.no + ' Es así: «' + L.q.es + '»';
+  },
+  fbDe() {
+    const L = this.last; if (!L) return '';
+    const pre = (L.right ? '✓ ' + TUTOR_DE_OK[L.ok] : '✗ ' + TUTOR_DE_NO[L.no]) + ' · ';
+    return pre + (L.q.t === 'w' ? '„' + L.q.es + '" = ' + L.q.de : '„' + L.q.de + '" = ' + L.q.es);
+  },
+  done() { this.i++; return this.i >= this.qs.length; },
+  pay() { return this.ok * 100 + (this.ok === 6 ? 200 : 0); },
+  finish() {
+    const j = this.job(), p = this.pay();
+    j.n++; j.total++; j.earned = (j.earned || 0) + p;
+    if (p) Money.add(p);
+    Game.save(); UI.updateHud();
+  },
+  finEs() {
+    const ok = this.ok, p = this.pay();
+    if (ok === 6) return '¡Seis de seis! ¡Eres un[|a] profe genial! Mi abuela te paga ' + eurosES(p) + ', con premio. ¡Gracias, {name}!';
+    if (!ok) return 'Uy, hoy no ha ido bien. ¡Pero mañana lo hacemos mejor! Gracias, {name}.';
+    return '¡Terminamos! Has acertado ' + numES(ok) + ' de seis. Mi abuela te paga ' + eurosES(p) + '. ¡Gracias, {name}!';
+  },
+  finDe() {
+    const ok = this.ok, p = this.pay();
+    if (ok === 6) return 'Sechs von sechs! Du bist ein[|e] super Lehrer[|in]! Meine Oma zahlt dir ' + fmtEUR(p) + ', mit Bonus. Danke, {name}!';
+    if (!ok) return 'Oh, heute lief es nicht gut. Aber morgen machen wir es besser! Danke, {name}.';
+    return 'Fertig! Du hast ' + ok + ' von sechs richtig. Meine Oma zahlt dir ' + fmtEUR(p) + '. Danke, {name}!';
+  }
+};
+
+// ---------- Vokabeltest mit Wiederholung in Abständen ----------
+// Stufe 0 = neu, 1–5 = gelernt; richtig → nächste Stufe, falsch → Stufe 1 (morgen wieder)
+const SRS_DAYS = [0, 1, 3, 7, 14, 30];
+const SRS_ROUND = 10;
+const Srs = {
+  due(v) { return (v.due || 0) <= dayNum(); },
+  dueList() { return S.vocab.filter(v => this.due(v)); },
+  dueCount() { return S ? S.vocab.reduce((n, v) => n + (this.due(v) ? 1 : 0), 0) : 0; },
+  tomorrow() { const t = dayNum() + 1; return S.vocab.filter(v => (v.due || 0) === t).length; },
+  nextDay() { const f = S.vocab.map(v => v.due || 0).filter(d => d > dayNum()); return f.length ? Math.min(...f) : null; },
+  grade(v, right) {
+    v.n = (v.n || 0) + 1;
+    if (right) { v.ok = (v.ok || 0) + 1; v.box = Math.min(5, (v.box || 0) + 1); }
+    else { v.bad = (v.bad || 0) + 1; v.box = 1; }
+    v.due = dayNum() + SRS_DAYS[v.box];
+  },
+  // Antwortmöglichkeiten: aus dem Heft, sonst aus dem Grundwortschatz
+  pool() {
+    const p = S.vocab.map(v => [v.es, cleanDe(v.de)]).concat(TUTOR_WORDS.map(w => [w[0], w[1]]), Object.values(PROP_TYPES).map(t => [t.es, t.de]));
+    const seen = new Set(), out = [];
+    for (const [es, de] of p) { const k = es.toLowerCase(); if (!de || seen.has(k)) continue; seen.add(k); out.push([es, de]); }
+    return out;
+  },
+  choices(v, dir) { // dir 'de': deutsche Antworten · 'es': spanische Antworten
+    const right = dir === 'de' ? cleanDe(v.de) : v.es;
+    const pick = x => dir === 'de' ? x[1] : x[0];
+    const pool = shuffle(this.pool().filter(([es, de]) => es.toLowerCase() !== v.k && de !== cleanDe(v.de))).sort((a, b) => sameKind(pick(b), right) - sameKind(pick(a), right));
+    const wrong = [];
+    for (const [es, de] of pool) { const x = dir === 'de' ? de : es; if (x !== right && !wrong.includes(x)) wrong.push(x); if (wrong.length === 3) break; }
+    const opts = shuffle([right].concat(wrong));
+    return { opts, ans: opts.indexOf(right) };
+  }
+};
+// Eingabe vergleichen: Akzente und Artikel nachsichtig, sonst genau
+function normES(s) { return String(s).toLowerCase().replace(/[¿?¡!.,;:"«»„“'()]/g, ' ').replace(/\s+/g, ' ').trim(); }
+function stripAcc(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function checkTyped(input, target) {
+  const a = normES(input), t = normES(target);
+  if (!a) return { ok: false };
+  if (a === t) return { ok: true };
+  if (stripAcc(a) === stripAcc(t)) return { ok: true, note: 'Achte auf die Akzente: „' + target + '"' };
+  const art = /^(el|la|los|las|un|una|unos|unas) /;
+  if (art.test(t) && stripAcc(a) === stripAcc(t.replace(art, ''))) return { ok: true, note: 'Mit Artikel: „' + target + '"' };
+  return { ok: false };
+}
+
+const Trainer = {
+  active: false, list: [], i: 0, first: {}, cur: null, answered: false, res: null,
+  start(ahead) {
+    let items = Srs.dueList();
+    if (!items.length && ahead) items = S.vocab.slice().sort((a, b) => (a.due || 0) - (b.due || 0)); // freiwillig vorziehen
+    items = items.sort((a, b) => (a.box || 0) - (b.box || 0) || (a.due || 0) - (b.due || 0)).slice(0, SRS_ROUND);
+    if (!items.length) return;
+    this.list = items.map(v => ({ v, mode: this.modeFor(v) }));
+    this.i = 0; this.first = {}; this.right = 0; this.active = true;
+    this.ask();
+  },
+  modeFor(v, again) {
+    if (again) return 'es';
+    const b = v.box || 0, canHear = S.settings.tts && Voice.ok() && Voice.list.length;
+    return b <= 1 ? 'es' : b === 2 ? 'de' : b === 3 ? (canHear ? 'hear' : 'de') : 'type';
+  },
+  total() { return Object.keys(this.first).length + this.list.slice(this.i).filter(x => !(x.v.k in this.first)).length; },
+  ask() {
+    const it = this.list[this.i]; this.cur = it; this.answered = false; this.res = null;
+    const v = it.v, m = it.mode, done = Object.keys(this.first).length;
+    let h = '<div class="sh"><h2>Üben</h2><span class="tag">' + Math.min(done + 1, this.total()) + ' / ' + this.total() + '</span><button class="sb" data-close aria-label="Schließen">✕</button></div>';
+    h += '<div class="bar"><i style="width:' + Math.round(done / this.total() * 100) + '%"></i></div>';
+    h += '<div class="card">';
+    if (m === 'es') { h += '<div class="lbl">Was bedeutet …?</div><div class="big">' + esc(v.es) + '</div>'; }
+    else if (m === 'de') { h += '<div class="lbl">Wie heißt das auf Spanisch?</div><div class="big de">' + esc(cleanDe(v.de)) + '</div>'; }
+    else if (m === 'hear') { h += '<div class="lbl">Hör zu: Was bedeutet das Wort?</div><button class="btn hear" data-t="say">▶ Nochmal hören</button>'; }
+    else { h += '<div class="lbl">Schreib es auf Spanisch:</div><div class="big de">' + esc(cleanDe(v.de)) + '</div>'; }
+    h += '</div>';
+    if (m === 'type') {
+      h += '<div class="typ"><input type="text" id="tIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="en español …"><button class="btn" data-t="check">Prüfen</button></div>';
+      h += '<div class="acc">' + ['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü'].map(c => '<button class="sb" data-c="' + c + '">' + c + '</button>').join('') + '<button class="btn sec" data-t="skip" style="margin-left:auto">Weiß ich nicht</button></div>';
+    } else {
+      const c = Srs.choices(v, m === 'de' ? 'es' : 'de'); it.c = c;
+      h += '<div class="topts">' + c.opts.map((o, k) => '<button class="opt" data-k="' + k + '"><span class="n">' + (k + 1) + '</span><span>' + esc(o) + '</span></button>').join('') + '</div>';
+    }
+    h += '<div class="tfb" id="tFb" hidden></div>';
+    const p = UI.panel(h);
+    p.querySelector('.sheet').classList.add('trainer');
+    p.querySelector('[data-close]').onclick = () => this.close();
+    p.querySelectorAll('[data-k]').forEach(b => b.onclick = () => this.pick(+b.dataset.k));
+    const say = p.querySelector('[data-t="say"]'); if (say) say.onclick = () => Voice.say(v.es);
+    const inp = p.querySelector('#tIn');
+    if (inp) {
+      setTimeout(() => inp.focus(), 60);
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); this.answered ? this.next() : this.check(); } if (e.key === 'Escape') this.close(); });
+      p.querySelector('[data-t="check"]').onclick = () => this.check();
+      p.querySelector('[data-t="skip"]').onclick = () => this.result(false, '');
+      p.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const s = inp.selectionStart ?? inp.value.length; inp.value = inp.value.slice(0, s) + b.dataset.c + inp.value.slice(inp.selectionEnd ?? s); inp.focus(); inp.setSelectionRange(s + 1, s + 1); });
+    }
+    if (m === 'hear') setTimeout(() => Voice.say(v.es), 250);
+  },
+  pick(k) {
+    if (this.answered) return;
+    const it = this.cur, ok = k === it.c.ans;
+    const btns = $('#panel').querySelectorAll('[data-k]');
+    btns.forEach((b, j) => { b.disabled = true; if (j === it.c.ans) b.classList.add('right'); else if (j === k) b.classList.add('wrong'); });
+    this.result(ok, '');
+  },
+  check() {
+    if (this.answered) return;
+    const inp = $('#tIn'), r = checkTyped(inp.value, this.cur.v.es);
+    if (!inp.value.trim()) { inp.focus(); return; }
+    inp.disabled = true; inp.classList.add(r.ok ? 'right' : 'wrong');
+    this.result(r.ok, r.note || '');
+  },
+  result(ok, note) {
+    this.answered = true;
+    const it = this.cur, v = it.v;
+    if (!(v.k in this.first)) { this.first[v.k] = ok; Srs.grade(v, ok); if (ok) this.right++; }
+    if (!ok) this.list.push({ v, mode: this.modeFor(v, true) }); // in dieser Runde nochmal
+    const fb = $('#tFb');
+    let h = '<div class="res ' + (ok ? 'ok' : 'no') + '">' + (ok ? '✓ Richtig!' : '✗ Leider falsch') + '</div>';
+    h += '<div class="sol"><b>' + esc(v.es) + '</b> = ' + esc(cleanDe(v.de)) + '<button class="sb" data-t="say2" aria-label="Vorlesen">' + ICON_SAY + '</button></div>';
+    if (note) h += '<div class="hint">' + esc(note) + '</div>';
+    if (v.ex) h += '<div class="vx">„' + esc(v.ex) + '"</div>';
+    if (!ok) h += '<div class="hint">Kommt in dieser Runde noch einmal.</div>';
+    h += '<div class="row"><button class="btn" data-t="next" style="margin-left:auto">Weiter ▸</button></div>';
+    fb.innerHTML = h; fb.hidden = false;
+    fb.querySelector('[data-t="say2"]').onclick = () => Voice.say(v.es);
+    fb.querySelector('[data-t="next"]').onclick = () => this.next();
+    const sk = $('#panel').querySelector('[data-t="skip"]'); if (sk) sk.disabled = true;
+    const ck = $('#panel').querySelector('[data-t="check"]'); if (ck) ck.disabled = true;
+    if (S.settings.tts) Voice.say(v.es);
+    Game.save();
+  },
+  next() {
+    if (!this.answered) return;
+    this.i++;
+    if (this.i >= this.list.length) { this.finish(); return; }
+    this.ask();
+  },
+  finish() {
+    this.active = false;
+    const n = Object.keys(this.first).length, sr = S.srs, t = dayNum();
+    sr.sessions = (sr.sessions || 0) + 1; sr.answers = (sr.answers || 0) + n;
+    if (sr.last !== t) { sr.streak = sr.last === t - 1 ? (sr.streak || 0) + 1 : 1; sr.last = t; }
+    Game.save(); UI.updateHud();
+    const tm = Srs.tomorrow();
+    let h = '<div class="sh"><h2>¡Muy bien!</h2><button class="sb" data-close aria-label="Schließen">✕</button></div>';
+    h += '<div class="card"><div class="big">' + this.right + ' / ' + n + '</div><div class="lbl">beim ersten Versuch richtig</div></div>';
+    h += '<p>Lernserie: <b>' + sr.streak + (sr.streak === 1 ? ' Tag' : ' Tage') + '</b> in Folge.</p>';
+    h += '<p class="hint">' + (Srs.dueCount() ? 'Noch ' + Srs.dueCount() + ' Wörter fällig.' : tm ? 'Morgen sind ' + tm + (tm === 1 ? ' Wort' : ' Wörter') + ' fällig.' : 'Alles wiederholt. Neue Wörter speicherst du mit „+".') + '</p>';
+    h += '<div class="row"><button class="btn sec" data-t="book">Zum Vokabelheft</button>' + (Srs.dueCount() ? '<button class="btn" data-t="more">Weiter üben</button>' : '<button class="btn" data-t="play">Weiterspielen</button>') + '</div>';
+    const p = UI.panel(h);
+    p.querySelector('.sheet').classList.add('trainer');
+    p.querySelector('[data-t="book"]').onclick = () => UI.vocabPanel();
+    const more = p.querySelector('[data-t="more"]'); if (more) more.onclick = () => this.start();
+    const play = p.querySelector('[data-t="play"]'); if (play) play.onclick = () => UI.closePanel();
+  },
+  close() { this.active = false; UI.closePanel(); UI.updateHud(); },
+  num(k) {
+    if (!this.active || this.answered) return false;
+    if ($('#panel').querySelector('[data-k="' + (k - 1) + '"]')) this.pick(k - 1);
+    return true;
+  },
+  enter() { if (!this.active) return false; if (this.answered) this.next(); return true; }
+};
+
 // ---- main.js ----
 // =====================================================================
 // Spiel: Zustand, Schleife, Bewegung, Interaktion, Speichern, Titel
@@ -3472,7 +4043,8 @@ const Game = {
 
   newState(name, gender, look) {
     return {
-      v: 2, name, gender, look, map: 'town', x: START.tx * T + 8, y: START.ty * T + 12, dir: START.dir, mem: {}, tmp: {}, vocab: [], quest: 'cafe', from: null, acts: {},
+      v: 3, name, gender, look, map: 'town', x: START.tx * T + 8, y: START.ty * T + 12, dir: START.dir, mem: {}, tmp: {}, vocab: [], quest: 'cafe', from: null, acts: {},
+      money: START_MONEY, job: { day: 0, n: 0, total: 0, earned: 0, seen: {} }, srs: { sessions: 0, answers: 0, streak: 0, last: -1 }, stats: {},
       settings: { tts: true, auto: false, rate: 0.9, voice: '', deHints: true, deAlways: false, ai: false, tod: 'auto' }, introDone: false, created: Date.now(), ts: Date.now()
     };
   },
@@ -3483,7 +4055,14 @@ const Game = {
     s.mem = s.mem || {}; s.vocab = Array.isArray(s.vocab) ? s.vocab : []; s.tmp = {}; s.acts = s.acts || {};
     // Block 2: neue Karte – Position aus älteren Spielständen zurücksetzen
     if (!MAP_DEFS[s.map] || (o.v || 1) < 2) { s.map = 'town'; s.x = START.tx * T + 8; s.y = START.ty * T + 12; s.dir = START.dir; }
-    s.v = 2;
+    // Block 3: Geld, Nachhilfe, Vokabeltest
+    if (typeof s.money !== 'number' || !isFinite(s.money)) s.money = START_MONEY;
+    s.job = Object.assign({ day: 0, n: 0, total: 0, earned: 0, seen: {} }, s.job || {});
+    s.srs = Object.assign({ sessions: 0, answers: 0, streak: 0, last: -1 }, s.srs || {});
+    s.stats = s.stats || {};
+    for (const v of s.vocab) { v.box = v.box || 0; v.due = v.due || 0; }
+    if ((o.v || 1) < 3 && s.quest === 'libre') s.quest = 'deberes';
+    s.v = 3;
     return s;
   },
   snapshot() { if (!S) return null; const o = Object.assign({}, S); delete o.tmp; return o; },
@@ -3588,6 +4167,8 @@ const Game = {
     } else if (key === 'moneda' || key === 'agua') {
       const f = M.fountain || { x: it.x, y: it.y - 20 }; face(f.x, f.y);
       if (key === 'moneda') {
+        if (S.money < 10) { Say.show('No tienes monedas.', 'Du hast keine Münzen.'); return; }
+        Money.add(-10);
         const tt = 0.7;
         fxAdd(M, 'coin', p.x, p.y - 18, { vx: (f.x - p.x) / tt, vy: (f.y - (p.y - 18)) / tt, vz: 50, g: 140, life: tt, max: tt });
         setTimeout(() => { for (let i = 0; i < 8; i++) fxAdd(M, 'drop', f.x, f.y, { vx: (Math.random() - 0.5) * 30, vy: (Math.random() - 0.5) * 12, vz: 30 + Math.random() * 25, g: 120, life: 0.6, max: 0.6 }); fxAdd(M, 'ring', f.x, f.y, { r: 2, life: 1.2, max: 1.2 }); }, tt * 1000);
@@ -3694,7 +4275,7 @@ const Game = {
   },
   action() {
     if (this.title) return;
-    if (!$('#panel').hidden) return;
+    if (!$('#panel').hidden) { Trainer.enter(); return; }
     if (Dlg.active) { Dlg.next(); return; }
     if (!Pop.el.hidden) { if (Pop.cur && Pop.cur.acts && Pop.cur.it) { this.act(Pop.cur.it, Pop.cur.acts[0]); return; } Pop.hide(); return; }
     if (this.busy) return;
@@ -3877,7 +4458,7 @@ function boot(hot) {
   addEventListener('resize', () => Render.resize());
   Input.onAction = () => Game.action();
   Input.onEsc = () => { if (!$('#panel').hidden) UI.closePanel(); else if (!Pop.el.hidden) Pop.hide(); else if (Dlg.active) Dlg.end(); else Say.hide(); };
-  Input.onNum = k => { if (!Pop.el.hidden && Pop.num(k)) return; Dlg.num(k); };
+  Input.onNum = k => { if (!$('#panel').hidden) { Trainer.num(k); return; } if (!Pop.el.hidden && Pop.num(k)) return; Dlg.num(k); };
   Game.bindPointer();
   addEventListener('pagehide', () => Game.save(true));
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') Game.save(true); });

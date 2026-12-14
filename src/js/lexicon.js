@@ -88,7 +88,29 @@ const LEX = {
   once: ['elf', 'Zahl'], doce: ['zwölf', 'Zahl'], trece: ['dreizehn', 'Zahl'], catorce: ['vierzehn', 'Zahl'], quince: ['fünfzehn', 'Zahl'], dieciséis: ['sechzehn', 'Zahl'],
   diecisiete: ['siebzehn', 'Zahl'], dieciocho: ['achtzehn', 'Zahl'], diecinueve: ['neunzehn', 'Zahl'], veinte: ['zwanzig', 'Zahl'], veintiuno: ['einundzwanzig', 'Zahl'],
   veintidós: ['zweiundzwanzig', 'Zahl'], veintitrés: ['dreiundzwanzig', 'Zahl'], veinticuatro: ['vierundzwanzig', 'Zahl'], veinticinco: ['fünfundzwanzig', 'Zahl'],
-  veintiséis: ['sechsundzwanzig', 'Zahl'], veintisiete: ['siebenundzwanzig', 'Zahl'], veintiocho: ['achtundzwanzig', 'Zahl'], veintinueve: ['neunundzwanzig', 'Zahl'], treinta: ['dreißig', 'Zahl']
+  veintiséis: ['sechsundzwanzig', 'Zahl'], veintisiete: ['siebenundzwanzig', 'Zahl'], veintiocho: ['achtundzwanzig', 'Zahl'], veintinueve: ['neunundzwanzig', 'Zahl'], treinta: ['dreißig', 'Zahl'],
+  // Block 3: Geld, Nachhilfe, Vokabeltest
+  cuarenta: ['vierzig', 'Zahl'], cincuenta: ['fünfzig', 'Zahl'], sesenta: ['sechzig', 'Zahl'], setenta: ['siebzig', 'Zahl'], ochenta: ['achtzig', 'Zahl'], noventa: ['neunzig', 'Zahl'],
+  cero: ['null', 'Zahl'], cien: ['hundert (genau 100)', 'Zahl'], ciento: ['hundert (in 101–199: „ciento uno" …)', 'Zahl'], doscientos: ['zweihundert', 'Zahl'], trescientos: ['dreihundert', 'Zahl'],
+  cuatrocientos: ['vierhundert', 'Zahl'], quinientos: ['fünfhundert', 'Zahl'], seiscientos: ['sechshundert', 'Zahl'], setecientos: ['siebenhundert', 'Zahl'], ochocientos: ['achthundert', 'Zahl'], novecientos: ['neunhundert', 'Zahl'],
+  céntimo: ['der Cent', 'Substantiv m'], dinero: ['das Geld', 'Substantiv m'], vuelta: ['das Wechselgeld; auch: die Runde, die Rückkehr', 'Substantiv f'], justo: ['genau, passend; gerecht', 'Adjektiv'], bastante: ['genug; ziemlich', 'Adverb/Adjektiv'],
+  premio: ['der Preis, die Belohnung – „con premio" = mit Bonus', 'Substantiv m'], costar: ['kosten; „le cuesta" = es fällt ihm/ihr schwer', 'Verb'], pagar: ['bezahlen', 'Verb'], buscar: ['suchen', 'Verb'],
+  abuela: ['die Großmutter, die Oma', 'Substantiv f'], abuelo: ['der Großvater, der Opa', 'Substantiv m'], nieto: ['der Enkel', 'Substantiv m'], padre: ['der Vater', 'Substantiv m'], hija: ['die Tochter', 'Substantiv f'], hijo: ['der Sohn', 'Substantiv m'],
+  alemán: ['Deutsch (die Sprache); deutsch', 'Substantiv m / Adjektiv'], colegio: ['die Schule', 'Substantiv m'], deberes: ['die Hausaufgaben', 'Substantiv m Plural'], profe: ['der Lehrer, die Lehrerin (umgangssprachlich)', 'Substantiv m/f'],
+  profesor: ['der Lehrer', 'Substantiv m'], libro: ['das Buch', 'Substantiv m'], cuaderno: ['das Heft – „cuaderno de vocabulario" = Vokabelheft', 'Substantiv m'], lápiz: ['der Bleistift', 'Substantiv m'], mochila: ['der Rucksack', 'Substantiv f'],
+  pregunta: ['die Frage', 'Substantiv f'], respuesta: ['die Antwort', 'Substantiv f'], palabra: ['das Wort', 'Substantiv f'], vocabulario: ['der Wortschatz, die Vokabeln', 'Substantiv m'], ayuda: ['die Hilfe', 'Substantiv f'],
+  ayudar: ['helfen', 'Verb'], estudiar: ['lernen, studieren', 'Verb'], repasar: ['wiederholen, durchgehen (Lernstoff)', 'Verb'], repetir: ['wiederholen', 'Verb'], acertar: ['richtig raten, treffen', 'Verb'], terminar: ['beenden, fertig werden', 'Verb'],
+  entender: ['verstehen', 'Verb'], saber: ['wissen; können (gelernt)', 'Verb'], creer: ['glauben', 'Verb'], decir: ['sagen', 'Verb'], escribir: ['schreiben', 'Verb'], trabajar: ['arbeiten', 'Verb'], comprar: ['kaufen', 'Verb'],
+  comer: ['essen', 'Verb'], beber: ['trinken', 'Verb'], dormir: ['schlafen', 'Verb'], cerrar: ['schließen, zumachen', 'Verb'], llover: ['regnen', 'Verb'],
+  perro: ['der Hund', 'Substantiv m'], caballo: ['das Pferd', 'Substantiv m'], pez: ['der Fisch (lebend)', 'Substantiv m'], vaca: ['die Kuh', 'Substantiv f'], pájaro: ['der Vogel', 'Substantiv m'],
+  cama: ['das Bett', 'Substantiv f'], cocina: ['die Küche', 'Substantiv f'], queso: ['der Käse', 'Substantiv m'], huevo: ['das Ei', 'Substantiv m'], tienda: ['der Laden, das Geschäft', 'Substantiv f'], panadería: ['die Bäckerei', 'Substantiv f'],
+  año: ['das Jahr', 'Substantiv m'], semana: ['die Woche – „fin de semana" = Wochenende', 'Substantiv f'], hora: ['die Stunde; die Uhrzeit', 'Substantiv f'], tiempo: ['die Zeit; das Wetter', 'Substantiv m'], ayer: ['gestern', 'Adverb'],
+  hambre: ['der Hunger – „tengo hambre" = ich habe Hunger', 'Substantiv f (el hambre)'], sed: ['der Durst – „tengo sed" = ich habe Durst', 'Substantiv f'], calor: ['die Hitze, die Wärme – „tengo calor" = mir ist heiß', 'Substantiv m'],
+  frío: ['kalt; die Kälte – „tengo frío" = mir ist kalt', 'Adjektiv / Substantiv m'], sueño: ['der Schlaf; der Traum – „tengo sueño" = ich bin müde', 'Substantiv m'], viento: ['der Wind – „hace viento" = es ist windig', 'Substantiv m'],
+  grande: ['groß', 'Adjektiv'], pequeño: ['klein', 'Adjektiv'], caliente: ['heiß, warm', 'Adjektiv'], viejo: ['alt', 'Adjektiv'], contento: ['froh, zufrieden', 'Adjektiv'], correcto: ['richtig, korrekt', 'Adjektiv'],
+  difícil: ['schwer, schwierig', 'Adjektiv'], amable: ['nett, freundlich', 'Adjektiv'], exacto: ['genau', 'Adjektiv'], alto: ['hoch, groß; laut (Stimme)', 'Adjektiv'], debajo: ['unten – „debajo de" = unter', 'Adverb'],
+  lejos: ['weit weg – „lejos de" = weit weg von', 'Adverb'], así: ['so', 'Adverb'], ella: ['sie', 'Pronomen'], eso: ['das (da)', 'Pronomen'], esto: ['das (hier), dies', 'Pronomen'],
+  cuándo: ['wann?', 'Fragewort'], cuánto: ['wie viel?', 'Fragewort'], uy: ['oh! huch!', 'Ausruf'], mmm: ['hmm', 'Ausruf']
 };
 const FORMS = {
   abre: ['abrir', 'er/sie öffnet – 3. Person Singular Präsens'], abren: ['abrir', 'sie öffnen – 3. Person Plural'], abrimos: ['abrir', 'wir öffnen – 1. Person Plural'],
@@ -127,7 +149,19 @@ const FORMS = {
   amargas: ['amargo', 'weiblich Plural'], das: ['dar', 'du gibst – 2. Person Singular'], descubre: ['descubrir', 'Imperativ (du): entdecke!'], falta: ['faltar', '„falta un minuto" = noch eine Minute'],
   faltan: ['faltar', '„faltan … minutos" = noch … Minuten'], migas: ['miga', 'Plural – „migas de pan" = Brotkrümel'], monedas: ['moneda', 'Plural'], pides: ['pedir', 'du bittest / wünschst – „pedir un deseo" = sich etwas wünschen'],
   ronronea: ['ronronear', 'er/sie/es schnurrt – 3. Person Singular'], sientas: ['sentarse', '„te sientas" = du setzt dich'], sirven: ['servir', '„sirven para …" = man kann damit … (wörtlich: sie dienen zu)'],
-  tiras: ['tirar', 'du wirfst – 2. Person Singular'], vienen: ['venir', 'sie kommen – 3. Person Plural (unregelmäßig)']
+  tiras: ['tirar', 'du wirfst – 2. Person Singular'], vienen: ['venir', 'sie kommen – 3. Person Plural (unregelmäßig)'],
+  acertado: ['acertar', 'Partizip – „has acertado" = du hast richtig geantwortet'], ayudarle: ['ayudar', 'ihm/ihr helfen – ayudar + le'], ayudo: ['ayudar', 'ich helfe – 1. Person Singular'],
+  bebo: ['beber', 'ich trinke – 1. Person Singular'], busca: ['buscar', 'er/sie sucht – 3. Person Singular'], cierra: ['cerrar', 'er/sie/es schließt (e → ie)'], come: ['comer', 'er/sie isst – 3. Person Singular'],
+  como: ['comer', 'ich esse – 1. Person Singular; sonst bedeutet „como" = wie / als'], compra: ['comprar', 'er/sie kauft – 3. Person Singular'], creo: ['creer', 'ich glaube – „creo que no" = ich glaube nicht'],
+  cuesta: ['costar', 'es kostet; „le cuesta" = es fällt ihm/ihr schwer (o → ue)'], dice: ['decir', 'er/sie sagt – 3. Person Singular (unregelmäßig)'], duerme: ['dormir', 'er/sie schläft (o → ue)'],
+  entiendo: ['entender', 'ich verstehe (e → ie)'], escribiendo: ['escribir', 'Gerundium – „estoy escribiendo" = ich schreibe gerade'], estudiado: ['estudiar', 'Partizip – „hemos estudiado" = wir haben gelernt'],
+  estuve: ['estar', 'ich war – Indefinido (Vergangenheit)'], estás: ['estar', 'du bist – „¿cómo estás?" = wie geht es dir?'], ha: ['haber', 'hat (Hilfsverb) – „ha ido bien" = es ist gut gelaufen'],
+  has: ['haber', 'du hast (Hilfsverb) – „has acertado" = du hast richtig geantwortet'], hemos: ['haber', 'wir haben (Hilfsverb)'], habla: ['hablar', 'Imperativ (du): sprich! / er/sie spricht'],
+  hacemos: ['hacer', 'wir machen – 1. Person Plural'], haces: ['hacer', 'du machst – 2. Person Singular'], ido: ['ir', 'Partizip: gegangen – „ha ido bien" = es ist gut gelaufen'],
+  irme: ['ir', '„irme" = (ich) weggehen – „tengo que irme" = ich muss gehen'], juegan: ['jugar', 'sie spielen (u → ue)'], llueve: ['llover', 'es regnet (o → ue)'], paga: ['pagar', 'er/sie bezahlt'],
+  pago: ['pagar', 'ich bezahle – 1. Person Singular'], puedes: ['poder', 'du kannst – „¿puedes …?" = kannst du …?'], repasa: ['repasar', 'Imperativ (du): wiederhole!'], sé: ['saber', 'ich weiß – „no lo sé" = ich weiß es nicht'],
+  tenemos: ['tener', 'wir haben – 1. Person Plural'], tengo: ['tener', 'ich habe – „tengo que …" = ich muss …'], terminamos: ['terminar', 'wir sind fertig – 1. Person Plural'], trabajo: ['trabajar', 'ich arbeite – 1. Person Singular; auch: die Arbeit'],
+  veintiún: ['veintiuno', 'Kurzform vor männlichem Substantiv – „veintiún euros"'], voy: ['ir', 'ich gehe – 1. Person Singular (unregelmäßig)']
 };
 // Feste Ausdrücke (werden beim Antippen eines enthaltenen Wortes mit angezeigt)
 const PHRASES = [
@@ -149,7 +183,14 @@ const PHRASES = [
   ['dar una patada', 'kicken, einen Tritt geben'], ['le das una patada', 'du kickst (ihn/es)'], ['qué tranquilidad', 'wie ruhig!'], ['qué fuerte', 'wie kräftig! / krass!'],
   ['le gusta', 'es gefällt ihm/ihr'], ['sirven para', 'man kann damit …'], ['en punto', 'genau, Punkt (Uhrzeit)'], ['y cuarto', 'Viertel nach'], ['y media', 'halb (nach der vollen Stunde)'],
   ['menos cuarto', 'Viertel vor'], ['cada doce minutos', 'alle zwölf Minuten'], ['detrás del', 'hinter dem'], ['cerca de', 'in der Nähe von'], ['te sientas', 'du setzt dich'],
-  ['calle del sol', 'Sonnenstraße'], ['calle de las flores', 'Blumenstraße'], ['ahora son', 'jetzt ist es (Uhrzeit)']
+  ['calle del sol', 'Sonnenstraße'], ['calle de las flores', 'Blumenstraße'], ['ahora son', 'jetzt ist es (Uhrzeit)'],
+  ['tengo hambre', 'ich habe Hunger'], ['tengo sed', 'ich habe Durst'], ['tengo frío', 'mir ist kalt'], ['tengo calor', 'mir ist heiß'], ['tengo sueño', 'ich bin müde'], ['tengo que', 'ich muss'],
+  ['hace frío', 'es ist kalt'], ['hace calor', 'es ist heiß'], ['hace sol', 'die Sonne scheint'], ['hace viento', 'es ist windig'], ['qué hora es', 'wie spät ist es?'], ['cuántos años tienes', 'wie alt bist du?'],
+  ['fin de semana', 'das Wochenende'], ['al lado de', 'neben'], ['debajo de', 'unter'], ['lejos de', 'weit weg von'], ['no lo sé', 'ich weiß es nicht'], ['la vuelta', 'das Wechselgeld'],
+  ['aquí tienes la vuelta', 'hier ist dein Wechselgeld'], ['con tarjeta', 'mit Karte'], ['claro que sí', 'aber klar!'], ['le cuesta mucho', 'es fällt ihm/ihr schwer'], ['más despacio', 'langsamer'], ['más alto', 'lauter'],
+  ['creo que no', 'ich glaube nicht'], ['eso es', 'genau so'], ['qué difícil', 'wie schwer!'], ['por cada', 'für jede(n)'], ['cuaderno de vocabulario', 'das Vokabelheft'], ['ha ido bien', 'es ist gut gelaufen'],
+  ['estoy leyendo', 'ich lese gerade'], ['estoy escribiendo', 'ich schreibe gerade'], ['voy a leer', 'ich werde lesen'], ['seis de seis', 'sechs von sechs'], ['con premio', 'mit Bonus'], ['cómo se dice', 'wie sagt man'],
+  ['no tienes bastante dinero', 'du hast nicht genug Geld'], ['qué amable', 'wie nett!']
 ];
 // Spanische Texte der Oberfläche (für die Wörterbuchprüfung)
 const UI_ES = ['Aprende español en tu barrio', '¡Misión cumplida!', 'Misión', '¿Cómo te llamas?', '¡Vamos!', 'Tu nombre', 'Hola'];

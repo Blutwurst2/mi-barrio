@@ -14,7 +14,8 @@ const Game = {
 
   newState(name, gender, look) {
     return {
-      v: 2, name, gender, look, map: 'town', x: START.tx * T + 8, y: START.ty * T + 12, dir: START.dir, mem: {}, tmp: {}, vocab: [], quest: 'cafe', from: null, acts: {},
+      v: 3, name, gender, look, map: 'town', x: START.tx * T + 8, y: START.ty * T + 12, dir: START.dir, mem: {}, tmp: {}, vocab: [], quest: 'cafe', from: null, acts: {},
+      money: START_MONEY, job: { day: 0, n: 0, total: 0, earned: 0, seen: {} }, srs: { sessions: 0, answers: 0, streak: 0, last: -1 }, stats: {},
       settings: { tts: true, auto: false, rate: 0.9, voice: '', deHints: true, deAlways: false, ai: false, tod: 'auto' }, introDone: false, created: Date.now(), ts: Date.now()
     };
   },
@@ -25,7 +26,14 @@ const Game = {
     s.mem = s.mem || {}; s.vocab = Array.isArray(s.vocab) ? s.vocab : []; s.tmp = {}; s.acts = s.acts || {};
     // Block 2: neue Karte – Position aus älteren Spielständen zurücksetzen
     if (!MAP_DEFS[s.map] || (o.v || 1) < 2) { s.map = 'town'; s.x = START.tx * T + 8; s.y = START.ty * T + 12; s.dir = START.dir; }
-    s.v = 2;
+    // Block 3: Geld, Nachhilfe, Vokabeltest
+    if (typeof s.money !== 'number' || !isFinite(s.money)) s.money = START_MONEY;
+    s.job = Object.assign({ day: 0, n: 0, total: 0, earned: 0, seen: {} }, s.job || {});
+    s.srs = Object.assign({ sessions: 0, answers: 0, streak: 0, last: -1 }, s.srs || {});
+    s.stats = s.stats || {};
+    for (const v of s.vocab) { v.box = v.box || 0; v.due = v.due || 0; }
+    if ((o.v || 1) < 3 && s.quest === 'libre') s.quest = 'deberes';
+    s.v = 3;
     return s;
   },
   snapshot() { if (!S) return null; const o = Object.assign({}, S); delete o.tmp; return o; },
@@ -130,6 +138,8 @@ const Game = {
     } else if (key === 'moneda' || key === 'agua') {
       const f = M.fountain || { x: it.x, y: it.y - 20 }; face(f.x, f.y);
       if (key === 'moneda') {
+        if (S.money < 10) { Say.show('No tienes monedas.', 'Du hast keine Münzen.'); return; }
+        Money.add(-10);
         const tt = 0.7;
         fxAdd(M, 'coin', p.x, p.y - 18, { vx: (f.x - p.x) / tt, vy: (f.y - (p.y - 18)) / tt, vz: 50, g: 140, life: tt, max: tt });
         setTimeout(() => { for (let i = 0; i < 8; i++) fxAdd(M, 'drop', f.x, f.y, { vx: (Math.random() - 0.5) * 30, vy: (Math.random() - 0.5) * 12, vz: 30 + Math.random() * 25, g: 120, life: 0.6, max: 0.6 }); fxAdd(M, 'ring', f.x, f.y, { r: 2, life: 1.2, max: 1.2 }); }, tt * 1000);
@@ -236,7 +246,7 @@ const Game = {
   },
   action() {
     if (this.title) return;
-    if (!$('#panel').hidden) return;
+    if (!$('#panel').hidden) { Trainer.enter(); return; }
     if (Dlg.active) { Dlg.next(); return; }
     if (!Pop.el.hidden) { if (Pop.cur && Pop.cur.acts && Pop.cur.it) { this.act(Pop.cur.it, Pop.cur.acts[0]); return; } Pop.hide(); return; }
     if (this.busy) return;
@@ -419,7 +429,7 @@ function boot(hot) {
   addEventListener('resize', () => Render.resize());
   Input.onAction = () => Game.action();
   Input.onEsc = () => { if (!$('#panel').hidden) UI.closePanel(); else if (!Pop.el.hidden) Pop.hide(); else if (Dlg.active) Dlg.end(); else Say.hide(); };
-  Input.onNum = k => { if (!Pop.el.hidden && Pop.num(k)) return; Dlg.num(k); };
+  Input.onNum = k => { if (!$('#panel').hidden) { Trainer.num(k); return; } if (!Pop.el.hidden && Pop.num(k)) return; Dlg.num(k); };
   Game.bindPointer();
   addEventListener('pagehide', () => Game.save(true));
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') Game.save(true); });
