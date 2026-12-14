@@ -163,3 +163,34 @@ function corkBoardArt() {
   note(3, 3, 11, 10, '#f4f0e4', '#c8442f'); note(16, 4, 9, 8, '#f2d27a', '#2f5f98'); note(5, 14, 8, 7, '#a8d4c4', '#e3b13c'); note(16, 13, 10, 8, '#f4f0e4', '#3f8a3e');
   return outlineSel(P.done());
 }
+// Musikschrank: Plattenspieler, Plattenkiste und Lautsprecher, vorne das Schild „MÚSICA"
+function musicCabArt() {
+  const W = 64, H = 40, P = painter(W, H);
+  const wd = KA('#6b4029'), wl = lit(wd, 0.18), wdd = lit(wd, -0.3), top = KA('#8a5a3a'), brass = KA('#d9b25a');
+  // Korpus
+  P.rect(0, 18, W, 4, top); P.rect(0, 18, W, 1, lit(top, 0.22)); P.rect(0, 21, W, 1, lit(top, -0.3));
+  P.rect(1, 22, W - 2, 14, wd); P.rect(1, 35, W - 2, 1, wdd);
+  for (const x of [3, W - 17]) { P.rect(x, 24, 14, 10, wdd); P.rect(x + 1, 25, 12, 8, wl); P.rect(x + 2, 26, 10, 6, wd); }
+  P.px(14, 29, brass); P.px(W - 15, 29, brass);
+  P.rect(3, 36, 3, 4, wdd); P.rect(W - 6, 36, 3, 4, wdd);
+  // Schild
+  const label = 'MÚSICA', sw = textW(label) + 8, sx = Math.round(W / 2 - sw / 2);
+  P.rect(sx, 24, sw, 10, KA('#efe6cf')); P.rect(sx, 24, sw, 1, KA('#ffffff')); P.rect(sx, 33, sw, 1, KA('#b9a984'));
+  // Plattenspieler
+  const tb = KA('#a0703f');
+  P.rect(3, 10, 24, 8, tb); P.rect(3, 10, 24, 1, lit(tb, 0.25)); P.rect(3, 15, 24, 3, lit(tb, -0.25));
+  P.ell(13, 12, 8, 2, KA('#1d1a1f')); P.ell(13, 12, 6, 1, KA('#34303a')); P.rect(12, 12, 3, 1, KA('#d8443a'));
+  P.rect(23, 9, 2, 2, KA('#c8c8cc')); P.rect(21, 11, 2, 1, KA('#c8c8cc')); P.rect(19, 12, 2, 1, KA('#c8c8cc'));
+  P.px(6, 16, brass); P.px(9, 16, brass);
+  // Plattenkiste mit Hüllen
+  [['#c8442f', 3], ['#2f5f98', 5], ['#e3b13c', 7], ['#3f8a3e', 9]].forEach(([c, y]) => { const k = KA(c); P.rect(30, y, 16, 12 - y, k); P.rect(30, y, 16, 1, lit(k, 0.25)); P.px(43, y + 1, lit(k, 0.4)); });
+  P.rect(29, 12, 18, 6, wd); P.rect(29, 12, 18, 1, wl); P.rect(32, 14, 12, 2, wdd);
+  // Lautsprecher
+  const sp = KA('#2e2a30');
+  P.rect(50, 4, 11, 14, sp); P.rect(50, 4, 11, 1, lit(sp, 0.3));
+  P.ell(55, 8, 2, 2, lit(sp, 0.25)); P.px(55, 8, lit(sp, 0.5));
+  P.ell(55, 13, 3, 3, lit(sp, 0.2)); P.ell(55, 13, 1, 1, lit(sp, 0.45));
+  const c = outlineSel(P.done());
+  pixText(c.getContext('2d'), label, sx + 5, 27, '#5a3826');
+  return c;
+}

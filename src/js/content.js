@@ -64,6 +64,7 @@ const PROP_TYPES = {
   sillon: { art: v => armchairArt(v), fw: 1, fh: 1, es: 'el sillón', de: 'der Sessel', sh: [9, 2] },
   lampara: { art: () => floorLampArt(), fw: 1, fh: 1, es: 'la lámpara', de: 'die Lampe', sh: [5, 2] },
   mesita: { art: () => sideTableArt(), fw: 1, fh: 1, es: 'la mesita', de: 'das Tischchen', sh: [7, 2] },
+  musica: { art: () => musicCabArt(), fw: 4, fh: 1, es: 'la música', de: 'die Musik – Liedtexte zum Mitlesen', lib: 'musica', verb: 'Escuchar', reach: 1.9, sh: [30, 3] },
   revistero: { art: () => newsRackArt(), fw: 1, fh: 1, es: 'los periódicos', de: 'die Zeitungen', lib: 'prensa', verb: 'Leer', sh: [9, 2] },
   mostradorBib: { art: () => libDeskArt(5), fw: 5, fh: 1, es: 'el mostrador de préstamo', de: 'die Ausleihtheke' },
   ordenador: { art: () => libPcArt(), fw: 1, fh: 1, lift: 26, solid: false, onCounter: true, es: 'el ordenador', de: 'der Computer' },
@@ -255,9 +256,12 @@ function buildBiblio() {
       ['lampara', 15, 6], ['sillon', 16, 7, 0], ['mesita', 17, 7], ['sillon', 18, 7, 1], ['revistero', 20, 7], ['macetaG', 20, 9, 3],
       // Ausleihe
       ['mostradorBib', 14, 12], ['ordenador', 15, 12], ['librosPila', 17, 12],
-      ['planta', 1, 14], ['planta', 20, 14]
+      ['planta', 1, 14], ['planta', 20, 14],
+      // Musikecke vorne links
+      ['musica', 3, 14]
     ],
     areas: [
+      [1, 12, 8, 3, 'Rincón de música', 'Musikecke'],
       [15, 5, 6, 5, 'Rincón de lectura', 'Leseecke'],
       [13, 11, 8, 4, 'Préstamo', 'Ausleihe']
     ],
@@ -734,6 +738,7 @@ const DIALOGS = {
       again: { s: '¡Hola otra vez, {name}! ¿Qué tal la lectura?', d: 'Hallo nochmal, {name}! Wie läuft das Lesen?', opts: () => Library.carmenOpts() },
       rec: { s: () => Library.recES(), d: () => Library.recDe(), fx: () => Library.point(), go: 'more' },
       sellos: { s: () => Library.stampsES(), d: () => Library.stampsDe(), go: 'more' },
+      musica: { s: 'Sí. En el rincón de música, al lado de la entrada, hay letras de canciones con traducción. También puede guardar sus canciones favoritas.', d: 'Ja. In der Musikecke neben dem Eingang gibt es Liedtexte mit Übersetzung. Sie können dort auch Ihre Lieblingslieder speichern.', g: { letras: 'die Liedtexte – „la letra" = der Liedtext (auch: der Buchstabe)', rincón: 'die Ecke', entrada: 'der Eingang', favoritas: 'Lieblings- – „canción favorita" = Lieblingslied' }, fx: () => Library.point('musica'), go: 'more' },
       mis: { s: 'Sí, claro. Puede poner sus textos en la estantería «Mis textos», al fondo a la derecha.', d: 'Ja, natürlich. Sie können Ihre Texte in das Regal „Mis textos" stellen, ganz hinten rechts.', g: { fondo: '„al fondo" = ganz hinten', derecha: 'rechts – „a la derecha"' }, fx: () => Library.point('mis'), go: 'more' },
       more: { s: '¿Algo más?', d: 'Sonst noch etwas?', opts: () => Library.carmenOpts(true) },
       bye: { s: 'De nada. ¡Hasta pronto, {name}!', d: 'Gern geschehen. Bis bald, {name}!', end: true },
@@ -764,7 +769,17 @@ const DIALOGS = {
       u3b: { s: 'Pues mira los libros de A2. ¡Son cortos y muy divertidos!', d: 'Dann schau dir die A2-Bücher an. Sie sind kurz und sehr lustig!', go: 'u4' },
       u4: { s: 'Por cierto, me llamo Lucía. ¿Y tú?', d: 'Übrigens, ich heiße Lucía. Und du?', opts: [{ t: 'Me llamo {name}. Encantad[o|a].', d: 'Ich heiße {name}. Freut mich.', go: 'u5' }] },
       u5: { s: 'Encantada, {name}. ¡Suerte con el español!', d: 'Freut mich, {name}. Viel Glück mit dem Spanisch!', fx: () => meet('lucia'), end: true },
-      again: { s: '¡Hola, {name}! Sigo con mi examen… ¡Qué difícil es la historia!', d: 'Hallo, {name}! Ich lerne weiter für meine Prüfung … Wie schwer Geschichte ist!', g: { sigo: '(ich) mache weiter – von „seguir"' }, end: true }
+      again: {
+        s: '¡Hola, {name}! Sigo con mi examen… ¡Qué difícil es la historia!', d: 'Hallo, {name}! Ich lerne weiter für meine Prüfung … Wie schwer Geschichte ist!', g: { sigo: '(ich) mache weiter – von „seguir"' },
+        opts: [
+          { t: '¿Te gusta la música?', d: 'Magst du Musik?', go: 'm1' },
+          { t: '¡Suerte con el examen!', d: 'Viel Glück bei der Prüfung!', go: 'm0' }
+        ]
+      },
+      m0: { s: '¡Gracias! La voy a necesitar.', d: 'Danke! Das werde ich brauchen.', g: { la: 'sie – hier: „la suerte" (das Glück)' }, end: true },
+      m1: { s: '¡Me encanta! Yo también escribo canciones. Una se llama «Canción para Rosa».', d: 'Ich liebe sie! Ich schreibe auch selbst Lieder. Eins heißt „Lied für Rosa".', g: { escribo: '(ich) schreibe – von „escribir"' }, go: 'm2' },
+      m2: { s: 'Es sobre Rosa y su marido Antonio. Está en el rincón de música, al lado de la puerta. ¡Escúchala y luego me dices qué te parece!', d: 'Es handelt von Rosa und ihrem Mann Antonio. Es ist in der Musikecke neben der Tür. Hör es dir an und sag mir dann, wie du es findest!', g: { escúchala: 'hör sie dir an – escucha + la (die Canción)', parece: '„qué te parece" = wie findest du es?' }, fx: () => Library.point('musica'), go: 'm3' },
+      m3: { s: () => Library.isRead('s-rosa') ? '¿Ya la has escuchado? ¡Qué ilusión! Gracias por aprenderte mi canción.' : 'Allí también hay canciones famosas, ¡y puedes añadir las tuyas!', d: () => Library.isRead('s-rosa') ? 'Du hast es schon gehört? Wie schön! Danke, dass du mein Lied gelernt hast.' : 'Dort gibt es auch berühmte Lieder, und du kannst deine eigenen hinzufügen!', g: { aprenderte: 'dir … beibringen, lernen – „aprenderse algo" = sich etwas aneignen', tuyas: 'deine (eigenen)' }, end: true }
     }
   },
   leo: {

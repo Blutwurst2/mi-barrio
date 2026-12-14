@@ -6,7 +6,7 @@
 const LEVELS = ['A1', 'A2', 'B1', 'B2'];
 const LEVEL_DE = { A1: 'Einstieg', A2: 'Grundlagen', B1: 'Mittelstufe', B2: 'Fortgeschritten', C1: 'sehr anspruchsvoll' };
 const READ_RATES = [[0.7, 'langsam'], [0.9, 'normal'], [1.08, 'schnell']];
-function libState() { return { card: null, welcomed: false, read: {}, prog: {}, gift: false, font: 1, rate: 0.9, de: false }; }
+function libState() { return { card: null, welcomed: false, read: {}, prog: {}, gift: false, font: 1, rate: 0.9, de: false, mtab: 'barrio' }; }
 const wordCount = s => (String(s).match(WORD_RE) || []).length;
 const readMin = n => Math.max(1, Math.round(n / 70)); // Lernende lesen langsam
 const libWord = (t, cls) => Shop.word(t, cls);
@@ -30,6 +30,7 @@ const Library = {
       { t: '¿Me recomienda un libro?', d: 'Können Sie mir ein Buch empfehlen?', go: 'rec' },
       { t: '¿Cuántos sellos tengo?', d: 'Wie viele Stempel habe ich?', go: 'sellos' },
       { t: '¿Puedo leer mis propios textos?', d: 'Kann ich meine eigenen Texte lesen?', go: 'mis' },
+      { t: '¿Tienen también música?', d: 'Haben Sie auch Musik?', go: 'musica' },
       { t: more ? 'No, nada más. ¡Hasta luego!' : 'Nada, gracias. ¡Hasta luego!', d: more ? 'Nein, nichts weiter. Bis später!' : 'Nichts, danke. Bis später!', go: 'bye' }
     ];
   },
@@ -134,6 +135,7 @@ const Library = {
   shelf(key) {
     if (!S.lib.card) { this.needCard(); return; }
     if (key === 'mis') { MyTexts.panel(); return; }
+    if (key === 'musica') { Music.panel(); return; }
     const press = key === 'prensa';
     const list = press ? READINGS.filter(r => r.kind === 'noticia' || r.kind === 'opinion') : READINGS.filter(r => r.lvl === key);
     let h = libHead(press ? 'Los periódicos' : 'Libros de nivel ' + key, press ? 'Zeitungen' : 'Niveau ' + key + ' · ' + LEVEL_DE[key]);
@@ -180,8 +182,8 @@ const Reader = {
     const budget = [150, 115, 85, 62][S.lib.font] || 115, out = [];
     let start = 0, n = 0;
     for (let i = 0; i < this.sents.length; i++) {
-      const w = wordCount(this.sents[i].es), newPara = i > start && this.sents[i].pi !== this.sents[i - 1].pi;
-      const paraW = newPara ? this.sents.filter(s => s.pi === this.sents[i].pi).reduce((a, s) => a + wordCount(s.es), 0) : 0;
+      const w = this.doc.song ? 7 : wordCount(this.sents[i].es), newPara = i > start && this.sents[i].pi !== this.sents[i - 1].pi;
+      const paraW = newPara ? this.sents.filter(s => s.pi === this.sents[i].pi).reduce((a, s) => a + (this.doc.song ? 7 : wordCount(s.es)), 0) : 0;
       if (i > start && (n + w > budget || (newPara && n > budget * 0.6 && n + paraW > budget))) { out.push([start, i - 1]); start = i; n = 0; }
       n += w;
     }
@@ -191,14 +193,15 @@ const Reader = {
   render() {
     const d = this.doc, [a, b] = this.pages[this.page], last = this.page === this.pages.length - 1, L = S.lib;
     let h = libHead(d.title, d.lvl ? (d.own ? '≈ ' : '') + d.lvl : '');
+    if (d.song && (d.artist || d.genre)) h += '<p class="rart">' + discHTML(d.col) + '<span>' + esc([d.artist, d.genre].filter(Boolean).join(' · ')) + (d.titleDe ? '<small>' + esc(d.titleDe) + '</small>' : '') + '</span></p>';
     if (Voice.ok()) h += '<div class="rbar"><button class="btn sec" id="rPlay">' + (this.playing ? '⏸ Pause' : '▶ Vorlesen') + '</button><div class="seg" id="rRate">' + READ_RATES.map(([r, l]) => '<button data-r="' + r + '" aria-pressed="' + (Math.abs(L.rate - r) < 0.01) + '">' + l + '</button>').join('') + '</div>';
     else h += '<div class="rbar">';
     h += '<div class="seg"><button id="rDe" aria-pressed="' + (!!L.de && !d.own) + '"' + (d.own ? ' title="Automatische Übersetzung kommt mit dem KI-Modus (Block 9)"' : '') + '>DE</button></div><div class="seg"><button id="rSm" aria-label="Schrift kleiner">A−</button><button id="rLg" aria-label="Schrift größer">A+</button></div></div>';
-    h += '<div class="rpage f' + L.font + (L.de && !d.own ? ' de' : '') + '">';
+    h += '<div class="rpage f' + L.font + (L.de && !d.own ? ' de' : '') + (d.song ? ' song' : '') + '">';
     let pi = -1;
     for (let i = a; i <= b; i++) {
       const s = this.sents[i];
-      if (s.pi !== pi) { if (pi >= 0) h += '</p>'; h += '<p>'; pi = s.pi; }
+      if (s.pi !== pi) { if (pi >= 0) h += '</p>'; const cho = d.cho && d.cho.includes(s.pi); h += cho ? '<p class="cho"><span class="chol">' + libWord('Estribillo') + '</span>' : '<p>'; pi = s.pi; }
       h += '<span class="sn' + (i === this.cur ? ' cur' : '') + '" data-s="' + i + '" data-ctx="' + esc(s.es) + '" data-de="' + esc(s.de) + '">' + wordsHTML(s.es) + '</span>';
       if (L.de && !d.own) h += '<span class="sde">' + esc(s.de) + '</span>';
       h += ' ';
@@ -209,7 +212,8 @@ const Reader = {
     else if (d.q) h += '<button class="btn" id="rQuiz">Fragen ▸</button>';
     else h += '<button class="btn" id="rDone">Fertig ✓</button>';
     h += '</div>';
-    if (this.page === 0 && !d.own && !(S.stats.readTip > 2)) { h += '<p class="hint">Tippe auf ein Wort für die Übersetzung · lange drücken oder ziehen für Satzteile · „DE" zeigt jeden Satz auf Deutsch.</p>'; S.stats.readTip = (S.stats.readTip || 0) + 1; }
+    if (this.page === 0 && !d.own && d.song && !(S.stats.songTip > 1)) { h += '<p class="hint">Tippe auf ein Wort für die Übersetzung · lange drücken oder ziehen für Satzteile · „DE" zeigt jede Zeile auf Deutsch · „Vorlesen" liest Zeile für Zeile (singen kann die Stimme leider nicht).</p>'; S.stats.songTip = (S.stats.songTip || 0) + 1; }
+    else if (this.page === 0 && !d.own && !(S.stats.readTip > 2)) { h += '<p class="hint">Tippe auf ein Wort für die Übersetzung · lange drücken oder ziehen für Satzteile · „DE" zeigt jeden Satz auf Deutsch.</p>'; S.stats.readTip = (S.stats.readTip || 0) + 1; }
     if (d.own && this.page === 0) h += '<p class="hint">Unbekannte Wörter: antippen und eine eigene Übersetzung eintragen – sie landet direkt im Vokabelheft.</p>';
     const P = UI.panel(h); P.querySelector('.sheet').classList.add('reader');
     const on = (id, fn) => { const el = P.querySelector(id); if (el) el.onclick = fn; };
@@ -308,7 +312,12 @@ const Reader = {
     let fresh = false;
     if (pass) fresh = Library.passed(d.id, this.ok + '/' + n);
     let h = libHead(pass ? '¡Muy bien!' : '¡Casi!', d.title);
-    if (pass) {
+    if (pass && d.song) {
+      h += '<div class="bigstamp song' + (fresh ? ' new' : '') + '"><b>APRENDIDA</b><span>' + esc(d.lvl) + '</span></div>';
+      const es = fresh ? '¡Canción aprendida!' : 'Ya conoces esta canción.';
+      h += '<p class="ctr" data-ctx="' + esc(es) + '">' + wordsHTML(es) + '</p><p class="hint ctr">' + this.ok + ' von ' + n + ' Antworten richtig. ' + (fresh ? 'Das Lied steht jetzt als „Aprendida ✓" in der Musikecke.' : '') + '</p>';
+      h += '<div class="row"><button class="btn" id="zMusic">Zur Musik</button><button class="btn sec" id="zText">◀ Zum Text</button></div>';
+    } else if (pass) {
       h += '<div class="bigstamp' + (fresh ? ' new' : '') + '"><b>LEÍDO</b><span>' + esc(d.lvl) + '</span></div>';
       const es = fresh ? '¡Has conseguido un sello!' : 'Ya tienes el sello de este libro.';
       h += '<p class="ctr" data-ctx="' + esc(es) + '">' + wordsHTML(es) + '</p><p class="hint ctr">' + this.ok + ' von ' + n + ' Antworten richtig. ' + (fresh ? 'Der Stempel ist in deinem Bibliotheksausweis.' : 'Für jedes Buch gibt es einen Stempel.') + '</p>';
@@ -321,12 +330,13 @@ const Reader = {
     const P = UI.panel(h); P.querySelector('.sheet').classList.add('reader');
     const on = (id, fn) => { const el = P.querySelector(id); if (el) el.onclick = fn; };
     on('#zShelf', () => Library.shelf(d.lvl));
+    on('#zMusic', () => Music.panel(d.src));
     on('#zCard', () => Library.cardPanel());
     on('#zText', () => { this.mode = 'read'; this.page = 0; this.render(); });
     on('#zAgain', () => this.quiz());
-    if (pass && fresh && S.settings.tts) Voice.say('¡Has conseguido un sello!');
+    if (pass && fresh && S.settings.tts) Voice.say(d.song ? '¡Canción aprendida!' : '¡Has conseguido un sello!');
   },
-  ownDone() { MyTexts.finish(this.doc.id); UI.toast('Gelesen ✓'); MyTexts.panel(); }
+  async ownDone() { const song = this.doc.song; await MyTexts.finish(this.doc.id); UI.toast('Gelesen ✓'); if (song) Music.panel('mias'); else MyTexts.panel(); }
 };
 
 // =====================================================================
@@ -373,6 +383,7 @@ const MyTexts = {
     return { known: k, lvl: k >= 92 ? 'A2' : k >= 82 ? 'B1' : k >= 70 ? 'B2' : 'C1' };
   },
   toDoc(rec) {
+    if (rec.cat === 'song') return Music.ownDoc(rec);
     let blocks = rec.text.replace(/\r/g, '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
     if (blocks.length < 2) blocks = rec.text.split(/\n/).map(x => x.trim()).filter(Boolean);
     const paras = blocks.map(b => b.replace(/\s+/g, ' ').split(/(?<=[.!?…])\s+(?=[¿¡«"“—–A-ZÁÉÍÓÚÑ0-9])/).filter(Boolean).map(es => ({ es, de: '' })));
@@ -380,7 +391,7 @@ const MyTexts = {
   },
   async panel() {
     let list = [];
-    try { list = (await TextDB.all()).sort((a, b) => b.ts - a.ts); } catch (e) { }
+    try { list = (await TextDB.all()).filter(t => t.cat !== 'song').sort((a, b) => b.ts - a.ts); } catch (e) { }
     let h = libHead('Mis textos', 'Eigene Texte');
     h += '<p class="hint">Füge eigene spanische Texte ein oder lade eine Datei (.txt oder .epub). Sie bleiben <b>nur auf diesem Gerät</b>.' + (TextDB.mode === 'mem' ? ' <b>Achtung:</b> Hier kann nichts dauerhaft gespeichert werden.' : '') + '</p>';
     h += '<div class="row"><button class="btn" id="mAdd">＋ Text hinzufügen</button></div><div class="books">';

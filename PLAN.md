@@ -21,4 +21,11 @@
   2. Speicherung eigener Videos (a: nur Untertitel, b: Video mit speichern).
   3. Belohnung nach 3 Filmen (Vorschlag: Filmplakat für die Wohnung).
 
-## Zusatz zu Block 5: Musik in der Bibliothek (in Klärung)
+## Zusatz zu Block 5: Musik in der Bibliothek – erledigt (Block 5b)
+
+- Musikecke vorne links in der Bibliothek mit vier Reitern:
+  - Del barrio: 3 eigene Lieder.
+  - Tradicionales: 4 Volkslieder und Martí.
+  - Famosas: 8 Liedkarten ohne Liedtext.
+  - Mis canciones: eigene Liedtexte.
+- Liedsprache im Wörterbuch: pa', to', na', 'tá, -ao/-ío und regelmäßige Verbformen.

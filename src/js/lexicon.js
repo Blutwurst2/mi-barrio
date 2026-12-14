@@ -250,9 +250,14 @@ const PHRASES = [
 // Spanische Texte der Oberfläche (für die Wörterbuchprüfung)
 const UI_ES = ['Aprende español en tu barrio', '¡Misión cumplida!', 'Misión', '¿Cómo te llamas?', '¡Vamos!', 'Tu nombre', 'Hola'];
 
+// Endungen regelmäßiger Verben (längste zuerst) → mögliche Infinitiv-Endungen
+const VERB_ENDS = [['aríamos', 'ar'], ['ábamos', 'ar'], ['aremos', 'ar'], ['íamos', 'er|ir'], ['ieron', 'er|ir'], ['iendo', 'er|ir'], ['aron', 'ar'], ['aste', 'ar'], ['ando', 'ar'], ['aban', 'ar'], ['abas', 'ar'],
+  ['arán', 'ar'], ['arás', 'ar'], ['aría', 'ar'], ['amos', 'ar'], ['iste', 'er|ir'], ['emos', 'er'], ['imos', 'ir'], ['erán', 'er'], ['irán', 'ir'], ['aba', 'ar'], ['ará', 'ar'], ['aré', 'ar'],
+  ['erá', 'er'], ['eré', 'er'], ['irá', 'ir'], ['iré', 'ir'], ['ían', 'er|ir'], ['ías', 'er|ir'], ['ía', 'er|ir'], ['ió', 'er|ir'], ['qué', 'car'], ['gué', 'gar'], ['cé', 'zar'], ['é', 'ar'], ['ó', 'ar'], ['í', 'er|ir'],
+  ['as', 'ar'], ['an', 'ar'], ['es', 'er|ir|ar'], ['en', 'er|ir|ar'], ['a', 'ar|er|ir'], ['e', 'ar|er|ir'], ['o', 'ar|er|ir']].map(([e, i]) => [e, i.split('|')]);
 function lookupWord(word) {
   const k = String(word).toLowerCase();
-  let lemma = k, note = '', e = null;
+  let lemma = k, note = '', e = null, guess = false;
   const f = FORMS[k];
   if (f) { lemma = f[0]; note = f[1]; e = LEX[lemma]; }
   else e = LEX[k];
@@ -264,9 +269,29 @@ function lookupWord(word) {
     if (k.endsWith('a')) tries.push([k.slice(0, -1) + 'o', 'weibliche Form']);
     for (const [l, n] of tries) if (LEX[l]) { lemma = l; note = n; e = LEX[l]; break; }
   }
+  // Lied- und Umgangssprache: -ao = -ado, -ío = -ido (enamorao, perdío)
+  if (!e) {
+    const m = k.match(/^(.{2,})(ao|aos|ío|íos)$/);
+    if (m) {
+      const full = m[1] + { ao: 'ado', aos: 'ados', ío: 'ido', íos: 'idos' }[m[2]];
+      const r = full !== k && lookupWord(full);
+      if (r && !r.unknown && r.pos !== 'eigene Übersetzung') return Object.assign(r, { word, note: 'Umgangssprache: „' + k + '" = „' + full + '"' + (r.note ? ' · ' + r.note : '') });
+    }
+  }
+  // Partizip: -ado → -ar, -ido → -er/-ir (auch weiblich und Plural)
+  if (!e) {
+    const m = k.match(/^(.{2,})(ad|id)(o|a|os|as)$/);
+    if (m) for (const inf of m[2] === 'ad' ? ['ar'] : ['er', 'ir']) if (LEX[m[1] + inf]) { lemma = m[1] + inf; e = LEX[lemma]; note = 'Partizip (' + (m[2] === 'ad' ? '-ado' : '-ido') + ') – z. B. „he ' + m[1] + m[2] + 'o"'; guess = true; break; }
+  }
+  // regelmäßige Verbformen (für eigene Texte und Liedtexte): Endung abschneiden, Infinitiv suchen
   if (!e && typeof S !== 'undefined' && S && S.myLex && S.myLex[k]) return { word, lemma: k, de: S.myLex[k], pos: 'eigene Übersetzung', note: 'Von dir eingetragen' };
+  if (!e) for (const [end, infs] of VERB_ENDS) {
+    if (!k.endsWith(end) || k.length - end.length < 2) continue;
+    const st = k.slice(0, -end.length), inf = infs.map(x => st + x).find(x => LEX[x] && LEX[x][1] === 'Verb');
+    if (inf) { lemma = inf; e = LEX[inf]; note = 'vermutlich eine Form von „' + inf + '"'; guess = true; break; }
+  }
   if (!e) return { word, unknown: true };
-  return { word, lemma, de: e[0], pos: e[1], note };
+  return { word, lemma, de: e[0], pos: e[1], note, guess };
 }
 const WORD_RE = /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g;
 function tokensOf(text) { return (String(text).match(WORD_RE) || []).map(w => w.toLowerCase()); }

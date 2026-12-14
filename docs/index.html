@@ -347,6 +347,28 @@ p.ctr{font-size:20px}
 #pop .own .btn{min-height:42px;padding:4px 10px;font-size:15px}
 @media (max-width:520px){.rpage{padding:12px}.rpage.f2{font-size:22px}.rpage.f3{font-size:26px}.book .bt{font-size:17px}.carne .cb img{width:56px;height:53px}}
 @media (prefers-reduced-motion:reduce){.bigstamp.new{animation:none}}
+/* Block 5b: Musik */
+.mtabs{margin:4px 0 2px}
+.mtabs button{line-height:1.15;padding:4px 6px;font-size:15px}
+.mtabs button small{display:block;font-size:11px;font-weight:400;color:var(--muted)}
+.disc{flex:none;position:relative;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,#f1ece0 0 7%,var(--c) 8% 30%,#1d1a1f 31% 100%);box-shadow:0 0 0 2px var(--ink),inset 0 0 0 7px #1d1a1f,inset 0 0 0 8px #3a363e,inset 0 0 0 12px #1d1a1f,inset 0 0 0 13px #3a363e}
+.disc.big{width:84px;height:84px}
+.scard{display:flex;gap:14px;align-items:center;background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:10px 12px;margin:6px 0 4px}
+.scard dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:15px}
+.scard dt{color:var(--muted)}.scard dd{margin:0;font-weight:700}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.kwi{background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:5px 10px;font-size:18px}
+.kwi small{display:block;font-size:12px;color:var(--muted)}
+.rart{display:flex;align-items:center;gap:10px;margin:2px 0 8px;font-weight:700}
+.rart .disc{width:34px;height:34px}
+.rart small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.rpage.song .sn{display:block;padding-left:1.1em;text-indent:-1.1em}
+.rpage.song .sde{margin-left:1.1em}
+.rpage.song p{margin:0 0 1em}
+.rpage.song p.cho{padding:4px 0 4px 12px;border-left:4px solid #9a7ac4;background:rgba(106,79,148,.07);border-radius:0 3px 3px 0}
+.chol{display:block;font-size:.58em;color:#6a4f94;letter-spacing:.04em;line-height:1.3}
+.bigstamp.song{color:#6a4f94;box-shadow:inset 0 0 0 5px #6a4f94,inset 0 0 0 10px var(--cream),inset 0 0 0 12px #6a4f94;font-size:21px}
+@media (max-width:520px){.mtabs button small{display:none}.mtabs button{flex:1 1 auto;font-size:12px;padding:4px 2px}.disc.big{width:64px;height:64px}}
 .empty{background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:16px;margin-top:10px}
 .ai{background:#e8f0fa;box-shadow:inset 4px 0 0 var(--blue);padding:10px 12px;border-radius:4px;margin-top:8px;font-size:15px}
 /* Toast & Überblendung */
@@ -478,7 +500,7 @@ p.ctr{font-size:20px}
 // ---- core.js ----
 // ---------- Grundlagen ----------
 const T = 16; // Kachelgröße in Pixeln (Pixelart-Einheit)
-const VERSION = '0.5 · Block 5';
+const VERSION = '0.5b · Block 5b';
 const $ = (s, r = document) => r.querySelector(s);
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2407,6 +2429,37 @@ function corkBoardArt() {
   note(3, 3, 11, 10, '#f4f0e4', '#c8442f'); note(16, 4, 9, 8, '#f2d27a', '#2f5f98'); note(5, 14, 8, 7, '#a8d4c4', '#e3b13c'); note(16, 13, 10, 8, '#f4f0e4', '#3f8a3e');
   return outlineSel(P.done());
 }
+// Musikschrank: Plattenspieler, Plattenkiste und Lautsprecher, vorne das Schild „MÚSICA"
+function musicCabArt() {
+  const W = 64, H = 40, P = painter(W, H);
+  const wd = KA('#6b4029'), wl = lit(wd, 0.18), wdd = lit(wd, -0.3), top = KA('#8a5a3a'), brass = KA('#d9b25a');
+  // Korpus
+  P.rect(0, 18, W, 4, top); P.rect(0, 18, W, 1, lit(top, 0.22)); P.rect(0, 21, W, 1, lit(top, -0.3));
+  P.rect(1, 22, W - 2, 14, wd); P.rect(1, 35, W - 2, 1, wdd);
+  for (const x of [3, W - 17]) { P.rect(x, 24, 14, 10, wdd); P.rect(x + 1, 25, 12, 8, wl); P.rect(x + 2, 26, 10, 6, wd); }
+  P.px(14, 29, brass); P.px(W - 15, 29, brass);
+  P.rect(3, 36, 3, 4, wdd); P.rect(W - 6, 36, 3, 4, wdd);
+  // Schild
+  const label = 'MÚSICA', sw = textW(label) + 8, sx = Math.round(W / 2 - sw / 2);
+  P.rect(sx, 24, sw, 10, KA('#efe6cf')); P.rect(sx, 24, sw, 1, KA('#ffffff')); P.rect(sx, 33, sw, 1, KA('#b9a984'));
+  // Plattenspieler
+  const tb = KA('#a0703f');
+  P.rect(3, 10, 24, 8, tb); P.rect(3, 10, 24, 1, lit(tb, 0.25)); P.rect(3, 15, 24, 3, lit(tb, -0.25));
+  P.ell(13, 12, 8, 2, KA('#1d1a1f')); P.ell(13, 12, 6, 1, KA('#34303a')); P.rect(12, 12, 3, 1, KA('#d8443a'));
+  P.rect(23, 9, 2, 2, KA('#c8c8cc')); P.rect(21, 11, 2, 1, KA('#c8c8cc')); P.rect(19, 12, 2, 1, KA('#c8c8cc'));
+  P.px(6, 16, brass); P.px(9, 16, brass);
+  // Plattenkiste mit Hüllen
+  [['#c8442f', 3], ['#2f5f98', 5], ['#e3b13c', 7], ['#3f8a3e', 9]].forEach(([c, y]) => { const k = KA(c); P.rect(30, y, 16, 12 - y, k); P.rect(30, y, 16, 1, lit(k, 0.25)); P.px(43, y + 1, lit(k, 0.4)); });
+  P.rect(29, 12, 18, 6, wd); P.rect(29, 12, 18, 1, wl); P.rect(32, 14, 12, 2, wdd);
+  // Lautsprecher
+  const sp = KA('#2e2a30');
+  P.rect(50, 4, 11, 14, sp); P.rect(50, 4, 11, 1, lit(sp, 0.3));
+  P.ell(55, 8, 2, 2, lit(sp, 0.25)); P.px(55, 8, lit(sp, 0.5));
+  P.ell(55, 13, 3, 3, lit(sp, 0.2)); P.ell(55, 13, 1, 1, lit(sp, 0.45));
+  const c = outlineSel(P.done());
+  pixText(c.getContext('2d'), label, sx + 5, 27, '#5a3826');
+  return c;
+}
 
 // ---- art-people.js ----
 // =====================================================================
@@ -2777,6 +2830,7 @@ const PROP_TYPES = {
   sillon: { art: v => armchairArt(v), fw: 1, fh: 1, es: 'el sillón', de: 'der Sessel', sh: [9, 2] },
   lampara: { art: () => floorLampArt(), fw: 1, fh: 1, es: 'la lámpara', de: 'die Lampe', sh: [5, 2] },
   mesita: { art: () => sideTableArt(), fw: 1, fh: 1, es: 'la mesita', de: 'das Tischchen', sh: [7, 2] },
+  musica: { art: () => musicCabArt(), fw: 4, fh: 1, es: 'la música', de: 'die Musik – Liedtexte zum Mitlesen', lib: 'musica', verb: 'Escuchar', reach: 1.9, sh: [30, 3] },
   revistero: { art: () => newsRackArt(), fw: 1, fh: 1, es: 'los periódicos', de: 'die Zeitungen', lib: 'prensa', verb: 'Leer', sh: [9, 2] },
   mostradorBib: { art: () => libDeskArt(5), fw: 5, fh: 1, es: 'el mostrador de préstamo', de: 'die Ausleihtheke' },
   ordenador: { art: () => libPcArt(), fw: 1, fh: 1, lift: 26, solid: false, onCounter: true, es: 'el ordenador', de: 'der Computer' },
@@ -2968,9 +3022,12 @@ function buildBiblio() {
       ['lampara', 15, 6], ['sillon', 16, 7, 0], ['mesita', 17, 7], ['sillon', 18, 7, 1], ['revistero', 20, 7], ['macetaG', 20, 9, 3],
       // Ausleihe
       ['mostradorBib', 14, 12], ['ordenador', 15, 12], ['librosPila', 17, 12],
-      ['planta', 1, 14], ['planta', 20, 14]
+      ['planta', 1, 14], ['planta', 20, 14],
+      // Musikecke vorne links
+      ['musica', 3, 14]
     ],
     areas: [
+      [1, 12, 8, 3, 'Rincón de música', 'Musikecke'],
       [15, 5, 6, 5, 'Rincón de lectura', 'Leseecke'],
       [13, 11, 8, 4, 'Préstamo', 'Ausleihe']
     ],
@@ -3447,6 +3504,7 @@ const DIALOGS = {
       again: { s: '¡Hola otra vez, {name}! ¿Qué tal la lectura?', d: 'Hallo nochmal, {name}! Wie läuft das Lesen?', opts: () => Library.carmenOpts() },
       rec: { s: () => Library.recES(), d: () => Library.recDe(), fx: () => Library.point(), go: 'more' },
       sellos: { s: () => Library.stampsES(), d: () => Library.stampsDe(), go: 'more' },
+      musica: { s: 'Sí. En el rincón de música, al lado de la entrada, hay letras de canciones con traducción. También puede guardar sus canciones favoritas.', d: 'Ja. In der Musikecke neben dem Eingang gibt es Liedtexte mit Übersetzung. Sie können dort auch Ihre Lieblingslieder speichern.', g: { letras: 'die Liedtexte – „la letra" = der Liedtext (auch: der Buchstabe)', rincón: 'die Ecke', entrada: 'der Eingang', favoritas: 'Lieblings- – „canción favorita" = Lieblingslied' }, fx: () => Library.point('musica'), go: 'more' },
       mis: { s: 'Sí, claro. Puede poner sus textos en la estantería «Mis textos», al fondo a la derecha.', d: 'Ja, natürlich. Sie können Ihre Texte in das Regal „Mis textos" stellen, ganz hinten rechts.', g: { fondo: '„al fondo" = ganz hinten', derecha: 'rechts – „a la derecha"' }, fx: () => Library.point('mis'), go: 'more' },
       more: { s: '¿Algo más?', d: 'Sonst noch etwas?', opts: () => Library.carmenOpts(true) },
       bye: { s: 'De nada. ¡Hasta pronto, {name}!', d: 'Gern geschehen. Bis bald, {name}!', end: true },
@@ -3477,7 +3535,17 @@ const DIALOGS = {
       u3b: { s: 'Pues mira los libros de A2. ¡Son cortos y muy divertidos!', d: 'Dann schau dir die A2-Bücher an. Sie sind kurz und sehr lustig!', go: 'u4' },
       u4: { s: 'Por cierto, me llamo Lucía. ¿Y tú?', d: 'Übrigens, ich heiße Lucía. Und du?', opts: [{ t: 'Me llamo {name}. Encantad[o|a].', d: 'Ich heiße {name}. Freut mich.', go: 'u5' }] },
       u5: { s: 'Encantada, {name}. ¡Suerte con el español!', d: 'Freut mich, {name}. Viel Glück mit dem Spanisch!', fx: () => meet('lucia'), end: true },
-      again: { s: '¡Hola, {name}! Sigo con mi examen… ¡Qué difícil es la historia!', d: 'Hallo, {name}! Ich lerne weiter für meine Prüfung … Wie schwer Geschichte ist!', g: { sigo: '(ich) mache weiter – von „seguir"' }, end: true }
+      again: {
+        s: '¡Hola, {name}! Sigo con mi examen… ¡Qué difícil es la historia!', d: 'Hallo, {name}! Ich lerne weiter für meine Prüfung … Wie schwer Geschichte ist!', g: { sigo: '(ich) mache weiter – von „seguir"' },
+        opts: [
+          { t: '¿Te gusta la música?', d: 'Magst du Musik?', go: 'm1' },
+          { t: '¡Suerte con el examen!', d: 'Viel Glück bei der Prüfung!', go: 'm0' }
+        ]
+      },
+      m0: { s: '¡Gracias! La voy a necesitar.', d: 'Danke! Das werde ich brauchen.', g: { la: 'sie – hier: „la suerte" (das Glück)' }, end: true },
+      m1: { s: '¡Me encanta! Yo también escribo canciones. Una se llama «Canción para Rosa».', d: 'Ich liebe sie! Ich schreibe auch selbst Lieder. Eins heißt „Lied für Rosa".', g: { escribo: '(ich) schreibe – von „escribir"' }, go: 'm2' },
+      m2: { s: 'Es sobre Rosa y su marido Antonio. Está en el rincón de música, al lado de la puerta. ¡Escúchala y luego me dices qué te parece!', d: 'Es handelt von Rosa und ihrem Mann Antonio. Es ist in der Musikecke neben der Tür. Hör es dir an und sag mir dann, wie du es findest!', g: { escúchala: 'hör sie dir an – escucha + la (die Canción)', parece: '„qué te parece" = wie findest du es?' }, fx: () => Library.point('musica'), go: 'm3' },
+      m3: { s: () => Library.isRead('s-rosa') ? '¿Ya la has escuchado? ¡Qué ilusión! Gracias por aprenderte mi canción.' : 'Allí también hay canciones famosas, ¡y puedes añadir las tuyas!', d: () => Library.isRead('s-rosa') ? 'Du hast es schon gehört? Wie schön! Danke, dass du mein Lied gelernt hast.' : 'Dort gibt es auch berühmte Lieder, und du kannst deine eigenen hinzufügen!', g: { aprenderte: 'dir … beibringen, lernen – „aprenderse algo" = sich etwas aneignen', tuyas: 'deine (eigenen)' }, end: true }
     }
   },
   leo: {
@@ -3789,6 +3857,236 @@ const READINGS = [
 ];
 const readingById = id => READINGS.find(r => r.id === id) || null;
 
+// ---- songs.js ----
+// =====================================================================
+// Musik in der Bibliothek
+// SONGS: vollständige Liedtexte mit Zeilenübersetzung – nur eigene Lieder
+//        (erfundene Bands aus dem Viertel) und gemeinfreie Volkslieder/Gedichte.
+// SONG_CARDS: Infokarten zu bekannten Liedern – ohne Liedtext (Urheberrecht);
+//        den Text fügt man selbst ein, er bleibt nur auf dem Gerät.
+// p: Strophen → Zeilen [spanisch, deutsch] · cho: Strophen, die Refrain sind
+// =====================================================================
+const SONG_TABS = [
+  ['barrio', 'Del barrio', 'Bands aus dem Viertel'],
+  ['trad', 'Tradicionales', 'Volkslieder & Gedichte'],
+  ['famosas', 'Famosas', 'Bekannte Lieder'],
+  ['mias', 'Mis canciones', 'Deine Liedtexte']
+];
+const SONGS = (() => {
+  const plazaCho = [
+    ['¡Ay, qué bonita es la vida en mi barrio!', 'Ach, wie schön ist das Leben in meinem Viertel!'],
+    ['No hace falta dinero, no hace falta horario.', 'Man braucht kein Geld, man braucht keinen Zeitplan.'],
+    ['Un café con los vecinos, un saludo, un abrazo,', 'Ein Kaffee mit den Nachbarn, ein Gruß, eine Umarmung,'],
+    ['¡y la plaza baila conmigo paso a paso!', 'und die Plaza tanzt mit mir, Schritt für Schritt!']
+  ];
+  const barrioCho = [
+    ['To\' el barrio en la plaza, to\' el mundo a bailar,', 'Das ganze Viertel auf der Plaza, alle Welt zum Tanzen,'],
+    ['pa\' la fuente, pa\' la calle, nadie se quiere acostar.', 'zum Brunnen, auf die Straße – niemand will ins Bett.'],
+    ['Mueve, mueve, que la noche es pa\' gozar,', 'Beweg dich, beweg dich, die Nacht ist zum Genießen da,'],
+    ['¡to\' el barrio, to\' el barrio, nadie para de bailar!', 'das ganze Viertel, das ganze Viertel – niemand hört auf zu tanzen!']
+  ];
+  const rosaCho = [
+    ['Hay amores que no se van,', 'Es gibt Lieben, die nicht vergehen,'],
+    ['que se quedan en un banco, en un trozo de pan,', 'die auf einer Bank bleiben, in einem Stück Brot,'],
+    ['hay amores que vuelven a volar', 'es gibt Lieben, die wieder fliegen,'],
+    ['cada mañana sobre la fuente de la plaza.', 'jeden Morgen über dem Brunnen auf der Plaza.']
+  ];
+  const coloresCho = [
+    ['Y por eso los grandes amores de muchos colores me gustan a mí,', 'Und darum gefallen mir die großen Lieben in vielen Farben,'],
+    ['y por eso los grandes amores de muchos colores me gustan a mí.', 'und darum gefallen mir die großen Lieben in vielen Farben.']
+  ];
+  return [
+    // ---------------- Bands aus dem Viertel (eigene Lieder) ----------------
+    {
+      id: 's-plaza', src: 'barrio', lvl: 'A2', title: 'Sábado en la plaza', titleDe: 'Samstag auf der Plaza', artist: 'Orquesta La Fuente', genre: 'Salsa', col: '#c9822a',
+      note: 'Eine erfundene Salsa-Band aus dem Viertel. Salsa kommt aus der Karibik und aus New York: Trompeten, Klavier, Trommeln – und ein Chor, der den Refrain wiederholt.',
+      p: [
+        [['El sábado en la plaza, la tarde huele a café,', 'Am Samstag auf der Plaza riecht der Nachmittag nach Kaffee,'], ['Marta canta en la barra, Ernesto mueve el pie.', 'Marta singt an der Theke, Ernesto wippt mit dem Fuß.'], ['Las palomas en la fuente, los niños con el balón,', 'Die Tauben am Brunnen, die Kinder mit dem Ball,'], ['y todo el barrio canta la misma canción.', 'und das ganze Viertel singt dasselbe Lied.']],
+        plazaCho,
+        [['Rosa da pan a las palomas, Leo corre detrás,', 'Rosa gibt den Tauben Brot, Leo rennt hinterher,'], ['Paco sale del súper con un melón de más.', 'Paco kommt aus dem Supermarkt mit einer Melone zu viel.'], ['Carmen lee en un banco, Lucía toca el tambor,', 'Carmen liest auf einer Bank, Lucía spielt die Trommel,'], ['y el sol se va despacio, pintando todo de color.', 'und die Sonne geht langsam unter und malt alles bunt an.']],
+        plazaCho,
+        [['Y cuando llega la noche y se encienden las farolas,', 'Und wenn die Nacht kommt und die Laternen angehen,'], ['nadie quiere irse a casa, nadie se queda a solas.', 'will niemand nach Hause gehen, niemand bleibt allein.'], ['¡Que siga la música, que siga la fiesta,', 'Die Musik soll weitergehen, die Party soll weitergehen,'], ['que mi barrio no duerme y nunca se acuesta!', 'denn mein Viertel schläft nicht und geht nie ins Bett!']]
+      ],
+      cho: [1, 3],
+      q: [
+        ['¿Dónde canta Marta?', 'Wo singt Marta?', ['En la barra.', 'En la fuente.', 'En el supermercado.']],
+        ['Completa: «Un café con los…, un saludo, un abrazo».', 'Ergänze die Zeile aus dem Refrain.', ['vecinos', 'turistas', 'perros']],
+        ['¿Qué pasa cuando llega la noche?', 'Was passiert, wenn die Nacht kommt?', ['Nadie quiere irse a casa.', 'Todos se van a dormir.', 'Cierran la plaza.']]
+      ]
+    },
+    {
+      id: 's-barrio', src: 'barrio', lvl: 'B1', title: 'To\' el barrio', titleDe: 'Das ganze Viertel', artist: 'MC Lunes', genre: 'Reguetón', col: '#6a4f94',
+      note: 'MC Lunes ist ein erfundener Rapper aus der Calle de las Flores. Im Reggaeton (spanisch: reguetón) hört man viel Umgangssprache aus der Karibik: pa\' = para, to\' = todo, na\' = nada, \'tá = está und -ao/-ío statt -ado/-ido (enamorao = enamorado).',
+      p: [
+        [['¡Dale! MC Lunes, desde la Calle de las Flores pa\'l mundo entero.', 'Los geht\'s! MC Lunes, aus der Calle de las Flores für die ganze Welt.']],
+        [['Es viernes por la noche y el barrio \'tá encendío,', 'Es ist Freitagnacht und das Viertel ist in Fahrt (wörtlich: angezündet),'], ['la luna sobre la fuente, el calor no se ha ido.', 'der Mond über dem Brunnen, die Hitze ist noch nicht weg.'], ['Bajé del tercero sin pensar en na\',', 'Ich bin aus dem dritten Stock runter, ohne an irgendwas zu denken,'], ['porque cuando suena el ritmo, nadie se queda atrás.', 'denn wenn der Rhythmus läuft, bleibt niemand zurück.']],
+        barrioCho,
+        [['Tú \'tás en la esquina, yo te miro y tú a mí,', 'Du stehst an der Ecke, ich schaue dich an und du mich,'], ['llevo una semana enamorao, no sé qué hacer sin ti.', 'ich bin seit einer Woche verliebt, ich weiß nicht, was ich ohne dich machen soll.'], ['No tengo carro ni dinero, solo tengo este flow,', 'Ich habe weder Auto noch Geld, ich habe nur diesen Flow,'], ['pero si me das la mano, el barrio te lo enseño yo.', 'aber wenn du mir die Hand gibst, zeige ich dir das Viertel.']],
+        barrioCho,
+        [['Y si mañana Rosa dice que hicimos mucho ruido,', 'Und wenn Rosa morgen sagt, dass wir viel Lärm gemacht haben,'], ['le pedimos perdón… ¡pero qué bien lo hemos vivío!', 'bitten wir sie um Verzeihung … aber was für eine schöne Zeit wir hatten!']]
+      ],
+      cho: [2, 4],
+      q: [
+        ['¿Qué día es en la canción?', 'Welcher Tag ist im Lied?', ['El viernes.', 'El sábado.', 'El domingo.']],
+        ['¿Qué significa «to\' el barrio»?', 'Was bedeutet „to\' el barrio"?', ['Todo el barrio.', 'Toda la noche.', 'Tu barrio.']],
+        ['¿Qué tiene el cantante?', 'Was hat der Sänger?', ['Solo su flow.', 'Un carro y mucho dinero.', 'Una casa en la playa.']]
+      ]
+    },
+    {
+      id: 's-rosa', src: 'barrio', lvl: 'B1', title: 'Canción para Rosa', titleDe: 'Lied für Rosa', artist: 'Lucía Ríos', genre: 'Balada', col: '#2f7a8f',
+      note: 'Diese Ballade hat Lucía geschrieben – die Studentin aus der Bibliothek. Sie erzählt die Geschichte von Rosa und Antonio. Die ganze Geschichte steht im Regal B2: „Las palomas de Rosa".',
+      p: [
+        [['Cada mañana, en el banco de siempre,', 'Jeden Morgen, auf der gewohnten Bank,'], ['Rosa da de comer a las palomas,', 'füttert Rosa die Tauben,'], ['les habla bajito, como a viejos amigos,', 'sie spricht leise mit ihnen wie mit alten Freunden,'], ['y todas se llaman igual: Paloma.', 'und alle heißen gleich: Paloma.']],
+        rosaCho,
+        [['Antonio era cartero, tímido y callado,', 'Antonio war Briefträger, schüchtern und still,'], ['les dejaba a las palomas migas en el suelo.', 'er streute den Tauben Krümel auf den Boden.'], ['Un día compartieron el banco y el bocadillo,', 'Eines Tages teilten sie sich die Bank und das Brötchen,'], ['y hoy Antonio la mira desde el cielo.', 'und heute schaut Antonio vom Himmel auf sie herab.']],
+        rosaCho,
+        [['Leo le tira de la mano: «¡Abuela, mira, los pájaros del abuelo!»', 'Leo zieht sie an der Hand: „Oma, schau, Opas Vögel!"'], ['Y Rosa sonríe, porque sabe que no está sola.', 'Und Rosa lächelt, weil sie weiß, dass sie nicht allein ist.']],
+        rosaCho
+      ],
+      cho: [1, 3, 5],
+      q: [
+        ['¿Cómo se llaman todas las palomas?', 'Wie heißen alle Tauben?', ['Paloma.', 'Rosa.', 'Lunes.']],
+        ['¿Qué era Antonio?', 'Was war Antonio von Beruf?', ['Cartero.', 'Camarero.', 'Bibliotecario.']],
+        ['Completa: «Hay amores que no se…».', 'Ergänze die erste Zeile des Refrains.', ['van', 'comen', 'leen']]
+      ]
+    },
+    // ---------------- Volkslieder und Gedichte (gemeinfrei) ----------------
+    {
+      id: 't-arroz', src: 'trad', lvl: 'A1', title: 'Arroz con leche', titleDe: 'Milchreis', artist: 'Tradicional', genre: 'Canción infantil', col: '#4f8f4a',
+      note: 'Ein altes Kinderlied aus Spanien, das man in ganz Lateinamerika kennt. Die Kinder singen es im Kreis; bei „con esta sí, con esta no" zeigt eines auf die anderen. Das Rollenbild darin ist sehr alt – heute gibt es viele neue Varianten.',
+      p: [
+        [['Arroz con leche, me quiero casar', 'Milchreis, ich möchte heiraten'], ['con una señorita de San Nicolás,', 'ein Fräulein aus San Nicolás,'], ['que sepa coser, que sepa bordar,', 'das nähen kann, das sticken kann,'], ['que sepa abrir la puerta para ir a jugar.', 'das die Tür aufmachen kann, um spielen zu gehen.']],
+        [['Con esta sí, con esta no,', 'Mit dieser ja, mit dieser nein,'], ['con esta señorita me caso yo.', 'dieses Fräulein heirate ich.']]
+      ],
+      cho: [1],
+      q: [
+        ['¿De dónde es la señorita?', 'Woher ist das Fräulein?', ['De San Nicolás.', 'De Madrid.', 'Del barrio.']],
+        ['¿Qué tiene que saber hacer?', 'Was soll sie können?', ['Coser y bordar.', 'Cocinar y cantar.', 'Leer y escribir.']],
+        ['Completa: «Arroz con…, me quiero casar».', 'Ergänze die erste Zeile.', ['leche', 'pollo', 'tomate']]
+      ]
+    },
+    {
+      id: 't-pollitos', src: 'trad', lvl: 'A1', title: 'Los pollitos dicen', titleDe: 'Die Küken sagen', artist: 'Tradicional', genre: 'Canción infantil', col: '#4f8f4a',
+      note: 'Eines der bekanntesten Kinderlieder Lateinamerikas. Tiergeräusche auf Spanisch: Küken sagen „pío", Hunde „guau", Katzen „miau".',
+      p: [
+        [['Los pollitos dicen «pío, pío, pío»', 'Die Küken sagen „piep, piep, piep",'], ['cuando tienen hambre, cuando tienen frío.', 'wenn sie Hunger haben, wenn ihnen kalt ist.']],
+        [['La gallina busca el maíz y el trigo,', 'Die Henne sucht den Mais und den Weizen,'], ['les da la comida y les presta abrigo.', 'sie gibt ihnen Futter und hält sie warm.']],
+        [['Bajo sus dos alas, acurrucaditos,', 'Unter ihren beiden Flügeln, eng angekuschelt,'], ['duermen los pollitos hasta el otro día.', 'schlafen die Küken bis zum nächsten Tag.']]
+      ],
+      cho: [],
+      q: [
+        ['¿Qué dicen los pollitos?', 'Was sagen die Küken?', ['«Pío, pío, pío».', '«Miau, miau».', '«Guau, guau».']],
+        ['¿Cuándo lo dicen?', 'Wann sagen sie es?', ['Cuando tienen hambre o frío.', 'Cuando están contentos.', 'Cuando ven el sol.']],
+        ['¿Dónde duermen los pollitos?', 'Wo schlafen die Küken?', ['Bajo las alas de la gallina.', 'En un árbol.', 'En la cocina.']]
+      ]
+    },
+    {
+      id: 't-colores', src: 'trad', lvl: 'A2', title: 'De colores', titleDe: 'In bunten Farben', artist: 'Tradicional', genre: 'Canción popular', col: '#2f7a8f',
+      note: 'Ein Volkslied aus Spanien, das man in Mexiko und auf Festen in ganz Lateinamerika singt. Es feiert den Frühling, die Farben – und die Liebe.',
+      p: [
+        [['De colores, de colores se visten los campos en la primavera,', 'In Farben, in bunten Farben kleiden sich die Felder im Frühling,'], ['de colores, de colores son los pajaritos que vienen de afuera,', 'bunt, ganz bunt sind die Vögelchen, die von draußen kommen,'], ['de colores, de colores es el arco iris que vemos lucir.', 'bunt, ganz bunt ist der Regenbogen, den wir leuchten sehen.']],
+        coloresCho,
+        [['Canta el gallo, canta el gallo con el quiri, quiri, quiri, quiri, quiri,', 'Der Hahn kräht, der Hahn kräht mit Kikeriki,'], ['la gallina, la gallina con el cara, cara, cara, cara, cara,', 'die Henne, die Henne mit Gack-gack-gack,'], ['los polluelos, los polluelos con el pío, pío, pío, pío, pí.', 'die Küken, die Küken mit Piep-piep-piep.']],
+        coloresCho
+      ],
+      cho: [1, 3],
+      q: [
+        ['¿Cuándo se visten de colores los campos?', 'Wann werden die Felder bunt?', ['En la primavera.', 'En el invierno.', 'En el otoño.']],
+        ['Completa: «Canta el… con el quiri, quiri, quiri».', 'Ergänze die Zeile.', ['gallo', 'perro', 'gato']],
+        ['¿Qué vemos lucir de colores?', 'Was sehen wir in bunten Farben leuchten?', ['El arco iris.', 'La luna.', 'El mar.']]
+      ]
+    },
+    {
+      id: 't-mananitas', src: 'trad', lvl: 'B1', title: 'Las mañanitas', titleDe: 'Das Morgenständchen', artist: 'Tradicional (México)', genre: 'Canción popular', col: '#c9822a',
+      note: 'Das traditionelle Geburtstagslied in Mexiko. Man singt es oft früh am Morgen als Ständchen, manchmal mit einer Mariachi-Band. „El día de tu santo" ist der Namenstag – heute singt man es meist zum Geburtstag.',
+      p: [
+        [['Estas son las mañanitas que cantaba el rey David,', 'Das ist das Morgenständchen, das König David sang,'], ['hoy por ser día de tu santo te las cantamos a ti.', 'weil heute dein Namenstag ist, singen wir es für dich.']],
+        [['Despierta, mi bien, despierta, mira que ya amaneció,', 'Wach auf, mein Schatz, wach auf, sieh doch, es ist schon Tag geworden,'], ['ya los pajarillos cantan, la luna ya se metió.', 'die Vöglein singen schon, der Mond ist schon untergegangen.']],
+        [['Qué linda está la mañana en que vengo a saludarte,', 'Wie schön ist der Morgen, an dem ich komme, um dich zu grüßen,'], ['venimos todos con gusto y placer a felicitarte.', 'wir kommen alle gern und mit Freude, um dir zu gratulieren.']],
+        [['El día en que tú naciste nacieron todas las flores,', 'An dem Tag, an dem du geboren wurdest, wurden alle Blumen geboren,'], ['y en la pila del bautismo cantaron los ruiseñores.', 'und am Taufbecken sangen die Nachtigallen.']],
+        [['Ya viene amaneciendo, ya la luz del día nos dio,', 'Es wird schon hell, das Tageslicht hat uns schon erreicht,'], ['levántate de mañana, mira que ya amaneció.', 'steh früh auf, sieh doch, es ist schon Tag geworden.']]
+      ],
+      cho: [1],
+      q: [
+        ['¿Quién cantaba las mañanitas?', 'Wer sang das Morgenständchen?', ['El rey David.', 'Los ruiseñores.', 'La luna.']],
+        ['¿Qué hacen los pajarillos?', 'Was machen die Vöglein?', ['Cantan.', 'Duermen.', 'Comen.']],
+        ['Completa: «Despierta, mi bien, despierta, mira que ya…».', 'Ergänze die Zeile.', ['amaneció', 'anocheció', 'se durmió']]
+      ]
+    },
+    {
+      id: 't-marti', src: 'trad', lvl: 'B2', title: 'Versos sencillos', titleDe: 'Einfache Verse (Auswahl)', artist: 'José Martí (1891)', genre: 'Poema', col: '#a8443a',
+      note: 'José Martí (1853–1895) war ein kubanischer Dichter und ist Kubas Nationalheld. Einige dieser Strophen aus seinem Buch „Versos sencillos" singt man im weltberühmten Lied „Guantanamera".',
+      p: [
+        [['Yo soy un hombre sincero', 'Ich bin ein aufrichtiger Mensch'], ['de donde crece la palma,', 'von dort, wo die Palme wächst,'], ['y antes de morirme quiero', 'und bevor ich sterbe, möchte ich'], ['echar mis versos del alma.', 'meine Verse aus der Seele hinausschicken.']],
+        [['Mi verso es de un verde claro', 'Mein Vers ist von hellem Grün'], ['y de un carmín encendido:', 'und von leuchtendem Karminrot:'], ['mi verso es un ciervo herido', 'mein Vers ist ein verwundeter Hirsch,'], ['que busca en el monte amparo.', 'der im Bergwald Schutz sucht.']],
+        [['Cultivo una rosa blanca', 'Ich pflege eine weiße Rose'], ['en julio como en enero,', 'im Juli wie im Januar,'], ['para el amigo sincero', 'für den aufrichtigen Freund,'], ['que me da su mano franca.', 'der mir offen seine Hand reicht.']],
+        [['Y para el cruel que me arranca', 'Und für den Grausamen, der mir'], ['el corazón con que vivo,', 'das Herz herausreißt, mit dem ich lebe,'], ['cardo ni ortiga cultivo:', 'pflanze ich weder Distel noch Brennnessel:'], ['cultivo la rosa blanca.', 'ich pflege die weiße Rose.']],
+        [['Con los pobres de la tierra', 'Mit den Armen dieser Erde'], ['quiero yo mi suerte echar:', 'will ich mein Schicksal teilen:'], ['el arroyo de la sierra', 'der Bach im Gebirge'], ['me complace más que el mar.', 'gefällt mir mehr als das Meer.']]
+      ],
+      cho: [],
+      q: [
+        ['¿De dónde es el poeta?', 'Woher ist der Dichter?', ['De donde crece la palma.', 'De una ciudad del norte.', 'De donde hay mucha nieve.']],
+        ['¿Qué cultiva el poeta, también para el cruel?', 'Was pflegt der Dichter – auch für den Grausamen?', ['Una rosa blanca.', 'Cardos y ortigas.', 'Palmas verdes.']],
+        ['¿Qué le gusta más que el mar?', 'Was gefällt ihm mehr als das Meer?', ['El arroyo de la sierra.', 'La gran ciudad.', 'El ciervo herido.']]
+      ]
+    }
+  ];
+})();
+const songById = id => SONGS.find(s => s.id === id) || null;
+
+// Bekannte Lieder: nur Infos und Einzelwörter, kein Liedtext
+const SONG_CARDS = [
+  {
+    id: 'c-carnaval', title: 'La vida es un carnaval', artist: 'Celia Cruz', year: 1998, genre: 'Salsa', from: 'Kuba', col: '#c9822a',
+    de: 'Ein Mutmach-Lied: Das Leben hat schwere Zeiten, aber statt zu weinen soll man singen und das Leben feiern.',
+    note: 'Celia Cruz (1925–2003) aus Havanna nannte man „die Königin des Salsa". Ihr Markenzeichen war der Ruf „¡Azúcar!" (Zucker!).',
+    words: [['la vida', 'das Leben'], ['el carnaval', 'der Karneval'], ['llorar', 'weinen'], ['cantar', 'singen'], ['sufrir', 'leiden'], ['la pena', 'der Kummer'], ['bello', 'schön'], ['azúcar', 'Zucker – Celias berühmter Ruf']]
+  },
+  {
+    id: 'c-vivir', title: 'Vivir mi vida', artist: 'Marc Anthony', year: 2013, genre: 'Salsa', from: 'USA (Familie aus Puerto Rico)', col: '#c9822a',
+    de: 'Lebensfreude trotz Problemen: lachen, tanzen und den Moment genießen.',
+    note: 'Das Lied ist eine Salsa-Version von „C\'est la vie" des algerischen Sängers Khaled.',
+    words: [['vivir', 'leben'], ['reír', 'lachen'], ['bailar', 'tanzen'], ['gozar', 'genießen, Spaß haben'], ['el momento', 'der Moment'], ['el problema', 'das Problem'], ['seguir', 'weitermachen']]
+  },
+  {
+    id: 'c-titi', title: 'Tití me preguntó', artist: 'Bad Bunny', year: 2022, genre: 'Reguetón', from: 'Puerto Rico', col: '#6a4f94',
+    de: 'Seine Tante fragt ihn, ob er viele Freundinnen hat – er antwortet frech und mit viel Humor.',
+    note: '„Tití" sagen Kinder in Puerto Rico liebevoll zur Tante (= la tía). Das Lied ist auf dem Album „Un verano sin ti" (Ein Sommer ohne dich).',
+    words: [['tití', 'Tante (Puerto Rico)'], ['la tía', 'die Tante'], ['preguntar', 'fragen'], ['la novia', 'die Freundin'], ['muchas', 'viele'], ['la foto', 'das Foto'], ['el verano', 'der Sommer']]
+  },
+  {
+    id: 'c-bonito', title: 'Me porto bonito', artist: 'Bad Bunny & Chencho Corleone', year: 2022, genre: 'Reguetón', from: 'Puerto Rico', col: '#6a4f94',
+    de: 'Ein Flirt-Lied: Er verspricht, sich „schön zu benehmen" – mit viel Augenzwinkern.',
+    note: '„Portarse bonito" heißt in der Karibik „sich gut benehmen"; in Spanien sagt man „portarse bien". Auch dieses Lied ist auf „Un verano sin ti".',
+    words: [['portarse', 'sich benehmen'], ['me porto', 'ich benehme mich'], ['bonito', 'schön, hübsch'], ['la nena', 'das Mädchen (umgangssprachlich)'], ['bailar', 'tanzen'], ['la noche', 'die Nacht']]
+  },
+  {
+    id: 'c-dtmf', title: 'DtMF', artist: 'Bad Bunny', year: 2025, genre: 'Pop latino', from: 'Puerto Rico', col: '#6a4f94',
+    de: 'Ein nostalgisches Lied: Er denkt an schöne Momente mit Menschen, die er liebt, und wünscht sich, er hätte mehr Fotos gemacht.',
+    note: 'DtMF ist die Abkürzung für „Debí tirar más fotos" = „Ich hätte mehr Fotos machen sollen" – so heißt auch das Album. „Tirar fotos" sagt man in der Karibik, in Spanien „hacer fotos".',
+    words: [['debí', 'ich hätte … sollen (von deber)'], ['tirar fotos', 'Fotos machen (Karibik)'], ['la foto', 'das Foto'], ['el recuerdo', 'die Erinnerung'], ['extrañar', 'vermissen (Lateinamerika)'], ['la familia', 'die Familie'], ['el momento', 'der Moment']]
+  },
+  {
+    id: 'c-despacito', title: 'Despacito', artist: 'Luis Fonsi & Daddy Yankee', year: 2017, genre: 'Reguetón', from: 'Puerto Rico', col: '#2f7a8f',
+    de: 'Ein romantisches Lied über das Verliebtsein – alles soll ganz langsam gehen.',
+    note: '„Despacito" ist die Verkleinerungsform von „despacio" (langsam). Das Video war jahrelang das meistgesehene auf YouTube.',
+    words: [['despacio', 'langsam'], ['despacito', 'ganz langsam'], ['poco a poco', 'nach und nach'], ['el ritmo', 'der Rhythmus'], ['bailar', 'tanzen'], ['el corazón', 'das Herz']]
+  },
+  {
+    id: 'c-gasolina', title: 'Gasolina', artist: 'Daddy Yankee', year: 2004, genre: 'Reguetón', from: 'Puerto Rico', col: '#a8443a',
+    de: 'Ein Partylied über eine junge Frau, die das Nachtleben und schnelle Autos liebt.',
+    note: 'Mit diesem Lied wurde Reggaeton weltweit bekannt. Typisch ist der „Dembow"-Rhythmus, den man in fast jedem Reggaeton hört.',
+    words: [['la gasolina', 'das Benzin'], ['el coche', 'das Auto (Spanien)'], ['el carro', 'das Auto (Lateinamerika)'], ['la noche', 'die Nacht'], ['la discoteca', 'die Disco'], ['gustar', 'gefallen']]
+  },
+  {
+    id: 'c-bailando', title: 'Bailando', artist: 'Enrique Iglesias, Descemer Bueno & Gente de Zona', year: 2014, genre: 'Pop latino', from: 'Spanien / Kuba', col: '#2f7a8f',
+    de: 'Ein Liebeslied: Beim Tanzen spürt er, wie sein Herz schneller schlägt.',
+    note: 'Enrique Iglesias ist Spanier, Sohn des Sängers Julio Iglesias. Descemer Bueno und die Band Gente de Zona kommen aus Kuba.',
+    words: [['bailando', 'tanzend (Gerundium von bailar)'], ['el corazón', 'das Herz'], ['el cuerpo', 'der Körper'], ['la piel', 'die Haut'], ['el ritmo', 'der Rhythmus'], ['la mirada', 'der Blick']]
+  }
+];
+const cardById = id => SONG_CARDS.find(c => c.id === id) || null;
+
 // ---- lexicon.js ----
 // =====================================================================
 // Wörterbuch Spanisch → Deutsch (offline)
@@ -4041,9 +4339,14 @@ const PHRASES = [
 // Spanische Texte der Oberfläche (für die Wörterbuchprüfung)
 const UI_ES = ['Aprende español en tu barrio', '¡Misión cumplida!', 'Misión', '¿Cómo te llamas?', '¡Vamos!', 'Tu nombre', 'Hola'];
 
+// Endungen regelmäßiger Verben (längste zuerst) → mögliche Infinitiv-Endungen
+const VERB_ENDS = [['aríamos', 'ar'], ['ábamos', 'ar'], ['aremos', 'ar'], ['íamos', 'er|ir'], ['ieron', 'er|ir'], ['iendo', 'er|ir'], ['aron', 'ar'], ['aste', 'ar'], ['ando', 'ar'], ['aban', 'ar'], ['abas', 'ar'],
+  ['arán', 'ar'], ['arás', 'ar'], ['aría', 'ar'], ['amos', 'ar'], ['iste', 'er|ir'], ['emos', 'er'], ['imos', 'ir'], ['erán', 'er'], ['irán', 'ir'], ['aba', 'ar'], ['ará', 'ar'], ['aré', 'ar'],
+  ['erá', 'er'], ['eré', 'er'], ['irá', 'ir'], ['iré', 'ir'], ['ían', 'er|ir'], ['ías', 'er|ir'], ['ía', 'er|ir'], ['ió', 'er|ir'], ['qué', 'car'], ['gué', 'gar'], ['cé', 'zar'], ['é', 'ar'], ['ó', 'ar'], ['í', 'er|ir'],
+  ['as', 'ar'], ['an', 'ar'], ['es', 'er|ir|ar'], ['en', 'er|ir|ar'], ['a', 'ar|er|ir'], ['e', 'ar|er|ir'], ['o', 'ar|er|ir']].map(([e, i]) => [e, i.split('|')]);
 function lookupWord(word) {
   const k = String(word).toLowerCase();
-  let lemma = k, note = '', e = null;
+  let lemma = k, note = '', e = null, guess = false;
   const f = FORMS[k];
   if (f) { lemma = f[0]; note = f[1]; e = LEX[lemma]; }
   else e = LEX[k];
@@ -4055,9 +4358,29 @@ function lookupWord(word) {
     if (k.endsWith('a')) tries.push([k.slice(0, -1) + 'o', 'weibliche Form']);
     for (const [l, n] of tries) if (LEX[l]) { lemma = l; note = n; e = LEX[l]; break; }
   }
+  // Lied- und Umgangssprache: -ao = -ado, -ío = -ido (enamorao, perdío)
+  if (!e) {
+    const m = k.match(/^(.{2,})(ao|aos|ío|íos)$/);
+    if (m) {
+      const full = m[1] + { ao: 'ado', aos: 'ados', ío: 'ido', íos: 'idos' }[m[2]];
+      const r = full !== k && lookupWord(full);
+      if (r && !r.unknown && r.pos !== 'eigene Übersetzung') return Object.assign(r, { word, note: 'Umgangssprache: „' + k + '" = „' + full + '"' + (r.note ? ' · ' + r.note : '') });
+    }
+  }
+  // Partizip: -ado → -ar, -ido → -er/-ir (auch weiblich und Plural)
+  if (!e) {
+    const m = k.match(/^(.{2,})(ad|id)(o|a|os|as)$/);
+    if (m) for (const inf of m[2] === 'ad' ? ['ar'] : ['er', 'ir']) if (LEX[m[1] + inf]) { lemma = m[1] + inf; e = LEX[lemma]; note = 'Partizip (' + (m[2] === 'ad' ? '-ado' : '-ido') + ') – z. B. „he ' + m[1] + m[2] + 'o"'; guess = true; break; }
+  }
+  // regelmäßige Verbformen (für eigene Texte und Liedtexte): Endung abschneiden, Infinitiv suchen
   if (!e && typeof S !== 'undefined' && S && S.myLex && S.myLex[k]) return { word, lemma: k, de: S.myLex[k], pos: 'eigene Übersetzung', note: 'Von dir eingetragen' };
+  if (!e) for (const [end, infs] of VERB_ENDS) {
+    if (!k.endsWith(end) || k.length - end.length < 2) continue;
+    const st = k.slice(0, -end.length), inf = infs.map(x => st + x).find(x => LEX[x] && LEX[x][1] === 'Verb');
+    if (inf) { lemma = inf; e = LEX[inf]; note = 'vermutlich eine Form von „' + inf + '"'; guess = true; break; }
+  }
   if (!e) return { word, unknown: true };
-  return { word, lemma, de: e[0], pos: e[1], note };
+  return { word, lemma, de: e[0], pos: e[1], note, guess };
 }
 const WORD_RE = /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g;
 function tokensOf(text) { return (String(text).match(WORD_RE) || []).map(w => w.toLowerCase()); }
@@ -4308,6 +4631,149 @@ PHRASES.push(
   ['dieran de comer', 'fütterten'], ['al principio', 'am Anfang'], ['al final', 'am Ende'], ['de regalo', 'als Geschenk, gratis dazu'], ['un duro', 'ein Groschen (alte Münze)'],
   ['por cierto', 'übrigens'], ['de nuevo', 'wieder'], ['hace dos semanas que', 'seit zwei Wochen']
 );
+
+// ---- lexsong.js ----
+// =====================================================================
+// Wörterbuch-Ergänzung für Block 5b: Lieder, Liedsprache (Reggaeton, Salsa,
+// Pop) und Umgangssprache aus der Karibik. Bestehende Einträge bleiben.
+// Apostrophe zählen nicht zum Wort: „pa'" → pa, „to'" → to, „'tá" → tá.
+// =====================================================================
+(() => {
+  const lex = {
+    nos: ['uns', 'Pronomen'],
+    // ---------- Liedsprache: Verkürzungen ----------
+    pa: ['für, nach, um zu – Kurzform von „para" (gesungen: pa\')', 'Präposition'],
+    pal: ['für den – „pa\'l" = para el', 'Präposition'],
+    l: ['el – in „pa\'l" = para el', 'Artikel'],
+    p: ['para – in „p\'acá" = para acá (hierher), „p\'allá" = para allá (dorthin)', 'Präposition'],
+    to: ['alles, ganz – Kurzform von „todo" (gesungen: to\')', 'Pronomen'],
+    toa: ['ganze – Kurzform von „toda" (to\'a)', 'Pronomen'],
+    tos: ['alle – Kurzform von „todos" (to\'s)', 'Pronomen'],
+    na: ['nichts – Kurzform von „nada" (na\')', 'Pronomen'], ná: ['nichts – Kurzform von „nada"', 'Pronomen'],
+    tá: ['ist – Kurzform von „está" (\'tá)', 'Verb'], ta: ['ist – Kurzform von „está" (\'ta)', 'Verb'],
+    tás: ['bist – Kurzform von „estás" (\'tás)', 'Verb'], toy: ['bin – Kurzform von „estoy" (\'toy)', 'Verb'],
+    tamos: ['sind – Kurzform von „estamos" (\'tamos)', 'Verb'], tán: ['sind – Kurzform von „están" (\'tán)', 'Verb'],
+    ere: ['bist – Kurzform von „eres" (Karibik: „tú ere\'")', 'Verb'], vamo: ['lass uns, gehen wir – Kurzform von „vamos"', 'Verb'],
+    // ---------- Karibik, Reggaeton, Salsa ----------
+    dale: ['los geht\'s!, auf geht\'s! – wörtlich „gib ihm"', 'Ausruf'], wepa: ['juhu! (Puerto Rico)', 'Ausruf'], azúcar: ['der Zucker – „¡Azúcar!" war der Ruf von Celia Cruz', 'Substantiv m'],
+    perreo: ['der Perreo – typischer Reggaeton-Tanz', 'Substantiv m'], perrear: ['Perreo tanzen', 'Verb'], dembow: ['Dembow – Grundrhythmus des Reggaeton', 'Substantiv m'],
+    janguear: ['abhängen, ausgehen (Puerto Rico, von engl. „hang out")', 'Verb'], jangueo: ['das Ausgehen, Abhängen (Puerto Rico)', 'Substantiv m'],
+    corillo: ['die Clique, die Freunde (Puerto Rico)', 'Substantiv m'], pana: ['der Kumpel (Karibik)', 'Substantiv m/f'], parce: ['Kumpel (Kolumbien)', 'Substantiv m'], parcero: ['der Kumpel (Kolumbien)', 'Substantiv m'],
+    jevo: ['der Freund, fester Freund (Puerto Rico)', 'Substantiv m'], jeva: ['die Freundin (Puerto Rico)', 'Substantiv f'],
+    chamaco: ['der Junge (Mexiko, Karibik)', 'Substantiv m'], chamaca: ['das Mädchen (Mexiko, Karibik)', 'Substantiv f'],
+    guagua: ['der Bus (Karibik, Kanaren); das Baby (Chile, Peru)', 'Substantiv f'], chévere: ['toll, super (Karibik)', 'Adjektiv'], bacano: ['toll, cool (Kolumbien)', 'Adjektiv'],
+    bichote: ['der Boss (Puerto Rico, Slang)', 'Substantiv m'], tití: ['Tante – liebevoll (Puerto Rico)', 'Substantiv f'],
+    mami: ['Mami; in Liedern Kosewort für eine Frau', 'Substantiv f'], papi: ['Papi; in Liedern Kosewort für einen Mann', 'Substantiv m'], mamacita: ['Kosewort: Hübsche (Lied-Slang)', 'Substantiv f'],
+    baby: ['Baby, Schatz (englisch)', 'Anglizismus'], bebé: ['das Baby; Schatz (Kosewort)', 'Substantiv m'], nena: ['das Mädchen, die Kleine (umgangssprachlich, auch Kosewort)', 'Substantiv f'], nene: ['der Kleine, der Junge (umgangssprachlich)', 'Substantiv m'],
+    flow: ['der Flow (englisch) – Stil und Rhythmus beim Rappen', 'Anglizismus'], party: ['die Party (englisch)', 'Anglizismus'], mc: ['MC – „Master of Ceremonies", Rapper', 'Abkürzung'],
+    rumba: ['die Party; die Rumba (Tanz)', 'Substantiv f'], salsa: ['die Salsa (Musik und Tanz); die Soße', 'Substantiv f'], reguetón: ['der Reggaeton (Musikstil)', 'Substantiv m'],
+    balada: ['die Ballade', 'Substantiv f'], bolero: ['der Bolero (langsames Liebeslied)', 'Substantiv m'], cumbia: ['die Cumbia (Musikstil aus Kolumbien)', 'Substantiv f'], bachata: ['die Bachata (Musikstil aus der Dominikanischen Republik)', 'Substantiv f'],
+    pista: ['die Tanzfläche; die Spur', 'Substantiv f'], discoteca: ['die Disco', 'Substantiv f'], carro: ['das Auto (Lateinamerika); der Wagen', 'Substantiv m'], coche: ['das Auto (Spanien)', 'Substantiv m'],
+    gasolina: ['das Benzin', 'Substantiv f'], carnaval: ['der Karneval', 'Substantiv m'], dtmf: ['DtMF – Abkürzung für „Debí tirar más fotos" (Bad Bunny)', 'Abkürzung'],
+    // ---------- Musik ----------
+    cantar: ['singen', 'Verb'], bailar: ['tanzen', 'Verb'], canción: ['das Lied', 'Substantiv f'], cantante: ['der Sänger, die Sängerin', 'Substantiv m/f'],
+    estribillo: ['der Refrain', 'Substantiv m'], letra: ['der Buchstabe; der Liedtext – „la letra de una canción"', 'Substantiv f'], verso: ['der Vers', 'Substantiv m'],
+    ritmo: ['der Rhythmus', 'Substantiv m'], tambor: ['die Trommel', 'Substantiv m'], poema: ['das Gedicht', 'Substantiv m'], poeta: ['der Dichter, die Dichterin', 'Substantiv m/f'],
+    infantil: ['Kinder-, kindlich – „canción infantil" = Kinderlied', 'Adjektiv'], popular: ['beliebt; volkstümlich – „canción popular" = Volkslied', 'Adjektiv'],
+    tradicional: ['traditionell – „canción tradicional" = Volkslied', 'Adjektiv'], famoso: ['berühmt', 'Adjektiv'], favorito: ['Lieblings- – „mi canción favorita" = mein Lieblingslied', 'Adjektiv'],
+    traducción: ['die Übersetzung', 'Substantiv f'], mañanitas: ['das Morgenständchen – mexikanisches Geburtstagslied (wörtlich: Morgenstündchen)', 'Substantiv f'],
+    // ---------- Liebe und Gefühle ----------
+    amor: ['die Liebe', 'Substantiv m'], amar: ['lieben', 'Verb'], besar: ['küssen', 'Verb'], beso: ['der Kuss', 'Substantiv m'], corazón: ['das Herz', 'Substantiv m'], alma: ['die Seele (el alma)', 'Substantiv f'],
+    enamorado: ['verliebt', 'Adjektiv'], enamorarse: ['sich verlieben', 'Verb'], novia: ['die (feste) Freundin; die Braut', 'Substantiv f'], novio: ['der (feste) Freund; der Bräutigam', 'Substantiv m'],
+    llorar: ['weinen', 'Verb'], reír: ['lachen', 'Verb'], sufrir: ['leiden', 'Verb'], gozar: ['genießen, Spaß haben', 'Verb'], extrañar: ['vermissen (Lateinamerika); sich wundern', 'Verb'],
+    olvidar: ['vergessen', 'Verb'], soñar: ['träumen', 'Verb'], mentir: ['lügen', 'Verb'], mentira: ['die Lüge', 'Substantiv f'], prometer: ['versprechen', 'Verb'], perder: ['verlieren', 'Verb'],
+    pena: ['der Kummer, das Leid – „qué pena" = wie schade', 'Substantiv f'], dolor: ['der Schmerz', 'Substantiv m'], lágrima: ['die Träne', 'Substantiv f'], soledad: ['die Einsamkeit', 'Substantiv f'],
+    recuerdo: ['die Erinnerung; das Andenken (auch: ich erinnere mich)', 'Substantiv m'], momento: ['der Moment', 'Substantiv m'], mirada: ['der Blick', 'Substantiv f'],
+    loco: ['verrückt', 'Adjektiv'], locura: ['der Wahnsinn, die Verrücktheit', 'Substantiv f'], bello: ['schön (gehoben)', 'Adjektiv'], lindo: ['hübsch, schön (v. a. Lateinamerika)', 'Adjektiv'],
+    sincero: ['aufrichtig, ehrlich', 'Adjektiv'], cruel: ['grausam; der Grausame', 'Adjektiv'], franco: ['offen, ehrlich – „mano franca" = offene Hand', 'Adjektiv'], igual: ['gleich', 'Adjektiv'],
+    contigo: ['mit dir', 'Pronomen'], portarse: ['sich benehmen', 'Verb'],
+    // ---------- Körper ----------
+    cuerpo: ['der Körper', 'Substantiv m'], piel: ['die Haut', 'Substantiv f'], labio: ['die Lippe', 'Substantiv m'], cintura: ['die Taille', 'Substantiv f'], cadera: ['die Hüfte', 'Substantiv f'],
+    mano: ['die Hand (la mano)', 'Substantiv f'], pie: ['der Fuß', 'Substantiv m'], ala: ['der Flügel (el ala, las alas)', 'Substantiv f'],
+    // ---------- Natur ----------
+    luna: ['der Mond', 'Substantiv f'], cielo: ['der Himmel', 'Substantiv m'], estrella: ['der Stern', 'Substantiv f'], luz: ['das Licht', 'Substantiv f'], fuego: ['das Feuer', 'Substantiv m'],
+    mar: ['das Meer', 'Substantiv m'], tierra: ['die Erde; das Land', 'Substantiv f'], sierra: ['das Gebirge; die Säge', 'Substantiv f'], monte: ['der Berg; der Wald, das Buschland', 'Substantiv m'],
+    arroyo: ['der Bach', 'Substantiv m'], campo: ['das Feld; das Land (nicht Stadt)', 'Substantiv m'], palma: ['die Palme; die Handfläche', 'Substantiv f'], primavera: ['der Frühling', 'Substantiv f'],
+    otoño: ['der Herbst', 'Substantiv m'], nieve: ['der Schnee', 'Substantiv f'], norte: ['der Norden', 'Substantiv m'], arco: ['der Bogen – „el arco iris" = der Regenbogen', 'Substantiv m'],
+    iris: ['die Iris – „el arco iris" = der Regenbogen', 'Substantiv m'], cardo: ['die Distel', 'Substantiv m'], ortiga: ['die Brennnessel', 'Substantiv f'], suelo: ['der Boden', 'Substantiv m'],
+    trigo: ['der Weizen', 'Substantiv m'], maíz: ['der Mais', 'Substantiv m'], melón: ['die Melone', 'Substantiv m'], trozo: ['das Stück', 'Substantiv m'], abrigo: ['der Mantel; Schutz, Wärme – „prestar abrigo" = wärmen, schützen', 'Substantiv m'],
+    amparo: ['der Schutz, die Zuflucht', 'Substantiv m'], carmín: ['das Karminrot (kräftiges Rot)', 'Substantiv m'], julio: ['der Juli', 'Substantiv m'],
+    // ---------- Tiere ----------
+    gallo: ['der Hahn', 'Substantiv m'], pollo: ['das Hähnchen; das Küken', 'Substantiv m'], ruiseñor: ['die Nachtigall', 'Substantiv m'], ciervo: ['der Hirsch', 'Substantiv m'],
+    pío: ['piep (so piepen Küken)', 'Ausruf'], pí: ['piep (so piepen Küken)', 'Ausruf'], quiri: ['kiki… – „quiquiriquí" = kikeriki (Hahn)', 'Ausruf'], guau: ['wau! (Hund) – auch: „wow!"', 'Ausruf'], miau: ['miau (Katze)', 'Ausruf'],
+    // ---------- Menschen ----------
+    hombre: ['der Mann; der Mensch', 'Substantiv m'], señorita: ['das Fräulein, die junge Frau', 'Substantiv f'], rey: ['der König', 'Substantiv m'], tía: ['die Tante', 'Substantiv f'],
+    santo: ['heilig; der/die Heilige – „el día de tu santo" = dein Namenstag', 'Substantiv m'], san: ['Sankt, heilig (vor Namen)', 'Adjektiv'], turista: ['der Tourist, die Touristin', 'Substantiv m/f'],
+    pobre: ['arm; der/die Arme', 'Adjektiv'], david: ['David', 'Name'], nicolás: ['Nikolaus – „San Nicolás" (Ortsname im Lied)', 'Name'], madrid: ['Madrid', 'Name (Stadt)'],
+    // ---------- weitere Wörter aus den Liedern ----------
+    afuera: ['draußen, nach draußen (v. a. Lateinamerika)', 'Adverb'], atrás: ['hinten, zurück – „quedarse atrás" = zurückbleiben', 'Adverb'], bajito: ['ganz leise; ziemlich klein (von „bajo")', 'Adverb'],
+    despacito: ['ganz langsam – Verkleinerung von „despacio"', 'Adverb'], callado: ['still, schweigsam – von „callar"', 'Adjektiv'], entero: ['ganz, vollständig – „el mundo entero" = die ganze Welt', 'Adjektiv'],
+    encendido: ['an, eingeschaltet; leuchtend', 'Adjektiv'], herido: ['verletzt, verwundet', 'Adjektiv'], acurrucado: ['zusammengekuschelt', 'Adjektiv'], gran: ['groß(artig) – Kurzform von „grande" vor Nomen', 'Adjektiv'],
+    tercero: ['dritte(r) – „el tercero" = der dritte Stock', 'Zahl'], súper: ['der Supermarkt (Kurzform); super', 'Substantiv m'], gusto: ['der Geschmack; das Vergnügen – „con gusto" = gern', 'Substantiv m'],
+    placer: ['das Vergnügen, die Freude', 'Substantiv m'], paso: ['der Schritt – „paso a paso" = Schritt für Schritt', 'Substantiv m'], saludo: ['der Gruß', 'Substantiv m'], bautismo: ['die Taufe – „la pila del bautismo" = das Taufbecken', 'Substantiv m'],
+    // ---------- Verben ----------
+    acostar: ['ins Bett bringen – „acostarse" = ins Bett gehen', 'Verb'], acostarse: ['ins Bett gehen', 'Verb'], anochecer: ['Nacht werden, dunkel werden', 'Verb'], arrancar: ['herausreißen; starten', 'Verb'],
+    bajar: ['hinuntergehen, runterkommen; senken', 'Verb'], bordar: ['sticken', 'Verb'], casar: ['verheiraten – „casarse" = heiraten', 'Verb'], casarse: ['heiraten', 'Verb'], complacer: ['erfreuen, gefallen (gehoben)', 'Verb'],
+    completar: ['ergänzen, vervollständigen', 'Verb'], crecer: ['wachsen', 'Verb'], cultivar: ['anbauen, pflegen (Pflanzen)', 'Verb'], despertar: ['wecken – „despertarse" = aufwachen', 'Verb'],
+    encender: ['anzünden, einschalten', 'Verb'], enseñar: ['zeigen; beibringen, unterrichten', 'Verb'], felicitar: ['gratulieren', 'Verb'], levantar: ['heben – „levantarse" = aufstehen', 'Verb'],
+    lucir: ['leuchten, glänzen; zur Schau tragen', 'Verb'], meter: ['hineinstecken – „meterse" = hineingehen; (Mond) untergehen', 'Verb'], mover: ['bewegen', 'Verb'], oler: ['riechen', 'Verb'],
+    pintar: ['malen, anmalen', 'Verb'], prestar: ['leihen', 'Verb'], significar: ['bedeuten', 'Verb'], sonar: ['klingen, ertönen; klingeln', 'Verb'], vestir: ['anziehen, kleiden – „vestirse" = sich anziehen', 'Verb'],
+    volar: ['fliegen', 'Verb'], soltar: ['loslassen', 'Verb'], vacilar: ['Spaß haben, herumalbern (Karibik); zögern', 'Verb']
+  };
+  const forms = {
+    estas: ['este', 'diese (weiblich Plural)'], canciones: ['canción', 'Plural'], ruiseñores: ['ruiseñor', 'Plural'], amores: ['amor', 'Plural'], labios: ['labio', 'Plural'], besos: ['beso', 'Plural'],
+    pajarillos: ['pájaro', 'die Vöglein – Verkleinerung von „pájaros"'], pajaritos: ['pájaro', 'die Vögelchen – Verkleinerung von „pájaros"'],
+    pollitos: ['pollo', 'die Küken – Verkleinerung von „pollos"'], polluelos: ['pollo', 'die Küken (Jungvögel)'], acurrucaditos: ['acurrucado', 'eng angekuschelt – Verkleinerung von „acurrucados"'],
+    aprendida: ['aprender', 'gelernt (weiblich) – Partizip: „canción aprendida" = gelerntes Lied'], enamorao: ['enamorado', 'Liedsprache: „enamorao" = „enamorado"'],
+    encendío: ['encendido', 'Liedsprache: „encendío" = „encendido"'], vivío: ['vivir', 'gelebt, erlebt – Liedsprache: „vivío" = „vivido"'],
+    // Verbformen
+    canta: ['cantar', '(er/sie) singt; sing! (du)'], cantaba: ['cantar', '(er/sie) sang – Imperfekt'], cantamos: ['cantar', 'wir singen'], cantan: ['cantar', 'sie singen'], cantaron: ['cantar', 'sie sangen – Indefinido'],
+    baila: ['bailar', '(er/sie) tanzt; tanz! (du)'], bailando: ['bailar', 'tanzend – Gerundium'], bailo: ['bailar', 'ich tanze'], bailas: ['bailar', 'du tanzt'],
+    besas: ['besar', 'du küsst – „si tú me besas" = wenn du mich küsst'], bésame: ['besar', 'küss mich! – Imperativ + „me"'], amo: ['amar', 'ich liebe – „te amo" = ich liebe dich'],
+    extraño: ['extrañar', 'ich vermisse – auch Adjektiv: seltsam'], enamoré: ['enamorarse', 'ich habe mich verliebt – „me enamoré"'], porto: ['portarse', 'ich benehme mich – „me porto"'],
+    acuesta: ['acostar', '(er/sie) geht ins Bett – „se acuesta", von acostarse'], amaneciendo: ['amanecer', 'Gerundium – „ya viene amaneciendo" = es wird schon hell'],
+    amaneció: ['amanecer', 'es ist Tag geworden – Indefinido'], anocheció: ['anochecer', 'es ist Nacht geworden – Indefinido'], arranca: ['arrancar', '(er/sie) reißt heraus'],
+    bajé: ['bajar', 'ich ging hinunter – Indefinido'], caso: ['casar', 'ich heirate („me caso", von casarse) – als Nomen: „el caso" = der Fall'], cierran: ['cerrar', 'sie schließen'],
+    comen: ['comer', 'sie essen'], compartieron: ['compartir', 'sie teilten – Indefinido'], complace: ['complacer', '(es) gefällt, erfreut'], completa: ['completar', 'ergänze! – Imperativ (du); auch Adjektiv: vollständig'],
+    conoces: ['conocer', 'du kennst'], crece: ['crecer', '(er/sie/es) wächst'], cultiva: ['cultivar', '(er/sie) pflegt, baut an'], cultivo: ['cultivar', 'ich pflege, baue an'],
+    debí: ['deber', 'ich hätte … sollen – Indefinido: „debí tirar más fotos"'], despierta: ['despertar', 'wach auf! (du); (er/sie) wacht auf'], dices: ['decir', 'du sagst'],
+    dio: ['dar', '(er/sie/es) gab – Indefinido'], duermen: ['dormir', 'sie schlafen'], durmió: ['dormir', '(er/sie) schlief – „se durmió" = schlief ein'],
+    encienden: ['encender', 'sie gehen an – „se encienden"; sie zünden an'], enseño: ['enseñar', 'ich zeige, ich bringe bei'], escúchala: ['escuchar', 'hör sie dir an – Imperativ + „la"'],
+    felicitarte: ['felicitar', 'dir gratulieren – felicitar + te'], hicimos: ['hacer', 'wir machten – Indefinido'], huele: ['oler', '(es) riecht – „huele a café" = es riecht nach Kaffee'],
+    irse: ['ir', 'weggehen – „irse a casa" = nach Hause gehen'], leen: ['leer', 'sie lesen'], levántate: ['levantar', 'steh auf! – von levantarse'], llevo: ['llevar', 'ich trage – „llevo una semana …" = seit einer Woche bin ich …'],
+    metió: ['meter', 'steckte – „la luna se metió" = der Mond ist untergegangen'], morirme: ['morir', 'sterben – „antes de morirme" = bevor ich sterbe'], mueve: ['mover', 'beweg dich! (du); (er/sie) bewegt – „mueve el pie" = wippt mit dem Fuß'],
+    nacieron: ['nacer', 'sie wurden geboren – Indefinido'], naciste: ['nacer', 'du wurdest geboren – Indefinido'], parece: ['parecer', '(es) scheint – „¿qué te parece?" = wie findest du es?'],
+    pedimos: ['pedir', 'wir bitten, bestellen'], pintando: ['pintar', 'malend – Gerundium'], presta: ['prestar', '(sie) leiht, gibt – „prestar abrigo" = Wärme geben'],
+    queda: ['quedar', '(er/sie) bleibt – „se queda"'], quedan: ['quedar', 'sie bleiben – „se quedan"'], sale: ['salir', '(er/sie) geht hinaus, kommt heraus'],
+    saludarte: ['saludar', 'dich grüßen'], sepa: ['saber', '(er/sie) kann, weiß – Subjuntivo: „que sepa coser" = die nähen kann'], significa: ['significar', '(es) bedeutet'],
+    sonríe: ['sonreír', '(er/sie) lächelt'], suena: ['sonar', '(es) klingt, läuft (Musik)'], tira: ['tirar', '(er/sie) zieht, wirft – „tirar de la mano" = an der Hand ziehen'],
+    vemos: ['ver', 'wir sehen'], ven: ['ver', 'sie sehen – aber auch: „¡ven!" = komm! (von venir)'], venimos: ['venir', 'wir kommen'], visten: ['vestir', 'sie kleiden sich – „se visten"'],
+    vuelven: ['volver', 'sie kehren zurück – „vuelven a volar" = sie fliegen wieder']
+  };
+  for (const k in lex) if (!LEX[k]) LEX[k] = lex[k];
+  for (const k in forms) if (!FORMS[k] && !LEX[k]) FORMS[k] = forms[k];
+  PHRASES.push(
+    ['pa l', 'für den – „pa\'l" = para el'], ['to el barrio', 'das ganze Viertel'], ['to el mundo', 'alle Welt, alle'], ['es pa gozar', 'ist zum Genießen da'],
+    ['arco iris', 'der Regenbogen'], ['paso a paso', 'Schritt für Schritt'], ['no hace falta', 'man braucht nicht, es ist nicht nötig'], ['huele a', 'es riecht nach'],
+    ['a solas', 'allein'], ['de más', 'zu viel, übrig'], ['da de comer', 'füttert'], ['dar de comer', 'füttern'], ['mi bien', 'mein Schatz (altmodisch)'], ['con gusto', 'gern'],
+    ['pila del bautismo', 'das Taufbecken'], ['tirar fotos', 'Fotos machen (Karibik)'], ['le tira de la mano', 'zieht sie an der Hand'], ['qué te parece', 'wie findest du es?'],
+    ['mi suerte echar', 'mein Schicksal teilen (gehoben, Wortstellung umgedreht)'], ['echar mis versos', 'meine Verse hinausschicken'], ['mano franca', 'die offene Hand – Zeichen der Ehrlichkeit'],
+    ['en julio como en enero', 'im Juli wie im Januar – das ganze Jahr'], ['cara cara cara', 'gack, gack, gack – so gackert die Henne'], ['quiri quiri quiri', 'kikeriki – so kräht der Hahn'],
+    ['pío pío pío', 'piep, piep, piep – so piepen die Küken'], ['con esta sí', 'mit dieser ja'], ['me quiero casar', 'ich möchte heiraten'], ['me caso yo', 'heirate ich'],
+    ['para de bailar', 'hört auf zu tanzen'], ['no sé qué hacer', 'ich weiß nicht, was ich tun soll'], ['sin ti', 'ohne dich'], ['me das la mano', 'gibst du mir die Hand'],
+    ['te lo enseño yo', 'zeige ich es dir'], ['pedimos perdón', 'wir bitten um Verzeihung'], ['qué bien', 'wie schön!'], ['lo hemos vivío', 'haben wir es erlebt („vivío" = vivido)'],
+    ['de siempre', 'gewohnt, wie immer'], ['viejos amigos', 'alte Freunde'], ['vuelven a volar', 'fliegen wieder'], ['desde el cielo', 'vom Himmel aus'], ['los pájaros del abuelo', 'Opas Vögel'],
+    ['por ser', 'weil … ist'], ['día de tu santo', 'dein Namenstag'], ['ya viene amaneciendo', 'es wird schon hell'], ['se metió', 'ist untergegangen; ist hineingegangen'], ['de mañana', 'früh am Morgen'],
+    ['para ir a jugar', 'um spielen zu gehen'], ['hasta el otro día', 'bis zum nächsten Tag'], ['presta abrigo', 'gibt Schutz, hält warm'], ['tienen hambre', 'sie haben Hunger'], ['tienen frío', 'ihnen ist kalt'],
+    ['se visten', 'kleiden sich'], ['me gustan a mí', 'gefallen mir'], ['por eso', 'deshalb'], ['antes de', 'bevor'], ['me complace', 'gefällt mir'], ['más que', 'mehr als'],
+    ['se va', 'geht weg; (die Sonne) geht unter'], ['de color', 'bunt, farbig'], ['se encienden', 'gehen an'], ['irse a casa', 'nach Hause gehen'], ['se queda', 'bleibt'], ['se queda atrás', 'bleibt zurück'],
+    ['que siga la fiesta', 'die Party soll weitergehen!'], ['que siga la música', 'die Musik soll weitergehen!'], ['nunca se acuesta', 'geht nie ins Bett'], ['sin pensar en', 'ohne an … zu denken'],
+    ['no se ha ido', 'ist nicht weggegangen'], ['llevo una semana', 'seit einer Woche … ich'], ['el mundo entero', 'die ganze Welt'], ['me porto bonito', 'ich benehme mich gut (Karibik)'],
+    ['portarse bonito', 'sich gut benehmen (Karibik)'], ['debí tirar más fotos', 'ich hätte mehr Fotos machen sollen'], ['la vida es un carnaval', 'das Leben ist ein Karneval'],
+    ['vivir mi vida', 'mein Leben leben'], ['si tú me besas', 'wenn du mich küsst'], ['te quiero', 'ich liebe dich, ich hab dich lieb'], ['te amo', 'ich liebe dich'], ['te extraño', 'ich vermisse dich'],
+    ['qué bonita', 'wie schön!'], ['qué linda', 'wie hübsch!'], ['no hay que', 'man muss nicht'], ['un melón de más', 'eine Melone zu viel']
+  );
+})();
 
 // ---- world.js ----
 // =====================================================================
@@ -6250,7 +6716,7 @@ const MapUI = {
 const LEVELS = ['A1', 'A2', 'B1', 'B2'];
 const LEVEL_DE = { A1: 'Einstieg', A2: 'Grundlagen', B1: 'Mittelstufe', B2: 'Fortgeschritten', C1: 'sehr anspruchsvoll' };
 const READ_RATES = [[0.7, 'langsam'], [0.9, 'normal'], [1.08, 'schnell']];
-function libState() { return { card: null, welcomed: false, read: {}, prog: {}, gift: false, font: 1, rate: 0.9, de: false }; }
+function libState() { return { card: null, welcomed: false, read: {}, prog: {}, gift: false, font: 1, rate: 0.9, de: false, mtab: 'barrio' }; }
 const wordCount = s => (String(s).match(WORD_RE) || []).length;
 const readMin = n => Math.max(1, Math.round(n / 70)); // Lernende lesen langsam
 const libWord = (t, cls) => Shop.word(t, cls);
@@ -6274,6 +6740,7 @@ const Library = {
       { t: '¿Me recomienda un libro?', d: 'Können Sie mir ein Buch empfehlen?', go: 'rec' },
       { t: '¿Cuántos sellos tengo?', d: 'Wie viele Stempel habe ich?', go: 'sellos' },
       { t: '¿Puedo leer mis propios textos?', d: 'Kann ich meine eigenen Texte lesen?', go: 'mis' },
+      { t: '¿Tienen también música?', d: 'Haben Sie auch Musik?', go: 'musica' },
       { t: more ? 'No, nada más. ¡Hasta luego!' : 'Nada, gracias. ¡Hasta luego!', d: more ? 'Nein, nichts weiter. Bis später!' : 'Nichts, danke. Bis später!', go: 'bye' }
     ];
   },
@@ -6378,6 +6845,7 @@ const Library = {
   shelf(key) {
     if (!S.lib.card) { this.needCard(); return; }
     if (key === 'mis') { MyTexts.panel(); return; }
+    if (key === 'musica') { Music.panel(); return; }
     const press = key === 'prensa';
     const list = press ? READINGS.filter(r => r.kind === 'noticia' || r.kind === 'opinion') : READINGS.filter(r => r.lvl === key);
     let h = libHead(press ? 'Los periódicos' : 'Libros de nivel ' + key, press ? 'Zeitungen' : 'Niveau ' + key + ' · ' + LEVEL_DE[key]);
@@ -6424,8 +6892,8 @@ const Reader = {
     const budget = [150, 115, 85, 62][S.lib.font] || 115, out = [];
     let start = 0, n = 0;
     for (let i = 0; i < this.sents.length; i++) {
-      const w = wordCount(this.sents[i].es), newPara = i > start && this.sents[i].pi !== this.sents[i - 1].pi;
-      const paraW = newPara ? this.sents.filter(s => s.pi === this.sents[i].pi).reduce((a, s) => a + wordCount(s.es), 0) : 0;
+      const w = this.doc.song ? 7 : wordCount(this.sents[i].es), newPara = i > start && this.sents[i].pi !== this.sents[i - 1].pi;
+      const paraW = newPara ? this.sents.filter(s => s.pi === this.sents[i].pi).reduce((a, s) => a + (this.doc.song ? 7 : wordCount(s.es)), 0) : 0;
       if (i > start && (n + w > budget || (newPara && n > budget * 0.6 && n + paraW > budget))) { out.push([start, i - 1]); start = i; n = 0; }
       n += w;
     }
@@ -6435,14 +6903,15 @@ const Reader = {
   render() {
     const d = this.doc, [a, b] = this.pages[this.page], last = this.page === this.pages.length - 1, L = S.lib;
     let h = libHead(d.title, d.lvl ? (d.own ? '≈ ' : '') + d.lvl : '');
+    if (d.song && (d.artist || d.genre)) h += '<p class="rart">' + discHTML(d.col) + '<span>' + esc([d.artist, d.genre].filter(Boolean).join(' · ')) + (d.titleDe ? '<small>' + esc(d.titleDe) + '</small>' : '') + '</span></p>';
     if (Voice.ok()) h += '<div class="rbar"><button class="btn sec" id="rPlay">' + (this.playing ? '⏸ Pause' : '▶ Vorlesen') + '</button><div class="seg" id="rRate">' + READ_RATES.map(([r, l]) => '<button data-r="' + r + '" aria-pressed="' + (Math.abs(L.rate - r) < 0.01) + '">' + l + '</button>').join('') + '</div>';
     else h += '<div class="rbar">';
     h += '<div class="seg"><button id="rDe" aria-pressed="' + (!!L.de && !d.own) + '"' + (d.own ? ' title="Automatische Übersetzung kommt mit dem KI-Modus (Block 9)"' : '') + '>DE</button></div><div class="seg"><button id="rSm" aria-label="Schrift kleiner">A−</button><button id="rLg" aria-label="Schrift größer">A+</button></div></div>';
-    h += '<div class="rpage f' + L.font + (L.de && !d.own ? ' de' : '') + '">';
+    h += '<div class="rpage f' + L.font + (L.de && !d.own ? ' de' : '') + (d.song ? ' song' : '') + '">';
     let pi = -1;
     for (let i = a; i <= b; i++) {
       const s = this.sents[i];
-      if (s.pi !== pi) { if (pi >= 0) h += '</p>'; h += '<p>'; pi = s.pi; }
+      if (s.pi !== pi) { if (pi >= 0) h += '</p>'; const cho = d.cho && d.cho.includes(s.pi); h += cho ? '<p class="cho"><span class="chol">' + libWord('Estribillo') + '</span>' : '<p>'; pi = s.pi; }
       h += '<span class="sn' + (i === this.cur ? ' cur' : '') + '" data-s="' + i + '" data-ctx="' + esc(s.es) + '" data-de="' + esc(s.de) + '">' + wordsHTML(s.es) + '</span>';
       if (L.de && !d.own) h += '<span class="sde">' + esc(s.de) + '</span>';
       h += ' ';
@@ -6453,7 +6922,8 @@ const Reader = {
     else if (d.q) h += '<button class="btn" id="rQuiz">Fragen ▸</button>';
     else h += '<button class="btn" id="rDone">Fertig ✓</button>';
     h += '</div>';
-    if (this.page === 0 && !d.own && !(S.stats.readTip > 2)) { h += '<p class="hint">Tippe auf ein Wort für die Übersetzung · lange drücken oder ziehen für Satzteile · „DE" zeigt jeden Satz auf Deutsch.</p>'; S.stats.readTip = (S.stats.readTip || 0) + 1; }
+    if (this.page === 0 && !d.own && d.song && !(S.stats.songTip > 1)) { h += '<p class="hint">Tippe auf ein Wort für die Übersetzung · lange drücken oder ziehen für Satzteile · „DE" zeigt jede Zeile auf Deutsch · „Vorlesen" liest Zeile für Zeile (singen kann die Stimme leider nicht).</p>'; S.stats.songTip = (S.stats.songTip || 0) + 1; }
+    else if (this.page === 0 && !d.own && !(S.stats.readTip > 2)) { h += '<p class="hint">Tippe auf ein Wort für die Übersetzung · lange drücken oder ziehen für Satzteile · „DE" zeigt jeden Satz auf Deutsch.</p>'; S.stats.readTip = (S.stats.readTip || 0) + 1; }
     if (d.own && this.page === 0) h += '<p class="hint">Unbekannte Wörter: antippen und eine eigene Übersetzung eintragen – sie landet direkt im Vokabelheft.</p>';
     const P = UI.panel(h); P.querySelector('.sheet').classList.add('reader');
     const on = (id, fn) => { const el = P.querySelector(id); if (el) el.onclick = fn; };
@@ -6552,7 +7022,12 @@ const Reader = {
     let fresh = false;
     if (pass) fresh = Library.passed(d.id, this.ok + '/' + n);
     let h = libHead(pass ? '¡Muy bien!' : '¡Casi!', d.title);
-    if (pass) {
+    if (pass && d.song) {
+      h += '<div class="bigstamp song' + (fresh ? ' new' : '') + '"><b>APRENDIDA</b><span>' + esc(d.lvl) + '</span></div>';
+      const es = fresh ? '¡Canción aprendida!' : 'Ya conoces esta canción.';
+      h += '<p class="ctr" data-ctx="' + esc(es) + '">' + wordsHTML(es) + '</p><p class="hint ctr">' + this.ok + ' von ' + n + ' Antworten richtig. ' + (fresh ? 'Das Lied steht jetzt als „Aprendida ✓" in der Musikecke.' : '') + '</p>';
+      h += '<div class="row"><button class="btn" id="zMusic">Zur Musik</button><button class="btn sec" id="zText">◀ Zum Text</button></div>';
+    } else if (pass) {
       h += '<div class="bigstamp' + (fresh ? ' new' : '') + '"><b>LEÍDO</b><span>' + esc(d.lvl) + '</span></div>';
       const es = fresh ? '¡Has conseguido un sello!' : 'Ya tienes el sello de este libro.';
       h += '<p class="ctr" data-ctx="' + esc(es) + '">' + wordsHTML(es) + '</p><p class="hint ctr">' + this.ok + ' von ' + n + ' Antworten richtig. ' + (fresh ? 'Der Stempel ist in deinem Bibliotheksausweis.' : 'Für jedes Buch gibt es einen Stempel.') + '</p>';
@@ -6565,12 +7040,13 @@ const Reader = {
     const P = UI.panel(h); P.querySelector('.sheet').classList.add('reader');
     const on = (id, fn) => { const el = P.querySelector(id); if (el) el.onclick = fn; };
     on('#zShelf', () => Library.shelf(d.lvl));
+    on('#zMusic', () => Music.panel(d.src));
     on('#zCard', () => Library.cardPanel());
     on('#zText', () => { this.mode = 'read'; this.page = 0; this.render(); });
     on('#zAgain', () => this.quiz());
-    if (pass && fresh && S.settings.tts) Voice.say('¡Has conseguido un sello!');
+    if (pass && fresh && S.settings.tts) Voice.say(d.song ? '¡Canción aprendida!' : '¡Has conseguido un sello!');
   },
-  ownDone() { MyTexts.finish(this.doc.id); UI.toast('Gelesen ✓'); MyTexts.panel(); }
+  async ownDone() { const song = this.doc.song; await MyTexts.finish(this.doc.id); UI.toast('Gelesen ✓'); if (song) Music.panel('mias'); else MyTexts.panel(); }
 };
 
 // =====================================================================
@@ -6617,6 +7093,7 @@ const MyTexts = {
     return { known: k, lvl: k >= 92 ? 'A2' : k >= 82 ? 'B1' : k >= 70 ? 'B2' : 'C1' };
   },
   toDoc(rec) {
+    if (rec.cat === 'song') return Music.ownDoc(rec);
     let blocks = rec.text.replace(/\r/g, '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
     if (blocks.length < 2) blocks = rec.text.split(/\n/).map(x => x.trim()).filter(Boolean);
     const paras = blocks.map(b => b.replace(/\s+/g, ' ').split(/(?<=[.!?…])\s+(?=[¿¡«"“—–A-ZÁÉÍÓÚÑ0-9])/).filter(Boolean).map(es => ({ es, de: '' })));
@@ -6624,7 +7101,7 @@ const MyTexts = {
   },
   async panel() {
     let list = [];
-    try { list = (await TextDB.all()).sort((a, b) => b.ts - a.ts); } catch (e) { }
+    try { list = (await TextDB.all()).filter(t => t.cat !== 'song').sort((a, b) => b.ts - a.ts); } catch (e) { }
     let h = libHead('Mis textos', 'Eigene Texte');
     h += '<p class="hint">Füge eigene spanische Texte ein oder lade eine Datei (.txt oder .epub). Sie bleiben <b>nur auf diesem Gerät</b>.' + (TextDB.mode === 'mem' ? ' <b>Achtung:</b> Hier kann nichts dauerhaft gespeichert werden.' : '') + '</p>';
     h += '<div class="row"><button class="btn" id="mAdd">＋ Text hinzufügen</button></div><div class="books">';
@@ -6741,6 +7218,135 @@ function itemIcon(id) {
   const cv = outlineSel(P.done());
   return (_itemIcons[id] = cv.toDataURL());
 }
+
+// ---- music.js ----
+// =====================================================================
+// Musikecke der Bibliothek: Lieder mitlesen (Zeilen auf Deutsch, Wörter
+// antippen, Vorlesen), Infokarten zu bekannten Liedern, eigene Liedtexte
+// =====================================================================
+const discHTML = (col, big) => '<i class="disc' + (big ? ' big' : '') + '" style="--c:' + esc(col || LEVEL_COL.mis) + '"></i>';
+const Music = {
+  pending: null,
+  async ownSongs() { try { return (await TextDB.all()).filter(t => t.cat === 'song').sort((a, b) => b.ts - a.ts); } catch (e) { return []; } },
+  // ---------- Übersicht mit Reitern ----------
+  async panel(tab) {
+    tab = SONG_TABS.some(t => t[0] === tab) ? tab : (S.lib.mtab || 'barrio');
+    if (S.lib.mtab !== tab) { S.lib.mtab = tab; Game.dirty = true; }
+    const own = await this.ownSongs();
+    let h = libHead('La música', 'Musik');
+    h += '<div class="seg wide mtabs">' + SONG_TABS.map(([k, es, de]) => '<button data-t="' + k + '" aria-pressed="' + (k === tab) + '">' + esc(es) + '<small>' + esc(de) + '</small></button>').join('') + '</div>';
+    if (tab === 'barrio' || tab === 'trad') {
+      h += '<p class="hint">' + (tab === 'barrio' ? 'Lieder von Bands aus dem Viertel – alle Texte mit deutscher Übersetzung jeder Zeile.' : 'Alte Volkslieder und ein berühmtes Gedicht, frei von Urheberrechten – mit deutscher Übersetzung jeder Zeile.') + ' Am Ende gibt es drei Fragen.</p><div class="books">';
+      for (const s of SONGS.filter(x => x.src === tab)) h += this.songRow(s);
+      h += '</div>';
+    } else if (tab === 'famosas') {
+      h += '<p class="hint">Bekannte Lieder mit Infos und wichtigen Wörtern. Den Liedtext darf das Spiel nicht mitliefern (Urheberrecht) – du kannst ihn aber selbst einfügen. Er bleibt <b>nur auf diesem Gerät</b>.</p><div class="books">';
+      for (const c of SONG_CARDS) {
+        const has = own.some(t => t.card === c.id);
+        h += '<div class="book">' + discHTML(c.col) + '<div class="bi">' + libWord(c.title, 'bt') + '<small>' + esc(c.artist) + ' · ' + c.year + ' · ' + esc(c.genre) + '</small>' + (has ? '<span class="bst ok">Text ✓</span>' : '') + '</div><button class="btn sec" data-card="' + c.id + '">Ansehen ▸</button></div>';
+      }
+      h += '</div>';
+    } else {
+      h += '<p class="hint">Füge Liedtexte ein, die du magst, oder lade eine .txt-Datei. Sie bleiben <b>nur auf diesem Gerät</b>.' + (TextDB.mode === 'mem' ? ' <b>Achtung:</b> Hier kann nichts dauerhaft gespeichert werden.' : '') + '</p>';
+      h += '<div class="row"><button class="btn" id="mAdd">＋ Lied hinzufügen</button></div><div class="books">';
+      if (!own.length) h += '<div class="empty">Noch keine eigenen Lieder. Tipp: Bei „Famosas" findest du Infos zu bekannten Liedern und kannst den Text direkt dort einfügen.</div>';
+      for (const t of own) h += this.ownRow(t);
+      h += '</div>';
+    }
+    const P = UI.panel(h); P.querySelector('.sheet').classList.add('libs');
+    P.querySelectorAll('.mtabs button').forEach(b => b.onclick = () => this.panel(b.dataset.t));
+    P.querySelectorAll('[data-song]').forEach(b => b.onclick = () => Reader.open(this.fromSong(songById(b.dataset.song))));
+    P.querySelectorAll('[data-card]').forEach(b => b.onclick = () => this.card(b.dataset.card));
+    const add = P.querySelector('#mAdd'); if (add) add.onclick = () => this.addPanel(null);
+    this.bindOwn(P, () => this.panel('mias'));
+  },
+  songRow(s) {
+    const lines = s.p.reduce((a, st) => a + st.length, 0), pg = S.lib.prog[s.id], ok = Library.isRead(s.id);
+    const st = ok ? '<span class="bst ok">' + libWord('Aprendida') + ' ✓</span>' : pg != null ? '<span class="bst">Seite ' + (pg + 1) + '</span>' : '<span class="bst new">' + libWord('Nueva') + '</span>';
+    return '<div class="book">' + discHTML(s.col) + '<div class="bi">' + libWord(s.title, 'bt') + '<small>' + esc(s.titleDe) + ' · ' + esc(s.artist) + '</small><small>' + esc(s.genre) + ' · Niveau ' + s.lvl + ' · ' + lines + ' Zeilen</small>' + st + '</div><button class="btn' + (ok ? ' sec' : '') + '" data-song="' + s.id + '">' + (ok ? 'Nochmal' : pg != null ? 'Weiter ▸' : 'Mitlesen ▸') + '</button></div>';
+  },
+  ownRow(t) {
+    const card = t.card ? cardById(t.card) : null;
+    return '<div class="book">' + discHTML(card ? card.col : LEVEL_COL.mis) + '<div class="bi"><span class="bt">' + esc(t.title) + '</span><small>' + (t.artist ? esc(t.artist) + ' · ' : '') + t.words + ' Wörter · ≈ ' + esc(t.lvl) + ' (' + t.known + ' % im Wörterbuch)</small>' + (t.done ? '<span class="bst ok">Gelesen ✓</span>' : t.page ? '<span class="bst">Seite ' + (t.page + 1) + '</span>' : '') + '</div><button class="sb" data-del="' + esc(t.id) + '" aria-label="Löschen">' + ICON_DEL + '</button><button class="btn" data-open="' + esc(t.id) + '">Mitlesen ▸</button></div>';
+  },
+  // Öffnen und Löschen eigener Lieder (Liste und Karte)
+  bindOwn(P, back) {
+    P.querySelectorAll('[data-open]').forEach(b => b.onclick = async () => { const rec = await TextDB.get(b.dataset.open); if (rec) Reader.open(MyTexts.toDoc(rec)); });
+    P.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
+      if (b.dataset.sure) { await TextDB.del(b.dataset.del); back(); return; }
+      b.dataset.sure = '1'; b.classList.add('warn'); UI.toast('Nochmal tippen zum Löschen.');
+    });
+  },
+  // ---------- Infokarte zu einem bekannten Lied ----------
+  async card(id) {
+    const c = cardById(id); if (!c) return;
+    const rec = (await this.ownSongs()).find(t => t.card === id);
+    let h = libHead(c.title, 'Bekanntes Lied');
+    h += '<div class="scard">' + discHTML(c.col, true) + '<dl><dt>Interpret</dt><dd>' + esc(c.artist) + '</dd><dt>Jahr</dt><dd>' + c.year + '</dd><dt>Stil</dt><dd>' + esc(c.genre) + '</dd><dt>Herkunft</dt><dd>' + esc(c.from) + '</dd></dl></div>';
+    h += '<h3>Worum geht es?</h3><p>' + esc(c.de) + '</p><h3>Gut zu wissen</h3><p>' + esc(c.note) + '</p>';
+    h += '<h3>Wichtige Wörter</h3><p class="hint">Antippen für die Übersetzung und zum Speichern im Vokabelheft.</p><div class="kw">' + c.words.map(([es, de]) => '<span class="kwi">' + libWord(es) + '<small>' + esc(de) + '</small></span>').join('') + '</div>';
+    h += '<h3>Dein Liedtext</h3>';
+    if (rec) h += '<div class="books">' + this.ownRow(rec) + '</div>';
+    else h += '<p class="hint">Den Liedtext darf das Spiel nicht mitliefern (Urheberrecht). Kopiere ihn zum Beispiel von einer Liedtext-Seite und füge ihn hier ein – er bleibt nur auf diesem Gerät. Danach kannst du jedes Wort antippen und dir den Text vorlesen lassen.</p><div class="row"><button class="btn" id="cAdd">＋ Text einfügen</button></div>';
+    h += '<div class="row"><button class="btn sec" id="cBack">◀ Zur Liste</button></div>';
+    const P = UI.panel(h); P.querySelector('.sheet').classList.add('libs');
+    P.querySelector('#cBack').onclick = () => this.panel('famosas');
+    const add = P.querySelector('#cAdd'); if (add) add.onclick = () => this.addPanel(c);
+    this.bindOwn(P, () => this.card(id));
+  },
+  // ---------- Eigenes Lied hinzufügen ----------
+  addPanel(card) {
+    this.pending = null;
+    let h = libHead('Añadir una canción', card ? card.title : 'Lied hinzufügen');
+    h += '<div class="form"><div class="fl2">Titel</div><input id="sTitle" maxlength="80" autocomplete="off" placeholder="z. B. Si tú me besas">';
+    h += '<div class="fl2">Interpret</div><input id="sArtist" maxlength="80" autocomplete="off" placeholder="Wer singt das Lied?">';
+    h += '<div class="fl2">Liedtext</div><textarea id="sText" placeholder="Füge hier den spanischen Liedtext ein – eine Zeile pro Liedzeile, Strophen durch eine Leerzeile getrennt."></textarea>';
+    h += '<div class="fl2">oder Datei</div><input type="file" id="sFile" accept=".txt,text/plain"><p class="hint" id="sInfo"></p></div>';
+    h += '<div class="row"><button class="btn sec" id="sBack">Abbrechen</button><button class="btn" id="sOk">Speichern ▸</button></div>';
+    h += '<p class="hint">Der Text bleibt nur auf diesem Gerät. Unbekannte Wörter kannst du beim Mitlesen selbst übersetzen; viele Wörter aus Reggaeton und Salsa (pa\', to\', na\', enamorao …) kennt das Wörterbuch schon.</p>';
+    const P = UI.panel(h); P.querySelector('.sheet').classList.add('libs');
+    const ti = P.querySelector('#sTitle'), ar = P.querySelector('#sArtist'), ta = P.querySelector('#sText');
+    if (card) { ti.value = card.title; ar.value = card.artist; }
+    const info = t => { P.querySelector('#sInfo').textContent = t; };
+    P.querySelector('#sBack').onclick = () => card ? this.card(card.id) : this.panel('mias');
+    P.querySelector('#sFile').onchange = async e => {
+      const f = e.target.files[0]; if (!f) return;
+      try {
+        const text = decodeText(await f.arrayBuffer()); if (!text.trim()) throw new Error('leer');
+        this.pending = { text, src: 'txt' };
+        if (!ti.value.trim()) ti.value = f.name.replace(/\.txt$/i, '').slice(0, 80);
+        ta.value = text.length > 4000 ? text.slice(0, 4000) + ' …' : text; ta.readOnly = true;
+        info('Geladen: ' + wordCount(text) + ' Wörter.');
+      } catch (err) { this.pending = null; info('Die Datei konnte nicht gelesen werden.'); }
+    };
+    P.querySelector('#sOk').onclick = async () => {
+      const text = this.pending ? this.pending.text : ta.value;
+      if (wordCount(text) < 3) { info('Bitte füge zuerst einen Liedtext ein oder wähle eine Datei.'); return; }
+      const est = MyTexts.estimate(text), title = ti.value.trim() || text.trim().split(/\s+/).slice(0, 4).join(' ');
+      const rec = { id: 's' + Date.now().toString(36), cat: 'song', card: card ? card.id : null, title, artist: ar.value.trim(), text, ts: Date.now(), words: wordCount(text), known: est.known, lvl: est.lvl, page: 0, done: false, src: this.pending ? this.pending.src : 'paste' };
+      try {
+        if (card) for (const old of (await this.ownSongs()).filter(t => t.card === card.id)) await TextDB.del(old.id);
+        await TextDB.put(rec);
+      } catch (err) { info('Speichern hat nicht geklappt (zu groß?).'); return; }
+      this.pending = null;
+      Reader.open(this.ownDoc(rec));
+    };
+  },
+  // ---------- Lieder als Lesemodus-Dokument ----------
+  fromSong(s) {
+    return { id: s.id, title: s.title, titleDe: s.titleDe, lvl: s.lvl, kind: 'cancion', song: true, src: s.src, col: s.col, artist: s.artist, genre: s.genre, paras: s.p.map(st => st.map(([es, de]) => ({ es, de }))), cho: s.cho, q: s.q };
+  },
+  // eigener Liedtext: Zeilen bleiben Zeilen, Leerzeilen trennen Strophen; Refrain = Strophe, die mehrmals vorkommt
+  ownDoc(rec) {
+    const stanzas = rec.text.replace(/\r/g, '').split(/\n\s*\n/).map(b => b.split('\n').map(l => l.trim()).filter(Boolean)).filter(a => a.length);
+    const paras = stanzas.map(lines => lines.flatMap(l => wordCount(l) > 18 ? l.split(/(?<=[.!?…,;])\s+/).filter(Boolean) : [l]).map(es => ({ es, de: '' })));
+    const key = st => st.map(x => x.es.toLowerCase().replace(/[^a-záéíóúüñ]+/g, '')).join('|'), n = {};
+    paras.forEach(st => { const k = key(st); n[k] = (n[k] || 0) + 1; });
+    const cho = paras.map((st, i) => n[key(st)] > 1 && st.length > 1 ? i : -1).filter(i => i >= 0);
+    const card = rec.card ? cardById(rec.card) : null;
+    return { id: rec.id, own: true, song: true, col: card ? card.col : LEVEL_COL.mis, title: rec.title, artist: rec.artist, lvl: rec.lvl, paras, cho, page: rec.page || 0 };
+  }
+};
 
 // ---- main.js ----
 // =====================================================================
