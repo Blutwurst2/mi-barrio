@@ -44,7 +44,10 @@ const Game = {
     s.items = Array.isArray(s.items) ? s.items : [];
     s.myLex = s.myLex && typeof s.myLex === 'object' ? s.myLex : {};
     if ((o.v || 1) < 5 && s.quest === 'libre') s.quest = 'biblio';
-    s.v = 5;
+    // Block 6: Kino (Kinokarte, gesehene Filme, Stempel)
+    s.cine = Object.assign(cineState(), s.cine || {});
+    if ((o.v || 1) < 6 && s.quest === 'libre') s.quest = 'cine';
+    s.v = 6;
     return s;
   },
   snapshot() { if (!S) return null; const o = Object.assign({}, S); delete o.tmp; return o; },
@@ -146,10 +149,10 @@ const Game = {
       if (it.face != null) p.dir = it.face;
       Dlg.sign(it.sign);
     } else if (it.kind === 'prop') {
-      if (it.shop || it.lib) { // Regal: hingehen, dann Ware bzw. Bücher ansehen
+      if (it.shop || it.lib || it.cine) { // Regal: hingehen, dann Ware bzw. Bücher ansehen (Kino: Leinwand, Sessel, Videothek, Plakate)
         if (!this.inReach(it)) { this.walkTo(it); return; }
         const dx = it.x - p.x, dy = it.y - p.y; p.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : 3) : (dy < 0 ? 2 : 0);
-        if (it.lib) Library.shelf(it.lib); else Shop.shelf(it.shop);
+        if (it.cine) Cine.prop(it.cine); else if (it.lib) Library.shelf(it.lib); else Shop.shelf(it.shop);
         return;
       }
       if (this.pendingAct) { const k = this.pendingAct; this.pendingAct = null; this.doAct(it, k); return; }

@@ -170,7 +170,7 @@ const Reader = {
     this.halt();
     this.doc = doc; this.mode = 'read'; this.abox = false; this.sinfo = null;
     if (doc.song) { S.lib.plays[doc.id] = (S.lib.plays[doc.id] || 0) + 1; Game.dirty = true; }
-    this.sents = []; doc.paras.forEach((pa, pi) => pa.forEach(s => this.sents.push({ es: s.es, de: s.de || '', pi })));
+    this.sents = []; doc.paras.forEach((pa, pi) => pa.forEach(s => this.sents.push({ es: s.es, de: s.de || '', pi, who: s.who || '' })));
     this.paginate();
     const saved = doc.own ? doc.page : S.lib.prog[doc.id];
     this.page = clamp(saved || 0, 0, this.pages.length - 1);
@@ -207,11 +207,12 @@ const Reader = {
     h += '</div>';
     if (d.song && (this.abox || SongAudio.sync)) h += SongAudio.boxHTML(d);
     if (d.song && d.info && this.page === 0) h += '<details class="sinfo"' + ((this.sinfo != null ? this.sinfo : !(Library.isRead(d.id) || d.done)) ? ' open' : '') + '><summary>Sobre la canción <small>Über das Lied</small></summary>' + esBlock(d.info, !!L.de) + '</details>';
-    h += '<div class="rpage f' + L.font + (L.de && !d.own ? ' de' : '') + (d.song ? ' song' : '') + '">';
+    h += '<div class="rpage f' + L.font + (L.de && !d.own ? ' de' : '') + (d.song ? ' song' : '') + (d.film ? ' film' : '') + '">';
     let pi = -1;
     for (let i = a; i <= b; i++) {
       const s = this.sents[i];
       if (s.pi !== pi) { if (pi >= 0) h += '</p>'; const cho = d.cho && d.cho.includes(s.pi); h += cho ? '<p class="cho"><span class="chol">' + libWord('Estribillo') + '</span>' : '<p>'; pi = s.pi; }
+      if (s.who) h += '<b class="who">' + esc(s.who) + '</b>';
       h += '<span class="sn' + (i === this.cur ? ' cur' : '') + '" data-s="' + i + '" data-ctx="' + esc(s.es) + '" data-de="' + esc(s.de) + '">' + (d.song ? SongAudio.ltHTML(d, i) : '') + wordsHTML(s.es) + '</span>';
       if (L.de && !d.own) h += '<span class="sde">' + esc(s.de) + '</span>';
       h += ' ';
@@ -327,9 +328,15 @@ const Reader = {
     const d = this.doc, n = this.qs.length, need = Math.ceil(n * 0.66), pass = this.ok >= need;
     this.mode = 'result';
     let fresh = false;
-    if (pass) fresh = Library.passed(d.id, this.ok + '/' + n);
+    if (pass) fresh = d.film ? Cine.passed(d.id, this.ok + '/' + n) : Library.passed(d.id, this.ok + '/' + n);
     let h = libHead(pass ? '¡Muy bien!' : '¡Casi!', d.title);
-    if (pass && d.song) {
+    if (pass && d.film) {
+      h += '<div class="bigstamp film' + (fresh ? ' new' : '') + '"><b>VISTA</b><span>' + esc(d.lvl) + '</span></div>';
+      const es = fresh ? '¡Has conseguido un sello!' : 'Ya tienes el sello de esta película.';
+      h += '<p class="ctr" data-ctx="' + esc(es) + '">' + wordsHTML(es) + '</p><p class="hint ctr">' + this.ok + ' von ' + n + ' Antworten richtig. ' + (fresh ? 'Der Stempel ist auf deiner Kinokarte.' : '') + '</p>';
+      if (Cine.stamps() >= 3 && !S.cine.poster) h += '<div class="ai">Drei Stempel! Nacho an der Kasse hat eine Überraschung für dich – sprich mit ihm.</div>';
+      h += '<div class="row"><button class="btn" id="zVid">Zur Videothek</button><button class="btn sec" id="zFcard">Kinokarte ansehen</button></div>';
+    } else if (pass && d.song) {
       h += '<div class="bigstamp song' + (fresh ? ' new' : '') + '"><b>APRENDIDA</b><span>' + esc(d.lvl) + '</span></div>';
       const es = fresh ? '¡Canción aprendida!' : 'Ya conoces esta canción.';
       h += '<p class="ctr" data-ctx="' + esc(es) + '">' + wordsHTML(es) + '</p><p class="hint ctr">' + this.ok + ' von ' + n + ' Antworten richtig. ' + (fresh ? 'Das Lied steht jetzt als „Aprendida ✓" in der Musikecke.' : '') + '</p>';
@@ -349,6 +356,8 @@ const Reader = {
     on('#zShelf', () => Library.shelf(d.lvl));
     on('#zMusic', () => Music.panel(d.src));
     on('#zCard', () => Library.cardPanel());
+    on('#zVid', () => Cine.videoteca('pelis'));
+    on('#zFcard', () => Cine.cardPanel());
     on('#zText', () => { this.mode = 'read'; this.page = 0; this.render(); });
     on('#zAgain', () => this.quiz());
     if (pass && fresh && S.settings.tts) Voice.say(d.song ? '¡Canción aprendida!' : '¡Has conseguido un sello!');
@@ -365,8 +374,8 @@ const TextDB = {
     if (this.mode) return;
     try {
       this.db = await new Promise((ok, no) => {
-        const rq = indexedDB.open('miBarrio', 2);
-        rq.onupgradeneeded = () => { const db = rq.result; for (const n of ['texts', 'audio']) if (!db.objectStoreNames.contains(n)) db.createObjectStore(n, { keyPath: 'id' }); };
+        const rq = indexedDB.open('miBarrio', 3);
+        rq.onupgradeneeded = () => { const db = rq.result; for (const n of ['texts', 'audio', 'video']) if (!db.objectStoreNames.contains(n)) db.createObjectStore(n, { keyPath: 'id' }); };
         rq.onsuccess = () => ok(rq.result); rq.onerror = () => no(rq.error);
       });
       this.mode = 'idb';
@@ -526,6 +535,7 @@ async function parseEpub(buf) {
 const _itemIcons = {};
 function itemIcon(id) {
   if (_itemIcons[id]) return _itemIcons[id];
+  if (id === 'poster') { const f = FILMS[2], c0 = filmPoster(f), cv0 = mkCanvas(16, 16); cv0.g.imageSmoothingEnabled = false; cv0.g.drawImage(c0, 3, 0, 10.7, 15); return (_itemIcons[id] = cv0.c.toDataURL()); }
   const P = painter(14, 14), c = KA(id === 'cuentos' ? '#8a3a2e' : '#6a4f94');
   P.rect(2, 1, 10, 12, c); P.rect(2, 1, 2, 12, lit(c, -0.3)); P.rect(11, 2, 1, 10, KA('#f1ece0')); P.rect(5, 4, 5, 1, KA('#e3b13c')); P.rect(5, 6, 4, 1, KA('#e3b13c'));
   const cv = outlineSel(P.done());

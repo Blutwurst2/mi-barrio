@@ -1,30 +1,23 @@
 # Offene Planung
 
-## Pausiert: Block 6 – Kino „Cine Avenida“ (Plan vorgestellt, noch nicht bestätigt)
-
-- **Ort:** Tür und Stadtkarte; draußen die *cartelera* mit Uhrzeiten.
-  - Kasse bei Nacho: Film, Vorstellung, Reihe und Platz wählen, 4,50 €.
-  - Theke mit Popcorn und Getränken, Saal mit Sitzreihen.
-  - Álvaro, ein Filmfan mit Gedächtnis.
-  - Mission: „Compra una entrada y mira una película.“
-- **Filme:** eigene Pixel-Kurzfilme, 1–3 Minuten, 2–4 Figuren.
-  - Jede Figur hat eine eigene Stimme (Tonhöhe und Tempo).
-  - Zu jedem Satz gibt es die deutsche Übersetzung, jedes Wort steht im Wörterbuch.
-- **Player:**
-  - Untertitel ES, ES+DE oder aus.
-  - Pause, Satz wiederholen, vor und zurück, Tempo.
-  - Wort antippen hält den Film an; Sätze markieren.
-  - Danach Transkript, 3–4 Fragen, Stempel und „Visto ✓“.
-- **Mis vídeos:** MP4 oder WebM mit .srt/.vtt; die Untertitel lassen sich antippen.
-- **Offene Fragen:**
-  1. Anzahl der Filme (Vorschlag: A2 3, A1/B1/B2 je 2).
-  2. Speicherung eigener Videos (a: nur Untertitel, b: Video mit speichern).
-  3. Belohnung nach 3 Filmen (Vorschlag: Filmplakat für die Wohnung).
-
-## Mini-Block 6b – natürlichere Stimme (entschieden: direkt nach dem Kino)
+## Als Nächstes: Mini-Block 6b – natürlichere Stimme
 
 - Offline-Stimme als Download (~60 MB), klingt deutlich weniger nach Roboter.
 - Wird für Vorlesen, Dialoge und Kino-Figuren genutzt; die Systemstimme bleibt als Ersatz.
+
+## Block 6 – Kino „Cine Avenida“ – erledigt (0.6)
+
+- **Ort:** Tür in der Calle Mayor und Eintrag auf der Stadtkarte; draußen zwei *carteleras* mit Uhrzeiten.
+  - Foyer mit Kasse (Nacho), Bar (Sole), Plakaten, Programm und Videothek; dahinter Sala 1.
+  - Mission „Compra una entrada y mira una película.“ (Karte kaufen + Film sehen).
+- **Kasse:** Film (Filter nach Niveau), Vorstellung, Reihe und Platz wählen, Nacho bestätigt, 4,50 € bar oder mit Karte.
+  - Erste Karte: Kinokarte mit Stempeln. Drei Stempel: Filmplakat als Geschenk (für die Wohnung in Block 7).
+- **Bar:** Popcorn klein/groß, Limo, Wasser, bezahlen wie im Café.
+- **Álvaro:** fragt nach dem Lieblingsgenre, empfiehlt passende Filme und fragt später, wie dir ein Film gefallen hat.
+- **9 Pixel-Kurzfilme:** A1 ×2, A2 ×3, B1 ×2, B2 ×2; 2–3 Szenen, Figuren mit eigener Stimme, jede Zeile mit Übersetzung.
+- **Player:** Untertitel ES / ES+DE / aus, Pause, Satz zurück/wiederholen/vor, langsam/normal; Wort antippen hält an.
+  - Danach ganzer Text mit Sprechernamen, 3 Fragen, Stempel „VISTA“; Videothek zum Wiedersehen.
+- **Mis vídeos:** MP4/WebM mit .srt/.vtt (ES, optional DE) im Gerätespeicher; Untertitel antippbar, Liste zum Springen.
 
 ## Zusatz zu Block 5: Musik in der Bibliothek – erledigt (Block 5b)
 

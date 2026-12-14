@@ -32,7 +32,8 @@ function groundCols() {
     wallDark: KA('#3a2a24'), mat: KA('#8a3a2e'), matB: KA('#d0a43a'),
     sFloor: KA('#e2ddd2'), sGrout: KA('#a9a296'), sWall: KA('#f1efe8'), sGreen: KA('#2f7a52'),
     libWall: KA('#9fae8e'), panel: KA('#6b4029'), parquet: ['#b98a58', '#a97a4a', '#c4955f', '#ae8050'].map(KA),
-    rugRed: KA('#8e3a30'), rugBorder: KA('#3a4a6a'), rugGold: KA('#d4a64a'), rugBlue: KA('#2f5f7a'), rugFringe: KA('#efe6cf')
+    rugRed: KA('#8e3a30'), rugBorder: KA('#3a4a6a'), rugGold: KA('#d4a64a'), rugBlue: KA('#2f5f7a'), rugFringe: KA('#efe6cf'),
+    cWall: KA('#5e1a26'), cGold: KA('#d9a640'), cWood: KA('#3a1e1a'), cCarpet: KA('#8e2430'), cSala: KA('#2c1c2a')
   });
 }
 
@@ -246,6 +247,23 @@ function paintGround(map) {
         col = d === 5 ? GC.rugGold : d < 2 ? GC.rugBlue : GC.rugRed;
         if (hash2(x, y, 77) < 0.08) col = lit(col, -0.08);
       }
+    } else if (m === 'M') { // Kino: dunkelrote Wand mit Damastmuster, Goldleiste und Holzsockel
+      const wallish = k => k === 'M' || k === '#';
+      col = lit(GC.cWall, (fbm(x, y, 12, 97) - 0.5) * 0.08);
+      const dx = Math.abs((x % 12) - 6), dy = Math.abs((y % 14) - 7);
+      if (dx + dy === 5) col = lit(col, 0.1);
+      if (at(tx, ty - 1) !== 'M') { if (ly < 2) col = lit(GC.cWall, -0.35); else if (ly < 4) col = ly === 2 ? lit(GC.cGold, 0.2) : GC.cGold; }
+      if (at(tx, ty + 1) !== 'M') { if (ly >= 11) col = ly === 11 ? GC.cGold : ly === 15 ? lit(GC.cWood, -0.3) : lit(GC.cWood, (ly & 1) ? 0.05 : 0); }
+      if (!wallish(at(tx - 1, ty)) && lx < 2) col = lx === 0 ? lit(GC.cGold, -0.2) : GC.cGold;
+      if (!wallish(at(tx + 1, ty)) && lx > 13) col = lx === 15 ? lit(GC.cGold, -0.3) : GC.cGold;
+    } else if (m === 'N') { // Kino-Foyer: roter Teppich mit goldenen Rauten
+      const ox = x % 16, oy = y % 16, d = Math.abs(ox - 8) + Math.abs(oy - 8);
+      col = d === 6 ? lit(GC.cGold, -0.1) : d < 2 ? GC.cGold : lit(GC.cCarpet, (hash2(x, y, 81) - 0.5) * 0.08 + (d < 6 ? 0.04 : 0));
+    } else if (m === 'J') { // Kinosaal: dunkler Teppich mit kleinen Sternen
+      const ox = (x + ((y >> 3) & 1) * 4) % 8, oy = y % 8;
+      col = lit(GC.cSala, (hash2(x, y, 83) - 0.5) * 0.08);
+      if ((ox === 3 && oy === 3) || (ox === 3 && (oy === 2 || oy === 4) && hash2(x >> 3, y >> 3, 5) < 0.5)) col = lit(GC.cGold, -0.25);
+      if ((tx === 9 || tx === 10) && (lx === (tx === 9 ? 1 : 14)) && (ly % 8 === 4)) col = KA('#ffe08a'); // Lichter am Mittelgang
     } else if (m === 'D') { // Fußmatte
       col = (lx <= 1 || lx >= 14 || ly <= 1 || ly >= 14) ? GC.matB : (((lx + ly) % 4 === 0) ? lit(GC.mat, 0.15) : GC.mat);
     } else if (m === '#') {

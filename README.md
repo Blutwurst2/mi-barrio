@@ -24,7 +24,7 @@ npm run build        # erzeugt docs/ (Offline-Web-App) und dist/artifact/index.h
 npm run check-words  # prüft, ob jedes spanische Wort im Wörterbuch steht
 ```
 
-- `src/js/` – Spielcode (core, font, art, content, lexicon, world, ui, main), Bibliothek (texts, library) und Musikecke (songs, music, lexsong)
+- `src/js/` – Spielcode (core, font, art, content, lexicon, world, ui, main), Bibliothek (texts, library), Musikecke (songs, music, lexsong) und Kino (films, art-cine, cine, lexcine)
 - `src/index.html` – Vorlage mit Styles
 - `docs/` – fertige Web-App für GitHub Pages (wird von `npm run build` erzeugt)
 

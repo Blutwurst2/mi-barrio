@@ -403,6 +403,64 @@ p.ctr{font-size:20px}
 .lt{display:inline-block;text-indent:0;border:0;background:#efe6fa;color:#6a4f94;border-radius:3px;font:700 11px/1.6 var(--f);padding:0 4px;margin-right:6px;vertical-align:.2em;cursor:pointer}
 .sn.nx{box-shadow:0 0 0 2px #9a7ac4;background:rgba(154,122,196,.12)}
 .rpage .sn{scroll-margin:140px 0 80px}
+/* Block 6: Kino */
+.book.film.on{box-shadow:0 0 0 3px var(--terra);background:#fff6e4}
+.fpost{flex:none;width:45px;height:63px;image-rendering:pixelated;box-shadow:0 0 0 2px var(--ink);border-radius:2px}
+.fpost.big{width:90px;height:126px}
+.book .col{display:flex;flex-direction:column;gap:6px}
+.book .col .btn{min-height:38px;padding:4px 12px;font-size:15px}
+.fcard{display:flex;gap:14px;align-items:flex-start;margin:6px 0}
+.fcard>div{flex:1;min-width:0}
+.times{display:flex;flex-wrap:wrap;gap:8px}
+.times .btn{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2;padding:6px 14px}
+.times .btn b{font-size:19px}
+.times .btn small{font-size:13px;font-weight:400}
+.seats{background:#2c1c2a;border-radius:6px;padding:10px 8px 8px;box-shadow:0 0 0 2px var(--ink);overflow-x:auto}
+.seats .scr{margin:0 auto 12px;width:72%;text-align:center;background:linear-gradient(#f4f0e6,#c9c6cf);color:#3a2a30;border-radius:2px 2px 40% 40%/2px 2px 10px 10px;font-size:13px;padding:2px 0 4px;box-shadow:0 6px 16px rgba(255,240,200,.25)}
+.srow{display:flex;align-items:center;gap:3px;justify-content:center;margin:3px 0}
+.srow .rl{color:#e8d8b0;font-size:12px;width:46px;text-align:right;margin-right:4px;flex:none}
+.st{width:28px;height:26px;border:0;border-radius:6px 6px 3px 3px;background:#c8505a;color:#fff;font:700 11px var(--f);cursor:pointer;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25);padding:0;flex:none}
+.st:hover:not(:disabled){background:#e0707a}
+.st.occ{background:#5a4a56;color:#8a7a86;cursor:default}
+.st.on{background:var(--sun);color:var(--ink);box-shadow:0 0 0 2px #fff,inset 0 -4px 0 rgba(0,0,0,.2)}
+.srow .aisle{width:14px;flex:none}
+.slg{display:flex;gap:14px;justify-content:center;color:#e8d8b0;font-size:12px;margin-top:8px}
+.slg span{display:flex;align-items:center;gap:5px}
+.slg .st{width:14px;height:12px;display:inline-block;cursor:default}
+.tsum{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:#fff6e4;box-shadow:0 0 0 2px var(--terra);border-radius:4px;padding:10px 12px;margin:12px 0 4px}
+.tsum span{flex:1 1 200px}
+.film .fscr{background:#000;border-radius:4px;box-shadow:0 0 0 2px var(--ink);overflow:hidden;line-height:0}
+.film .fcv{width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated;cursor:pointer;display:block}
+.film .fscr.vid video{width:100%;max-height:56vh;background:#000;display:block}
+.fsub{min-height:3.4em;background:#1e1418;color:#f4efe6;border-radius:4px;margin:8px 0;padding:8px 12px;font-size:20px;line-height:1.45}
+.fsub .who{display:inline-block;color:var(--sun);font-size:14px;margin-right:8px;vertical-align:.1em}
+.fsub .sde{color:#e8d8b0;border-left-color:var(--sun);font-size:.74em;margin:4px 0 0}
+.fsub .soff{color:#8a7a86;font-size:15px}
+.fsub .w{color:inherit}
+.fctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fctl .ap{min-width:44px;height:40px;background:var(--cream2)}
+.fctl .ap.big{background:var(--sun);min-width:54px}
+.fctl .ap svg{width:18px;height:18px}
+.fctl .seg button{min-height:36px;padding:2px 9px;font-size:13px}
+.fpos{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:3.6em}
+.fend{background:#fff6e4;box-shadow:0 0 0 2px var(--terra);border-radius:4px;padding:10px 12px}
+.fend p:first-child{font-size:20px;margin:0 0 4px}
+.rpage.film .sn{display:block}
+.rpage.film .who{display:block;font-size:.62em;color:var(--terra);margin-top:.55em;letter-spacing:.02em}
+.bigstamp.film{color:#8e2430;box-shadow:inset 0 0 0 5px #8e2430,inset 0 0 0 10px var(--cream),inset 0 0 0 12px #8e2430}
+.fstamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin:8px 0}
+.fst{position:relative;text-align:center;font-size:12px}
+.fst img{width:60px;height:84px;image-rendering:pixelated;box-shadow:0 0 0 2px var(--ink);border-radius:2px;filter:grayscale(.7) brightness(.85)}
+.fst.ok img{filter:none}
+.fst b{position:absolute;left:50%;top:30px;transform:translateX(-50%) rotate(-12deg);color:#8e2430;background:rgba(255,246,228,.85);border:2px solid #8e2430;border-radius:4px;padding:0 4px;font-size:14px}
+.fst small{display:block;margin-top:3px;line-height:1.2}
+.cues{max-height:40vh;overflow:auto;margin:6px 0;padding-left:0;list-style:none;font-size:16px}
+.cues li{padding:4px 6px;border-radius:3px;cursor:pointer}
+.cues li.cur{background:rgba(232,180,64,.3)}
+.cues .ct{color:var(--muted);font-size:12px;margin-right:8px;font-variant-numeric:tabular-nums}
+.vfl{display:flex;flex-direction:column;gap:4px;margin:8px 0;font-size:15px}
+.vfl input{font-size:17px;padding:8px}
+@media (max-width:520px){.st{width:24px;height:24px;font-size:10px}.srow .rl{width:38px;font-size:11px}.srow .aisle{width:8px}.fsub{font-size:18px}.fpost{width:36px;height:50px}.fcard{flex-direction:column}.fctl .seg button{padding:2px 6px}}
 @media (max-width:520px){.msort{margin-left:0}.abar #aTime{font-size:12px}.syncbar #sTap{flex:1}}
 @media (max-width:520px){.mtabs button small{display:none}.mtabs button{flex:1 1 auto;font-size:12px;padding:4px 2px}.disc.big{width:64px;height:64px}}
 .empty{background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:16px;margin-top:10px}
@@ -536,7 +594,7 @@ p.ctr{font-size:20px}
 // ---- core.js ----
 // ---------- Grundlagen ----------
 const T = 16; // Kachelgröße in Pixeln (Pixelart-Einheit)
-const VERSION = '0.5c · Musik+';
+const VERSION = '0.6 · Kino';
 const $ = (s, r = document) => r.querySelector(s);
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -885,7 +943,8 @@ function groundCols() {
     wallDark: KA('#3a2a24'), mat: KA('#8a3a2e'), matB: KA('#d0a43a'),
     sFloor: KA('#e2ddd2'), sGrout: KA('#a9a296'), sWall: KA('#f1efe8'), sGreen: KA('#2f7a52'),
     libWall: KA('#9fae8e'), panel: KA('#6b4029'), parquet: ['#b98a58', '#a97a4a', '#c4955f', '#ae8050'].map(KA),
-    rugRed: KA('#8e3a30'), rugBorder: KA('#3a4a6a'), rugGold: KA('#d4a64a'), rugBlue: KA('#2f5f7a'), rugFringe: KA('#efe6cf')
+    rugRed: KA('#8e3a30'), rugBorder: KA('#3a4a6a'), rugGold: KA('#d4a64a'), rugBlue: KA('#2f5f7a'), rugFringe: KA('#efe6cf'),
+    cWall: KA('#5e1a26'), cGold: KA('#d9a640'), cWood: KA('#3a1e1a'), cCarpet: KA('#8e2430'), cSala: KA('#2c1c2a')
   });
 }
 
@@ -1099,6 +1158,23 @@ function paintGround(map) {
         col = d === 5 ? GC.rugGold : d < 2 ? GC.rugBlue : GC.rugRed;
         if (hash2(x, y, 77) < 0.08) col = lit(col, -0.08);
       }
+    } else if (m === 'M') { // Kino: dunkelrote Wand mit Damastmuster, Goldleiste und Holzsockel
+      const wallish = k => k === 'M' || k === '#';
+      col = lit(GC.cWall, (fbm(x, y, 12, 97) - 0.5) * 0.08);
+      const dx = Math.abs((x % 12) - 6), dy = Math.abs((y % 14) - 7);
+      if (dx + dy === 5) col = lit(col, 0.1);
+      if (at(tx, ty - 1) !== 'M') { if (ly < 2) col = lit(GC.cWall, -0.35); else if (ly < 4) col = ly === 2 ? lit(GC.cGold, 0.2) : GC.cGold; }
+      if (at(tx, ty + 1) !== 'M') { if (ly >= 11) col = ly === 11 ? GC.cGold : ly === 15 ? lit(GC.cWood, -0.3) : lit(GC.cWood, (ly & 1) ? 0.05 : 0); }
+      if (!wallish(at(tx - 1, ty)) && lx < 2) col = lx === 0 ? lit(GC.cGold, -0.2) : GC.cGold;
+      if (!wallish(at(tx + 1, ty)) && lx > 13) col = lx === 15 ? lit(GC.cGold, -0.3) : GC.cGold;
+    } else if (m === 'N') { // Kino-Foyer: roter Teppich mit goldenen Rauten
+      const ox = x % 16, oy = y % 16, d = Math.abs(ox - 8) + Math.abs(oy - 8);
+      col = d === 6 ? lit(GC.cGold, -0.1) : d < 2 ? GC.cGold : lit(GC.cCarpet, (hash2(x, y, 81) - 0.5) * 0.08 + (d < 6 ? 0.04 : 0));
+    } else if (m === 'J') { // Kinosaal: dunkler Teppich mit kleinen Sternen
+      const ox = (x + ((y >> 3) & 1) * 4) % 8, oy = y % 8;
+      col = lit(GC.cSala, (hash2(x, y, 83) - 0.5) * 0.08);
+      if ((ox === 3 && oy === 3) || (ox === 3 && (oy === 2 || oy === 4) && hash2(x >> 3, y >> 3, 5) < 0.5)) col = lit(GC.cGold, -0.25);
+      if ((tx === 9 || tx === 10) && (lx === (tx === 9 ? 1 : 14)) && (ly % 8 === 4)) col = KA('#ffe08a'); // Lichter am Mittelgang
     } else if (m === 'D') { // Fußmatte
       col = (lx <= 1 || lx >= 14 || ly <= 1 || ly >= 14) ? GC.matB : (((lx + ly) % 4 === 0) ? lit(GC.mat, 0.15) : GC.mat);
     } else if (m === '#') {
@@ -2497,6 +2573,440 @@ function musicCabArt() {
   return c;
 }
 
+// ---- art-cine.js ----
+// =====================================================================
+// Kino „Cine Avenida": Requisiten im Kino und Grafik der Kurzfilme
+// (Filmszenen 160 × 90 Bildpunkte, Figuren in Originalgröße)
+// =====================================================================
+const CINE_RED = '#8e2430', CINE_GOLD = '#d9a640';
+// ---------- Requisiten im Kino ----------
+// Leinwand mit rotem Vorhang an der Rückwand
+function pantallaArt() {
+  const W = 256, H = 44, P = painter(W, H);
+  const red = KA('#9a2430'), redl = lit(red, 0.2), redd = lit(red, -0.35), gold = KA(CINE_GOLD), goldl = lit(gold, 0.3);
+  // Leinwand
+  for (let y = 8; y < 40; y++) for (let x = 30; x < W - 30; x++) {
+    const cx = (x - W / 2) / (W / 2 - 30), cy = (y - 24) / 16;
+    P.px(x, y, mixC(KA('#f4f0e6'), KA('#c9c6cf'), Math.min(1, (cx * cx + cy * cy) * 0.45)));
+  }
+  P.rect(28, 7, W - 56, 1, KA('#2a1a1e')); P.rect(28, 40, W - 56, 2, KA('#2a1a1e')); P.rect(28, 7, 2, 35, KA('#2a1a1e')); P.rect(W - 30, 7, 2, 35, KA('#2a1a1e'));
+  // Vorhänge mit Falten
+  const curtain = (x0, x1, flip) => {
+    for (let y = 4; y < H; y++) for (let x = x0; x < x1; x++) {
+      const f = Math.sin((x - x0) * 0.9 + (flip ? 1.3 : 0)), gather = flip ? (x - x0) / (x1 - x0) : 1 - (x - x0) / (x1 - x0);
+      let c = f > 0.45 ? redl : f < -0.5 ? redd : red;
+      if (y > H - 4) c = lit(c, -0.2);
+      if (y > 26 && y < 30 && gather > 0.55) c = (y === 27 || y === 28) ? gold : lit(gold, -0.3); // Raffhalter
+      P.px(x, y, c);
+    }
+  };
+  curtain(0, 28, false); curtain(W - 28, W, true);
+  // Volant oben
+  P.rect(0, 0, W, 5, red); P.rect(0, 0, W, 1, goldl); P.rect(0, 4, W, 1, gold);
+  for (let x = 0; x < W; x += 8) { P.ell(x + 4, 5, 4, 2, red); P.px(x + 4, 7, gold); P.px(x + 4, 6, redd); }
+  const c = outlineSel(P.done()), t = 'CINE AVENIDA';
+  pixText(c.getContext('2d'), t, 1 + Math.round(W / 2 - textW(t) / 2), 22, '#b8b2bc');
+  return c;
+}
+// Reihe mit vier roten Kinosesseln (von hinten)
+function butacasArt() {
+  const W = 64, H = 22, P = painter(W, H), red = KA('#a8303a'), redl = lit(red, 0.22), redd = lit(red, -0.3), dk = KA('#2a1a20');
+  for (let i = 0; i < 4; i++) {
+    const x = i * 16;
+    P.rect(x + 1, 3, 14, 13, red); P.rect(x + 2, 2, 12, 1, red); P.rect(x + 2, 3, 3, 12, redl); P.rect(x + 12, 3, 2, 13, redd);
+    P.rect(x + 3, 2, 10, 1, redl); P.rect(x + 1, 15, 14, 2, redd);
+    P.rect(x + 5, 6, 6, 1, lit(red, -0.12)); P.rect(x + 5, 10, 6, 1, lit(red, -0.12));
+    P.rect(x, 9, 1, 10, dk); P.rect(x + 15, 9, 1, 10, dk); P.px(x + 7, 4, KA(CINE_GOLD)); P.px(x + 8, 4, KA(CINE_GOLD));
+  }
+  P.rect(0, 17, W, 5, dk); P.rect(0, 17, W, 1, lit(dk, 0.25));
+  return outlineSel(P.done());
+}
+// Taquilla: Holztheke mit Glasscheibe
+function taquillaArt() {
+  const W = 80, H = 30, P = painter(W, H), wd = KA('#5a1e24'), wl = lit(wd, 0.2), wdd = lit(wd, -0.35), gold = KA(CINE_GOLD), gl = KA('#cfe4ee');
+  // Glas
+  for (let y = 0; y < 12; y++) for (let x = 3; x < W - 3; x++) P.px(x, y, gl, 0.28);
+  P.rect(2, 0, W - 4, 1, gold); for (const x of [2, 26, 52, W - 3]) P.rect(x, 0, 1, 12, gold);
+  P.rect(30, 8, 20, 4, KA('#2a1a1e'), 0.35);
+  for (let i = 0; i < 5; i++) P.px(8 + i, 2 + i, KA('#ffffff'), 0.7);
+  // Theke
+  P.rect(0, 12, W, 3, KA('#e9e1d0')); P.rect(0, 12, W, 1, KA('#ffffff')); P.rect(0, 14, W, 1, KA('#b9ad98'));
+  P.rect(0, 15, W, 15, wd); P.rect(0, 15, W, 1, wdd);
+  for (let x = 4; x < W - 6; x += 19) { P.rect(x, 17, 15, 10, wdd); P.rect(x + 1, 18, 13, 8, wl); P.rect(x + 2, 19, 11, 6, wd); }
+  P.rect(0, 27, W, 3, wdd); P.rect(0, 27, W, 1, gold);
+  // Ticketrolle und Kartenleser
+  P.rect(60, 9, 6, 3, KA('#f1ece0')); P.rect(60, 9, 6, 1, KA('#e886a8')); P.rect(14, 9, 5, 3, KA('#3a3d40')); P.px(16, 9, KA('#7fd18a'));
+  const c = outlineSel(P.done());
+  const g = c.getContext('2d'); g.fillStyle = '#2a1014'; g.fillRect(25, 19, 32, 7); pixText(g, 'TAQUILLA', 1 + Math.round(W / 2 - textW('TAQUILLA') / 2), 20, '#ffd86a');
+  return c;
+}
+// Bar-Theke mit Süßigkeitenvitrine
+function barCineArt() {
+  const W = 96, H = 28, P = painter(W, H), wd = KA('#5a1e24'), wl = lit(wd, 0.2), wdd = lit(wd, -0.35), gold = KA(CINE_GOLD);
+  P.rect(0, 0, W, 4, KA('#e9e1d0')); P.rect(0, 0, W, 1, KA('#ffffff')); P.rect(0, 3, W, 1, KA('#b9ad98'));
+  P.rect(0, 4, W, 24, wd); P.rect(0, 4, W, 1, wdd);
+  // Vitrine mit Süßigkeiten
+  P.rect(4, 7, 50, 14, KA('#2a1a1e')); for (let y = 8; y < 20; y++) for (let x = 5; x < 53; x++) P.px(x, y, KA('#cfe4ee'), 0.22);
+  const sw = ['#e0463a', '#f2c33c', '#3f8a3e', '#3d7bd0', '#f08a24', '#e886a8', '#9a6ad0'].map(KA);
+  for (let row = 0; row < 2; row++) for (let x = 6; x < 51; x += 4) { const c0 = sw[Math.floor(hash2(x, row, 31) * sw.length)]; P.rect(x, 10 + row * 5, 3, 3, c0); P.px(x, 10 + row * 5, lit(c0, 0.35)); }
+  P.rect(5, 13, 48, 1, KA('#8a7a6a'));
+  P.rect(58, 7, 34, 14, wdd); P.rect(59, 8, 32, 12, wl); P.rect(60, 9, 30, 10, wd);
+  P.rect(0, 23, W, 5, wdd); P.rect(0, 23, W, 1, gold);
+  const c = outlineSel(P.done());
+  pixText(c.getContext('2d'), 'BAR', 1 + 75 - Math.round(textW('BAR') / 2), 12, '#ffd86a');
+  return c;
+}
+// Popcornmaschine (auf der Theke)
+function palomeraArt() {
+  const W = 26, H = 28, P = painter(W, H), red = KA('#c8303a'), gold = KA(CINE_GOLD);
+  P.rect(2, 0, 22, 6, red); P.rect(2, 0, 22, 1, lit(red, 0.25)); P.rect(1, 5, 24, 1, gold);
+  for (let y = 6; y < 22; y++) for (let x = 3; x < 23; x++) P.px(x, y, KA('#e8f0f2'), 0.35);
+  for (let y = 12; y < 22; y++) for (let x = 3; x < 23; x++) if (hash2(x, y, 5) < 0.85) P.px(x, y, lit(KA('#f6e08a'), (hash2(x, y, 9) - 0.5) * 0.3));
+  for (let i = 0; i < 6; i++) P.px(5 + i * 3, 11 - (i & 1), KA('#fff4c0'));
+  P.rect(10, 7, 6, 3, KA('#8a8a8a')); P.px(12, 10, KA('#f6e08a'));
+  P.rect(2, 6, 1, 16, gold); P.rect(23, 6, 1, 16, gold);
+  P.rect(1, 22, 24, 6, red); P.rect(1, 22, 24, 1, lit(red, -0.3));
+  const c = outlineSel(P.done());
+  pixText(c.getContext('2d'), 'POP', 1 + Math.round(W / 2 - textW('POP') / 2), 2, '#ffe9a0');
+  return c;
+}
+// Getränkezapfanlage (auf der Theke)
+function refrescosArt() {
+  const W = 30, H = 24, P = painter(W, H), s = KA('#c9ced3'), sd = lit(s, -0.3);
+  P.rect(1, 0, 28, 18, s); P.rect(1, 0, 28, 2, lit(s, 0.25)); P.rect(25, 0, 4, 18, sd);
+  ['#c8303a', '#f08a24', '#3d7bd0'].forEach((h, i) => { P.rect(3 + i * 8, 4, 6, 7, KA(h)); P.rect(3 + i * 8, 4, 6, 1, lit(KA(h), 0.3)); P.rect(5 + i * 8, 12, 2, 3, KA('#3a3d40')); });
+  P.rect(0, 18, 30, 6, sd); P.rect(2, 19, 26, 1, KA('#8d949a'));
+  for (let i = 0; i < 3; i++) { P.rect(4 + i * 9, 14, 4, 5, KA('#f4f1ea')); P.rect(4 + i * 9, 14, 4, 1, KA('#e0463a')); }
+  return outlineSel(P.done());
+}
+// Plakatständer vor dem Kino (draußen)
+function carteleraArt() {
+  const W = 18, H = 34, P = painter(W, H), gold = KA(CINE_GOLD), dk = KA('#2a1a1e');
+  P.rect(1, 0, 16, 24, gold); P.rect(2, 1, 14, 22, KA('#1f3a6b'));
+  P.rect(3, 2, 12, 4, KA('#c8303a')); P.ell(9, 13, 4, 4, KA('#f7e08a')); P.ell(9, 13, 2, 2, KA('#e8a33a'));
+  P.rect(4, 19, 10, 1, KA('#e8e0d0')); P.rect(5, 21, 8, 1, KA('#e8e0d0'));
+  P.rect(3, 24, 2, 10, dk); P.rect(13, 24, 2, 10, dk); P.rect(4, 29, 10, 1, dk);
+  const c = outlineSel(P.done());
+  pixText(c.getContext('2d'), 'HOY', 1 + Math.round(W / 2 - textW('HOY') / 2), 3, '#fff4c0');
+  return c;
+}
+// Programmtafel im Foyer (an der Wand)
+function carteleraInArt() {
+  const W = 60, H = 30, P = painter(W, H), gold = KA(CINE_GOLD);
+  P.rect(0, 0, W, H, gold); P.rect(0, 0, W, 1, lit(gold, 0.3));
+  for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) P.px(x, y, lit(KA('#1e1418'), (fbm(x, y, 5, 4) - 0.5) * 0.2));
+  for (let i = 0; i < 4; i++) { const y = 12 + i * 4; P.rect(6, y, 24 + (i * 7) % 11, 1, KA('#e8e0d0')); P.rect(44, y, 10, 1, KA('#ffd86a')); }
+  const c = outlineSel(P.done());
+  pixText(c.getContext('2d'), 'CARTELERA', 1 + Math.round(W / 2 - textW('CARTELERA') / 2), 4, '#ffd86a');
+  return c;
+}
+// Filmplakat an der Wand (v = Index in FILMS)
+function posterCineArt(v) {
+  const f = FILMS[v % FILMS.length], W = 20, H = 28, P = painter(W, H), gold = KA(CINE_GOLD), col = KA(f.col);
+  P.rect(0, 0, W, H, gold); P.rect(0, 0, W, 1, lit(gold, 0.3));
+  for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) P.px(x, y, mixC(col, lit(col, -0.45), y / H));
+  filmIcon(P, f.icon, 10, 12, 1);
+  P.rect(4, 21, 12, 1, KA('#f4efe6')); P.rect(6, 23, 8, 1, KA('#f4efe6'), 0.6);
+  return outlineSel(P.done());
+}
+// Videothek: Regal mit Filmschachteln
+function videotecaArt() {
+  const W = 48, H = 40, P = painter(W, H), wd = KA('#4a2a1e'), wl = lit(wd, 0.2), wdd = lit(wd, -0.3), back = KA('#2a1a16');
+  P.rect(0, 8, W, H - 8, wd);
+  for (let y = 11; y < H - 3; y++) for (let x = 3; x < W - 3; x++) P.px(x, y, back);
+  P.rect(0, 8, 3, H - 8, wl); P.rect(W - 3, 8, 3, H - 8, wdd); P.rect(0, 8, W, 3, wl);
+  const sp = ['#c8303a', '#1f3a6b', '#e8a33a', '#3f8a3e', '#6a4f94', '#2f9aa8', '#e8c84a', '#7a2a2a', '#f1ece0'].map(KA);
+  for (const yb of [22, 33]) {
+    P.rect(3, yb, W - 6, 2, wl);
+    for (let x = 4; x < W - 5; x += 4) { if (hash2(x, yb, 3) < 0.12) continue; const c0 = sp[Math.floor(hash2(x, yb, 7) * sp.length)]; P.rect(x, yb - 9, 3, 9, c0); P.px(x + 1, yb - 7, lit(c0, 0.45)); P.px(x + 1, yb - 3, lit(c0, -0.3)); }
+  }
+  P.rect(0, H - 3, W, 3, wdd);
+  P.rect(4, 0, W - 8, 8, KA('#2a1014')); P.rect(5, 1, W - 10, 6, KA(CINE_RED));
+  const c = outlineSel(P.done());
+  pixText(c.getContext('2d'), 'VÍDEOS', 1 + Math.round(W / 2 - textW('VÍDEOS') / 2), 2, '#ffd86a');
+  return c;
+}
+// Absperrung mit roter Kordel
+function cordonArt() {
+  const W = 32, H = 18, P = painter(W, H), br = KA('#d9a640'), red = KA('#b02a36');
+  for (const x of [2, 28]) { P.rect(x, 3, 2, 13, br); P.rect(x - 1, 2, 4, 2, lit(br, 0.3)); P.rect(x - 2, 15, 6, 3, lit(br, -0.25)); }
+  for (let x = 4; x < 28; x++) { const y = 4 + Math.round(Math.sin((x - 4) / 24 * Math.PI) * 4); P.px(x, y, red); P.px(x, y + 1, lit(red, -0.3)); }
+  return outlineSel(P.done());
+}
+// Hängeschild über der Tür zum Saal
+function rotuloSalaArt() {
+  const W = 30, H = 10, P = painter(W, H);
+  P.rect(0, 0, W, H, KA(CINE_GOLD)); P.rect(1, 1, W - 2, H - 2, KA('#2a1014'));
+  const c = outlineSel(P.done());
+  pixText(c.getContext('2d'), 'SALA 1', 1 + Math.round(W / 2 - textW('SALA 1') / 2), 3, '#ffd86a');
+  return c;
+}
+// Wandleuchte im Art-déco-Stil
+function apliqueArt() {
+  const P = painter(12, 14), gold = KA(CINE_GOLD);
+  P.rect(5, 0, 2, 4, gold); P.rect(2, 4, 8, 2, gold); P.rect(3, 6, 6, 5, KA('#fff0c0')); P.rect(3, 6, 6, 1, KA('#ffffff')); P.rect(4, 11, 4, 2, gold);
+  return outlineSel(P.done());
+}
+
+// ---------- Kleine Bildsymbole (Plakate, Gegenstände) ----------
+function filmIcon(P, k, cx, cy, s = 1) {
+  const R = (x, y, w, h, c) => P.rect(Math.round(cx + x * s), Math.round(cy + y * s), Math.max(1, Math.round(w * s)), Math.max(1, Math.round(h * s)), KA(c));
+  const E = (x, y, rx, ry, c) => P.ell(Math.round(cx + x * s), Math.round(cy + y * s), rx * s, ry * s, KA(c));
+  if (k === 'perro') { R(-6, -1, 10, 5, '#a8743a'); R(2, -5, 5, 5, '#a8743a'); R(5, -4, 2, 4, '#6a4424'); R(6, -2, 2, 1, '#2a1a14'); R(3, -4, 1, 1, '#2a1a14'); R(-6, 4, 2, 3, '#a8743a'); R(1, 4, 2, 3, '#a8743a'); R(-8, -3, 2, 3, '#a8743a'); }
+  else if (k === 'taza') { R(-5, -3, 9, 7, '#f4f1ea'); R(4, -2, 2, 4, '#f4f1ea'); R(-4, -3, 7, 2, '#7a4a2a'); R(-7, 4, 13, 2, '#e8e0d0'); R(-2, -7, 1, 3, '#e8e0d0'); R(1, -8, 1, 3, '#e8e0d0'); }
+  else if (k === 'paraguas') { E(0, -1, 7, 5, '#d8352c'); R(-7, -1, 15, 2, '#d8352c'); R(0, 0, 1, 8, '#3a2a22'); R(-2, 7, 3, 1, '#3a2a22'); R(-4, -4, 2, 1, '#f08a7a'); }
+  else if (k === 'sarten') { E(-1, 1, 6, 3, '#3a3d40'); E(-1, 0, 5, 2, '#e8c84a'); R(5, 0, 6, 2, '#5a3a2a'); R(-3, -1, 2, 1, '#f6e08a'); }
+  else if (k === 'tren') { R(-7, -6, 14, 11, '#2f5f98'); R(-6, -5, 12, 4, '#cfe4ee'); R(-7, 1, 14, 1, '#e3b13c'); E(-4, 6, 2, 2, '#2a2a2e'); E(4, 6, 2, 2, '#2a2a2e'); R(-1, -8, 2, 2, '#f6e08a'); }
+  else if (k === 'llave') { E(-4, 0, 3, 3, '#e3b13c'); E(-4, 0, 1, 1, '#3f8a3e'); R(-1, -1, 9, 2, '#e3b13c'); R(5, 1, 1, 2, '#e3b13c'); R(7, 1, 1, 3, '#e3b13c'); R(-6, -2, 1, 1, '#fff4c0'); }
+  else if (k === 'sol') { E(0, 0, 4, 4, '#f6d04a'); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; R(Math.round(Math.cos(a) * 6), Math.round(Math.sin(a) * 6), 1, 1, '#f6d04a'); } R(-8, 6, 16, 2, '#2f9aa8'); }
+  else if (k === 'proyector') { E(-3, -3, 3, 3, '#cfc6b4'); E(3, -3, 3, 3, '#cfc6b4'); E(-3, -3, 1, 1, '#3a3d40'); E(3, -3, 1, 1, '#3a3d40'); R(-6, 0, 11, 5, '#3a3d40'); R(5, 1, 3, 3, '#5a6066'); R(-4, 5, 2, 3, '#3a3d40'); R(1, 5, 2, 3, '#3a3d40'); }
+  else if (k === 'carta') { R(-7, -4, 14, 9, '#f1ece0'); for (let i = 0; i < 7; i++) { R(-7 + i, -4 + Math.floor(i / 1.4), 1, 1, '#c9bfa8'); R(6 - i, -4 + Math.floor(i / 1.4), 1, 1, '#c9bfa8'); } R(3, -3, 3, 3, '#c8303a'); }
+}
+// Kinoplakat als Bild für Listen und für die Wohnung
+function filmPoster(f) {
+  return cached('fposter:' + f.id, () => {
+    const W = 30, H = 42, P = painter(W, H), gold = KA(CINE_GOLD), col = KA(f.col);
+    P.rect(0, 0, W, H, gold); P.rect(0, 0, W, 1, lit(gold, 0.3)); P.rect(0, H - 1, W, 1, lit(gold, -0.3));
+    for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) P.px(x, y, mixC(lit(col, 0.1), lit(col, -0.5), y / H));
+    for (let i = 0; i < 9; i++) P.px(3 + hash2(i, 1, f.id.length) * (W - 6), 3 + hash2(i, 2, 7) * 12, KA('#fff4c0'), 0.6);
+    filmIcon(P, f.icon, 15, 19, 1);
+    P.rect(4, 32, W - 8, 1, KA('#f4efe6')); P.rect(7, 34, W - 14, 1, KA('#f4efe6'), 0.6);
+    const c = P.done();
+    pixText(c.getContext('2d'), f.lvl, 1 + Math.round(W / 2 - textW(f.lvl) / 2), 36, '#fff4c0');
+    return c;
+  });
+}
+const posterURL = f => cached('fposterURL:' + f.id, () => filmPoster(f).toDataURL());
+
+// ---------- Filmszenen ----------
+const FILM_W = 160, FILM_H = 90, FILM_FY = 80;
+const FILM_BG = {
+  salon() {
+    const P = painter(FILM_W, FILM_H), wall = KA('#e8c9a0');
+    for (let y = 0; y < 58; y++) for (let x = 0; x < FILM_W; x++) P.px(x, y, (x % 12 < 6) ? wall : lit(wall, -0.04));
+    P.rect(0, 46, FILM_W, 12, KA('#b07a4a')); P.rect(0, 46, FILM_W, 1, lit(KA('#b07a4a'), 0.3));
+    floorWood(P, 58);
+    // Fenster, Bild, Sofa, Lampe, Teppich
+    windowFilm(P, 98, 10, 26, 28, '#9fd0ec');
+    P.rect(66, 16, 20, 15, KA('#c9a227')); P.rect(68, 18, 16, 11, KA('#6aa84f')); P.rect(68, 18, 16, 5, KA('#9fd0ec')); P.ell(80, 20, 2, 2, KA('#f7d76b'));
+    P.rect(10, 40, 46, 22, KA('#4a74b5')); P.rect(10, 40, 46, 3, lit(KA('#4a74b5'), 0.2)); P.rect(6, 46, 6, 18, KA('#3f62a0')); P.rect(54, 46, 6, 18, KA('#3f62a0')); P.rect(14, 52, 18, 8, lit(KA('#4a74b5'), 0.1)); P.rect(34, 52, 18, 8, lit(KA('#4a74b5'), 0.1));
+    P.rect(19, 44, 8, 7, KA('#e8c84a')); P.rect(140, 22, 1, 42, KA('#3a2a22')); P.rect(134, 16, 13, 8, KA('#f1d8a0')); P.rect(136, 62, 9, 2, KA('#3a2a22'));
+    P.ell(80, 82, 52, 6, KA('#a8463c')); P.ell(80, 82, 46, 4, KA('#c8603c'));
+    return P.done();
+  },
+  cocina() {
+    const P = painter(FILM_W, FILM_H);
+    for (let y = 0; y < 60; y++) for (let x = 0; x < FILM_W; x++) { const ox = x % 8, oy = y % 8; P.px(x, y, ox === 0 || oy === 0 ? KA('#c9d2d6') : (ox + oy === 8 ? KA('#6a9ac8') : KA('#eef2f2'))); }
+    windowFilm(P, 20, 8, 28, 22, '#9fd0ec');
+    // Schränke und Arbeitsplatte
+    P.rect(0, 0, FILM_W, 6, KA('#d8c8a8'));
+    for (let x = 60; x < 124; x += 16) { P.rect(x, 6, 15, 18, KA('#e8dcc0')); P.rect(x + 11, 13, 2, 4, KA('#8a7a6a')); }
+    P.rect(0, 44, FILM_W, 3, KA('#7a5a3a')); P.rect(0, 47, FILM_W, 15, KA('#d8c8a8'));
+    for (let x = 2; x < FILM_W; x += 20) { P.rect(x, 49, 18, 11, KA('#c8b898')); P.rect(x + 8, 52, 2, 1, KA('#7a6a5a')); }
+    P.rect(70, 40, 22, 4, KA('#3a3d40')); P.ell(76, 42, 3, 1, KA('#5a6066')); P.ell(86, 42, 3, 1, KA('#5a6066'));
+    P.rect(132, 16, 22, 46, KA('#e9ecee')); P.rect(132, 16, 22, 2, KA('#ffffff')); P.rect(132, 34, 22, 1, KA('#b9c0c6')); P.rect(150, 22, 1, 8, KA('#7a8086')); P.rect(150, 38, 1, 10, KA('#7a8086'));
+    for (let i = 0; i < 3; i++) { P.rect(104 + i * 7, 12, 1, 8 + i * 2, KA('#5a6066')); P.ell(104 + i * 7, 22 + i * 2, 2, 1, KA('#8a9096')); }
+    for (let y = 62; y < FILM_H; y++) for (let x = 0; x < FILM_W; x++) { const c0 = ((x >> 3) + (y >> 3)) & 1 ? KA('#d8d0c0') : KA('#a8483c'); P.px(x, y, lit(c0, -(FILM_H - y) * 0.004)); }
+    return P.done();
+  },
+  parque() {
+    const P = painter(FILM_W, FILM_H);
+    sky(P, 40, '#8fc4e8', '#d4ecf6');
+    for (let x = 0; x < FILM_W; x++) { const h = 10 + Math.round(fbm(x, 0, 14, 5) * 14); for (let y = 40 - h; y < 52; y++) P.px(x, y, lit(KA('#3f6a30'), (fbm(x, y, 6, 9) - 0.5) * 0.4)); }
+    for (let y = 52; y < FILM_H; y++) for (let x = 0; x < FILM_W; x++) P.px(x, y, lit(KA('#6f963f'), (fbm(x, y, 5, 3) - 0.5) * 0.25));
+    for (let y = 70; y < 86; y++) for (let x = 0; x < FILM_W; x++) P.px(x, y, lit(KA('#c49a6b'), (hash2(x, y, 4) - 0.5) * 0.12));
+    P.rect(118, 56, 30, 3, KA('#7a4a2c')); P.rect(118, 52, 30, 2, KA('#7a4a2c')); P.rect(120, 59, 2, 6, KA('#3a2a22')); P.rect(144, 59, 2, 6, KA('#3a2a22'));
+    P.rect(16, 30, 2, 36, KA('#2b2a2e')); P.rect(13, 26, 8, 5, KA('#2b2a2e')); P.rect(14, 27, 6, 3, KA('#f6e8b0'));
+    for (let i = 0; i < 20; i++) P.px(hash2(i, 3, 1) * FILM_W, 60 + hash2(i, 4, 1) * 8, KA(['#f2c94c', '#e886a8', '#f4efe6'][i % 3]));
+    return P.done();
+  },
+  calle() { return streetFilm(false); },
+  noche() { return streetFilm(true); },
+  cafe() {
+    const P = painter(FILM_W, FILM_H);
+    for (let y = 0; y < 60; y++) for (let x = 0; x < FILM_W; x++) P.px(x, y, lit(KA('#efe2c6'), (fbm(x, y, 10, 2) - 0.5) * 0.08));
+    for (let y = 30; y < 38; y++) for (let x = 0; x < FILM_W; x++) { const ox = x % 8, oy = (y - 30) % 8, dx = Math.abs(ox - 4), dy = Math.abs(oy - 4); P.px(x, y, dx + dy === 2 ? KA('#2f5f98') : KA('#eef0ea')); }
+    windowFilm(P, 8, 6, 30, 22, '#9fd0ec');
+    P.rect(60, 4, 40, 18, KA('#2c3a33')); P.rect(58, 2, 44, 2, KA('#8a5a36')); for (let i = 0; i < 3; i++) P.rect(64, 9 + i * 4, 20 + i * 4, 1, KA('#cfd6cf'));
+    for (const y of [12, 22]) { P.rect(110, y, 46, 2, KA('#7a4a2c')); for (let x = 112; x < 154; x += 5) P.rect(x, y - 7, 3, 7, KA(['#2f6b3f', '#8a4a22', '#c9a25a', '#e8e0d0'][(x >> 2) & 3])); }
+    P.rect(90, 46, 70, 4, KA('#e9e4da')); P.rect(90, 50, 70, 14, KA('#7a4a2c')); for (let x = 92; x < 160; x += 4) P.rect(x, 60, 4, 4, ((x >> 2) & 1) ? KA('#2f5f98') : KA('#eef0ea'));
+    P.rect(120, 36, 22, 10, KA('#c9ced3')); P.rect(122, 38, 6, 3, KA('#3a3d40')); P.rect(132, 38, 6, 3, KA('#3a3d40'));
+    for (let y = 60; y < FILM_H; y++) for (let x = 0; x < FILM_W; x++) { const ts = 10, ox = x % ts, oy = y % ts; P.px(x, y, ox === 0 || oy === 0 ? KA('#a88a6a') : (Math.abs(ox - 5) + Math.abs(oy - 5) < 3 ? KA('#c4583a') : KA('#efe3c8'))); }
+    return P.done();
+  },
+  libreria() {
+    const P = painter(FILM_W, FILM_H);
+    for (let y = 0; y < 60; y++) for (let x = 0; x < FILM_W; x++) P.px(x, y, lit(KA('#9fae8e'), (fbm(x, y, 12, 6) - 0.5) * 0.08));
+    for (const sx of [4, 52]) { P.rect(sx, 4, 44, 56, KA('#5a3826')); for (const yb of [17, 30, 43, 56]) { P.rect(sx + 2, yb, 40, 2, KA('#7a4a2c')); bookRow(P, sx + 3, sx + 41, yb, sx * 3 + yb, null, false); } }
+    P.rect(104, 6, 50, 10, KA('#2f5f6a'));
+    P.rect(104, 44, 56, 4, KA('#e9e4da')); P.rect(104, 48, 56, 16, KA('#6b4029')); P.rect(140, 36, 8, 8, KA('#3a3d40')); P.rect(141, 37, 6, 5, KA('#7fd18a'));
+    P.rect(112, 38, 10, 6, KA('#8a3a2e')); P.rect(113, 37, 8, 1, KA('#f1ece0'));
+    floorWood(P, 60);
+    const c = P.done(); pixText(c.getContext('2d'), 'LIBROS', 1 + 129 - Math.round(textW('LIBROS') / 2), 9, '#f4efe6');
+    return c;
+  },
+  estacion() {
+    const P = painter(FILM_W, FILM_H);
+    for (let y = 0; y < 30; y++) for (let x = 0; x < FILM_W; x++) P.px(x, y, lit(KA('#c8b89a'), (fbm(x, y, 9, 8) - 0.5) * 0.1));
+    for (let x = 0; x < FILM_W; x += 32) { P.rect(x + 14, 0, 4, 64, KA('#5a5a66')); P.rect(x + 13, 0, 6, 3, KA('#3a3a44')); }
+    for (let y = 30; y < 54; y++) for (let x = 0; x < FILM_W; x++) P.px(x, y, mixC(KA('#9fc4dc'), KA('#d8e4e8'), (y - 30) / 24));
+    P.rect(0, 54, FILM_W, 4, KA('#6a5a4a')); for (let x = 0; x < FILM_W; x += 6) P.rect(x, 56, 4, 2, KA('#4a3a2a')); P.rect(0, 55, FILM_W, 1, KA('#b9b5ad'));
+    for (let y = 58; y < FILM_H; y++) for (let x = 0; x < FILM_W; x++) P.px(x, y, lit(KA('#cdbfa6'), (hash2(x >> 3, y >> 2, 3) - 0.5) * 0.08));
+    P.rect(0, 58, FILM_W, 2, KA('#e3b13c'));
+    // Bahnhofsuhr und Abfahrtstafel
+    P.rect(79, 4, 2, 6, KA('#3a3a44')); P.ell(80, 14, 6, 6, KA('#3a3a44')); P.ell(80, 14, 5, 5, KA('#f4f1ea')); P.rect(80, 10, 1, 4, KA('#2a2a2e')); P.rect(80, 14, 3, 1, KA('#2a2a2e'));
+    P.rect(110, 6, 44, 16, KA('#1e2430')); P.rect(110, 6, 44, 1, KA('#5a6066'));
+    const c = P.done(), g = c.getContext('2d');
+    pixText(g, 'SEVILLA', 113, 8, '#ffd86a'); pixText(g, '9:00', 140, 15, '#ffd86a'); pixText(g, 'VÍA 2', 113, 15, '#e8e0d0');
+    return c;
+  },
+  playa() { return beachFilm(false); },
+  playaTarde() { return beachFilm(true); },
+  sala() { return salaFilm(false); },
+  salaLlena() { return salaFilm(true); }
+};
+function sky(P, h, top, bot) { for (let y = 0; y < h; y++) for (let x = 0; x < FILM_W; x++) P.px(x, y, mixC(KA(top), KA(bot), y / h)); }
+function floorWood(P, y0) {
+  for (let y = y0; y < FILM_H; y++) for (let x = 0; x < FILM_W; x++) {
+    const row = Math.floor((y - y0) / 4), off = (row * 17) % 30;
+    let c = lit(KA('#a8774a'), (hash2(Math.floor((x + off) / 30), row, 5) - 0.5) * 0.14);
+    if ((y - y0) % 4 === 0 || (x + off) % 30 === 0) c = lit(c, -0.25);
+    P.px(x, y, lit(c, -(FILM_H - y) * 0.004));
+  }
+}
+function windowFilm(P, x, y, w, h, skyHex, night) {
+  P.rect(x - 2, y - 2, w + 4, h + 4, KA('#f1eadb'));
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) P.px(x + i, y + j, night ? mixC(KA('#1e2a4a'), KA('#3a4a6a'), j / h) : mixC(KA(skyHex), KA('#e4f2f8'), j / h));
+  P.rect(x + (w >> 1), y, 1, h, KA('#f1eadb')); P.rect(x, y + (h >> 1), w, 1, KA('#f1eadb'));
+  P.rect(x - 5, y - 3, 4, h + 8, KA('#c8603c')); P.rect(x + w + 1, y - 3, 4, h + 8, KA('#c8603c'));
+}
+function streetFilm(night) {
+  const P = painter(FILM_W, FILM_H);
+  const facs = [['#e3c27a', 0, 46], ['#d88a5a', 46, 38], ['#efe2c6', 84, 40], ['#c8a0b8', 124, 36]];
+  sky(P, 14, night ? '#0e1430' : '#8fc4e8', night ? '#2a2a50' : '#d4ecf6');
+  if (night) { P.ell(140, 6, 3, 3, KA('#f4f0d8')); for (let i = 0; i < 12; i++) P.px(hash2(i, 1, 9) * FILM_W, hash2(i, 2, 9) * 12, KA('#f4f0d8'), 0.7); }
+  facs.forEach(([hex, x0, w], k) => {
+    const base = night ? lit(KA(hex), -0.55) : KA(hex);
+    for (let y = 8 + (k & 1) * 4; y < 62; y++) for (let x = x0; x < x0 + w; x++) P.px(x, y, lit(base, (fbm(x, y, 9, k) - 0.5) * 0.08));
+    P.rect(x0, 8 + (k & 1) * 4, w, 2, lit(base, -0.25));
+    for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
+      const wx = x0 + 6 + i * (w / 2), wy = 18 + j * 18 + (k & 1) * 2, litW = night && hash2(k, i * 2 + j, 4) < 0.6;
+      P.rect(wx, wy, 9, 12, litW ? KA('#ffd88a') : night ? KA('#1e2430') : KA('#3d5f86')); P.rect(wx - 1, wy + 12, 11, 2, night ? lit(KA('#d8d0c0'), -0.5) : KA('#d8d0c0'));
+      if (!litW) P.rect(wx + 1, wy + 1, 2, 4, night ? KA('#2a3040') : KA('#8ab4d8'));
+    }
+  });
+  if (night) { // Kino an der Ecke mit Leuchtschrift
+    P.rect(124, 46, 36, 16, KA('#3a1014')); P.rect(124, 46, 36, 2, KA(CINE_GOLD));
+    for (let x = 126; x < 160; x += 3) P.px(x, 49, KA('#fff3b0'));
+  }
+  for (let y = 62; y < FILM_H; y++) for (let x = 0; x < FILM_W; x++) { let c = KA('#cdbfa6'); if ((x % 16 === 0) || ((y - 62) % 8 === 0)) c = KA('#988a74'); P.px(x, y, night ? lit(c, -0.5) : c); }
+  P.rect(0, 62, FILM_W, 2, night ? lit(KA('#e2d8c4'), -0.5) : KA('#e2d8c4'));
+  // Laterne
+  P.rect(30, 24, 2, 56, KA('#2b2a2e')); P.rect(27, 20, 8, 5, KA('#2b2a2e')); P.rect(28, 21, 6, 3, night ? KA('#fff0a0') : KA('#f6e8b0'));
+  const c = P.done();
+  if (night) {
+    const g = c.getContext('2d'); pixText(g, 'CINE', 134, 52, '#ffd86a');
+    const L = painter(FILM_W, FILM_H); L.ell(31, 40, 22, 30, KA('#fff0a0'), 0.12); L.ell(142, 60, 26, 14, KA('#ffd86a'), 0.1); g.drawImage(L.done(), 0, 0);
+  } else { const g = c.getContext('2d'); g.fillStyle = '#2f5f98'; g.fillRect(140, 30, 12, 10); pixText(g, '12', 142, 32, '#ffffff'); g.fillStyle = '#2b2a2e'; g.fillRect(145, 40, 2, 40); }
+  return c;
+}
+function beachFilm(late) {
+  const P = painter(FILM_W, FILM_H);
+  sky(P, 40, late ? '#e86a4a' : '#7ec0ec', late ? '#f8c878' : '#d8f0fa');
+  const sx = late ? 116 : 130, sy = late ? 34 : 10;
+  P.ell(sx, sy, 7, 7, KA(late ? '#ffe08a' : '#fff4c0'));
+  for (let y = 40; y < 56; y++) for (let x = 0; x < FILM_W; x++) {
+    let c = mixC(KA(late ? '#6a4a8a' : '#2f8ab8'), KA(late ? '#c8705a' : '#5ab8d8'), (y - 40) / 16);
+    if (hash2(x >> 2, y, 6) < 0.08) c = lit(c, 0.25);
+    if (late && Math.abs(x - sx) < 6 - (y - 40) * 0.2 && (y & 1)) c = KA('#ffd88a');
+    P.px(x, y, c);
+  }
+  for (let x = 0; x < FILM_W; x++) { const y = 55 + Math.round(Math.sin(x * 0.2) * 1); P.px(x, y, KA('#f4f8f8')); }
+  for (let y = 57; y < FILM_H; y++) for (let x = 0; x < FILM_W; x++) P.px(x, y, lit(KA(late ? '#e0b880' : '#ecd29a'), (fbm(x, y, 4, 5) - 0.5) * 0.18 - (late ? 0.08 : 0)));
+  // Sonnenschirm und Handtuch
+  P.rect(24, 34, 1, 34, KA('#5a3a2a')); P.ell(24, 34, 16, 6, KA('#e0463a')); P.rect(8, 34, 33, 2, KA('#e0463a')); for (let x = 10; x < 40; x += 8) P.rect(x, 30, 4, 6, KA('#f4efe6'));
+  P.rect(30, 70, 22, 6, KA('#3d7bd0')); for (let x = 32; x < 52; x += 4) P.rect(x, 70, 2, 6, KA('#f4efe6'));
+  return P.done();
+}
+function salaFilm(full) {
+  const P = painter(FILM_W, FILM_H);
+  for (let y = 0; y < FILM_H; y++) for (let x = 0; x < FILM_W; x++) P.px(x, y, lit(KA('#3a1420'), -(y < 50 ? 0 : (y - 50) * 0.006)));
+  for (let x = 0; x < FILM_W; x += 10) P.rect(x, 0, 4, 50, KA('#4a1a28'));
+  // Leinwand mit Licht
+  for (let y = 4; y < 34; y++) for (let x = 34; x < 126; x++) P.px(x, y, mixC(KA('#f4f0e6'), KA('#b8c8d8'), Math.abs(x - 80) / 60));
+  P.rect(26, 2, 10, 36, KA('#9a2430')); P.rect(124, 2, 10, 36, KA('#9a2430')); P.rect(26, 0, 108, 3, KA(CINE_GOLD));
+  // Sitzreihen (hinter den Figuren)
+  for (let r = 0; r < 3; r++) {
+    const y = 40 + r * 8;
+    for (let x = 4 + (r & 1) * 5; x < FILM_W - 6; x += 10) {
+      if (Math.abs(x - 80) < 8) continue; // Mittelgang
+      P.rect(x, y, 8, 7, KA('#a8303a')); P.rect(x, y, 8, 1, KA('#c8505a'));
+      if (full) { const hx = x + 4, hc = KA(['#2a1a14', '#5a3a22', '#c8a24a', '#e8e0d0', '#8a3a22'][Math.floor(hash2(x, r, 3) * 5)]); P.ell(hx, y - 2, 3, 3, KA('#e8b890')); P.ell(hx, y - 3, 3, 2, hc); }
+    }
+  }
+  for (let y = 66; y < FILM_H; y++) for (let x = 0; x < FILM_W; x++) P.px(x, y, ((x >> 2) + (y >> 2)) % 5 === 0 ? KA('#d9a640') : KA('#2c1c2a'));
+  const c = P.done();
+  if (!full) pixText(c.getContext('2d'), 'CINE AVENIDA', 1 + 80 - Math.round(textW('CINE AVENIDA') / 2), 16, '#8a8a96');
+  else { const L = painter(FILM_W, FILM_H); for (let y = 0; y < 40; y++) for (let x = 0; x < FILM_W; x++) if (Math.abs(x - 80 - (y - 40) * 0.2) < 3 + (40 - y) * 0.6) L.px(x, y, KA('#fff8e0'), 0.05); c.getContext('2d').drawImage(L.done(), 0, 0); }
+  return c;
+}
+// Gegenstände in Filmen (Anker: unten Mitte)
+const FILM_ITEMS = {
+  plato: { at: 'floor', draw(P, x, y) { P.ell(x, y - 2, 6, 2, KA('#c8303a')); P.ell(x, y - 3, 5, 1, KA('#7a4a2a')); } },
+  pelota: { at: 'floor', draw(P, x, y) { P.ell(x, y - 4, 4, 4, KA('#d8352c')); P.px(x - 2, y - 6, KA('#ffffff')); P.rect(x - 4, y - 4, 9, 1, KA('#f4efe6')); } },
+  taza: { at: 'table', draw(P, x, y) { P.rect(x - 4, y - 7, 7, 6, KA('#f4f1ea')); P.rect(x + 3, y - 6, 2, 3, KA('#f4f1ea')); P.rect(x - 3, y - 7, 5, 1, KA('#7a4a2a')); P.rect(x - 6, y - 1, 12, 1, KA('#e8e0d0')); } },
+  paraguas: { at: 'head', draw(P, x, y) { P.ell(x, y, 13, 6, KA('#d8352c')); P.rect(x - 13, y, 27, 2, lit(KA('#d8352c'), -0.2)); for (let i = -12; i <= 12; i += 6) P.px(x + i, y + 2, KA('#7a1a14')); P.rect(x, y + 2, 1, 16, KA('#3a2a22')); P.rect(x - 6, y - 4, 4, 1, KA('#f08a7a')); } },
+  paraguasGrande: { at: 'head', draw(P, x, y) { P.ell(x, y - 2, 26, 8, KA('#2f5f98')); P.rect(x - 26, y - 2, 53, 3, lit(KA('#2f5f98'), -0.2)); for (let i = -24; i <= 24; i += 8) P.px(x + i, y + 1, KA('#1a2f58')); P.rect(x, y + 1, 1, 18, KA('#3a2a22')); P.rect(x - 10, y - 7, 6, 1, KA('#6a9ad8')); } },
+  patatas: { at: 'table', draw(P, x, y) { P.ell(x, y - 3, 8, 3, KA('#8a5a2a')); for (let i = 0; i < 6; i++) P.ell(x - 5 + (i % 3) * 5, y - 6 - Math.floor(i / 3) * 3, 2, 2, KA('#c89a5a')); } },
+  receta: { at: 'hand', draw(P, x, y) { P.rect(x - 5, y - 8, 10, 8, KA('#f4efe6')); for (let i = 0; i < 3; i++) P.rect(x - 4, y - 6 + i * 2, 7 - i, 1, KA('#8a7a6a')); } },
+  sarten: { at: 'table', draw(P, x, y) { P.ell(x, y - 2, 7, 2, KA('#3a3d40')); P.ell(x, y - 3, 6, 1, KA('#e8c84a')); P.rect(x + 7, y - 3, 7, 2, KA('#5a3a2a')); P.px(x - 2, y - 3, KA('#f6e08a')); } },
+  tortilla: { at: 'table', draw(P, x, y) { P.ell(x, y - 1, 8, 2, KA('#f4f1ea')); P.ell(x, y - 3, 6, 2, KA('#e8b84a')); P.rect(x - 6, y - 3, 12, 1, KA('#c8902a')); } },
+  maleta: { at: 'floor', draw(P, x, y) { P.rect(x - 7, y - 11, 14, 11, KA('#7a4a2a')); P.rect(x - 7, y - 11, 14, 1, lit(KA('#7a4a2a'), 0.3)); P.rect(x - 2, y - 13, 5, 2, KA('#3a2a22')); P.rect(x - 7, y - 6, 14, 1, KA('#c9a24a')); } },
+  jaula: { at: 'floor', draw(P, x, y) { P.rect(x, y - 24, 1, 24, KA('#5a5a66')); P.rect(x - 4, y - 1, 9, 1, KA('#5a5a66')); for (let i = -7; i <= 7; i += 2) P.rect(x + i, y - 40 + Math.abs(i) * 0.6, 1, 16 - Math.abs(i) * 0.6, KA(CINE_GOLD)); P.rect(x - 8, y - 25, 17, 2, KA(CINE_GOLD)); P.rect(x - 1, y - 43, 3, 3, KA(CINE_GOLD)); } },
+  llave: { at: 'mid', draw(P, x, y, t) { P.ell(x - 3, y, 2, 2, KA('#e3b13c')); P.rect(x - 1, y, 6, 1, KA('#e3b13c')); P.px(x + 3, y + 1, KA('#e3b13c')); P.px(x + 5, y + 1, KA('#e3b13c')); if (((t * 3) | 0) & 1) { P.px(x - 5, y - 3, KA('#fff4c0')); P.px(x + 6, y - 2, KA('#fff4c0')); } } },
+  castillo: { at: 'floor', draw(P, x, y) { const s = KA('#d8b878'); P.rect(x - 9, y - 7, 18, 7, s); P.rect(x - 4, y - 13, 8, 6, s); for (const i of [-9, -5, 3, 7]) P.rect(x + i, y - 9, 2, 2, s); P.rect(x - 1, y - 4, 2, 4, lit(s, -0.3)); P.rect(x, y - 18, 1, 5, KA('#5a3a2a')); P.rect(x + 1, y - 18, 4, 2, KA('#e0463a')); } },
+  carta: { at: 'hand', draw(P, x, y) { P.rect(x - 6, y - 8, 12, 8, KA('#f1ece0')); for (let i = 0; i < 6; i++) { P.px(x - 6 + i, y - 8 + Math.floor(i * 0.6), KA('#b9ad98')); P.px(x + 5 - i, y - 8 + Math.floor(i * 0.6), KA('#b9ad98')); } P.rect(x + 2, y - 7, 3, 3, KA('#c8303a')); } },
+  tren: { at: 'train', draw(P, x, y, t) {
+    const off = Math.max(0, 1 - t / 3) * 170, x0 = Math.round(x - 10 + off);
+    for (let k = 0; k < 3; k++) {
+      const cx = x0 + k * 62; P.rect(cx, 26, 58, 28, KA('#2f5f98')); P.rect(cx, 26, 58, 2, KA('#6a9ad8')); P.rect(cx, 44, 58, 2, KA('#e3b13c'));
+      for (let i = 0; i < 4; i++) P.rect(cx + 4 + i * 13, 30, 10, 9, KA('#cfe4ee'));
+      P.ell(cx + 10, 55, 3, 2, KA('#2a2a2e')); P.ell(cx + 48, 55, 3, 2, KA('#2a2a2e'));
+    }
+  } }
+};
+const FILM_ITEM_Y = { floor: 0, table: -14, hand: -14, head: -36, mid: -30, train: 0 };
+// kleiner Tisch unter Gegenständen, die auf dem Tisch stehen
+function filmTable(P, x, y) { P.rect(x - 12, y - 14, 24, 3, KA('#8a5a36')); P.rect(x - 12, y - 14, 24, 1, KA('#b07a4a')); P.rect(x - 10, y - 11, 2, 11, KA('#5a3a26')); P.rect(x + 8, y - 11, 2, 11, KA('#5a3a26')); }
+// Tiere (Hund Pipo, Papagei Capitán): f = Bildnummer, dir 1 links / 3 rechts
+function filmAnimal(kind, f, dir) {
+  return cached('fanim:' + kind + ':' + f + ':' + dir, () => {
+    const P = painter(20, 16), flip = dir === 1;
+    const X = x => flip ? 19 - x : x, R = (x, y, w, h, c) => { for (let i = 0; i < w; i++) P.rect(X(x + i), y, 1, h, KA(c)); };
+    if (kind === 'perro') {
+      const b = '#a8743a', d = '#6a4424';
+      R(3, 7, 11, 5, b); R(12, 3, 6, 6, b); R(16, 5, 3, 2, b); R(18, 5, 1, 1, '#2a1a14'); R(14, 4, 1, 1, '#2a1a14'); R(12, 3, 2, 5, d);
+      R(4, 12, 2, 4 - (f & 1), b); R(11, 12, 2, 3 + (f & 1), b); R(3, 7, 11, 1, '#c08a4a');
+      R(1, f & 1 ? 4 : 6, 2, 3, b); R(7, 9, 4, 1, '#c8303a');
+    } else {
+      const g = '#3f9a3e';
+      R(7, 4, 6, 8, g); R(9, 1, 5, 4, g); R(13, 2, 2, 2, '#e8c84a'); R(11, 2, 1, 1, '#1a1a1a'); R(7, 6, 3, 5, '#c8303a');
+      R(8, 12, 3, 4, '#3d7bd0'); R(9, 12 - (f & 1), 1, 1, g); R(9, 15, 4, 1, '#5a5a66');
+    }
+    return P.done();
+  });
+}
+// Sprechblasen-Symbole
+function filmEmote(P, k, x, y) {
+  P.rect(x - 5, y - 6, 11, 8, KA('#ffffff')); P.rect(x - 4, y - 7, 9, 1, KA('#ffffff')); P.rect(x - 4, y + 2, 9, 1, KA('#ffffff')); P.px(x - 1, y + 3, KA('#ffffff'));
+  const c = KA(k === '♥' ? '#e0505a' : '#2a2a3a');
+  if (k === '!') { P.rect(x, y - 5, 1, 4, c); P.px(x, y, c); }
+  else if (k === '?') { P.rect(x - 1, y - 5, 3, 1, c); P.px(x + 2, y - 4, c); P.px(x + 1, y - 3, c); P.px(x, y - 2, c); P.px(x, y, c); }
+  else if (k === '♥') { P.rect(x - 3, y - 4, 2, 2, c); P.rect(x + 1, y - 4, 2, 2, c); P.rect(x - 2, y - 3, 4, 2, c); P.px(x - 1, y - 1, c); P.px(x, y - 1, c); P.rect(x - 3, y - 3, 6, 1, c); P.px(x - 1, y, c); P.px(x, y, c); }
+  else if (k === '♪') { P.rect(x, y - 5, 1, 5, c); P.rect(x + 1, y - 5, 2, 1, c); P.rect(x - 2, y - 1, 2, 2, c); }
+  else { P.px(x - 3, y - 1, c); P.px(x, y - 1, c); P.px(x + 3, y - 1, c); }
+}
+
 // ---- art-people.js ----
 // =====================================================================
 // Figuren 16×32 (Fassung 1): vorn, hinten, seitlich, sitzend, Kinder
@@ -2873,7 +3383,22 @@ const PROP_TYPES = {
   librosPila: { art: () => libStackArt(), fw: 1, fh: 1, lift: 26, solid: false, onCounter: true, es: 'una pila de libros', de: 'ein Bücherstapel' },
   globo: { art: () => globeArt(), fw: 1, fh: 1, es: 'el globo terráqueo', de: 'der Globus', sh: [6, 2] },
   tablon: { art: () => corkBoardArt(), fw: 2, fh: 1, wall: true, lift: 8, solid: false, es: 'el tablón de anuncios', de: 'die Pinnwand', sign: 'tablonBib' },
-  relojBib: { art: () => clockArt(), fw: 1, fh: 1, wall: true, lift: 10, solid: false, es: 'el reloj', de: 'die Uhr', sign: 'reloj' }
+  relojBib: { art: () => clockArt(), fw: 1, fh: 1, wall: true, lift: 10, solid: false, es: 'el reloj', de: 'die Uhr', sign: 'reloj' },
+  // Kino
+  pantalla: { art: () => pantallaArt(), fw: 16, fh: 1, wall: true, lift: 2, solid: false, es: 'la pantalla', de: 'die Leinwand', cine: 'sala', verb: 'Ver la película', reach: 4.5 },
+  butacas: { art: () => butacasArt(), fw: 4, fh: 1, es: 'las butacas', de: 'die Kinosessel', cine: 'sala', verb: 'Sentarse', reach: 1.6, sh: [30, 2] },
+  taquilla: { art: () => taquillaArt(), fw: 5, fh: 1, es: 'la taquilla', de: 'die Kinokasse', sh: [38, 3] },
+  barCine: { art: () => barCineArt(), fw: 6, fh: 1, es: 'el bar', de: 'die Bar (Popcorn und Getränke)', sh: [46, 3] },
+  palomera: { art: () => palomeraArt(), fw: 2, fh: 1, lift: 24, solid: false, onCounter: true, es: 'la máquina de palomitas', de: 'die Popcornmaschine' },
+  refrescos: { art: () => refrescosArt(), fw: 2, fh: 1, lift: 24, solid: false, onCounter: true, es: 'los refrescos', de: 'die Erfrischungsgetränke' },
+  cartelera: { art: () => carteleraArt(), fw: 1, fh: 1, es: 'la cartelera', de: 'das Kinoprogramm', sign: 'cartelera', sh: [7, 2] },
+  carteleraIn: { art: () => carteleraInArt(), fw: 4, fh: 1, wall: true, lift: 4, solid: false, es: 'la cartelera', de: 'das Kinoprogramm', sign: 'cartelera' },
+  pizarraBar: { art: () => boardArt(), fw: 3, fh: 1, wall: true, lift: 4, solid: false, es: 'la pizarra del bar', de: 'die Preistafel der Bar', sign: 'barCine' },
+  posterCine: { art: v => posterCineArt(v), fw: 1, fh: 1, wall: true, lift: 6, solid: false, es: v => 'el cartel de «' + FILMS[v].title + '»', de: v => 'das Plakat zu „' + FILMS[v].titleDe + '"', cine: v => 'poster:' + FILMS[v].id, verb: 'Mirar', reach: 3.5 },
+  videoteca: { art: () => videotecaArt(), fw: 3, fh: 1, es: 'la videoteca', de: 'die Videothek – Filme nochmal sehen, eigene Videos', cine: 'videoteca', verb: 'Ver vídeos', reach: 1.8, sh: [24, 3] },
+  cordon: { art: () => cordonArt(), fw: 2, fh: 1, es: 'el cordón', de: 'die Absperrkordel', sh: [14, 2] },
+  rotuloSala: { art: () => rotuloSalaArt(), fw: 2, fh: 1, lift: 22, solid: false, hang: true, es: 'la sala', de: 'der Kinosaal' },
+  aplique: { art: () => apliqueArt(), fw: 1, fh: 1, wall: true, lift: 12, solid: false, es: 'la lámpara', de: 'die Wandlampe' }
 };
 
 // ---------- Gebäude ----------
@@ -2882,7 +3407,7 @@ const BUILDINGS = {
   cafe: { kind: 'cafe', es: 'el Café El Rincón', de: 'das Café El Rincón', enter: { map: 'cafe', tx: 7, ty: 10, dir: 2 } },
   super: { kind: 'super', es: 'el supermercado', de: 'der Supermarkt', enter: { map: 'super', tx: 9, ty: 14, dir: 2 } },
   library: { kind: 'library', es: 'la biblioteca', de: 'die Bibliothek', enter: { map: 'biblio', tx: 10, ty: 14, dir: 2 } },
-  cinema: { kind: 'cinema', es: 'el cine', de: 'das Kino', sign: 'cine', fps: 2 },
+  cinema: { kind: 'cinema', es: 'el Cine Avenida', de: 'das Kino „Avenida"', sign: 'cine', fps: 2, enter: { map: 'cine', tx: 9, ty: 14, dir: 2 } },
   home: { kind: 'house', es: 'tu casa', de: 'dein Zuhause', sign: 'casa', opts: { home: true, doorBay: 1 } },
   house: { kind: 'house', es: 'una casa', de: 'ein Haus', sign: 'vecinos' }
 };
@@ -2922,7 +3447,7 @@ function buildTown() {
       // Calle Mayor, Nordseite
       ['terraza', 12, 8], ['pizarraCalle', 15, 8], ['terraza', 19, 8], ['macetaG', 21, 8, 1], ['maceta', 14, 8, 0],
       ['bici', 8, 8], ['farola', 4, 9], ['farola', 26, 9], ['farola', 42, 9], ['senalEsquina', 24, 9],
-      ['buzon', 33, 9], ['papelera', 35, 9], ['parada', 47, 8],
+      ['buzon', 33, 9], ['papelera', 35, 9], ['parada', 47, 8], ['cartelera', 37, 8], ['cartelera', 42, 8],
       // Calle Mayor, Südseite
       ['farola', 8, 12], ['farola', 30, 12], ['farola', 46, 12], ['bolardo', 21, 12], ['bolardo', 24, 12],
       // Parque de los Niños
@@ -3070,7 +3595,45 @@ function buildBiblio() {
     npcs: ['carmen', 'lucia']
   };
 }
-const MAP_DEFS = { town: buildTown, cafe: buildCafe, super: buildSuper, biblio: buildBiblio };
+// Kino: Saal hinten (Leinwand, Sitzreihen mit Mittelgang), Foyer vorne mit Kasse (links) und Bar (rechts)
+function buildCine() {
+  const W = 20, H = 16, rows = [];
+  for (let y = 0; y < H; y++) {
+    let r = '';
+    for (let x = 0; x < W; x++) {
+      const door = x === 9 || x === 10;
+      r += (y === 0 || x === 0 || x === W - 1) ? '#' : y <= 2 ? 'M' : y <= 6 ? 'J' : y <= 8 ? (door ? (y === 7 ? 'J' : 'N') : 'M') : y === H - 1 ? (door ? 'D' : '#') : 'N';
+    }
+    rows.push(r);
+  }
+  return {
+    id: 'cine', w: W, h: H, tiles: rows.map(r => r.split('')), edge: '#', title: 'Cine Avenida', titleDe: 'Kino „Avenida"', outdoor: false,
+    solidTiles: '#M',
+    exits: [9, 10].map(tx => ({ tx, ty: H - 1, to: { map: 'town', tx: tx + 30, ty: 8, dir: 0 } })),
+    buildings: [],
+    props: [
+      // Saal: Leinwand, vier Blöcke mit Sesseln, Mittelgang
+      ['pantalla', 2, 2],
+      ['butacas', 1, 3], ['butacas', 5, 3], ['butacas', 11, 3], ['butacas', 15, 3],
+      ['butacas', 1, 5], ['butacas', 5, 5], ['butacas', 11, 5], ['butacas', 15, 5],
+      // Trennwand: Programm, Plakate, Lampen, Schild über der Tür
+      ['carteleraIn', 1, 8], ['posterCine', 5, 8, 0], ['posterCine', 7, 8, 2], ['aplique', 8, 7], ['rotuloSala', 9, 7], ['aplique', 11, 7],
+      ['posterCine', 12, 8, 5], ['posterCine', 14, 8, 7], ['pizarraBar', 15, 8],
+      // Foyer: Kasse, Bar, Videothek
+      ['taquilla', 1, 11], ['cordon', 6, 12],
+      ['barCine', 13, 11], ['palomera', 13, 11], ['refrescos', 16, 11],
+      ['videoteca', 1, 14], ['macetaG', 18, 14, 2], ['macetaG', 12, 14, 1]
+    ],
+    areas: [
+      [1, 1, 18, 6, 'Sala', 'Kinosaal'],
+      [1, 9, 7, 4, 'Taquilla', 'Kinokasse'],
+      [12, 9, 7, 4, 'Bar', 'Bar'],
+      [1, 7, 18, 8, 'Vestíbulo', 'Foyer']
+    ],
+    npcs: ['nacho', 'sole', 'alvaro']
+  };
+}
+const MAP_DEFS = { town: buildTown, cafe: buildCafe, super: buildSuper, biblio: buildBiblio, cine: buildCine };
 
 // ---------- Stadtkarte ----------
 // Orte auf dem Stadtplan: Gebäude (über die Tür) oder Bereich (Zielkachel go)
@@ -3078,7 +3641,7 @@ const PLACES = [
   { id: 'cafe', es: 'el Café El Rincón', short: 'Café', de: 'das Café „Die Ecke"', bld: 'cafe', map: 'cafe', kind: 'b' },
   { id: 'super', es: 'el supermercado', short: 'Supermercado', de: 'der Supermarkt', bld: 'super', map: 'super', kind: 'b' },
   { id: 'biblioteca', es: 'la biblioteca', short: 'Biblioteca', de: 'die Bibliothek', bld: 'library', map: 'biblio', kind: 'b' },
-  { id: 'cine', es: 'el cine', short: 'Cine', de: 'das Kino', bld: 'cinema', kind: 'b', soon: 'Öffnet bald (Block 6).' },
+  { id: 'cine', es: 'el Cine Avenida', short: 'Cine', de: 'das Kino „Avenida"', bld: 'cinema', map: 'cine', kind: 'b' },
   { id: 'casa', es: 'tu casa', short: 'Tu casa', de: 'dein Zuhause', bld: 'home', kind: 'h', soon: 'Deine Wohnung kommt in Block 7.' },
   { id: 'plaza', es: 'la Plaza de la Fuente', short: 'Plaza', de: 'der Brunnenplatz', go: [38, 21], kind: 'a' },
   { id: 'parque', es: 'el Parque de los Niños', short: 'Parque', de: 'der Kinderpark', go: [10, 17], kind: 'a' },
@@ -3088,7 +3651,7 @@ const PLACES = [
 // Straßennamen: [es, de, x, y (Kacheln, Mitte), senkrecht]
 const STREETS = [['Calle Mayor', 'Hauptstraße', 7, 11, false], ['Calle de las Flores', 'Blumenstraße', 9, 34, false], ['Calle del Sol', 'Sonnenstraße', 23, 4, true]];
 // Wer wohnt/arbeitet wo (für die Karte)
-const PLACE_NPCS = { cafe: ['marta', 'ernesto'], super: ['pilar', 'javier', 'paco'], biblioteca: ['carmen', 'lucia'] };
+const PLACE_NPCS = { cafe: ['marta', 'ernesto'], super: ['pilar', 'javier', 'paco'], biblioteca: ['carmen', 'lucia'], cine: ['nacho', 'sole', 'alvaro'] };
 
 // ---------- Figuren ----------
 const NPCS = {
@@ -3136,6 +3699,21 @@ const NPCS = {
     name: 'Lucía', role: 'estudiante', roleDe: 'Studentin', place: 'Biblioteca', mood: 'concentrada', moodDe: 'konzentriert',
     look: { skin: SKIN[2], hair: HAIR.black, hairStyle: 'long', top: '#3f6aa8', pants: '#2f3348' },
     map: 'biblio', tx: 9, ty: 10, dir: 0, sit: true, reach: 1.9, voice: { pitch: 1.2, female: true }, dlg: 'lucia'
+  },
+  nacho: {
+    name: 'Nacho', role: 'taquillero', roleDe: 'Kartenverkäufer', place: 'Cine Avenida', mood: 'simpático', moodDe: 'sympathisch',
+    look: { skin: SKIN[2], hair: HAIR.black, hairStyle: 'curly', top: '#f1ede4', pants: '#2f2f38', vest: '#8e2430' },
+    map: 'cine', tx: 3, ty: 10, dir: 0, reach: 2.3, voice: { pitch: 1.05 }, dlg: 'nacho'
+  },
+  sole: {
+    name: 'Sole', role: 'camarera', roleDe: 'Bedienung an der Bar', place: 'Cine Avenida', mood: 'alegre', moodDe: 'fröhlich',
+    look: { skin: SKIN[1], hair: HAIR.red, hairStyle: 'pony', top: '#f1ede4', pants: '#2f2f38', apron: '#8e2430', apronBib: true },
+    map: 'cine', tx: 15, ty: 10, dir: 0, reach: 2.3, voice: { pitch: 1.15, female: true }, dlg: 'sole'
+  },
+  alvaro: {
+    name: 'Álvaro', role: 'cinéfilo', roleDe: 'Filmfan', place: 'Cine Avenida', mood: 'entusiasmado', moodDe: 'begeistert',
+    look: { skin: SKIN[0], hair: HAIR.brown, hairStyle: 'side', top: '#2f4a7a', pants: '#3a3a44', glasses: true, scarf: '#c8442f' },
+    map: 'cine', tx: 12, ty: 9, dir: 2, reach: 1.8, voice: { pitch: 0.95 }, dlg: 'alvaro'
   }
 };
 const PLAYER_LOOKS = [
@@ -3222,7 +3800,9 @@ const SIGNS = {
       ['¿Has visto a este gato? Es gris y duerme en la Calle de las Flores. ¡No está perdido, solo es muy perezoso!', 'Hast du diese Katze gesehen? Sie ist grau und schläft in der Calle de las Flores. Sie ist nicht verloren, nur sehr faul!']
     ]
   },
-  cine: { title: 'Cine', lines: [['El cine está cerrado.', 'Das Kino ist geschlossen.'], ['Próximamente: películas en español para todos los niveles.', 'Demnächst: Filme auf Spanisch für alle Niveaus.']] },
+  cine: { title: 'Cine Avenida', lines: [['Películas cortas en español para todos los niveles.', 'Kurze Filme auf Spanisch für alle Niveaus.']] },
+  cartelera: () => ({ title: 'Cartelera · Cine Avenida', lines: FILMS.map(f => ['«' + f.title + '» (' + f.lvl + '): ' + filmTimes(f).map(([h, m]) => h + ':' + pad2(m)).join(' · '), '„' + f.titleDe + '" – ' + f.genreDe + ', Niveau ' + f.lvl]).concat([['Entrada: ' + fmtEUR(FILM_PRICE), 'Eintritt: ' + fmtEUR(FILM_PRICE)]]) }),
+  barCine: () => ({ title: 'Bar del cine', lines: CINE_SNACKS.map(x => [x.name + ': ' + fmtEUR(x.c), cap(x.de) + ': ' + fmtEUR(x.c)]) }),
   casa: { title: 'Calle de las Flores, 7', lines: [['Tu casa. Todavía no tienes las llaves.', 'Dein Zuhause. Du hast noch keine Schlüssel.']] },
   vecinos: { title: 'Una casa', lines: [['Aquí vive una familia. La puerta está cerrada.', 'Hier wohnt eine Familie. Die Tür ist geschlossen.']] },
   esquina: { title: 'Calle del Sol · Calle Mayor', lines: [['Calle del Sol', 'Sonnenstraße'], ['Calle Mayor', 'Hauptstraße']] },
@@ -3255,7 +3835,8 @@ const QUESTS = {
   deberes: { es: 'Ayuda a Leo con los deberes de alemán.', de: 'Hilf Leo bei seinen Deutsch-Hausaufgaben (Parque de los Niños).', count: () => Math.min(1, (S.job && S.job.total) || 0), total: 1, next: 'repasa', doneDe: 'Du hast dein erstes Geld verdient!' },
   repasa: { es: 'Repasa palabras en tu cuaderno de vocabulario.', de: 'Speichere Wörter mit „+" und übe sie im Vokabelheft.', count: () => Math.min(1, (S.srs && S.srs.sessions) || 0), total: 1, next: 'compra', doneDe: 'Deine erste Übungsrunde ist geschafft!' },
   compra: { es: 'Haz la compra para Rosa.', de: 'Erledige den Einkauf für Rosa – sie wartet auf der Plaza de la Fuente.', count: () => Math.min(1, (S.shop && S.shop.lists) || 0), total: 1, next: 'biblio', doneDe: 'Rosa ist begeistert!' },
-  biblio: { es: 'Saca el carné de la biblioteca y lee un libro.', de: 'Hol dir in der Bibliothek (Calle Mayor) einen Ausweis und lies ein Buch.', count: () => Library.questCount(), total: 2, next: 'libre', doneDe: 'Dein erster Stempel im Bibliotheksausweis!' },
+  biblio: { es: 'Saca el carné de la biblioteca y lee un libro.', de: 'Hol dir in der Bibliothek (Calle Mayor) einen Ausweis und lies ein Buch.', count: () => Library.questCount(), total: 2, next: 'cine', doneDe: 'Dein erster Stempel im Bibliotheksausweis!' },
+  cine: { es: 'Compra una entrada y mira una película.', de: 'Kauf im Cine Avenida (Calle Mayor) eine Kinokarte und schau dir einen Film an.', count: () => Cine.questCount(), total: 2, next: 'libre', doneDe: 'Dein erster Film im Cine Avenida!' },
   libre: { es: 'Explora el barrio. ¡Pronto abren más lugares!', de: 'Erkunde das Viertel. Bald öffnen weitere Orte!' }
 };
 
@@ -3582,6 +4163,92 @@ const DIALOGS = {
       m1: { s: '¡Me encanta! Yo también escribo canciones. Una se llama «Canción para Rosa».', d: 'Ich liebe sie! Ich schreibe auch selbst Lieder. Eins heißt „Lied für Rosa".', g: { escribo: '(ich) schreibe – von „escribir"' }, go: 'm2' },
       m2: { s: 'Es sobre Rosa y su marido Antonio. Está en el rincón de música, al lado de la puerta. ¡Escúchala y luego me dices qué te parece!', d: 'Es handelt von Rosa und ihrem Mann Antonio. Es ist in der Musikecke neben der Tür. Hör es dir an und sag mir dann, wie du es findest!', g: { escúchala: 'hör sie dir an – escucha + la (die Canción)', parece: '„qué te parece" = wie findest du es?' }, fx: () => Library.point('musica'), go: 'm3' },
       m3: { s: () => Library.isRead('s-rosa') ? '¿Ya la has escuchado? ¡Qué ilusión! Gracias por aprenderte mi canción.' : 'Allí también hay canciones famosas, ¡y puedes añadir las tuyas!', d: () => Library.isRead('s-rosa') ? 'Du hast es schon gehört? Wie schön! Danke, dass du mein Lied gelernt hast.' : 'Dort gibt es auch berühmte Lieder, und du kannst deine eigenen hinzufügen!', g: { aprenderte: 'dir … beibringen, lernen – „aprenderse algo" = sich etwas aneignen', tuyas: 'deine (eigenen)' }, end: true }
+    }
+  },
+  // ---------- Kino ----------
+  nacho: {
+    start: () => Cine.nachoStart(),
+    nodes: {
+      n0: {
+        s: '¡Hola! Bienvenid[o|a] al Cine Avenida. Soy Nacho, el taquillero. Aquí ponemos películas cortas en español, para todos los niveles.', d: 'Hallo! Willkommen im Kino Avenida. Ich bin Nacho, der Kartenverkäufer. Hier zeigen wir kurze Filme auf Spanisch, für alle Niveaus. (Nacho duzt dich.)',
+        g: { taquillero: 'der Kartenverkäufer – von „la taquilla" (die Kinokasse)', ponemos: 'wir zeigen (Filme) – von „poner"', cortas: 'kurze – von „corto"', niveles: 'die Niveaus' }, fx: () => meet('nacho'), go: 'n1'
+      },
+      n1: { s: 'Cada entrada cuesta cuatro euros con cincuenta. ¿Qué quieres hacer?', d: 'Jede Kinokarte kostet vier Euro fünfzig. Was möchtest du machen?', g: { entrada: 'die Eintrittskarte, Kinokarte', cuesta: 'kostet – von „costar"', cada: 'jede, jeder' }, opts: () => Cine.nachoOpts() },
+      again: { s: '¡Hola otra vez, {name}! ¿Vienes a ver una película?', d: 'Hallo nochmal, {name}! Kommst du einen Film ansehen?', opts: () => Cine.nachoOpts() },
+      tk: { s: () => Cine.ticketES(), d: () => Cine.ticketDe(), fx: () => Cine.point('sala'), opts: () => Cine.nachoOpts(true) },
+      rec: { s: () => Cine.recES(), d: () => Cine.recDe(), g: { recomiendo: '(ich) empfehle – von „recomendar"', sesión: 'die Vorstellung' }, go: 'more' },
+      sellos: { s: () => Cine.stampsES(), d: () => Cine.stampsDe(), g: { sello: 'der Stempel', tarjeta: 'die Karte (hier: Kundenkarte)' }, go: 'more' },
+      mis: {
+        s: 'Sí, claro. En la videoteca, al lado de la entrada, puedes ver tus propios vídeos con subtítulos. Y las películas que ya has visto, gratis.', d: 'Ja, klar. In der Videothek neben dem Eingang kannst du deine eigenen Videos mit Untertiteln ansehen. Und die Filme, die du schon gesehen hast, kostenlos.',
+        g: { videoteca: 'die Videothek', propios: 'eigene – von „propio"', subtítulos: 'die Untertitel', visto: 'gesehen – von „ver"' }, fx: () => Cine.point('videoteca'), go: 'more'
+      },
+      more: { s: '¿Algo más?', d: 'Sonst noch etwas?', opts: () => Cine.nachoOpts(true) },
+      bye: { s: '¡Hasta luego, {name}!', d: 'Bis später, {name}!', end: true },
+      // Kauf: Bestätigung, Bezahlen, Karte
+      conf: {
+        s: () => Cine.confES(), d: () => Cine.confDe(), fx: () => Cine.prepPay(), g: { fila: 'die Reihe', butaca: 'der Kinosessel, der Platz', correcto: 'richtig' },
+        opts: [
+          { t: 'Sí, perfecto.', d: 'Ja, perfekt.', go: () => S.money >= FILM_PRICE ? 'total' : 'short' },
+          { t: 'No, quiero cambiar algo.', d: 'Nein, ich möchte etwas ändern.', go: null, fx: () => { Dlg.after = () => Cine.taquilla(true); } }
+        ]
+      },
+      total: { s: 'Son {total}.', d: 'Das macht … – hör genau hin!', speak: true, pay: true, g: { son: 'das macht (beim Bezahlen) – von „ser"' } },
+      short: { s: 'Uy, son {total} y no tienes bastante dinero. ¡Lo siento!', d: 'Oh, das macht {totalDe}, und du hast nicht genug Geld. Tut mir leid! (Bei Leo im Park kannst du Geld verdienen.)', g: { bastante: 'genug' }, fx: () => Cine.cancel(), end: true },
+      payExact: { s: '¡Justo! Gracias. Aquí tienes tu entrada.', d: 'Passt genau ({totalDe})! Danke. Hier ist deine Kinokarte.', fx: () => Cine.sold(), go: 'tk1' },
+      payChange: { s: 'Me das {given}. Aquí tienes tu cambio: {change}. Y tu entrada.', d: 'Du gibst mir {givenDe}. Hier ist dein Wechselgeld: {changeDe}. Und deine Kinokarte.', g: { das: 'du gibst – von „dar"', cambio: 'das Wechselgeld' }, fx: () => Cine.sold(), go: 'tk1' },
+      payShort: { s: 'Aquí hay {given}. Faltan {missing}.', d: 'Hier liegen {givenDe}. Es fehlen noch {missingDe}.', speak: true, pay: true, g: { faltan: 'es fehlen – von „faltar"' } },
+      card: { s: 'Vale, con tarjeta… Ya está. Aquí tienes tu entrada.', d: 'Okay, mit Karte … Erledigt. Hier ist deine Kinokarte.', fx: () => Cine.sold(), go: 'tk1' },
+      tk1: { s: () => Cine.firstES(), d: () => Cine.firstDe(), g: { regalo: '(ich) schenke – von „regalar"', entiendes: 'du verstehst – von „entender"', pongo: '(ich) setze, gebe – von „poner"' }, go: 'tk2' },
+      tk2: { s: '¡Que disfrutes de la película! La sala está al fondo, detrás de la puerta.', d: 'Viel Spaß beim Film! Der Saal ist ganz hinten, hinter der Tür.', g: { disfrutes: '„¡que disfrutes!" = viel Spaß! – von „disfrutar"', fondo: '„al fondo" = ganz hinten', detrás: '„detrás de" = hinter' }, fx: () => Cine.point('sala'), end: true },
+      // drei Stempel: Geschenk
+      gift: { s: '¡{name}! Ya tienes tres sellos en tu tarjeta. ¡Eres un[|a] auténtic[o|a] cinéfil[o|a]!', d: '{name}! Du hast schon drei Stempel auf deiner Karte. Du bist ein echter Filmfan!', g: { auténtico: 'echt', cinéfilo: 'der Filmfan, Kinoliebhaber' }, go: 'gift2' },
+      gift2: {
+        s: 'Esto es para ti: un póster de cine de verdad. Es para tu casa.', d: 'Das ist für dich: ein echtes Kinoplakat. Es ist für deine Wohnung.', g: { póster: 'das Poster, Plakat', verdad: '„de verdad" = echt, richtig' }, fx: () => Cine.givePoster(),
+        opts: [
+          { t: '¡Qué guay! ¡Muchas gracias!', d: 'Wie cool! Vielen Dank!', go: 'gift3' },
+          { t: '¡Me encanta! Gracias, Nacho.', d: 'Ich liebe es! Danke, Nacho.', go: 'gift3' }
+        ]
+      },
+      gift3: { s: '¡De nada! Lo puedes colgar en tu salón. ¡Hasta pronto!', d: 'Gern geschehen! Du kannst es in deinem Wohnzimmer aufhängen. Bis bald!', g: { colgar: 'aufhängen', salón: 'das Wohnzimmer' }, end: true }
+    }
+  },
+  sole: {
+    start: () => S_met('sole') ? 's1' : 's0',
+    nodes: {
+      s0: { s: '¡Hola! Soy Sole. Tenemos palomitas, refrescos y agua. ¿Qué te pongo?', d: 'Hallo! Ich bin Sole. Wir haben Popcorn, Limo und Wasser. Was darf es sein?', g: { palomitas: 'das Popcorn', refrescos: 'die Erfrischungsgetränke, Limos', pongo: '„¿Qué te pongo?" = Was darf ich dir geben?' }, fx: () => meet('sole'), opts: () => Cine.barOpts() },
+      s1: { s: '¡Hola otra vez! ¿Qué te pongo?', d: 'Hallo nochmal! Was darf es sein?', opts: () => Cine.barOpts() },
+      total: { s: 'Son {total}.', d: 'Das macht … – hör genau hin!', speak: true, pay: true },
+      short: { s: 'Uy, son {total} y no tienes bastante dinero.', d: 'Oh, das macht {totalDe}, und du hast nicht genug Geld.', end: true },
+      payExact: { s: '¡Justo! Gracias.', d: 'Passt genau ({totalDe})! Danke.', fx: () => Cine.snackPaid(), go: 'enjoy' },
+      payChange: { s: 'Me das {given}. Tu cambio: {change}.', d: 'Du gibst mir {givenDe}. Dein Wechselgeld: {changeDe}.', fx: () => Cine.snackPaid(), go: 'enjoy' },
+      payShort: { s: 'Aquí hay {given}. Faltan {missing}.', d: 'Hier liegen {givenDe}. Es fehlen noch {missingDe}.', speak: true, pay: true },
+      card: { s: 'Vale, con tarjeta… Ya está.', d: 'Okay, mit Karte … Erledigt.', fx: () => Cine.snackPaid(), go: 'enjoy' },
+      enjoy: { s: () => Cine.snackES(), d: () => Cine.snackDe(), g: { disfrutes: '„¡que disfrutes!" = viel Spaß!' }, end: true },
+      s9: { s: 'Vale. Si luego tienes hambre, aquí estoy.', d: 'Okay. Wenn du später Hunger hast, ich bin hier.', end: true }
+    }
+  },
+  alvaro: {
+    start: () => Cine.alvaroStart(),
+    nodes: {
+      a0: { s: '¡Hola! Perdona, ¿tú también vienes al cine? Yo vengo todas las semanas. Me llamo Álvaro.', d: 'Hallo! Entschuldige, kommst du auch ins Kino? Ich komme jede Woche. Ich heiße Álvaro.', g: { semanas: '„todas las semanas" = jede Woche' }, fx: () => meet('alvaro'), go: 'a1' },
+      a1: {
+        s: 'Me encantan las películas en español. ¿A ti qué películas te gustan?', d: 'Ich liebe Filme auf Spanisch. Welche Filme magst du?',
+        opts: [
+          { t: 'Me gustan las comedias.', d: 'Ich mag Komödien.', go: 'a2', fx: () => Cine.taste('Comedia') },
+          { t: 'Me gustan las películas románticas.', d: 'Ich mag Liebesfilme.', go: 'a2', fx: () => Cine.taste('Romántica') },
+          { t: 'Me gustan los dramas.', d: 'Ich mag Dramen.', go: 'a2', fx: () => Cine.taste('Drama') },
+          { t: 'Me gustan las películas de misterio.', d: 'Ich mag Krimis und rätselhafte Filme.', go: 'a2', fx: () => Cine.taste('Misterio') }
+        ]
+      },
+      a2: { s: () => Cine.tasteES(), d: () => Cine.tasteDe(), fx: () => Cine.pointFilm(), go: 'a3' },
+      a3: { s: 'Un consejo: la primera vez, mira la película con subtítulos en español. Si no entiendes una palabra, tócala.', d: 'Ein Tipp: Schau den Film beim ersten Mal mit spanischen Untertiteln. Wenn du ein Wort nicht verstehst, tippe es an.', g: { consejo: 'der Tipp, der Rat', subtítulos: 'die Untertitel', tócala: 'tippe es an – toca + la (la palabra)' }, end: true },
+      again: { s: '¡Hola, {name}! ¿Qué tal? ¿Vas a ver una película hoy?', d: 'Hallo, {name}! Wie geht\'s? Schaust du heute einen Film?', opts: () => Cine.alvaroOpts() },
+      ask: { s: () => Cine.askES(), d: () => Cine.askDe(), g: { parecido: '„¿Qué te ha parecido?" = Wie fandest du es?' }, opts: () => Cine.opOpts() },
+      op: { s: () => Cine.opES(), d: () => Cine.opDe(), go: 'more' },
+      rec: { s: () => Cine.tasteES(true), d: () => Cine.tasteDe(true), fx: () => Cine.pointFilm(), go: 'more' },
+      fav: { s: 'Mi favorita es «La carta sin remitente». ¡El final es increíble! Pero es de nivel B2, bastante difícil.', d: 'Mein Lieblingsfilm ist „Der Brief ohne Absender". Das Ende ist unglaublich! Aber er ist Niveau B2, ziemlich schwer.', g: { favorita: 'Lieblings- (hier: Lieblingsfilm)', remitente: 'der Absender', bastante: 'ziemlich' }, go: 'more' },
+      more: { s: '¿Algo más?', d: 'Sonst noch etwas?', opts: () => Cine.alvaroOpts(true) },
+      bye: { s: '¡Hasta pronto! Nos vemos en el cine.', d: 'Bis bald! Wir sehen uns im Kino.', end: true }
     }
   },
   leo: {
@@ -4122,6 +4789,350 @@ const SONG_CARDS = [
   }
 ];
 const cardById = id => SONG_CARDS.find(c => c.id === id) || null;
+
+// ---- films.js ----
+// =====================================================================
+// Kino „Cine Avenida": neun eigene Pixel-Kurzfilme (A1 ×2, A2 ×3,
+// B1 ×2, B2 ×2). Jede Zeile: [Figur, Spanisch, Deutsch, Aktionen]
+// Aktionen: ['in', id, x] · ['out', id, 'l'|'r'] · ['to', id, x] · ['face', id, dir]
+//           ['emo', id, '!'|'?'|'♥'|'…'|'♪'] · ['show', item, x] · ['hide', item]
+// Positionen in Bildpunkten der Leinwand (320 breit), Blickrichtung 0 vorn, 1 links, 2 hinten, 3 rechts
+// =====================================================================
+const FILM_PRICE = 450;
+const FILMS = [
+  {
+    id: 'f-pipo', lvl: 'A1', title: '¿Dónde está Pipo?', titleDe: 'Wo ist Pipo?', genre: 'Comedia', genreDe: 'Komödie', col: '#e8a33a', icon: 'perro',
+    es: [['Lucas no encuentra a su perro Pipo.', 'Lucas findet seinen Hund Pipo nicht.'], ['¿Dónde puede estar?', 'Wo kann er sein?']],
+    cast: {
+      lucas: { name: 'Lucas', look: { child: true, skin: SKIN[1], hair: HAIR.chestnut, hairStyle: 'short', top: '#3f8a3e', pants: '#3f62a0' }, voice: { pitch: 1.45 } },
+      elena: { name: 'Elena', look: { skin: SKIN[1], hair: HAIR.chestnut, hairStyle: 'bob', top: '#c8442f', pants: '#2f3348' }, voice: { pitch: 1.1, female: true } },
+      pipo: { name: 'Pipo', animal: 'perro', voice: { pitch: 1.5 } }
+    },
+    scenes: [
+      { bg: 'salon', cast: [['lucas', 110, 0], ['elena', 210, 1]], lines: [
+        ['lucas', '¡Mamá! ¿Dónde está Pipo?', 'Mama! Wo ist Pipo?', [['emo', 'lucas', '?']]],
+        ['elena', 'No sé, cariño. ¿Está en tu habitación?', 'Ich weiß nicht, Schatz. Ist er in deinem Zimmer?', [['face', 'elena', 1]]],
+        ['lucas', 'No, no está en mi habitación. Y no está debajo del sofá.', 'Nein, er ist nicht in meinem Zimmer. Und er ist nicht unter dem Sofa.', [['face', 'lucas', 3]]],
+        ['elena', 'Mmm… ¿Y en la cocina? A Pipo le gusta mucho la cocina.', 'Hmm … Und in der Küche? Pipo mag die Küche sehr.', []]
+      ] },
+      { bg: 'cocina', cast: [['lucas', 90, 3], ['elena', 190, 1]], items: [['plato', 150]], lines: [
+        ['lucas', 'Pipo, ¿estás aquí? ¡Pipo!', 'Pipo, bist du hier? Pipo!', [['to', 'lucas', 120]]],
+        ['elena', 'Aquí no está. Pero mira: su comida está en el plato.', 'Hier ist er nicht. Aber schau: Sein Futter ist im Napf.', []],
+        ['lucas', '¡Ay, no! Pipo no come. ¡Pipo está triste!', 'Oh nein! Pipo frisst nicht. Pipo ist traurig!', [['emo', 'lucas', '…'], ['face', 'lucas', 0]]],
+        ['elena', 'Tranquilo, Lucas. Vamos al parque. Allí hay muchos perros.', 'Keine Sorge, Lucas. Wir gehen in den Park. Dort gibt es viele Hunde.', [['face', 'elena', 1]]]
+      ] },
+      { bg: 'parque', cast: [['lucas', 70, 3], ['elena', 40, 3]], lines: [
+        ['lucas', '¡Mira, mamá! ¡Una pelota roja!', 'Schau, Mama! Ein roter Ball!', [['show', 'pelota', 170], ['to', 'lucas', 130], ['emo', 'lucas', '!']]],
+        ['elena', 'Es la pelota de Pipo. Es su pelota favorita.', 'Das ist Pipos Ball. Das ist sein Lieblingsball.', [['to', 'elena', 90]]],
+        ['pipo', '¡Guau, guau!', 'Wau, wau!', [['in', 'pipo', 210]]],
+        ['lucas', '¡Pipo! ¡Estás aquí! ¡Qué contento estoy!', 'Pipo! Du bist hier! Wie froh ich bin!', [['emo', 'lucas', '♥'], ['to', 'lucas', 175]]],
+        ['elena', 'Pipo no está triste. Pipo quiere jugar en el parque.', 'Pipo ist nicht traurig. Pipo will im Park spielen.', []],
+        ['lucas', 'Vale, Pipo. ¡Jugamos con la pelota!', 'Okay, Pipo. Wir spielen mit dem Ball!', [['emo', 'pipo', '♪']]]
+      ] }
+    ],
+    q: [
+      ['¿Qué animal es Pipo?', 'Was für ein Tier ist Pipo?', ['Un perro.', 'Un gato.', 'Un pájaro.']],
+      ['¿Dónde está Pipo al final?', 'Wo ist Pipo am Ende?', ['En el parque.', 'En la cocina.', 'Debajo del sofá.']],
+      ['¿De qué color es la pelota?', 'Welche Farbe hat der Ball?', ['Roja.', 'Azul.', 'Verde.']]
+    ],
+    alvaro: ['«¿Dónde está Pipo?» es corta, pero me encanta el final en el parque.', '„Wo ist Pipo?" ist kurz, aber ich liebe das Ende im Park.']
+  },
+  {
+    id: 'f-cafe', lvl: 'A1', title: 'Un café, por favor', titleDe: 'Einen Kaffee, bitte', genre: 'Comedia', genreDe: 'Komödie', col: '#8a5a3a', icon: 'taza',
+    es: [['Sara es nueva en el barrio.', 'Sara ist neu im Viertel.'], ['Por la mañana pide un café… pero ¿qué café?', 'Morgens bestellt sie einen Kaffee … aber welchen?']],
+    cast: {
+      sara: { name: 'Sara', look: { skin: SKIN[0], hair: HAIR.blond, hairStyle: 'long', top: '#4a74b5', pants: '#3a3a44' }, voice: { pitch: 1.15, female: true } },
+      pablo: { name: 'Pablo', look: { skin: SKIN[2], hair: HAIR.black, hairStyle: 'side', top: '#f1ede4', pants: '#2f2f38', apron: '#2f2f38', apronBib: true, moustache: '#2b1f1c' }, voice: { pitch: 0.9 } }
+    },
+    scenes: [
+      { bg: 'cafe', cast: [['pablo', 200, 0], ['sara', 110, 3]], lines: [
+        ['pablo', '¡Buenos días! ¿Qué quieres tomar?', 'Guten Morgen! Was möchtest du trinken?', [['face', 'pablo', 1]]],
+        ['sara', 'Hola. Un café, por favor.', 'Hallo. Einen Kaffee, bitte.', []],
+        ['pablo', '¿Un café solo o un café con leche?', 'Einen Espresso oder einen Milchkaffee?', []],
+        ['sara', 'Mmm… ¿Qué es un café solo?', 'Hmm … Was ist ein „café solo"?', [['emo', 'sara', '?']]],
+        ['pablo', 'Es un café sin leche. Es pequeño y muy fuerte.', 'Das ist ein Kaffee ohne Milch. Er ist klein und sehr stark.', []],
+        ['sara', 'Entonces un café con leche, por favor. Y un cruasán.', 'Dann einen Milchkaffee, bitte. Und ein Croissant.', []],
+        ['pablo', 'Muy bien. Un café con leche y un cruasán.', 'Sehr gut. Ein Milchkaffee und ein Croissant.', [['out', 'pablo', 'r']]]
+      ] },
+      { bg: 'cafe', cast: [['sara', 110, 3]], items: [['taza', 150]], lines: [
+        ['pablo', 'Aquí tienes. ¿Eres de aquí?', 'Bitte schön. Bist du von hier?', [['in', 'pablo', 200], ['face', 'pablo', 1]]],
+        ['sara', 'No, soy de Alemania. Vivo aquí desde el lunes.', 'Nein, ich komme aus Deutschland. Ich wohne seit Montag hier.', []],
+        ['pablo', '¡Bienvenida al barrio! Yo me llamo Pablo.', 'Willkommen im Viertel! Ich heiße Pablo.', [['emo', 'pablo', '!']]],
+        ['sara', 'Encantada. Yo soy Sara. ¿Cuánto es?', 'Freut mich. Ich bin Sara. Wie viel macht das?', []],
+        ['pablo', 'Son tres euros con veinte.', 'Das macht drei Euro zwanzig.', []],
+        ['sara', 'Aquí tienes. ¡Hasta mañana, Pablo!', 'Bitte schön. Bis morgen, Pablo!', [['hide', 'taza'], ['out', 'sara', 'l']]],
+        ['pablo', '¡Hasta mañana, Sara!', 'Bis morgen, Sara!', [['emo', 'pablo', '♪']]]
+      ] }
+    ],
+    q: [
+      ['¿Qué toma Sara?', 'Was nimmt Sara?', ['Un café con leche y un cruasán.', 'Un café solo.', 'Un té y un bocadillo.']],
+      ['¿De dónde es Sara?', 'Woher kommt Sara?', ['De Alemania.', 'De Francia.', 'Del barrio.']],
+      ['¿Cuánto paga Sara?', 'Wie viel bezahlt Sara?', ['Tres euros con veinte.', 'Dos euros con cincuenta.', 'Cuatro euros con cincuenta.']]
+    ],
+    alvaro: ['En «Un café, por favor» aprendí qué es un café solo. ¡Ahora lo pido siempre!', 'Bei „Einen Kaffee, bitte" habe ich gelernt, was ein café solo ist. Jetzt bestelle ich ihn immer!']
+  },
+  {
+    id: 'f-paraguas', lvl: 'A2', title: 'El paraguas rojo', titleDe: 'Der rote Regenschirm', genre: 'Romántica', genreDe: 'Liebesfilm', col: '#c8352c', icon: 'paraguas',
+    es: [['Llueve y Irene no tiene paraguas.', 'Es regnet, und Irene hat keinen Regenschirm.'], ['Un desconocido le deja el suyo.', 'Ein Fremder leiht ihr seinen.']],
+    cast: {
+      irene: { name: 'Irene', look: { skin: SKIN[1], hair: HAIR.black, hairStyle: 'pony', top: '#e8c84a', pants: '#3b3f58' }, voice: { pitch: 1.1, female: true } },
+      daniel: { name: 'Daniel', look: { skin: SKIN[0], hair: HAIR.brown, hairStyle: 'short', top: '#3f6a8a', pants: '#3a3a44', glasses: true }, voice: { pitch: 0.95 } }
+    },
+    scenes: [
+      { bg: 'calle', rain: true, cast: [['irene', 120, 0]], lines: [
+        ['irene', '¡Qué lluvia! Y hoy no he traído paraguas.', 'Was für ein Regen! Und heute habe ich keinen Regenschirm mitgenommen.', [['emo', 'irene', '…']]],
+        ['daniel', 'Perdona, ¿esperas el autobús doce?', 'Entschuldige, wartest du auf den Bus Nummer zwölf?', [['in', 'daniel', 200], ['show', 'paraguas', 200], ['face', 'irene', 3]]],
+        ['irene', 'Sí, pero llega tarde. Siempre llega tarde cuando llueve.', 'Ja, aber er hat Verspätung. Er kommt immer zu spät, wenn es regnet.', []],
+        ['daniel', 'Toma, coge mi paraguas. Yo vivo aquí al lado.', 'Hier, nimm meinen Regenschirm. Ich wohne gleich nebenan.', [['show', 'paraguas', 140]]],
+        ['irene', '¿De verdad? Muchas gracias. Mañana te lo devuelvo. ¿Dónde te encuentro?', 'Wirklich? Vielen Dank. Morgen gebe ich ihn dir zurück. Wo finde ich dich?', [['emo', 'irene', '!']]],
+        ['daniel', 'Trabajo en la librería de la plaza. Por las mañanas estoy allí.', 'Ich arbeite in der Buchhandlung am Platz. Vormittags bin ich dort.', [['out', 'daniel', 'r']]]
+      ] },
+      { bg: 'libreria', cast: [['daniel', 210, 1]], lines: [
+        ['irene', '¡Hola! Aquí tienes tu paraguas. Ayer me salvaste.', 'Hallo! Hier ist dein Regenschirm. Gestern hast du mich gerettet.', [['in', 'irene', 130], ['show', 'paraguas', 165]]],
+        ['daniel', '¡Ah, eres tú! ¿Llegaste bien a casa?', 'Ah, du bist es! Bist du gut nach Hause gekommen?', [['hide', 'paraguas']]],
+        ['irene', 'Sí, llegué seca y contenta. Por cierto, me llamo Irene.', 'Ja, ich bin trocken und froh angekommen. Übrigens, ich heiße Irene.', []],
+        ['daniel', 'Yo soy Daniel. Oye, Irene, ¿te gusta el cine?', 'Ich bin Daniel. Sag mal, Irene, magst du Kino?', []],
+        ['irene', 'Me encanta. ¿Por qué lo preguntas?', 'Ich liebe es. Warum fragst du?', [['emo', 'irene', '?']]],
+        ['daniel', 'Esta noche ponen una película francesa en el Cine Avenida. ¿Quieres venir conmigo?', 'Heute Abend zeigen sie im Cine Avenida einen französischen Film. Möchtest du mitkommen?', []]
+      ] },
+      { bg: 'noche', rain: true, cast: [['irene', 140, 0], ['daniel', 180, 0]], items: [['paraguasGrande', 160]], lines: [
+        ['irene', 'Vaya, otra vez llueve. Y yo sin paraguas…', 'Na so was, es regnet schon wieder. Und ich ohne Regenschirm …', [['face', 'irene', 3]]],
+        ['daniel', 'No pasa nada. Hoy he traído uno grande. ¡Cabemos los dos!', 'Kein Problem. Heute habe ich einen großen dabei. Da passen wir beide drunter!', [['face', 'daniel', 1], ['emo', 'irene', '♥'], ['emo', 'daniel', '♥']]]
+      ] }
+    ],
+    q: [
+      ['¿Qué problema tiene Irene al principio?', 'Welches Problem hat Irene am Anfang?', ['No tiene paraguas.', 'Ha perdido el autobús.', 'No encuentra su casa.']],
+      ['¿Dónde trabaja Daniel?', 'Wo arbeitet Daniel?', ['En la librería de la plaza.', 'En el Cine Avenida.', 'En una estación de tren.']],
+      ['¿Adónde van Irene y Daniel por la noche?', 'Wohin gehen Irene und Daniel abends?', ['Al cine.', 'A la librería.', 'A la parada del autobús.']]
+    ],
+    alvaro: ['«El paraguas rojo» es mi película romántica favorita. ¡Y sale nuestro cine!', '„Der rote Regenschirm" ist mein liebster Liebesfilm. Und unser Kino kommt darin vor!']
+  },
+  {
+    id: 'f-receta', lvl: 'A2', title: 'La receta de la abuela', titleDe: 'Omas Rezept', genre: 'Comedia', genreDe: 'Komödie', col: '#e8c84a', icon: 'sarten',
+    es: [['Javi quiere hacer la tortilla de su abuela para un cumpleaños.', 'Javi will Omas Tortilla für einen Geburtstag machen.'], ['Pero cocinar no es tan fácil.', 'Aber Kochen ist gar nicht so leicht.']],
+    cast: {
+      javi: { name: 'Javi', look: { skin: SKIN[2], hair: HAIR.black, hairStyle: 'curly', top: '#e8742f', pants: '#3f62a0' }, voice: { pitch: 1.0 } },
+      noa: { name: 'Noa', look: { skin: SKIN[3], hair: HAIR.black, hairStyle: 'bun', top: '#6a5b88', pants: '#2f3348' }, voice: { pitch: 1.2, female: true } },
+      lola: { name: 'Abuela Lola', look: { skin: SKIN[1], hair: HAIR.white, hairStyle: 'curly', top: '#a8463c', skirt: '#4a3b2f', glasses: true }, voice: { pitch: 0.95, female: true } }
+    },
+    scenes: [
+      { bg: 'cocina', cast: [['javi', 150, 0]], items: [['patatas', 120]], lines: [
+        ['noa', 'Javi, ¿qué haces con tantas patatas?', 'Javi, was machst du mit so vielen Kartoffeln?', [['in', 'noa', 220], ['face', 'javi', 3]]],
+        ['javi', 'Mañana es el cumpleaños de mi madre. Voy a hacer la tortilla de mi abuela.', 'Morgen hat meine Mutter Geburtstag. Ich mache Omas Tortilla.', []],
+        ['noa', '¡Qué bien! ¿Tienes la receta?', 'Wie toll! Hast du das Rezept?', []],
+        ['javi', 'Sí, aquí está. Primero hay que pelar y cortar las patatas.', 'Ja, hier ist es. Zuerst muss man die Kartoffeln schälen und schneiden.', [['show', 'receta', 170]]],
+        ['noa', 'Yo corto la cebolla. ¿La receta lleva cebolla?', 'Ich schneide die Zwiebel. Kommt in das Rezept Zwiebel?', []],
+        ['javi', 'Claro. Mi abuela siempre dice: «Sin cebolla no es tortilla».', 'Klar. Meine Oma sagt immer: „Ohne Zwiebel ist es keine Tortilla."', [['emo', 'javi', '♪']]]
+      ] },
+      { bg: 'cocina', cast: [['javi', 130, 0], ['noa', 200, 1]], items: [['sarten', 165]], lines: [
+        ['noa', '¡Javi! ¿Cuánta sal has puesto? ¡Está muy salada!', 'Javi! Wie viel Salz hast du hineingetan? Sie ist sehr salzig!', [['emo', 'noa', '!']]],
+        ['javi', '¡Ay, no! La receta dice «una cucharada», y yo he puesto tres.', 'Oh nein! Im Rezept steht „ein Löffel", und ich habe drei genommen.', [['emo', 'javi', '…']]],
+        ['noa', 'Tranquilo. Todavía tenemos huevos. La hacemos otra vez.', 'Keine Sorge. Wir haben noch Eier. Wir machen sie noch einmal.', []]
+      ] },
+      { bg: 'salon', cast: [['lola', 120, 0], ['javi', 200, 1]], items: [['tortilla', 160]], lines: [
+        ['lola', 'Mmm… Esta tortilla está buenísima. ¿Quién la ha hecho?', 'Mmm … Diese Tortilla ist superlecker. Wer hat sie gemacht?', [['face', 'lola', 3]]],
+        ['javi', 'La he hecho yo, abuela. Bueno, con la ayuda de Noa.', 'Ich habe sie gemacht, Oma. Na ja, mit Noas Hilfe.', [['in', 'noa', 250]]],
+        ['lola', 'Pues está mejor que la mía. ¡Pero no se lo digas a nadie!', 'Also, sie ist besser als meine. Aber sag es niemandem!', [['emo', 'lola', '♪']]]
+      ] }
+    ],
+    q: [
+      ['¿Por qué hace Javi una tortilla?', 'Warum macht Javi eine Tortilla?', ['Porque es el cumpleaños de su madre.', 'Porque tiene mucha hambre.', 'Porque es su cumpleaños.']],
+      ['¿Qué problema tiene la primera tortilla?', 'Welches Problem hat die erste Tortilla?', ['Tiene demasiada sal.', 'No tiene cebolla.', 'No tiene patatas.']],
+      ['¿Qué piensa la abuela de la tortilla?', 'Was denkt die Oma über die Tortilla?', ['Que está buenísima.', 'Que está muy salada.', 'Que necesita más cebolla.']]
+    ],
+    alvaro: ['Después de ver «La receta de la abuela» siempre tengo hambre de tortilla.', 'Nach „Omas Rezept" habe ich immer Hunger auf Tortilla.']
+  },
+  {
+    id: 'f-tren', lvl: 'A2', title: 'El tren de las ocho', titleDe: 'Der Acht-Uhr-Zug', genre: 'Drama', genreDe: 'Drama', col: '#2f5f98', icon: 'tren',
+    es: [['Clara pierde el tren a Sevilla.', 'Clara verpasst den Zug nach Sevilla.'], ['En la estación conoce a un señor con una historia bonita.', 'Am Bahnhof lernt sie einen Herrn mit einer schönen Geschichte kennen.']],
+    cast: {
+      clara: { name: 'Clara', look: { skin: SKIN[0], hair: HAIR.red, hairStyle: 'long', top: '#4e7a5e', pants: '#384a6b' }, voice: { pitch: 1.15, female: true } },
+      ramon: { name: 'Don Ramón', look: { skin: SKIN[1], hair: HAIR.white, hairStyle: 'bald', top: '#6a5a44', pants: '#4a3b2f', vest: '#3a3a44', beard: HAIR.white }, voice: { pitch: 0.8 } }
+    },
+    scenes: [
+      { bg: 'estacion', cast: [['ramon', 200, 0]], items: [['maleta', 230]], lines: [
+        ['clara', '¡No, no, no! ¡El tren se va!', 'Nein, nein, nein! Der Zug fährt ab!', [['in', 'clara', 130], ['emo', 'clara', '!']]],
+        ['ramon', 'Tranquila, señorita. Ese tren ya se ha ido. El próximo sale a las nueve.', 'Ruhig, junge Frau. Der Zug ist schon weg. Der nächste fährt um neun.', [['face', 'ramon', 1], ['face', 'clara', 3]]],
+        ['clara', '¡A las nueve! Tengo una entrevista de trabajo en Sevilla a las doce.', 'Um neun! Ich habe um zwölf ein Vorstellungsgespräch in Sevilla.', []],
+        ['ramon', 'Pues llegará a tiempo. Siéntese aquí conmigo un momento.', 'Dann kommen Sie rechtzeitig an. Setzen Sie sich einen Moment zu mir.', [['to', 'clara', 160]]],
+        ['clara', 'Gracias. ¿Usted también va a Sevilla?', 'Danke. Fahren Sie auch nach Sevilla?', []],
+        ['ramon', 'Sí. Hace cincuenta años hice este mismo viaje. Tenía veinte años y una maleta muy vieja.', 'Ja. Vor fünfzig Jahren habe ich genau diese Reise gemacht. Ich war zwanzig und hatte einen sehr alten Koffer.', []],
+        ['clara', '¿Y por qué fue a Sevilla?', 'Und warum sind Sie nach Sevilla gefahren?', []],
+        ['ramon', 'Para buscar trabajo, como usted. Allí conocí a mi mujer, Rocío. Este año cumplimos cincuenta años juntos.', 'Um Arbeit zu suchen, wie Sie. Dort habe ich meine Frau Rocío kennengelernt. Dieses Jahr sind wir fünfzig Jahre zusammen.', [['emo', 'ramon', '♥']]],
+        ['clara', '¡Qué bonito! ¿Y hoy va a verla?', 'Wie schön! Und heute besuchen Sie sie?', []],
+        ['ramon', 'Sí, ella me espera en la estación. Siempre me espera.', 'Ja, sie wartet am Bahnhof auf mich. Sie wartet immer auf mich.', []]
+      ] },
+      { bg: 'estacion', cast: [['clara', 160, 3], ['ramon', 200, 1]], items: [['maleta', 230], ['tren', 0]], lines: [
+        ['clara', '¡Mire, ya llega nuestro tren!', 'Schauen Sie, unser Zug kommt schon!', [['face', 'clara', 2], ['emo', 'clara', '!']]],
+        ['ramon', '¿Ve? Perder un tren no siempre es malo. A veces conoces a gente interesante.', 'Sehen Sie? Einen Zug zu verpassen ist nicht immer schlecht. Manchmal lernt man interessante Leute kennen.', [['face', 'ramon', 1]]],
+        ['clara', 'Tiene razón. ¡Buen viaje, don Ramón!', 'Sie haben recht. Gute Reise, Don Ramón!', [['face', 'clara', 3], ['emo', 'ramon', '♪']]]
+      ] }
+    ],
+    q: [
+      ['¿Por qué está nerviosa Clara?', 'Warum ist Clara nervös?', ['Porque ha perdido el tren.', 'Porque ha perdido su maleta.', 'Porque no tiene billete.']],
+      ['¿A qué hora sale el próximo tren?', 'Um wie viel Uhr fährt der nächste Zug?', ['A las nueve.', 'A las ocho.', 'A las doce.']],
+      ['¿Qué hizo don Ramón en Sevilla hace cincuenta años?', 'Was hat Don Ramón vor fünfzig Jahren in Sevilla gemacht?', ['Buscó trabajo y conoció a su mujer.', 'Estudió en la universidad.', 'Compró una casa.']],
+      ['¿Quién espera a don Ramón en Sevilla?', 'Wer wartet in Sevilla auf Don Ramón?', ['Su mujer, Rocío.', 'Su hijo.', 'Clara.']]
+    ],
+    alvaro: ['«El tren de las ocho» me hace pensar en mis abuelos. Es una película muy tierna.', '„Der Acht-Uhr-Zug" erinnert mich an meine Großeltern. Ein sehr zärtlicher Film.']
+  },
+  {
+    id: 'f-llave', lvl: 'B1', title: 'La llave perdida', titleDe: 'Der verlorene Schlüssel', genre: 'Misterio', genreDe: 'Krimikomödie', col: '#3f8a3e', icon: 'llave',
+    es: [['Inés ha perdido la llave de su casa.', 'Inés hat ihren Hausschlüssel verloren.'], ['Su vecino Marcos juega a los detectives… y tiene un sospechoso con plumas.', 'Ihr Nachbar Marcos spielt Detektiv … und hat einen Verdächtigen mit Federn.']],
+    cast: {
+      ines: { name: 'Inés', look: { skin: SKIN[1], hair: HAIR.brown, hairStyle: 'long', top: '#a8463c', pants: '#2f3348', scarf: '#e3b13c' }, voice: { pitch: 1.1, female: true } },
+      marcos: { name: 'Marcos', look: { skin: SKIN[0], hair: HAIR.gray, hairStyle: 'short', top: '#4a5a7a', pants: '#3a3a44', beard: HAIR.gray }, voice: { pitch: 0.85 } },
+      capitan: { name: 'Capitán', animal: 'loro', voice: { pitch: 1.4 } }
+    },
+    scenes: [
+      { bg: 'noche', cast: [['ines', 150, 0]], lines: [
+        ['ines', 'No puede ser. Tenía la llave en el bolso hace una hora. ¡Estoy segura!', 'Das kann nicht sein. Vor einer Stunde hatte ich den Schlüssel noch in der Tasche. Ich bin mir sicher!', [['emo', 'ines', '?']]],
+        ['marcos', 'Buenas noches, Inés. ¿Qué te pasa? Pareces preocupada.', 'Guten Abend, Inés. Was ist los? Du wirkst besorgt.', [['in', 'marcos', 220], ['face', 'ines', 3]]],
+        ['ines', 'He perdido la llave de casa. Si no la encuentro, tendré que dormir en la calle.', 'Ich habe meinen Hausschlüssel verloren. Wenn ich ihn nicht finde, muss ich auf der Straße schlafen.', []],
+        ['marcos', 'Vamos a pensar como detectives. ¿Dónde estuviste esta tarde?', 'Lass uns wie Detektive denken. Wo warst du heute Nachmittag?', []],
+        ['ines', 'Primero fui al mercado, luego tomé un café en tu terraza y después volví a casa.', 'Zuerst war ich auf dem Markt, dann habe ich auf deiner Terrasse einen Kaffee getrunken und danach bin ich nach Hause gegangen.', []],
+        ['marcos', 'En mi terraza… Mientras tomabas el café, ¿dejaste el bolso abierto en la mesa?', 'Auf meiner Terrasse … Hast du, während du den Kaffee getrunken hast, deine Tasche offen auf dem Tisch gelassen?', [['emo', 'marcos', '!']]],
+        ['ines', 'Puede ser. Hacía calor y estaba leyendo… ¿Por qué lo preguntas?', 'Kann sein. Es war heiß und ich habe gelesen … Warum fragst du?', []]
+      ] },
+      { bg: 'salon', cast: [['ines', 110, 3], ['marcos', 170, 1], ['capitan', 240, 1]], items: [['jaula', 240]], lines: [
+        ['marcos', 'Porque tengo un sospechoso. Te presento a Capitán.', 'Weil ich einen Verdächtigen habe. Darf ich vorstellen: Capitán.', [['face', 'marcos', 3]]],
+        ['capitan', '¡Hola, guapa! ¡Hola, guapa!', 'Hallo, Hübsche! Hallo, Hübsche!', [['emo', 'capitan', '♪']]],
+        ['ines', '¿Un loro? ¿Me estás diciendo que un loro me ha robado la llave?', 'Ein Papagei? Willst du mir sagen, dass ein Papagei meinen Schlüssel geklaut hat?', [['emo', 'ines', '?']]],
+        ['marcos', 'A Capitán le encantan las cosas que brillan. Mira lo que tiene en su jaula…', 'Capitán liebt Dinge, die glänzen. Schau mal, was er in seinem Käfig hat …', [['show', 'llave', 222], ['to', 'marcos', 195]]],
+        ['ines', '¡Mi llave! Y también un anillo, dos monedas y… ¿unas gafas?', 'Mein Schlüssel! Und auch ein Ring, zwei Münzen und … eine Brille?', [['emo', 'ines', '!']]],
+        ['marcos', '¡Así que ahí estaban mis gafas! Llevo una semana buscándolas.', 'Da war also meine Brille! Ich suche sie seit einer Woche.', [['face', 'marcos', 1]]],
+        ['capitan', '¡Misterio resuelto! ¡Misterio resuelto!', 'Rätsel gelöst! Rätsel gelöst!', [['emo', 'capitan', '!']]]
+      ] }
+    ],
+    q: [
+      ['¿Qué ha perdido Inés?', 'Was hat Inés verloren?', ['La llave de su casa.', 'Su bolso.', 'Sus gafas.']],
+      ['¿Qué hizo Inés en la terraza de Marcos?', 'Was hat Inés auf Marcos\' Terrasse gemacht?', ['Tomó un café y leyó.', 'Compró fruta.', 'Habló con Capitán.']],
+      ['¿Quién tenía la llave?', 'Wer hatte den Schlüssel?', ['El loro de Marcos.', 'Un camarero.', 'Una vecina del mercado.']],
+      ['¿Qué más encuentra Marcos en la jaula?', 'Was findet Marcos noch im Käfig?', ['Sus gafas.', 'Su cartera.', 'Su móvil.']]
+    ],
+    alvaro: ['«La llave perdida» es mi comedia favorita. ¡Capitán es el mejor actor del barrio!', '„Der verlorene Schlüssel" ist meine Lieblingskomödie. Capitán ist der beste Schauspieler im Viertel!']
+  },
+  {
+    id: 'f-playa', lvl: 'B1', title: 'Verano en la playa', titleDe: 'Sommer am Strand', genre: 'Drama', genreDe: 'Drama', col: '#2f9aa8', icon: 'sol',
+    es: [['Dos amigas de la infancia se encuentran después de doce años.', 'Zwei Freundinnen aus Kindertagen treffen sich nach zwölf Jahren wieder.'], ['Hay cosas que nunca se dijeron.', 'Es gibt Dinge, die sie sich nie gesagt haben.']],
+    cast: {
+      nuria: { name: 'Nuria', look: { skin: SKIN[2], hair: HAIR.black, hairStyle: 'long', top: '#e886a8', pants: '#efeae0' }, voice: { pitch: 1.15, female: true } },
+      bea: { name: 'Bea', look: { skin: SKIN[0], hair: HAIR.blond, hairStyle: 'bob', top: '#2f9aa8', skirt: '#efeae0' }, voice: { pitch: 1.05, female: true } }
+    },
+    scenes: [
+      { bg: 'playa', cast: [['nuria', 110, 3]], lines: [
+        ['nuria', '¿Bea? ¿Eres tú? ¡No me lo puedo creer!', 'Bea? Bist du das? Ich kann es nicht glauben!', [['in', 'bea', 200], ['face', 'bea', 1], ['emo', 'nuria', '!']]],
+        ['bea', '¡Nuria! ¡Cuánto tiempo! Por lo menos diez años, ¿no?', 'Nuria! Wie lange ist das her! Mindestens zehn Jahre, oder?', [['emo', 'bea', '♥']]],
+        ['nuria', 'Doce. La última vez que nos vimos teníamos dieciocho años.', 'Zwölf. Als wir uns das letzte Mal gesehen haben, waren wir achtzehn.', [['to', 'nuria', 140]]],
+        ['bea', 'Cuando éramos pequeñas, veníamos a esta playa todos los veranos. ¿Te acuerdas?', 'Als wir klein waren, sind wir jeden Sommer an diesen Strand gekommen. Weißt du noch?', [['face', 'bea', 0]]],
+        ['nuria', 'Claro. Hacíamos castillos de arena y comíamos helado de fresa hasta las nueve.', 'Natürlich. Wir haben Sandburgen gebaut und bis neun Uhr Erdbeereis gegessen.', [['show', 'castillo', 70]]],
+        ['bea', 'Y una noche prometimos que siempre seríamos amigas…', 'Und eines Nachts haben wir versprochen, dass wir immer Freundinnen bleiben …', [['emo', 'bea', '…']]],
+        ['nuria', 'Sí… Y luego te fuiste a Londres y no me escribiste nunca.', 'Ja … Und dann bist du nach London gegangen und hast mir nie geschrieben.', [['face', 'nuria', 0]]],
+        ['bea', 'Te escribí muchas cartas, pero nunca las envié. Me daba vergüenza; pensaba que ya no te importaba.', 'Ich habe dir viele Briefe geschrieben, aber nie abgeschickt. Ich habe mich geschämt; ich dachte, ich bin dir nicht mehr wichtig.', [['face', 'bea', 1]]],
+        ['nuria', '¿Vergüenza? Yo te esperé todo el verano. Pensaba que estabas enfadada conmigo.', 'Geschämt? Ich habe den ganzen Sommer auf dich gewartet. Ich dachte, du bist sauer auf mich.', [['face', 'nuria', 3]]]
+      ] },
+      { bg: 'playaTarde', cast: [['nuria', 140, 3], ['bea', 190, 1]], items: [['castillo', 70]], lines: [
+        ['bea', 'Qué tontas fuimos, ¿verdad? Perdimos doce años por no hablar.', 'Wie dumm wir waren, oder? Wir haben zwölf Jahre verloren, weil wir nicht geredet haben.', []],
+        ['nuria', 'Pues no perdamos ni uno más. ¿Te apetece un helado de fresa?', 'Dann lass uns kein einziges mehr verlieren. Hast du Lust auf ein Erdbeereis?', [['emo', 'nuria', '♪']]],
+        ['bea', 'Solo si hacemos un castillo de arena después.', 'Nur wenn wir danach eine Sandburg bauen.', []],
+        ['nuria', 'Trato hecho. Ojalá que este verano no se acabe nunca.', 'Abgemacht. Hoffentlich geht dieser Sommer nie zu Ende.', [['emo', 'nuria', '♥'], ['emo', 'bea', '♥']]]
+      ] }
+    ],
+    q: [
+      ['¿Cuántos años hace que no se ven Nuria y Bea?', 'Wie viele Jahre haben sich Nuria und Bea nicht gesehen?', ['Doce.', 'Diez.', 'Dieciocho.']],
+      ['¿Qué hacían en la playa cuando eran pequeñas?', 'Was haben sie als Kinder am Strand gemacht?', ['Hacían castillos de arena y comían helado.', 'Nadaban hasta Londres.', 'Trabajaban en un bar.']],
+      ['¿Por qué Bea nunca envió sus cartas?', 'Warum hat Bea ihre Briefe nie abgeschickt?', ['Porque le daba vergüenza.', 'Porque no tenía dinero.', 'Porque estaba enfadada con Nuria.']]
+    ],
+    alvaro: ['«Verano en la playa» me hizo llorar un poco. Hay que hablar con los amigos, ¿verdad?', '„Sommer am Strand" hat mich ein bisschen zum Weinen gebracht. Man muss mit seinen Freunden reden, oder?']
+  },
+  {
+    id: 'f-cine', lvl: 'B2', title: 'El último cine', titleDe: 'Das letzte Kino', genre: 'Drama', genreDe: 'Drama', col: '#7a2a2a', icon: 'proyector',
+    es: [['Don Fermín va a cerrar su viejo cine.', 'Don Fermín will sein altes Kino schließen.'], ['Su joven vecina Leire tiene un plan para salvarlo.', 'Seine junge Nachbarin Leire hat einen Plan, um es zu retten.']],
+    cast: {
+      fermin: { name: 'Don Fermín', look: { skin: SKIN[0], hair: HAIR.gray, hairStyle: 'side', top: '#5a4a3a', pants: '#3a3a44', vest: '#7a2a2a', glasses: true }, voice: { pitch: 0.8 } },
+      leire: { name: 'Leire', look: { skin: SKIN[1], hair: HAIR.chestnut, hairStyle: 'pony', top: '#2f7a52', pants: '#2f3348' }, voice: { pitch: 1.15, female: true } }
+    },
+    scenes: [
+      { bg: 'sala', cast: [['fermin', 150, 2]], lines: [
+        ['fermin', 'Cuarenta y dos años abriendo esta puerta cada tarde, y el domingo la cerraré por última vez.', 'Zweiundvierzig Jahre lang habe ich diese Tür jeden Nachmittag geöffnet, und am Sonntag schließe ich sie zum letzten Mal.', []],
+        ['leire', 'Don Fermín, no puede cerrar. Este cine es el corazón del barrio.', 'Don Fermín, Sie können nicht schließen. Dieses Kino ist das Herz des Viertels.', [['in', 'leire', 220], ['face', 'fermin', 3]]],
+        ['fermin', 'Ojalá fuera tan sencillo, hija. Anoche vendimos once entradas. Once. Con eso no pago ni la luz.', 'Wenn es nur so einfach wäre, Kind. Gestern Abend haben wir elf Karten verkauft. Elf. Damit bezahle ich nicht einmal den Strom.', []],
+        ['leire', 'Porque la gente no sabe que existe. Si hiciéramos algo especial, vendría todo el mundo.', 'Weil die Leute nicht wissen, dass es das gibt. Wenn wir etwas Besonderes machten, käme jeder.', [['emo', 'leire', '!']]],
+        ['fermin', '¿Algo especial? Hoy en día la gente prefiere ver películas en el sofá, con el móvil en la mano.', 'Etwas Besonderes? Heutzutage schauen die Leute Filme lieber auf dem Sofa, mit dem Handy in der Hand.', []],
+        ['leire', 'No todo el mundo. A mí me encanta ver una película a oscuras, rodeada de desconocidos que ríen y lloran conmigo.', 'Nicht jeder. Ich liebe es, einen Film im Dunkeln zu sehen, umgeben von Fremden, die mit mir lachen und weinen.', [['emo', 'leire', '♥']]]
+      ] },
+      { bg: 'calle', cast: [['leire', 130, 3], ['fermin', 190, 1]], lines: [
+        ['leire', 'He hablado con los vecinos. La panadería nos regala las palomitas y la escuela de música tocará antes de cada sesión.', 'Ich habe mit den Nachbarn gesprochen. Die Bäckerei schenkt uns das Popcorn, und die Musikschule spielt vor jeder Vorstellung.', []],
+        ['fermin', '¿Y qué películas vamos a poner, si se puede saber?', 'Und welche Filme zeigen wir, wenn man fragen darf?', [['emo', 'fermin', '?']]],
+        ['leire', 'Las que usted elija. Un festival de cine de barrio, con entrada gratis para los niños.', 'Die Sie aussuchen. Ein Kinofestival des Viertels, mit freiem Eintritt für Kinder.', []],
+        ['fermin', 'Estás loca… Aunque, pensándolo bien, mi padre hacía algo parecido en los años sesenta.', 'Du bist verrückt … Obwohl, wenn ich es mir recht überlege, hat mein Vater in den Sechzigern etwas Ähnliches gemacht.', [['emo', 'fermin', '…']]]
+      ] },
+      { bg: 'salaLlena', cast: [['leire', 130, 3], ['fermin', 180, 1]], lines: [
+        ['leire', '¿Lo ve? No queda ni una butaca libre.', 'Sehen Sie? Es ist kein einziger Platz mehr frei.', [['emo', 'leire', '!']]],
+        ['fermin', 'Si me lo hubieran dicho hace una semana, no me lo habría creído. Gracias, Leire.', 'Hätte man mir das vor einer Woche gesagt, hätte ich es nicht geglaubt. Danke, Leire.', [['emo', 'fermin', '♥']]],
+        ['leire', 'Gracias a usted, por no rendirse. ¡Que empiece la función!', 'Ich danke Ihnen, dass Sie nicht aufgegeben haben. Die Vorstellung kann beginnen!', [['face', 'leire', 2], ['face', 'fermin', 2]]]
+      ] }
+    ],
+    q: [
+      ['¿Por qué quiere cerrar el cine don Fermín?', 'Warum will Don Fermín das Kino schließen?', ['Porque vende muy pocas entradas.', 'Porque está enfermo.', 'Porque se va a vivir al campo.']],
+      ['¿Qué propone Leire?', 'Was schlägt Leire vor?', ['Organizar un festival de cine de barrio.', 'Vender el cine a una empresa.', 'Poner las películas en internet.']],
+      ['¿Qué hacía el padre de don Fermín en los años sesenta?', 'Was hat Don Fermíns Vater in den Sechzigern gemacht?', ['Algo parecido a un festival.', 'Vendía palomitas en la calle.', 'Trabajaba en una panadería.']],
+      ['¿Cómo termina la película?', 'Wie endet der Film?', ['La sala está llena.', 'El cine cierra para siempre.', 'Leire se va del barrio.']]
+    ],
+    alvaro: ['«El último cine» me recuerda a nuestro Cine Avenida. Ojalá no cierre nunca.', '„Das letzte Kino" erinnert mich an unser Cine Avenida. Hoffentlich schließt es nie.']
+  },
+  {
+    id: 'f-carta', lvl: 'B2', title: 'La carta sin remitente', titleDe: 'Der Brief ohne Absender', genre: 'Misterio', genreDe: 'Mystery', col: '#6a4f94', icon: 'carta',
+    es: [['Un cartero encuentra una carta de hace cuarenta años.', 'Ein Briefträger findet einen vierzig Jahre alten Brief.'], ['¿Llega tarde, o justo a tiempo?', 'Kommt er zu spät – oder gerade rechtzeitig?']],
+    cast: {
+      mateo: { name: 'Mateo', look: { skin: SKIN[2], hair: HAIR.black, hairStyle: 'short', top: '#e3b13c', pants: '#2f4a7a' }, voice: { pitch: 1.0 } },
+      amparo: { name: 'Amparo', look: { skin: SKIN[0], hair: HAIR.white, hairStyle: 'bun', top: '#6a4f94', skirt: '#3a3a4a', scarf: '#c9a24a' }, voice: { pitch: 0.95, female: true } }
+    },
+    scenes: [
+      { bg: 'calle', cast: [['amparo', 190, 0]], lines: [
+        ['mateo', 'Disculpe, ¿es usted Amparo Ruiz? Traigo una carta para usted… aunque es un poco rara.', 'Entschuldigen Sie, sind Sie Amparo Ruiz? Ich habe einen Brief für Sie … obwohl er etwas seltsam ist.', [['in', 'mateo', 130], ['show', 'carta', 160], ['face', 'amparo', 1]]],
+        ['amparo', '¿Rara? ¿Por qué lo dice?', 'Seltsam? Warum sagen Sie das?', [['emo', 'amparo', '?']]],
+        ['mateo', 'Porque el sello es de 1984. La encontramos ayer detrás de un mueble viejo de la oficina de correos.', 'Weil die Briefmarke von 1984 ist. Wir haben ihn gestern hinter einem alten Möbelstück im Postamt gefunden.', []],
+        ['amparo', 'Cuarenta años perdida… No tiene remitente, pero esta letra la reconocería en cualquier parte.', 'Vierzig Jahre verschollen … Er hat keinen Absender, aber diese Handschrift würde ich überall erkennen.', [['hide', 'carta'], ['emo', 'amparo', '…']]]
+      ] },
+      { bg: 'salon', cast: [['amparo', 130, 3], ['mateo', 200, 1]], items: [['carta', 165]], lines: [
+        ['amparo', 'Siéntese, por favor. Es de Julián. Fuimos novios cuando yo tenía veintidós años.', 'Setzen Sie sich bitte. Er ist von Julián. Wir waren ein Paar, als ich zweiundzwanzig war.', []],
+        ['mateo', '¿Y qué le dice, si no es indiscreción?', 'Und was schreibt er Ihnen, wenn ich fragen darf?', []],
+        ['amparo', 'Que me esperaría en la estación el sábado, que quería que nos fuéramos juntos a Buenos Aires.', 'Dass er am Samstag am Bahnhof auf mich warten würde, dass er wollte, dass wir zusammen nach Buenos Aires gehen.', []],
+        ['mateo', '¿Y usted no fue porque nunca recibió la carta…?', 'Und Sie sind nicht hingegangen, weil Sie den Brief nie bekommen haben …?', [['emo', 'mateo', '!']]],
+        ['amparo', 'Exacto. Pensé que se había marchado sin despedirse. Durante años no quise saber nada de él.', 'Genau. Ich dachte, er sei ohne Abschied fortgegangen. Jahrelang wollte ich nichts von ihm wissen.', [['face', 'amparo', 0]]],
+        ['mateo', 'Quizás todavía estemos a tiempo. Hoy en día se encuentra a casi cualquier persona por internet.', 'Vielleicht ist es noch nicht zu spät. Heutzutage findet man fast jeden im Internet.', []]
+      ] },
+      { bg: 'salon', cast: [['amparo', 130, 3], ['mateo', 200, 1]], lines: [
+        ['mateo', 'Lo he encontrado. Julián vive en Buenos Aires… y nunca se casó.', 'Ich habe ihn gefunden. Julián lebt in Buenos Aires … und hat nie geheiratet.', [['emo', 'mateo', '!']]],
+        ['amparo', 'Si esa carta hubiera llegado a tiempo, mi vida habría sido muy distinta. Pero no me arrepiento de nada.', 'Wäre dieser Brief rechtzeitig angekommen, wäre mein Leben ganz anders verlaufen. Aber ich bereue nichts.', []],
+        ['mateo', 'Entonces, ¿le escribo de su parte?', 'Soll ich ihm dann in Ihrem Namen schreiben?', []],
+        ['amparo', 'No, hijo. Esta vez la carta la escribo yo… y la llevas tú a correos en persona, por si acaso.', 'Nein, mein Junge. Diesmal schreibe ich den Brief … und du bringst ihn persönlich zur Post, sicherheitshalber.', [['show', 'carta', 165], ['emo', 'amparo', '♪']]]
+      ] }
+    ],
+    q: [
+      ['¿De qué año es el sello de la carta?', 'Aus welchem Jahr ist die Briefmarke?', ['De 1984.', 'De 1994.', 'De 2004.']],
+      ['¿Quién escribió la carta?', 'Wer hat den Brief geschrieben?', ['Julián, el antiguo novio de Amparo.', 'Mateo, el cartero.', 'El hermano de Amparo.']],
+      ['¿Qué le proponía Julián en la carta?', 'Was hat Julián ihr im Brief vorgeschlagen?', ['Irse juntos a Buenos Aires.', 'Casarse en la estación.', 'Escribirse cartas cada semana.']],
+      ['¿Qué decide hacer Amparo al final?', 'Was beschließt Amparo am Ende?', ['Escribir ella una carta a Julián.', 'Olvidar a Julián para siempre.', 'Viajar sola a Buenos Aires.']]
+    ],
+    alvaro: ['«La carta sin remitente» es la mejor película de la cartelera. ¡Qué final!', '„Der Brief ohne Absender" ist der beste Film im Programm. Was für ein Ende!']
+  }
+];
+const filmById = id => FILMS.find(f => f.id === id) || null;
+// Vorstellungen: drei Uhrzeiten pro Film (volle, halbe und Viertelstunden)
+const FILM_TIMES = [[[17, 0], [19, 30], [22, 0]], [[16, 30], [19, 0], [21, 45]], [[18, 15], [20, 30], [22, 30]]];
+const filmTimes = f => FILM_TIMES[Math.max(0, FILMS.indexOf(f)) % 3];
+// Taquilla: Sitzplan 6 Reihen × 10 Plätze, belegte Plätze je Vorstellung fest
+const SEAT_ROWS = 6, SEAT_COLS = 10;
+function seatTaken(fid, ti, row, seat) { return hash2(row * 13 + seat, Math.max(0, FILMS.findIndex(f => f.id === fid)) * 7 + ti, 77) < 0.38; }
+// Bar im Kino (Preise in Cent)
+const CINE_SNACKS = [
+  { id: 'pequenas', es: 'unas palomitas pequeñas', name: 'Palomitas pequeñas', de: 'kleines Popcorn', c: 250 },
+  { id: 'grandes', es: 'unas palomitas grandes', name: 'Palomitas grandes', de: 'großes Popcorn', c: 350 },
+  { id: 'refresco', es: 'un refresco', name: 'Refresco', de: 'eine Limo', c: 200 },
+  { id: 'agua', es: 'una botella de agua', name: 'Agua', de: 'eine Flasche Wasser', c: 120 }
+];
 
 // ---- lexicon.js ----
 // =====================================================================
@@ -4843,6 +5854,112 @@ PHRASES.push(
   );
 })();
 
+// ---- lexcine.js ----
+// =====================================================================
+// Wörterbuch-Ergänzung für Block 6: Kino, Filme, Kasse, Bar.
+// Bestehende Einträge bleiben unverändert.
+// =====================================================================
+(() => {
+  const N = 'Name', S0 = 'Substantiv', A = 'Adjektiv', V = 'Verb', D = 'Adverb';
+  const lex = {
+    // ---------- Kino ----------
+    avenida: ['die Allee, breite Straße – „Cine Avenida" heißt das Kino', S0], bar: ['die Bar, das Café', S0], butaca: ['der Kinosessel, Sitzplatz im Kino', S0],
+    cartelera: ['das Kinoprogramm (Aushang mit Filmen und Zeiten)', S0], cinéfilo: ['der Filmfan, Kinoliebhaber', S0], comedia: ['die Komödie', S0], cordón: ['die Kordel, Absperrschnur', S0],
+    drama: ['das Drama', S0], festival: ['das Festival', S0], fila: ['die Reihe', S0], función: ['die Vorstellung (Kino, Theater); die Funktion', S0], libre: ['frei', A],
+    misterio: ['das Rätsel, Geheimnis – „película de misterio" = rätselhafter Film, Krimi', S0], palomitas: ['das Popcorn', S0], pantalla: ['die Leinwand; der Bildschirm', S0],
+    póster: ['das Poster, Plakat', S0], sesión: ['die Vorstellung (im Kino); die Sitzung', S0], subtítulo: ['der Untertitel', S0], taquilla: ['die Kinokasse, der Kartenschalter', S0],
+    taquillero: ['der Kartenverkäufer (an der Kinokasse)', S0], vestíbulo: ['das Foyer, die Eingangshalle', S0], videoteca: ['die Videothek', S0], asiento: ['der Sitzplatz', S0],
+    vista: ['gesehen (ein Film) – Partizip von „ver", weiblich; auch: die Aussicht', 'Partizip'], simpático: ['sympathisch, nett', A], entusiasmado: ['begeistert', A],
+    máquina: ['die Maschine', S0], especial: ['besonders, besondere(r)', A], plan: ['der Plan', S0], empresa: ['die Firma, das Unternehmen', S0], actor: ['der Schauspieler', S0],
+    // ---------- Namen in den Filmen ----------
+    bea: ['Bea (Kurzform von Beatriz)', N], daniel: ['Daniel', N], elena: ['Elena', N], fermín: ['Fermín', N], inés: ['Inés', N], irene: ['Irene', N], javi: ['Javi (Kurzform von Javier)', N],
+    julián: ['Julián', N], leire: ['Leire (baskischer Vorname)', N], lola: ['Lola (Kurzform von Dolores)', N], lucas: ['Lucas', N], marcos: ['Marcos', N], mateo: ['Mateo', N],
+    nacho: ['Nacho (Kurzform von Ignacio)', N], noa: ['Noa', N], nuria: ['Nuria', N], pipo: ['Pipo (Name des Hundes)', N], ramón: ['Ramón', N], rocío: ['Rocío', N],
+    sole: ['Sole (Kurzform von Soledad)', N], álvaro: ['Álvaro', N], capitán: ['der Kapitän (hier: Name des Papageis)', S0],
+    sevilla: ['Sevilla (Stadt in Andalusien)', N], londres: ['London', N], francia: ['Frankreich', N], aires: ['die Lüfte – „Buenos Aires" ist die Hauptstadt Argentiniens', S0],
+    // ---------- Wörter aus den Filmen ----------
+    acaso: ['vielleicht – „por si acaso" = sicherheitshalber', D], acordarse: ['sich erinnern (o → ue) – „¿te acuerdas?" = weißt du noch?', V], adónde: ['wohin', 'Fragewort'],
+    anillo: ['der Ring', S0], anoche: ['gestern Abend, letzte Nacht', D], apetecer: ['Lust haben auf – „¿te apetece …?" = hast du Lust auf …?', V], arena: ['der Sand', S0],
+    arrepentirse: ['bereuen (e → ie)', V], auténtico: ['echt', A], azul: ['blau', A], billete: ['die Fahrkarte; der Geldschein', S0], bolso: ['die Handtasche', S0],
+    brillar: ['glänzen, leuchten', V], caber: ['(hinein)passen, Platz haben', V], cariño: ['der Schatz, Liebling; die Zuneigung', S0], castillo: ['die Burg – „castillo de arena" = Sandburg', S0],
+    cebolla: ['die Zwiebel', S0], colgar: ['aufhängen (o → ue)', V], consejo: ['der Rat, Tipp', S0], cualquier: ['jede(r) beliebige – „en cualquier parte" = überall', A],
+    cucharada: ['der Löffel (voll)', S0], decidir: ['entscheiden, beschließen', V], desconocido: ['der/die Fremde; unbekannt', S0], despedirse: ['sich verabschieden (e → i)', V],
+    detective: ['der Detektiv', S0], disculpar: ['entschuldigen', V], distinto: ['anders, verschieden', A], elegir: ['wählen, aussuchen (e → i)', V], enfadado: ['verärgert, sauer', A],
+    entrevista: ['das Interview – „entrevista de trabajo" = Vorstellungsgespräch', S0], escribirse: ['sich (gegenseitig) schreiben', V], escuela: ['die Schule', S0],
+    estación: ['der Bahnhof; die Jahreszeit', S0], francés: ['französisch; der Franzose', A], fresa: ['die Erdbeere', S0], gafas: ['die Brille', S0], guapo: ['hübsch, gutaussehend', A],
+    guay: ['cool, toll (Umgangssprache, Spanien)', A], habitación: ['das Zimmer', S0], importar: ['wichtig sein, etwas ausmachen', V], increíble: ['unglaublich', A],
+    indiscreción: ['die Indiskretion – „si no es indiscreción" = wenn ich fragen darf', S0], infancia: ['die Kindheit', S0], jaula: ['der Käfig', S0], librería: ['die Buchhandlung', S0],
+    loro: ['der Papagei', S0], malo: ['schlecht, böse', A], mercado: ['der Markt', S0], mío: ['mein, meiner – „la mía" = meine', 'Pronomen'], mueble: ['das Möbelstück', S0],
+    nadar: ['schwimmen', V], ojalá: ['hoffentlich; wenn doch nur', 'Interjektion'], oscuro: ['dunkel – „a oscuras" = im Dunkeln', A], paraguas: ['der Regenschirm', S0], pelar: ['schälen', V],
+    plato: ['der Teller; der Napf', S0], pluma: ['die Feder', S0], preocupado: ['besorgt', A], proponer: ['vorschlagen', V], quizás: ['vielleicht', D], raro: ['seltsam, komisch', A],
+    razón: ['der Grund – „tener razón" = recht haben', S0], recomendar: ['empfehlen (e → ie)', V], reconocer: ['erkennen, wiedererkennen', V], reír: ['lachen', V],
+    remitente: ['der Absender', S0], rendirse: ['aufgeben, sich ergeben (e → i)', V], resolver: ['lösen (o → ue)', V], robar: ['stehlen, klauen', V], rodear: ['umgeben', V], rojo: ['rot', A],
+    sal: ['das Salz', S0], salado: ['salzig', A], salvar: ['retten', V], salón: ['das Wohnzimmer; der Saal', S0], seguro: ['sicher', A], sospechoso: ['der Verdächtige; verdächtig', S0],
+    suyo: ['sein, ihr, Ihr (betont) – „el suyo" = seiner, ihrer', 'Pronomen'], tanto: ['so viel; so sehr', D], tierno: ['zärtlich, rührend; zart', A], tonto: ['dumm, albern', A],
+    tortilla: ['die Tortilla (spanisches Kartoffelomelett)', S0], traer: ['bringen, mitbringen', V], tren: ['der Zug', S0], triste: ['traurig', A], universidad: ['die Universität', S0],
+    vergüenza: ['die Scham – „me da vergüenza" = ich schäme mich', S0], viajar: ['reisen', V], viaje: ['die Reise – „¡buen viaje!" = gute Reise!', S0], vía: ['das Gleis; der Weg', S0],
+    oficina: ['das Büro – „oficina de correos" = Postamt', S0], trato: ['die Abmachung; der Umgang – „¡trato hecho!" = abgemacht!', S0], casar: ['verheiraten – „casarse" = heiraten', V], existir: ['existieren, geben', V], llorar: ['weinen', V]
+  };
+  const forms = {
+    abierto: ['abrir', 'offen; Partizip: geöffnet'], acuerdas: ['acordarse', 'du erinnerst dich – „¿te acuerdas?" = weißt du noch? (o → ue)'], apetece: ['apetecer', '„¿te apetece …?" = hast du Lust auf …?'],
+    arrepiento: ['arrepentirse', 'ich bereue (e → ie) – „no me arrepiento de nada" = ich bereue nichts'], auténtica: ['auténtico', 'weibliche Form'], brillan: ['brillar', 'sie glänzen'],
+    buenísima: ['bueno', 'superlecker, sehr gut – Superlativ auf -ísimo, weiblich'], buscándolas: ['buscar', 'Gerundium + las – „llevo una semana buscándolas" = ich suche sie seit einer Woche'],
+    cabemos: ['caber', 'wir passen (darunter) – „¡cabemos los dos!" = wir passen beide drunter!'], cierre: ['cerrar', 'Subjuntivo – „ojalá no cierre" = hoffentlich schließt es nicht'],
+    cinéfila: ['cinéfilo', 'weibliche Form'], creído: ['creer', 'Partizip: geglaubt – „no me lo habría creído" = ich hätte es nicht geglaubt'], daba: ['dar', 'Imperfekt – „me daba vergüenza" = ich schämte mich'],
+    decide: ['decidir', 'er/sie entscheidet'], dicho: ['decir', 'Partizip: gesagt'], diciendo: ['decir', 'Gerundium – „¿me estás diciendo que …?" = willst du mir sagen, dass …?'],
+    digas: ['decir', 'Subjuntivo – „¡no se lo digas a nadie!" = sag es niemandem!'], dijeron: ['decir', 'sie sagten'], disculpe: ['disculpar', 'entschuldigen Sie – Höflichkeitsform (usted), Imperativ'],
+    distinta: ['distinto', 'weibliche Form'], elige: ['elegir', 'Imperativ (du): wähle! – auch: er/sie wählt (e → i)'], elija: ['elegir', 'Subjuntivo – „las que usted elija" = die Sie aussuchen'],
+    empiece: ['empezar', 'Subjuntivo – „¡que empiece la función!" = die Vorstellung soll beginnen!'], encuentra: ['encontrar', 'er/sie findet (o → ue)'], encuentro: ['encontrar', 'ich finde (o → ue)'],
+    enfadada: ['enfadado', 'weibliche Form'], entiende: ['entender', 'er/sie versteht (e → ie) – „se entiende" = man versteht'], entiendes: ['entender', 'du verstehst (e → ie)'],
+    estemos: ['estar', 'Subjuntivo – „quizás todavía estemos a tiempo" = vielleicht ist es noch nicht zu spät'], estuviste: ['estar', 'du warst (Indefinido)'], francesa: ['francés', 'weibliche Form'],
+    fuera: ['ser', 'Subjuntivo Imperfekt – „ojalá fuera tan sencillo" = wenn es nur so einfach wäre; auch: draußen'], fui: ['ir', 'ich ging; auch: ich war (ser)'], fuimos: ['ser', 'wir waren; auch: wir gingen (ir)'],
+    fuiste: ['ir', 'du gingst; auch: du warst (ser)'], fuéramos: ['ir', 'Subjuntivo Imperfekt – „que nos fuéramos juntos" = dass wir zusammen weggehen'], guapa: ['guapo', 'weiblich – „¡hola, guapa!" = hallo, Hübsche!'],
+    habría: ['haber', 'Konditional – „habría sido" = wäre gewesen'], hecho: ['hacer', 'Partizip: gemacht – „¡trato hecho!" = abgemacht!'], hiciéramos: ['hacer', 'Subjuntivo Imperfekt – „si hiciéramos algo" = wenn wir etwas machten'],
+    hubieran: ['haber', 'Subjuntivo – „si me lo hubieran dicho" = hätte man es mir gesagt'], importaba: ['importar', 'Imperfekt – „ya no te importaba" = ich war dir nicht mehr wichtig'], leyó: ['leer', 'er/sie las'],
+    mía: ['mío', 'weiblich – „mejor que la mía" = besser als meine'], mírala: ['mirar', 'Imperativ (du) + la: schau ihn dir an (la película)'], nadaban: ['nadar', 'sie schwammen (Imperfekt)'],
+    oscuras: ['oscuro', '„a oscuras" = im Dunkeln'], pensándolo: ['pensar', 'Gerundium + lo – „pensándolo bien" = wenn ich es mir recht überlege'], perdamos: ['perder', 'Subjuntivo – „no perdamos ni uno más" = lass uns kein einziges mehr verlieren'],
+    perdimos: ['perder', 'wir verloren'], pido: ['pedir', 'ich bestelle, bitte um (e → i)'], pierde: ['perder', 'er/sie verliert, verpasst (e → ie)'], plumas: ['pluma', 'Plural'],
+    preocupada: ['preocupado', 'weibliche Form'], prometimos: ['prometer', 'wir versprachen'], propone: ['proponer', 'er/sie schlägt vor'], proponía: ['proponer', 'er/sie schlug vor (Imperfekt)'],
+    quise: ['querer', 'ich wollte (Indefinido)'], rara: ['raro', 'weibliche Form'], recomiendas: ['recomendar', 'du empfiehlst (e → ie)'], reconocería: ['reconocer', 'ich würde erkennen (Konditional)'],
+    resuelto: ['resolver', 'Partizip: gelöst – „misterio resuelto" = Rätsel gelöst'], robado: ['robar', 'Partizip: gestohlen'], rodeada: ['rodear', 'Partizip, weiblich: umgeben'], roja: ['rojo', 'weibliche Form'],
+    ríen: ['reír', 'sie lachen'], salada: ['salado', 'weibliche Form'], salvarlo: ['salvar', 'es retten – salvar + lo'], salvaste: ['salvar', 'du hast gerettet (Indefinido)'], segura: ['seguro', 'weiblich – „estoy segura" = ich bin sicher'],
+    seríamos: ['ser', 'wir wären (Konditional) – „que siempre seríamos amigas" = dass wir immer Freundinnen bleiben'], sesiones: ['sesión', 'Plural'], sido: ['ser', 'Partizip: gewesen'],
+    siéntese: ['sentarse', 'setzen Sie sich – Höflichkeitsform (usted), Imperativ'], subtítulos: ['subtítulo', 'Plural'], tantas: ['tanto', 'weiblich Plural: so viele'], tendré: ['tener', 'ich werde haben – „tendré que" = ich werde müssen'],
+    tierna: ['tierno', 'weibliche Form'], tontas: ['tonto', 'weiblich Plural'], traigo: ['traer', 'ich bringe'], traído: ['traer', 'Partizip: mitgebracht'], tócala: ['tocar', 'Imperativ (du) + la: tippe es an (la palabra)'],
+    vas: ['ir', 'du gehst – „¿vas a ver …?" = wirst du … sehen?'], vendimos: ['vender', 'wir verkauften'], vendría: ['venir', 'er/sie würde kommen (Konditional)'], verla: ['ver', 'sie sehen – ver + la'],
+    vimos: ['ver', 'wir sahen'], éramos: ['ser', 'wir waren (Imperfekt)'], dramas: ['drama', 'Plural'], butacas: ['butaca', 'Plural'], comedias: ['comedia', 'Plural'],
+    abriendo: ['abrir', 'Gerundium – „cuarenta y dos años abriendo esta puerta" = zweiundvierzig Jahre lang diese Tür öffnend'], acabe: ['acabar', 'Subjuntivo – „que no se acabe nunca" = dass er nie zu Ende geht'],
+    aprendí: ['aprender', 'ich lernte, habe gelernt'], buscó: ['buscar', 'er/sie suchte'], casó: ['casar', '„se casó" = er/sie heiratete'], cerraré: ['cerrar', 'ich werde schließen'], coge: ['coger', 'Imperativ (du): nimm!'],
+    compró: ['comprar', 'er/sie kaufte'], comíamos: ['comer', 'wir aßen (Imperfekt)'], contarás: ['contar', 'du wirst erzählen – „¡ya me contarás!" = erzähl mir dann davon!'],
+    cumplimos: ['cumplir', 'wir werden/feiern – „cumplimos cincuenta años juntos" = wir sind fünfzig Jahre zusammen'], dejaste: ['dejar', 'du hast gelassen (Indefinido)'], disfrutes: ['disfrutar', 'Subjuntivo – „¡que disfrutes!" = viel Spaß!'],
+    encantan: ['encantar', '„me encantan" = ich liebe (mehrere Dinge)'], encontrado: ['encontrar', 'Partizip: gefunden'], encontramos: ['encontrar', 'wir fanden; wir finden'], entendido: ['entender', 'Partizip: verstanden'],
+    envié: ['enviar', 'ich schickte'], envió: ['enviar', 'er/sie schickte'], escribiste: ['escribir', 'du schriebst'], escribí: ['escribir', 'ich schrieb'], espera: ['esperar', 'er/sie wartet'],
+    esperaría: ['esperar', 'er/sie würde warten (Konditional)'], esperas: ['esperar', 'du wartest'], esperé: ['esperar', 'ich wartete'], estabas: ['estar', 'du warst (Imperfekt)'], estudió: ['estudiar', 'er/sie studierte'],
+    existe: ['existir', 'es existiert, es gibt'], gustado: ['gustar', 'Partizip – „me ha gustado" = es hat mir gefallen'], hablado: ['hablar', 'Partizip: gesprochen'], habló: ['hablar', 'er/sie sprach'],
+    había: ['haber', 'es gab; hatte (Imperfekt) – „se había marchado" = war weggegangen'], hacíamos: ['hacer', 'wir machten (Imperfekt)'], hacían: ['hacer', 'sie machten (Imperfekt)'], llegado: ['llegar', 'Partizip: angekommen'],
+    llegará: ['llegar', 'er/sie wird ankommen; Sie werden ankommen'], llegué: ['llegar', 'ich kam an'], llevas: ['llevar', 'du bringst, trägst'], lloran: ['llorar', 'sie weinen'],
+    marchado: ['marchar', 'Partizip – „se había marchado" = war fortgegangen'], pareces: ['parecer', 'du wirkst, scheinst'], parecido: ['parecer', 'Partizip – „¿qué te ha parecido?" = wie fandest du es?; auch: ähnlich'],
+    pensaba: ['pensar', 'ich/er/sie dachte (Imperfekt)'], perdida: ['perder', 'Partizip weiblich: verloren, verschollen'], ponemos: ['poner', 'wir zeigen (Filme); wir legen, stellen'], ponen: ['poner', 'sie zeigen (einen Film)'],
+    presenta: ['presentar', 'präsentiert, zeigt'], presento: ['presentar', 'ich stelle vor – „te presento a …" = darf ich vorstellen: …'], recibió: ['recibir', 'er/sie bekam'], teníamos: ['tener', 'wir hatten (Imperfekt)'],
+    tocará: ['tocar', 'wird spielen (Musik)'], toma: ['tomar', 'Imperativ (du): nimm!; auch: er/sie nimmt'], tomabas: ['tomar', 'du nahmst, trankst (Imperfekt)'], tomé: ['tomar', 'ich nahm, trank'], tomó: ['tomar', 'er/sie nahm'],
+    trabajaban: ['trabajar', 'sie arbeiteten'], vendía: ['vender', 'er/sie verkaufte (Imperfekt)'], veníamos: ['venir', 'wir kamen (Imperfekt)'], volví: ['volver', 'ich kam zurück']
+  };
+  for (const k in lex) if (!LEX[k]) LEX[k] = lex[k];
+  for (const k in forms) if (!FORMS[k] && !LEX[k]) FORMS[k] = forms[k];
+  PHRASES.push(
+    ['buenos aires', 'Buenos Aires (Hauptstadt Argentiniens)'], ['a oscuras', 'im Dunkeln'], ['por si acaso', 'sicherheitshalber, für alle Fälle'], ['para gustos los colores', 'über Geschmack lässt sich streiten'],
+    ['trato hecho', 'abgemacht!'], ['tiene razón', 'Sie haben recht / er hat recht'], ['que disfrutes', 'viel Spaß!'], ['ya me contarás', 'erzähl mir dann davon!'], ['qué te ha parecido', 'wie fandest du es?'],
+    ['castillo de arena', 'die Sandburg'], ['castillos de arena', 'die Sandburgen'], ['entrevista de trabajo', 'das Vorstellungsgespräch'], ['café solo', 'der Espresso (Kaffee ohne Milch)'],
+    ['café con leche', 'der Milchkaffee'], ['hoy en día', 'heutzutage'], ['de verdad', 'wirklich; echt'], ['cine avenida', 'das Kino „Avenida"'], ['qué pena', 'wie schade'], ['a tiempo', 'rechtzeitig'],
+    ['en persona', 'persönlich'], ['de su parte', 'in Ihrem Namen'], ['misterio resuelto', 'Rätsel gelöst'], ['pensándolo bien', 'wenn ich es mir recht überlege'], ['en cualquier parte', 'überall'],
+    ['al principio', 'am Anfang'], ['al final', 'am Ende'], ['buen viaje', 'gute Reise!'], ['por la mañana', 'morgens, am Vormittag'],
+    ['por las mañanas', 'vormittags (immer)'], ['aquí al lado', 'gleich nebenan'], ['otra vez', 'noch einmal; schon wieder'], ['de la tarde', 'nachmittags, abends (bis ca. 20 Uhr)'], ['de la noche', 'abends, nachts'],
+    ['me da vergüenza', 'ich schäme mich'], ['me daba vergüenza', 'ich habe mich geschämt'], ['te presento a', 'darf ich vorstellen:'],
+    ['de nivel', 'auf Niveau'], ['por cada', 'für jeden, für jede'], ['que tenga', 'haben Sie …'], ['ni uno más', 'kein einziges mehr'], ['oficina de correos', 'das Postamt'], ['tener razón', 'recht haben'], ['sin remitente', 'ohne Absender'],
+    ['cuánto tiempo', 'wie lange ist das her!'], ['por lo menos', 'mindestens'], ['lleva cebolla', 'kommt Zwiebel hinein'], ['a mí también', 'mir auch'], ['llegar tarde', 'zu spät kommen'], ['llega tarde', 'kommt zu spät, hat Verspätung']
+  );
+})();
+
 // ---- world.js ----
 // =====================================================================
 // Welt: Karten aufbauen, Kollision, Wegfindung, Darstellung mit Tageszeit
@@ -4908,7 +6025,7 @@ function buildMap(def) {
     const val = x => typeof x === 'function' ? x(v) : x; // Texte können von der Variante abhängen (Regale)
     const base = { es: val(PT.es), de: val(PT.de), x: bx, y: by - 6, rect, ent: e, type, tx, ty, fw: PT.fw };
     if (PT.sign) M.inter.push(Object.assign(base, { kind: 'sign', sign: val(PT.sign), verb: 'Leer', reach: PT.wall || PT.hang ? 4.5 : 1.6, tapAnywhere: true }));
-    else M.inter.push(Object.assign(base, { kind: 'prop', verb: PT.verb || (PT.act ? ACTS[PT.act[0]].verb : 'Mirar'), act: PT.act || null, shop: val(PT.shop) || null, lib: val(PT.lib) || null, side: !!PT.side, reach: PT.reach || (PT.wall ? 3.5 : PT.fw >= 4 ? 2.6 : 1.5) }));
+    else M.inter.push(Object.assign(base, { kind: 'prop', verb: PT.verb || (PT.act ? ACTS[PT.act[0]].verb : 'Mirar'), act: PT.act || null, shop: val(PT.shop) || null, lib: val(PT.lib) || null, cine: val(PT.cine) || null, side: !!PT.side, reach: PT.reach || (PT.wall ? 3.5 : PT.fw >= 4 ? 2.6 : 1.5) }));
     if (type === 'fuente') M.fountainEnt = e;
   }
   // Figuren
@@ -5347,12 +6464,12 @@ function shortDe(de) { return String(de).split(/\s[–(]|;/)[0].trim(); }
 const Sel = {
   a: null, b: null, box: null, moved: false, touch: false, timer: 0, skip: 0, lastTouch: 0, x: 0, y: 0,
   init() {
-    document.addEventListener('mousedown', e => { const w = e.target.closest('.w'); if (!w || e.button !== 0 || w.closest('#pop') || Date.now() - this.lastTouch < 800) return; this.begin(w); }, true); // nach Touch kommen nachgeahmte Maus-Ereignisse
+    document.addEventListener('mousedown', e => { const w = e.target.closest('.w'); if (!w || e.button !== 0 || w.closest('#pop') || w.closest('button') || Date.now() - this.lastTouch < 800) return; this.begin(w); }, true); // nach Touch kommen nachgeahmte Maus-Ereignisse
     document.addEventListener('mousemove', e => { if (this.a && !this.touch) this.extend(document.elementFromPoint(e.clientX, e.clientY)); });
     document.addEventListener('mouseup', () => { if (this.a && !this.touch) this.finish(); });
     document.addEventListener('touchstart', e => {
       const w = e.target.closest && e.target.closest('.w');
-      if (!w || w.closest('#pop') || e.touches.length > 1) return;
+      if (!w || w.closest('#pop') || w.closest('button') || e.touches.length > 1) return;
       const t = e.touches[0]; this.x = t.clientX; this.y = t.clientY;
       clearTimeout(this.timer);
       this.timer = setTimeout(() => { this.begin(w); this.touch = true; this.paint(); try { navigator.vibrate && navigator.vibrate(12); } catch (er) { } }, 430);
@@ -5443,7 +6560,7 @@ const Pop = {
       const tr = e.target.closest('[data-tr]');
       if (tr && !tr.closest('#pop')) { e.stopPropagation(); this.phrase(tr.dataset.tr, tr.dataset.trde || '', tr.getBoundingClientRect(), tr.dataset.trn || ''); return; }
       const w = e.target.closest('.w');
-      if (w && !w.closest('#pop')) { e.stopPropagation(); this.word(w); return; }
+      if (w && !w.closest('#pop') && !w.closest('button')) { e.stopPropagation(); this.word(w); return; } // Wörter auf Knöpfen: Knopf geht vor
       if (!e.target.closest('#pop') && !this.el.hidden && !e.target.closest('.opt')) this.hide();
     }, true);
   },
@@ -5813,7 +6930,7 @@ const UI = {
   },
   refreshControls() { Game.refreshPrompt && Game.refreshPrompt(true); },
   panel(html) { const p = $('#panel'); p.innerHTML = '<div class="sheet" role="dialog">' + html + '</div>'; p.hidden = false; Pop.hide(); Game.stopWalking(); const c = p.querySelector('[data-close]'); if (c) c.onclick = () => this.closePanel(); return p; },
-  closePanel() { $('#panel').hidden = true; $('#panel').innerHTML = ''; Trainer.active = false; if (typeof Reader !== 'undefined') Reader.halt(); },
+  closePanel() { if (typeof FilmPlayer !== 'undefined') { FilmPlayer.halt(); VideoPlayer.halt(); } $('#panel').hidden = true; $('#panel').innerHTML = ''; Trainer.active = false; if (typeof Reader !== 'undefined') Reader.halt(); },
   vocabPanel() {
     const list = S.vocab, due = Srs.dueCount(), sr = S.srs || {};
     const lvl = v => '<span class="lv" title="' + ((v.box || 0) ? 'Stufe ' + v.box + ' von 5' : 'neu') + '">' + [1, 2, 3, 4, 5].map(i => '<i' + (i <= (v.box || 0) ? ' class="on"' : '') + '></i>').join('') + '</span>';
@@ -6948,7 +8065,7 @@ const Reader = {
     this.halt();
     this.doc = doc; this.mode = 'read'; this.abox = false; this.sinfo = null;
     if (doc.song) { S.lib.plays[doc.id] = (S.lib.plays[doc.id] || 0) + 1; Game.dirty = true; }
-    this.sents = []; doc.paras.forEach((pa, pi) => pa.forEach(s => this.sents.push({ es: s.es, de: s.de || '', pi })));
+    this.sents = []; doc.paras.forEach((pa, pi) => pa.forEach(s => this.sents.push({ es: s.es, de: s.de || '', pi, who: s.who || '' })));
     this.paginate();
     const saved = doc.own ? doc.page : S.lib.prog[doc.id];
     this.page = clamp(saved || 0, 0, this.pages.length - 1);
@@ -6985,11 +8102,12 @@ const Reader = {
     h += '</div>';
     if (d.song && (this.abox || SongAudio.sync)) h += SongAudio.boxHTML(d);
     if (d.song && d.info && this.page === 0) h += '<details class="sinfo"' + ((this.sinfo != null ? this.sinfo : !(Library.isRead(d.id) || d.done)) ? ' open' : '') + '><summary>Sobre la canción <small>Über das Lied</small></summary>' + esBlock(d.info, !!L.de) + '</details>';
-    h += '<div class="rpage f' + L.font + (L.de && !d.own ? ' de' : '') + (d.song ? ' song' : '') + '">';
+    h += '<div class="rpage f' + L.font + (L.de && !d.own ? ' de' : '') + (d.song ? ' song' : '') + (d.film ? ' film' : '') + '">';
     let pi = -1;
     for (let i = a; i <= b; i++) {
       const s = this.sents[i];
       if (s.pi !== pi) { if (pi >= 0) h += '</p>'; const cho = d.cho && d.cho.includes(s.pi); h += cho ? '<p class="cho"><span class="chol">' + libWord('Estribillo') + '</span>' : '<p>'; pi = s.pi; }
+      if (s.who) h += '<b class="who">' + esc(s.who) + '</b>';
       h += '<span class="sn' + (i === this.cur ? ' cur' : '') + '" data-s="' + i + '" data-ctx="' + esc(s.es) + '" data-de="' + esc(s.de) + '">' + (d.song ? SongAudio.ltHTML(d, i) : '') + wordsHTML(s.es) + '</span>';
       if (L.de && !d.own) h += '<span class="sde">' + esc(s.de) + '</span>';
       h += ' ';
@@ -7105,9 +8223,15 @@ const Reader = {
     const d = this.doc, n = this.qs.length, need = Math.ceil(n * 0.66), pass = this.ok >= need;
     this.mode = 'result';
     let fresh = false;
-    if (pass) fresh = Library.passed(d.id, this.ok + '/' + n);
+    if (pass) fresh = d.film ? Cine.passed(d.id, this.ok + '/' + n) : Library.passed(d.id, this.ok + '/' + n);
     let h = libHead(pass ? '¡Muy bien!' : '¡Casi!', d.title);
-    if (pass && d.song) {
+    if (pass && d.film) {
+      h += '<div class="bigstamp film' + (fresh ? ' new' : '') + '"><b>VISTA</b><span>' + esc(d.lvl) + '</span></div>';
+      const es = fresh ? '¡Has conseguido un sello!' : 'Ya tienes el sello de esta película.';
+      h += '<p class="ctr" data-ctx="' + esc(es) + '">' + wordsHTML(es) + '</p><p class="hint ctr">' + this.ok + ' von ' + n + ' Antworten richtig. ' + (fresh ? 'Der Stempel ist auf deiner Kinokarte.' : '') + '</p>';
+      if (Cine.stamps() >= 3 && !S.cine.poster) h += '<div class="ai">Drei Stempel! Nacho an der Kasse hat eine Überraschung für dich – sprich mit ihm.</div>';
+      h += '<div class="row"><button class="btn" id="zVid">Zur Videothek</button><button class="btn sec" id="zFcard">Kinokarte ansehen</button></div>';
+    } else if (pass && d.song) {
       h += '<div class="bigstamp song' + (fresh ? ' new' : '') + '"><b>APRENDIDA</b><span>' + esc(d.lvl) + '</span></div>';
       const es = fresh ? '¡Canción aprendida!' : 'Ya conoces esta canción.';
       h += '<p class="ctr" data-ctx="' + esc(es) + '">' + wordsHTML(es) + '</p><p class="hint ctr">' + this.ok + ' von ' + n + ' Antworten richtig. ' + (fresh ? 'Das Lied steht jetzt als „Aprendida ✓" in der Musikecke.' : '') + '</p>';
@@ -7127,6 +8251,8 @@ const Reader = {
     on('#zShelf', () => Library.shelf(d.lvl));
     on('#zMusic', () => Music.panel(d.src));
     on('#zCard', () => Library.cardPanel());
+    on('#zVid', () => Cine.videoteca('pelis'));
+    on('#zFcard', () => Cine.cardPanel());
     on('#zText', () => { this.mode = 'read'; this.page = 0; this.render(); });
     on('#zAgain', () => this.quiz());
     if (pass && fresh && S.settings.tts) Voice.say(d.song ? '¡Canción aprendida!' : '¡Has conseguido un sello!');
@@ -7143,8 +8269,8 @@ const TextDB = {
     if (this.mode) return;
     try {
       this.db = await new Promise((ok, no) => {
-        const rq = indexedDB.open('miBarrio', 2);
-        rq.onupgradeneeded = () => { const db = rq.result; for (const n of ['texts', 'audio']) if (!db.objectStoreNames.contains(n)) db.createObjectStore(n, { keyPath: 'id' }); };
+        const rq = indexedDB.open('miBarrio', 3);
+        rq.onupgradeneeded = () => { const db = rq.result; for (const n of ['texts', 'audio', 'video']) if (!db.objectStoreNames.contains(n)) db.createObjectStore(n, { keyPath: 'id' }); };
         rq.onsuccess = () => ok(rq.result); rq.onerror = () => no(rq.error);
       });
       this.mode = 'idb';
@@ -7304,6 +8430,7 @@ async function parseEpub(buf) {
 const _itemIcons = {};
 function itemIcon(id) {
   if (_itemIcons[id]) return _itemIcons[id];
+  if (id === 'poster') { const f = FILMS[2], c0 = filmPoster(f), cv0 = mkCanvas(16, 16); cv0.g.imageSmoothingEnabled = false; cv0.g.drawImage(c0, 3, 0, 10.7, 15); return (_itemIcons[id] = cv0.c.toDataURL()); }
   const P = painter(14, 14), c = KA(id === 'cuentos' ? '#8a3a2e' : '#6a4f94');
   P.rect(2, 1, 10, 12, c); P.rect(2, 1, 2, 12, lit(c, -0.3)); P.rect(11, 2, 1, 10, KA('#f1ece0')); P.rect(5, 4, 5, 1, KA('#e3b13c')); P.rect(5, 6, 4, 1, KA('#e3b13c'));
   const cv = outlineSel(P.done());
@@ -7787,6 +8914,649 @@ const SongAudio = {
   }
 };
 
+// ---- cine.js ----
+// =====================================================================
+// Kino „Cine Avenida": Kasse (Nacho), Bar (Sole), Álvaro, Film-Player,
+// Kinokarte mit Stempeln, Videothek mit eigenen Videos (+ .srt/.vtt)
+// =====================================================================
+function cineState() { return { buys: 0, card: false, ticket: null, seen: {}, passed: {}, poster: false, snack: null, sub: 'es', spd: 1, lf: 'all', vtab: 'pelis', last: null }; }
+const GENRE_ES = { Comedia: 'una comedia', Romántica: 'una película romántica', Drama: 'un drama', Misterio: 'una película de misterio' };
+const GENRE_DE = { Comedia: 'eine Komödie', Romántica: 'ein Liebesfilm', Drama: 'ein Drama', Misterio: 'ein rätselhafter Krimi' };
+const ICON_PREV = '<svg viewBox="0 0 16 16"><path fill="#2a1d17" d="M2 2h2v12H2zm12 0v12h-2v-1h-2v-1H8v-1H6V9H5V7h1V6h2V5h2V4h2V3h2z"/></svg>';
+const ICON_NEXT = '<svg viewBox="0 0 16 16"><path fill="#2a1d17" d="M12 2h2v12h-2zM2 2v12h2v-1h2v-1h2v-1h2V9h1V7h-1V6H8V5H6V4H4V3H2z"/></svg>';
+const ICON_REP = '<svg viewBox="0 0 16 16"><path fill="#2a1d17" d="M6 1h2v2h3v1h1v1h1v2h1v4h-1v2h-1v1h-1v1H5v-1H4v-1H3v-2h2v1h1v1h4v-1h1v-1h1V7h-1V6h-1V5H8v2H6V6H5V5H4V4h1V3h1z"/></svg>';
+const dayPartES = h => h < 20 ? 'de la tarde' : 'de la noche';
+const hhmm = (h, m) => h + ':' + pad2(m);
+const filmLines = f => f.scenes.reduce((a, sc) => a + sc.lines.length, 0);
+const filmSecs = f => f.scenes.reduce((a, sc) => a + sc.lines.reduce((b, l) => b + 1.6 + l[1].length * 0.065, 0), 0) + 6;
+
+const Cine = {
+  pending: null, sel: null, first: false,
+  isPassed(id) { return !!(S.cine.passed[id] && S.cine.passed[id].ok); },
+  isSeen(id) { return !!S.cine.seen[id]; },
+  stamps() { return FILMS.filter(f => this.isPassed(f.id)).length; },
+  questCount() { const c = S.cine || {}; return (c.buys ? 1 : 0) + (Object.keys(c.seen || {}).length ? 1 : 0); },
+  myLvl() { return (S.lib && S.lib.card && S.lib.card.lvl) || 'A2'; },
+  npcIt(id) { return Game.M && Game.M.inter.find(i => i.kind === 'npc' && i.id === id); },
+  mem(k) { return (S.mem[k] = S.mem[k] || {}); },
+  // nächster Film, beginnend beim eigenen Niveau (erst Ungesehenes, dann ohne Stempel)
+  next(lvl, pick) {
+    const i = Math.max(0, LEVELS.indexOf(lvl)), order = LEVELS.slice(i).concat(LEVELS.slice(0, i));
+    for (const test of [f => !this.isSeen(f.id), f => !this.isPassed(f.id)]) for (const L of order) { const f = FILMS.find(x => x.lvl === L && test(x) && (!pick || pick(x))); if (f) return f; }
+    return null;
+  },
+  // ---------- Nacho ----------
+  nachoStart() {
+    if (!S_met('nacho')) return 'n0';
+    if (this.pending) return 'conf';
+    if (this.stamps() >= 3 && !S.cine.poster) return 'gift';
+    if (S.cine.ticket) return 'tk';
+    return 'again';
+  },
+  nachoOpts(more) {
+    const has = !!S.cine.ticket;
+    return [
+      { t: has ? 'Otra entrada, por favor.' : 'Una entrada, por favor.', d: has ? 'Noch eine Karte, bitte.' : 'Eine Karte, bitte.', go: null, fx: () => { Dlg.after = () => this.taquilla(); } },
+      { t: '¿Qué me recomiendas?', d: 'Was empfiehlst du mir?', go: 'rec' },
+      { t: '¿Cuántos sellos tengo?', d: 'Wie viele Stempel habe ich?', go: 'sellos' },
+      { t: '¿Puedo ver mis propios vídeos?', d: 'Kann ich meine eigenen Videos ansehen?', go: 'mis' },
+      { t: more ? 'No, nada más. ¡Hasta luego!' : 'Nada, gracias. ¡Hasta luego!', d: more ? 'Nein, nichts weiter. Bis später!' : 'Nichts, danke. Bis später!', go: 'bye' }
+    ];
+  },
+  recES() {
+    const f = this.next(this.myLvl()); S.tmp.rec = f && f.id;
+    if (!f) return '¡Ya has visto todas nuestras películas! Pronto llegan más.';
+    const [h, m] = filmTimes(f)[0];
+    return 'Te recomiendo «' + f.title + '». Es ' + GENRE_ES[f.genre] + ' de nivel ' + f.lvl + '. La primera sesión es a ' + timeES(h, m) + '.';
+  },
+  recDe() {
+    const f = filmById(S.tmp.rec); if (!f) return 'Du hast schon alle unsere Filme gesehen! Bald kommen neue.';
+    const [h, m] = filmTimes(f)[0];
+    return 'Ich empfehle dir „' + f.titleDe + '". Das ist ' + GENRE_DE[f.genre] + ' auf Niveau ' + f.lvl + '. Die erste Vorstellung ist um ' + hhmm(h, m) + ' Uhr.';
+  },
+  stampsES() {
+    const n = this.stamps();
+    if (!n) return 'Todavía no tienes ningún sello. Mira una película y contesta las preguntas del final.';
+    return (n === 1 ? 'Tienes un sello.' : 'Tienes ' + numES(n) + ' sellos.') + (n < 3 ? ' Con tres sellos hay un regalo.' : ' ¡Enhorabuena!');
+  },
+  stampsDe() {
+    const n = this.stamps();
+    if (!n) return 'Du hast noch keinen Stempel. Schau einen Film und beantworte die Fragen am Ende.';
+    return 'Du hast ' + (n === 1 ? 'einen Stempel.' : n + ' Stempel.') + (n < 3 ? ' Mit drei Stempeln gibt es ein Geschenk.' : ' Herzlichen Glückwunsch!');
+  },
+  ticketES() {
+    const t = S.cine.ticket, f = t && filmById(t.film); if (!f) return '¿Qué quieres hacer?';
+    const [h, m] = filmTimes(f)[t.ti];
+    return 'Ya tienes una entrada para «' + f.title + '», a ' + timeES(h, m) + ', fila ' + numES(t.row) + ', butaca ' + numES(t.seat) + '. La sala está al fondo.';
+  },
+  ticketDe() {
+    const t = S.cine.ticket, f = t && filmById(t.film); if (!f) return 'Was möchtest du machen?';
+    const [h, m] = filmTimes(f)[t.ti];
+    return 'Du hast schon eine Karte für „' + f.titleDe + '", um ' + hhmm(h, m) + ' Uhr, Reihe ' + t.row + ', Platz ' + t.seat + '. Der Saal ist ganz hinten.';
+  },
+  confES() {
+    const p = this.pending, f = p && filmById(p.film); if (!f) return '¿Qué película quieres ver?';
+    const [h, m] = filmTimes(f)[p.ti];
+    return 'Muy bien: una entrada para «' + f.title + '», hoy a ' + timeES(h, m) + ' ' + dayPartES(h) + ', fila ' + numES(p.row) + ', butaca ' + numES(p.seat) + '. ¿Es correcto?';
+  },
+  confDe() {
+    const p = this.pending, f = p && filmById(p.film); if (!f) return 'Welchen Film möchtest du sehen?';
+    const [h, m] = filmTimes(f)[p.ti];
+    return 'Sehr gut: eine Karte für „' + f.titleDe + '", heute um ' + hhmm(h, m) + ' Uhr, Reihe ' + p.row + ', Platz ' + p.seat + '. Ist das richtig?';
+  },
+  prepPay() {
+    S.tmp.price = FILM_PRICE; S.tmp.usted = false;
+    S.tmp.v = Object.assign(S.tmp.v || {}, { total: eurosES(FILM_PRICE), totalDe: fmtEUR(FILM_PRICE) });
+  },
+  cancel() { this.pending = null; },
+  sold() {
+    const p = this.pending; this.pending = null; if (!p) return;
+    const c = S.cine;
+    c.ticket = { film: p.film, ti: p.ti, row: p.row, seat: p.seat, t: Date.now() };
+    c.buys = (c.buys || 0) + 1;
+    this.first = !c.card; c.card = true;
+    meet('nacho'); UI.updateHud(); Game.save();
+  },
+  firstES() {
+    const t = S.cine.ticket;
+    if (this.first) return 'Y como es tu primera vez, te regalo la tarjeta del Cine Avenida. Por cada película que entiendes, te pongo un sello.';
+    return t ? 'Es la fila ' + numES(t.row) + ', butaca ' + numES(t.seat) + '.' : '¡Gracias!';
+  },
+  firstDe() {
+    const t = S.cine.ticket;
+    if (this.first) return 'Und weil du zum ersten Mal hier bist, schenke ich dir die Karte vom Cine Avenida. Für jeden Film, den du verstehst (Fragen am Ende), bekommst du einen Stempel.';
+    return t ? 'Das ist Reihe ' + t.row + ', Platz ' + t.seat + '.' : 'Danke!';
+  },
+  givePoster() {
+    if (S.cine.poster) return;
+    S.cine.poster = true;
+    S.items.push({ id: 'poster', es: 'el póster del Cine Avenida', de: 'ein echtes Kinoplakat – ein Geschenk von Nacho. Es kommt später in deine Wohnung.', ts: Date.now() });
+    UI.toast('Geschenk: Das Kinoplakat liegt jetzt in deiner Tasche.');
+    Game.save();
+  },
+  // Pfeil über einem Ort im Kino
+  point(key) {
+    const M = Game.M; if (!M) return;
+    const it = key === 'sala' ? M.inter.find(i => i.type === 'rotuloSala') : M.inter.find(i => i.cine === key);
+    if (it) Game.hl = { x: it.x, y: it.rect ? it.rect[1] - 3 : it.y - 20, t: 9 };
+  },
+  pointFilm() { if (S.tmp.rec) this.point('poster:' + S.tmp.rec); },
+  // ---------- Sole (Bar) ----------
+  barOpts() {
+    return CINE_SNACKS.map(x => ({ t: cap(x.es) + ', por favor.', d: cap(x.de) + ', bitte.', go: () => this.snackGo(x.id) })).concat([{ t: 'Nada, gracias.', d: 'Nichts, danke.', go: 's9' }]);
+  },
+  snackGo(id) {
+    const x = CINE_SNACKS.find(s => s.id === id);
+    S.tmp.snack = id; S.tmp.price = x.c; S.tmp.usted = false;
+    S.tmp.v = Object.assign(S.tmp.v || {}, { total: eurosES(x.c), totalDe: fmtEUR(x.c) });
+    return S.money >= x.c ? 'total' : 'short';
+  },
+  snackPaid() { S.cine.snack = S.tmp.snack; S.stats.snacks = (S.stats.snacks || 0) + 1; meet('sole'); Game.save(); },
+  snackES() { return /^(pequenas|grandes)$/.test(S.tmp.snack) ? 'Aquí tienes tus palomitas. ¡Que disfrutes de la película!' : 'Aquí tienes. ¡Que disfrutes de la película!'; },
+  snackDe() { return /^(pequenas|grandes)$/.test(S.tmp.snack) ? 'Hier ist dein Popcorn. Viel Spaß beim Film!' : 'Bitte schön. Viel Spaß beim Film!'; },
+  // ---------- Álvaro (Filmfan mit Gedächtnis) ----------
+  alvaroStart() {
+    if (!S_met('alvaro')) return 'a0';
+    const op = this.mem('alvaro').op || {};
+    const ids = Object.keys(S.cine.seen).filter(id => !op[id] && filmById(id));
+    const id = ids.includes(S.cine.last) ? S.cine.last : ids[0];
+    if (id) { S.tmp.ask = id; return 'ask'; }
+    return 'again';
+  },
+  alvaroOpts(more) {
+    return [
+      { t: '¿Qué película me recomiendas?', d: 'Welchen Film empfiehlst du mir?', go: 'rec' },
+      { t: '¿Cuál es tu película favorita?', d: 'Was ist dein Lieblingsfilm?', go: 'fav' },
+      { t: more ? 'No, nada más. ¡Hasta luego, Álvaro!' : '¡Hasta luego, Álvaro!', d: more ? 'Nein, nichts weiter. Bis später, Álvaro!' : 'Bis später, Álvaro!', go: 'bye' }
+    ];
+  },
+  taste(g) { this.mem('alvaro').taste = g; Game.dirty = true; },
+  tasteFilm() {
+    const g = this.mem('alvaro').taste, lvl = this.myLvl();
+    return this.next(lvl, g ? f => f.genre === g : null) || this.next(lvl);
+  },
+  tasteES(again) {
+    const f = this.tasteFilm(); S.tmp.rec = f && f.id;
+    if (!f) return 'Ya has visto todas las películas de la cartelera. ¡Qué bien!';
+    return (again ? 'Mmm… ' : '¡Qué bien! Entonces ') + 'te recomiendo «' + f.title + '». Es ' + GENRE_ES[f.genre] + ' de nivel ' + f.lvl + '. ¡Ya me contarás!';
+  },
+  tasteDe(again) {
+    const f = filmById(S.tmp.rec);
+    if (!f) return 'Du hast schon alle Filme im Programm gesehen. Wie schön!';
+    return (again ? 'Hmm … ' : 'Wie schön! Dann ') + 'empfehle ich dir „' + f.titleDe + '". Das ist ' + GENRE_DE[f.genre] + ' auf Niveau ' + f.lvl + '. Erzähl mir dann davon!';
+  },
+  askES() { const f = filmById(S.tmp.ask); return '¡{name}! Ya has visto «' + (f ? f.title : '') + '». ¿Qué te ha parecido?'; },
+  askDe() { const f = filmById(S.tmp.ask); return '{name}! Du hast „' + (f ? f.titleDe : '') + '" schon gesehen. Wie fandest du ihn?'; },
+  opOpts() {
+    return [['love', '¡Me ha encantado!', 'Ich fand ihn toll!'], ['ok', 'Está bien.', 'Er ist ganz gut.'], ['meh', 'No me ha gustado mucho.', 'Er hat mir nicht so gefallen.'], ['hard', 'No la he entendido muy bien.', 'Ich habe ihn nicht so gut verstanden.']]
+      .map(([k, t, d]) => ({ t, d, go: 'op', fx: () => { const m = this.mem('alvaro'); m.op = m.op || {}; m.op[S.tmp.ask] = k; S.tmp.op = k; Game.dirty = true; } }));
+  },
+  opES() {
+    const f = filmById(S.tmp.ask), k = S.tmp.op; if (!f) return '¡Vale!';
+    if (k === 'love') return '¡A mí también! ' + f.alvaro[0];
+    if (k === 'ok') return 'Sí, está bien. ' + f.alvaro[0];
+    if (k === 'meh') return 'Vaya, qué pena. Bueno, ¡para gustos, los colores!';
+    return 'No pasa nada. Mírala otra vez en la videoteca, con subtítulos en alemán. La segunda vez se entiende mucho mejor.';
+  },
+  opDe() {
+    const f = filmById(S.tmp.ask), k = S.tmp.op; if (!f) return 'Okay!';
+    if (k === 'love') return 'Mir auch! ' + f.alvaro[1];
+    if (k === 'ok') return 'Ja, er ist ganz gut. ' + f.alvaro[1];
+    if (k === 'meh') return 'Ach, schade. Na ja, über Geschmack lässt sich streiten!';
+    return 'Kein Problem. Schau ihn dir in der Videothek nochmal an, mit deutschen Untertiteln. Beim zweiten Mal versteht man viel mehr.';
+  },
+  // ---------- Dinge im Kino antippen ----------
+  prop(key) {
+    if (key === 'sala') {
+      const t = S.cine.ticket, f = t && filmById(t.film);
+      if (!f) { Say.show('Primero necesitas una entrada. Nacho la vende en la taquilla.', 'Zuerst brauchst du eine Kinokarte. Nacho verkauft sie an der Kasse im Foyer.'); return; }
+      FilmPlayer.open(f, false); return;
+    }
+    if (key === 'videoteca') { this.videoteca(); return; }
+    if (key.startsWith('poster:')) { this.filmCard(key.slice(7)); return; }
+  },
+  statusHTML(f) {
+    return this.isPassed(f.id) ? '<span class="bst ok">' + libWord('Vista') + ' ✓</span>' : this.isSeen(f.id) ? '<span class="bst">Gesehen – Fragen offen</span>' : '<span class="bst new">' + libWord('Nueva') + '</span>';
+  },
+  infoSmall(f) { return esc(f.titleDe) + ' · ' + libWord(f.genre) + ' (' + esc(f.genreDe) + ') · ' + filmLines(f) + ' Sätze · ca. ' + Math.max(1, Math.round(filmSecs(f) / 60)) + ' Min.'; },
+  filmRow(f, btns, on) { return '<div class="book film' + (on ? ' on' : '') + '" data-f="' + f.id + '"><img class="fpost" alt="" src="' + posterURL(f) + '"><div class="bi">' + libWord(f.title, 'bt') + '<small>' + this.infoSmall(f) + '</small>' + this.statusHTML(f) + '</div>' + btns + '</div>'; },
+  // Plakat an der Wand: Infos zum Film
+  filmCard(id) {
+    const f = filmById(id); if (!f) return;
+    let h = libHead(f.title, f.lvl);
+    h += '<div class="fcard"><img class="fpost big" alt="" src="' + posterURL(f) + '"><div>' + esBlock(f.es, !!S.lib.de) + '<p class="hint">' + this.infoSmall(f) + '</p>' + this.statusHTML(f) + '</div></div>';
+    h += '<h3>' + libWord('Sesiones') + '</h3><p>' + filmTimes(f).map(([hh, mm]) => '<span class="tag">' + hhmm(hh, mm) + '</span>').join(' ') + ' · ' + fmtEUR(FILM_PRICE) + '</p>';
+    h += '<div class="row"><button class="btn" id="fcBuy">Karte bei Nacho ▸</button>' + (this.isSeen(f.id) ? '<button class="btn sec" id="fcSee">Nochmal ansehen</button>' : '') + '<button class="btn sec" id="fcDe">DE</button></div>';
+    const P = UI.panel(h); P.querySelector('.sheet').classList.add('libs');
+    P.querySelector('#fcBuy').onclick = () => { UI.closePanel(); const it = this.npcIt('nacho'); if (it) Game.walkTo(it); };
+    const see = P.querySelector('#fcSee'); if (see) see.onclick = () => FilmPlayer.open(f, true);
+    P.querySelector('#fcDe').onclick = () => { S.lib.de = !S.lib.de; Game.save(); this.filmCard(id); };
+  },
+  // ---------- Kasse: Film, Vorstellung, Platz ----------
+  taquilla(keep) {
+    if (!keep || !this.sel) this.sel = { film: null, ti: null, row: null, seat: null };
+    const s = this.sel, c = S.cine, lf = c.lf || 'all';
+    let h = libHead('La taquilla', 'Kinokasse');
+    h += '<p class="hint">Wähle Film, Vorstellung und Platz. Eine Karte kostet ' + fmtEUR(FILM_PRICE) + ' · im Geldbeutel: ' + fmtEUR(S.money) + '.</p>';
+    h += '<div class="mbar"><div class="seg mf">' + [['all', 'Alle']].concat(LEVELS.map(l => [l, l])).map(([k, l]) => '<button data-lf="' + k + '" aria-pressed="' + (lf === k) + '">' + l + '</button>').join('') + '</div></div>';
+    h += '<h3>' + libWord('Elige una película') + '</h3><div class="books">';
+    for (const f of FILMS) if (lf === 'all' || f.lvl === lf || f.id === s.film) h += this.filmRow(f, '<button class="btn' + (s.film === f.id ? '' : ' sec') + '" data-pick="' + f.id + '">' + (s.film === f.id ? '✓' : 'Wählen') + '</button>', s.film === f.id);
+    h += '</div>';
+    const f = filmById(s.film);
+    if (f) {
+      h += '<h3 id="tSes">' + libWord('La sesión') + ' <small>' + esc(f.title) + '</small></h3><div class="times">' + filmTimes(f).map(([hh, mm], i) => '<button class="btn' + (s.ti === i ? '' : ' sec') + '" data-ti="' + i + '"><b>' + hhmm(hh, mm) + '</b><small>' + esc(timeES(hh, mm)) + '</small></button>').join('') + '</div>';
+    }
+    if (f && s.ti != null) {
+      h += '<h3 id="tSeat">' + libWord('Elige tu asiento') + '</h3><div class="seats"><div class="scr">' + libWord('Pantalla') + '</div>';
+      for (let r = 1; r <= SEAT_ROWS; r++) {
+        h += '<div class="srow"><span class="rl">' + libWord('Fila') + ' ' + r + '</span>';
+        for (let n = 1; n <= SEAT_COLS; n++) {
+          const occ = seatTaken(f.id, s.ti, r, n), on = s.row === r && s.seat === n;
+          h += (n === 6 ? '<i class="aisle"></i>' : '') + '<button class="st' + (occ ? ' occ' : '') + (on ? ' on' : '') + '" data-r="' + r + '" data-n="' + n + '"' + (occ ? ' disabled' : '') + ' aria-label="Reihe ' + r + ', Platz ' + n + (occ ? ' (besetzt)' : '') + '">' + n + '</button>';
+        }
+        h += '</div>';
+      }
+      h += '<div class="slg"><span><i class="st"></i>' + libWord('Libre') + '</span><span><i class="st occ"></i>' + libWord('Ocupada') + '</span><span><i class="st on"></i>Dein Platz</span></div></div>';
+    }
+    if (f && s.ti != null && s.row) {
+      const [hh, mm] = filmTimes(f)[s.ti];
+      h += '<div class="tsum" id="tSum"><b>' + libWord('Tu entrada') + '</b><span>«' + esc(f.title) + '» · ' + hhmm(hh, mm) + ' · ' + libWord('Fila') + ' ' + s.row + ', ' + libWord('Butaca') + ' ' + s.seat + ' · ' + fmtEUR(FILM_PRICE) + '</span><button class="btn" id="tBuy">Comprar ▸</button></div>';
+    }
+    const P = UI.panel(h); P.querySelector('.sheet').classList.add('libs', 'taq');
+    P.querySelectorAll('[data-lf]').forEach(b => b.onclick = () => { c.lf = b.dataset.lf; Game.dirty = true; this.taquilla(true); });
+    P.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { if (s.film !== b.dataset.pick) Object.assign(s, { film: b.dataset.pick, ti: null, row: null, seat: null }); this.taquilla(true); this.scrollTo('#tSes'); });
+    P.querySelectorAll('[data-ti]').forEach(b => b.onclick = () => { s.ti = +b.dataset.ti; s.row = s.seat = null; this.taquilla(true); this.scrollTo('#tSeat'); });
+    P.querySelectorAll('.seats button.st').forEach(b => b.onclick = () => { s.row = +b.dataset.r; s.seat = +b.dataset.n; this.taquilla(true); this.scrollTo('#tSum'); });
+    const buy = P.querySelector('#tBuy');
+    if (buy) buy.onclick = () => {
+      this.pending = Object.assign({}, s);
+      UI.closePanel();
+      const it = this.npcIt('nacho');
+      if (it) { Game.interact(it); } else { this.pending = null; UI.toast('Nacho ist an der Kasse im Kino.'); }
+    };
+  },
+  scrollTo(sel) { const el = $('#panel ' + sel); if (el) el.scrollIntoView({ block: 'nearest' }); },
+  // ---------- nach dem Film ----------
+  finished(f, free) {
+    const c = S.cine;
+    c.seen[f.id] = (c.seen[f.id] || 0) + 1; c.last = f.id;
+    if (!free && c.ticket && c.ticket.film === f.id) c.ticket = null;
+    c.snack = null;
+    UI.updateHud(); Game.save();
+  },
+  passed(id, score) {
+    const was = this.isPassed(id);
+    S.cine.passed[id] = { ok: true, ts: was ? S.cine.passed[id].ts : Date.now(), score };
+    Game.save(); UI.updateHud();
+    return !was;
+  },
+  doc(f) {
+    return { id: f.id, title: f.title, titleDe: f.titleDe, lvl: f.lvl, kind: 'film', film: true, paras: f.scenes.map(sc => sc.lines.map(l => ({ es: l[1], de: l[2], who: f.cast[l[0]].name }))), q: f.q };
+  },
+  transcript(f) { FilmPlayer.halt(); Reader.open(this.doc(f)); },
+  // ---------- Kinokarte mit Stempeln ----------
+  cardPanel() {
+    let h = libHead('Tarjeta Cine Avenida', 'Kinokarte');
+    if (!S.cine.card) h += '<p class="hint">Die Karte bekommst du mit deiner ersten Kinokarte bei Nacho.</p>';
+    h += '<p>' + libWord('Sellos') + ': <b>' + this.stamps() + ' / ' + FILMS.length + '</b></p><div class="fstamps">';
+    for (const f of FILMS) h += '<div class="fst' + (this.isPassed(f.id) ? ' ok' : '') + '"><img alt="" src="' + posterURL(f) + '">' + (this.isPassed(f.id) ? '<b>VISTA</b>' : '') + '<small>' + esc(f.title) + '</small></div>';
+    h += '</div><p class="hint">Einen Stempel gibt es, wenn du nach dem Film die Fragen richtig beantwortest.' + (S.cine.poster ? ' Nachos Geschenk hast du schon bekommen.' : ' Mit drei Stempeln hat Nacho ein Geschenk für dich.') + '</p>';
+    UI.panel(h).querySelector('.sheet').classList.add('libs');
+  },
+  // ---------- Videothek ----------
+  async videoteca(tab) {
+    const c = S.cine, tk = this.vtok = (this.vtok || 0) + 1; if (tab) c.vtab = tab; tab = c.vtab || 'pelis';
+    let h = libHead('La videoteca', 'Videothek', '<button class="btn sec" id="vCard" style="margin-left:auto">Kinokarte</button>');
+    h += '<div class="seg wide mtabs">' + [['pelis', 'Películas', 'Filme nochmal sehen'], ['mis', 'Mis vídeos', 'eigene Videos']].map(([k, es, de]) => '<button data-t="' + k + '" aria-pressed="' + (k === tab) + '">' + esc(es) + '<small>' + esc(de) + '</small></button>').join('') + '</div>';
+    if (tab === 'pelis') {
+      h += '<p class="hint">Filme, die du schon gesehen hast, kannst du hier kostenlos nochmal ansehen – auch mit deutschen Untertiteln.</p><div class="books">';
+      for (const f of FILMS) {
+        const seen = this.isSeen(f.id) || this.isPassed(f.id);
+        h += this.filmRow(f, seen ? '<div class="col"><button class="btn" data-see="' + f.id + '">Ver ▸</button><button class="btn sec" data-txt="' + f.id + '">Texto</button></div>' : '<button class="btn sec" disabled title="Zuerst mit Kinokarte im Saal ansehen">Erst im Saal</button>');
+      }
+      h += '</div>';
+    } else {
+      const list = await VideoDB.all();
+      h += '<p class="hint">Eigene Videos (MP4/WebM) mit spanischen Untertiteln (.srt oder .vtt). Sie bleiben nur auf diesem Gerät.' + (TextDB.mode === 'idb' ? '' : ' Achtung: Dein Browser speichert hier nichts dauerhaft – die Videos verschwinden beim Schließen.') + '</p>';
+      h += '<div class="row"><button class="btn" id="vAdd">Añadir un vídeo ＋</button></div>';
+      if (!list.length) h += '<div class="empty">Noch keine eigenen Videos. Tipp: Viele Videos gibt es mit Untertiteldatei (.srt). Achte darauf, dass du das Video verwenden darfst.</div>';
+      h += '<div class="books">' + list.map(v => '<div class="book"><i class="spine" style="background:#6a4f94">▶</i><div class="bi"><b class="bt">' + esc(v.title) + '</b><small>' + fmtSize(v.size || 0) + ' · ' + (v.subs && v.subs.length ? v.subs.length + ' Untertitel' : 'ohne Untertitel') + (v.subsDe && v.subsDe.length ? ' · DE ✓' : '') + '</small></div><div class="col"><button class="btn" data-play="' + esc(v.id) + '">Ver ▸</button><button class="btn sec" data-del="' + esc(v.id) + '" aria-label="Löschen">✕</button></div></div>').join('') + '</div>';
+    }
+    if (tk !== this.vtok) return;
+    const P = UI.panel(h); P.querySelector('.sheet').classList.add('libs');
+    P.querySelector('#vCard').onclick = () => this.cardPanel();
+    P.querySelectorAll('.mtabs button').forEach(b => b.onclick = () => this.videoteca(b.dataset.t));
+    P.querySelectorAll('[data-see]').forEach(b => b.onclick = () => FilmPlayer.open(filmById(b.dataset.see), true));
+    P.querySelectorAll('[data-txt]').forEach(b => b.onclick = () => this.transcript(filmById(b.dataset.txt)));
+    const add = P.querySelector('#vAdd'); if (add) add.onclick = () => this.addVideo();
+    P.querySelectorAll('[data-play]').forEach(b => b.onclick = async () => { const v = await VideoDB.get(b.dataset.play); if (v) VideoPlayer.open(v); });
+    P.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (!confirm('Dieses Video löschen?')) return; await VideoDB.del(b.dataset.del); this.videoteca('mis'); });
+  },
+  addVideo(rec) {
+    const st = { file: null, subs: rec ? rec.subs : null, subsDe: rec ? rec.subsDe : null, sName: '', dName: '' };
+    const draw = () => {
+      let h = libHead(rec ? 'Untertitel ändern' : 'Añadir un vídeo', rec ? esc(rec.title) : 'Eigenes Video');
+      if (!rec) h += '<label class="fbtn btn">Video wählen (MP4, WebM)<input type="file" id="avV" accept="video/*,.mp4,.webm,.m4v,.mov"></label><p class="hint" id="avVi">' + (st.file ? esc(st.file.name) + ' · ' + fmtSize(st.file.size) : 'Noch kein Video gewählt.') + '</p>';
+      h += '<label class="fbtn btn sec">Spanische Untertitel (.srt / .vtt)<input type="file" id="avS" accept=".srt,.vtt,text/vtt,application/x-subrip,text/plain"></label><p class="hint">' + (st.subs ? st.subs.length + ' Untertitel' + (st.sName ? ' aus ' + esc(st.sName) : '') + ' ✓' : 'Ohne Untertitel kannst du das Video nur ansehen.') + '</p>';
+      h += '<label class="fbtn btn sec">Deutsche Untertitel (optional)<input type="file" id="avD" accept=".srt,.vtt,text/vtt,application/x-subrip,text/plain"></label><p class="hint">' + (st.subsDe ? st.subsDe.length + ' Untertitel' + (st.dName ? ' aus ' + esc(st.dName) : '') + ' ✓' : 'Mit deutscher Datei zeigt „ES+DE" beide Zeilen.') + '</p>';
+      if (!rec) h += '<label class="vfl">Titel<input type="text" id="avT" maxlength="80" value="' + esc(st.title || '') + '"></label>';
+      h += '<div class="row"><button class="btn" id="avOk"' + ((rec || st.file) ? '' : ' disabled') + '>Speichern</button><button class="btn sec" id="avNo">Abbrechen</button></div>';
+      const P = UI.panel(h); P.querySelector('.sheet').classList.add('libs');
+      const rd = (id, fn) => { const el = P.querySelector(id); if (el) el.onchange = () => { const fl = el.files[0]; if (fl) fn(fl); }; };
+      rd('#avV', fl => {
+        const probe = document.createElement('video');
+        if (fl.type && !probe.canPlayType(fl.type)) UI.toast('Dieses Videoformat kann dein Browser vielleicht nicht abspielen. Am sichersten: MP4 (H.264) oder WebM.');
+        st.file = fl; st.title = st.title || fl.name.replace(/\.[^.]+$/, '').replace(/[_.]+/g, ' '); draw();
+      });
+      const sub = key => fl => fl.text().then(t => { const cues = parseSubs(t); if (!cues.length) { UI.toast('In dieser Datei wurden keine Untertitel gefunden (.srt oder .vtt?).'); return; } st[key] = cues; st[key === 'subs' ? 'sName' : 'dName'] = fl.name; if (!rec && key === 'subs' && !st.title) st.title = fl.name.replace(/\.[^.]+$/, ''); draw(); });
+      rd('#avS', sub('subs')); rd('#avD', sub('subsDe'));
+      const ti = P.querySelector('#avT'); if (ti) ti.oninput = () => { st.title = ti.value; };
+      P.querySelector('#avNo').onclick = () => this.videoteca('mis');
+      P.querySelector('#avOk').onclick = async () => {
+        try {
+          if (rec) { rec.subs = st.subs; rec.subsDe = st.subsDe; await VideoDB.put(rec); UI.toast('Untertitel gespeichert ✓'); VideoPlayer.open(rec); return; }
+          const v = { id: 'v' + Date.now().toString(36), title: (st.title || 'Mi vídeo').trim().slice(0, 80) || 'Mi vídeo', blob: st.file, type: st.file.type, size: st.file.size, subs: st.subs || [], subsDe: st.subsDe || [], ts: Date.now() };
+          await VideoDB.put(v); UI.toast('Video gespeichert ✓'); this.videoteca('mis');
+        } catch (e) { UI.toast('Speichern hat nicht geklappt – vielleicht ist das Video zu groß für den Speicher des Browsers.'); }
+      };
+    };
+    draw();
+  }
+};
+
+// =====================================================================
+// Untertitel: .srt und .vtt → [{ a, b, t }] (Sekunden)
+// =====================================================================
+function parseSubs(text) {
+  const out = [], T = s => { const m = s.trim().match(/(?:(\d+):)?(\d{1,2}):(\d{1,2})(?:[.,](\d{1,3}))?/); return m ? (+(m[1] || 0)) * 3600 + (+m[2]) * 60 + (+m[3]) + (m[4] ? +(m[4].padEnd(3, '0')) / 1000 : 0) : null; };
+  const blocks = String(text).replace(/^﻿/, '').replace(/\r\n?/g, '\n').split(/\n\s*\n/);
+  for (const b of blocks) {
+    const ls = b.split('\n'), k = ls.findIndex(l => l.includes('-->'));
+    if (k < 0) continue;
+    const [x, y] = ls[k].split('-->'), a = T(x), e = T(y);
+    if (a == null || e == null) continue;
+    const t = ls.slice(k + 1).join(' ').replace(/<[^>]*>/g, '').replace(/\{\\[^}]*\}/g, '').replace(/\s+/g, ' ').trim();
+    if (t) out.push({ a, b: Math.max(e, a + 0.3), t });
+  }
+  return out.sort((p, q) => p.a - q.a);
+}
+// eigene Videos: IndexedDB (Speicher „video"), sonst nur für diese Sitzung
+const VideoDB = {
+  mem: {},
+  async all() { await TextDB.init(); const l = TextDB.mode === 'idb' ? await TextDB.tx(st => st.getAll(), false, 'video') : Object.values(this.mem); return (l || []).sort((a, b) => b.ts - a.ts); },
+  async get(id) { await TextDB.init(); return TextDB.mode === 'idb' ? TextDB.tx(st => st.get(id), false, 'video') : this.mem[id] || null; },
+  async put(v) { await TextDB.init(); if (TextDB.mode === 'idb') return TextDB.tx(st => st.put(v), true, 'video'); this.mem[v.id] = v; },
+  async del(id) { await TextDB.init(); if (TextDB.mode === 'idb') return TextDB.tx(st => st.delete(id), true, 'video'); delete this.mem[id]; }
+};
+// Untertitel-Zeile mit antippbaren Wörtern
+function subHTML(es, de, mode, who) {
+  if (mode === 'off') return '<span class="soff">Untertitel aus</span>';
+  if (!es) return '';
+  return (who ? '<b class="who">' + esc(who) + '</b>' : '') + '<span class="sn" data-ctx="' + esc(es) + '" data-de="' + esc(de || '') + '">' + wordsHTML(es) + '</span>' + (mode === 'esde' && de ? '<span class="sde">' + esc(de) + '</span>' : '');
+}
+const subSegHTML = mode => '<div class="seg" id="fSubM" title="Untertitel">' + [['es', 'ES'], ['esde', 'ES+DE'], ['off', 'Aus']].map(([k, l]) => '<button data-m="' + k + '" aria-pressed="' + (mode === k) + '">' + l + '</button>').join('') + '</div>';
+
+// =====================================================================
+// Film-Player: Pixel-Kurzfilme mit Stimmen und Untertiteln
+// =====================================================================
+const FilmPlayer = {
+  f: null, free: false, cv: null, g: null, raf: 0, tok: 0, keyH: null,
+  lines: [], li: 0, si: -1, actors: {}, items: {}, phase: 'title', pt: 0, now: 0, sceneT: 0,
+  playing: false, done: false, lineDone: false, gap: 0, speakT: 0, safety: 0, finished: false,
+  open(f, free) {
+    this.halt();
+    this.f = f; this.free = !!free; this.done = false; this.finished = false;
+    this.lines = []; f.scenes.forEach((sc, si) => sc.lines.forEach(l => this.lines.push({ si, who: l[0], es: l[1], de: l[2], act: l[3] || [] })));
+    const c = S.cine;
+    let h = libHead(f.title, f.lvl + ' · ' + f.genreDe);
+    h += '<div class="film"><div class="fscr"><canvas class="fcv" width="' + FILM_W + '" height="' + FILM_H + '"></canvas></div><div class="fsub" id="fSub"></div>';
+    h += '<div class="fctl" id="fCtl"><button class="sb ap" id="fPrev" aria-label="Voriger Satz">' + ICON_PREV + '</button><button class="sb ap" id="fRep" aria-label="Satz wiederholen">' + ICON_REP + '</button><button class="sb ap big" id="fPlay" aria-label="Pause">' + ICON_PAUSE + '</button><button class="sb ap" id="fNext" aria-label="Nächster Satz">' + ICON_NEXT + '</button><span class="fpos" id="fPos"></span>';
+    h += '<div class="seg" id="fSpd">' + [[0.8, 'Langsam'], [1, 'Normal']].map(([v, l]) => '<button data-s="' + v + '" aria-pressed="' + (Math.abs((c.spd || 1) - v) < 0.01) + '">' + l + '</button>').join('') + '</div>' + subSegHTML(c.sub || 'es') + '</div>';
+    if (!(S.stats.filmTip > 1)) { h += '<p class="hint">Tippe auf ein Wort: Der Film hält an und du siehst die Übersetzung · lange drücken für Satzteile · ' + (UI.touch ? '' : 'Leertaste = Pause · ←/→ = Satz zurück/vor · R = wiederholen · ') + 'Am Ende: ganzer Text und Fragen.</p>'; S.stats.filmTip = (S.stats.filmTip || 0) + 1; }
+    h += '</div>';
+    const P = UI.panel(h); P.querySelector('.sheet').classList.add('reader', 'filmp');
+    this.cv = P.querySelector('.fcv'); this.g = this.cv.getContext('2d'); this.g.imageSmoothingEnabled = false;
+    this.L1 = painter(FILM_W, FILM_H); this.L2 = painter(FILM_W, FILM_H);
+    this.bind(P);
+    this.li = 0; this.si = -1; this.phase = 'title'; this.pt = 0; this.playing = true; this.now = performance.now();
+    this.ui();
+    const loop = t => { if (!this.f) return; const dt = Math.min(0.1, (t - this.now) / 1000); this.now = t; this.step(dt); this.draw(); this.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop);
+    if (!this.keyH) { this.keyH = e => this.key(e); addEventListener('keydown', this.keyH); }
+  },
+  bind(P) {
+    const on = (id, fn) => { const el = P.querySelector(id); if (el) el.onclick = fn; };
+    on('#fPlay', () => this.playing ? this.pause() : this.resume());
+    on('#fRep', () => this.jump(this.li));
+    on('#fPrev', () => this.jump(Math.max(0, this.li - 1)));
+    on('#fNext', () => this.jump(Math.min(this.lines.length - 1, this.li + 1)));
+    P.querySelectorAll('#fSpd button').forEach(b => b.onclick = () => { S.cine.spd = +b.dataset.s; Game.dirty = true; P.querySelectorAll('#fSpd button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+    P.querySelectorAll('#fSubM button').forEach(b => b.onclick = () => { S.cine.sub = b.dataset.m; Game.dirty = true; P.querySelectorAll('#fSubM button').forEach(x => x.setAttribute('aria-pressed', x === b)); this.subs(); });
+    P.querySelector('#fSub').addEventListener('pointerdown', e => { if (e.target.closest('.w') && this.playing) this.pause(); });
+    P.querySelector('[data-close]').onclick = () => { this.halt(); UI.closePanel(); };
+    this.cv.onclick = () => { if (this.done) return; this.playing ? this.pause() : this.resume(); };
+  },
+  key(e) {
+    if (!this.f || $('#panel').hidden || !$('#panel .filmp') || /INPUT|TEXTAREA/.test(e.target.tagName) || this.done) return;
+    if (e.key === ' ') { e.preventDefault(); this.playing ? this.pause() : this.resume(); }
+    else if (e.key === 'ArrowLeft') this.jump(Math.max(0, this.li - 1));
+    else if (e.key === 'ArrowRight') this.jump(Math.min(this.lines.length - 1, this.li + 1));
+    else if (e.key === 'r' || e.key === 'R') this.jump(this.li);
+  },
+  halt() {
+    if (this.raf) cancelAnimationFrame(this.raf); this.raf = 0;
+    this.tok++; this.playing = false; Voice.stop();
+    this.f = null;
+  },
+  pause() { if (!this.playing) return; this.playing = false; this.tok++; Voice.stop(); this.ui(); },
+  resume() { if (this.playing || this.done) return; this.playing = true; if (this.phase === 'line') this.startLine(this.li, true); this.ui(); },
+  // Szene aufbauen; Aktionen früherer Zeilen sofort anwenden
+  enterScene(si, upTo) {
+    const sc = this.f.scenes[si]; this.si = si; this.sceneT = 0;
+    this.actors = {}; this.items = {};
+    for (const [id, x, dir] of sc.cast || []) this.actors[id] = { id, x: x / 2, tx: x / 2, dir, vis: true, walkT: 0, emo: null, emoT: 0, faceAfter: null, outAfter: false };
+    for (const [k, x] of sc.items || []) this.items[k] = { x: x / 2, t0: 0 };
+    for (let i = 0; i < upTo; i++) if (this.lines[i].si === si) this.apply(this.lines[i].act, true);
+  },
+  actor(id) { return this.actors[id] || (this.actors[id] = { id, x: 0, tx: 0, dir: 0, vis: false, walkT: 0, emo: null, emoT: 0 }); },
+  apply(acts, instant) {
+    for (const [k, id, v] of acts) {
+      if (k === 'in') { const a = this.actor(id), x = v / 2; if (!a.vis) { a.x = instant ? x : (x < FILM_W / 2 ? -12 : FILM_W + 12); a.vis = true; } a.tx = x; a.outAfter = false; if (instant) a.x = x; else a.dir = a.tx < a.x ? 1 : 3; }
+      else if (k === 'out') { const a = this.actor(id); a.tx = v === 'l' ? -16 : FILM_W + 16; a.outAfter = true; if (instant) { a.x = a.tx; a.vis = false; } else a.dir = v === 'l' ? 1 : 3; }
+      else if (k === 'to') { const a = this.actor(id); a.tx = v / 2; if (instant) a.x = a.tx; else if (Math.abs(a.tx - a.x) > 1) a.dir = a.tx < a.x ? 1 : 3; }
+      else if (k === 'face') { const a = this.actor(id); if (!instant && Math.abs(a.tx - a.x) > 1) a.faceAfter = v; else a.dir = v; }
+      else if (k === 'emo') { if (!instant) { const a = this.actor(id); a.emo = v; a.emoT = 2.2; } }
+      else if (k === 'show') this.items[id] = { x: v / 2, t0: instant ? -9 : this.sceneT };
+      else if (k === 'hide') delete this.items[id];
+    }
+  },
+  jump(i) {
+    if (!this.f || this.done) return;
+    this.tok++; Voice.stop();
+    this.li = i; this.enterScene(this.lines[i].si, i);
+    this.phase = 'line'; this.playing = true;
+    this.startLine(i);
+    this.ui();
+  },
+  // eine Zeile: Aktionen, dann sprechen (Stimme der Figur) oder Lesezeit
+  startLine(i, again) {
+    const l = this.lines[i]; this.li = i; this.pt = 0; this.lineDone = false; this.gap = 0;
+    if (!again) this.apply(l.act, false);
+    const spd = S.cine.spd || 1, est = (1.1 + l.es.length * 0.062) / spd;
+    const t = ++this.tok, cast = this.f.cast[l.who], vo = cast.voice || {};
+    this.speakT = 0;
+    if (S.settings.tts && Voice.ok()) {
+      this.safety = est * 2.2 + 2.5;
+      setTimeout(() => {
+        if (t !== this.tok || !this.playing) return;
+        try {
+          speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(l.es.replace(/[«»"]/g, ''));
+          const v = Voice.pick(!!vo.female); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'es-ES';
+          u.rate = (S.settings.rate || 0.9) * (spd < 1 ? 0.82 : 1);
+          u.pitch = clamp(1 + ((vo.pitch || 1) - 1) * 0.5, 0.75, 1.35);
+          u.onend = () => { if (t === this.tok) this.lineDone = true; };
+          u.onerror = e => { if (t !== this.tok) return; if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; this.safety = this.pt + est; };
+          speechSynthesis.speak(u);
+        } catch (e) { this.safety = this.pt + est; }
+      }, 280);
+    } else this.safety = est + 0.6;
+    this.subs(); this.ui();
+  },
+  step(dt) {
+    if (!this.f) return;
+    // Figuren bewegen sich auch während der Pause zu Ende
+    for (const a of Object.values(this.actors)) {
+      if (a.emoT > 0 && this.playing) { a.emoT -= dt; if (a.emoT <= 0) a.emo = null; }
+      const d = a.tx - a.x;
+      if (Math.abs(d) > 0.5) { const s = Math.sign(d) * Math.min(Math.abs(d), 42 * dt); a.x += s; a.walkT += dt; a.dir = d < 0 ? 1 : 3; }
+      else if (a.walkT || a.faceAfter != null || a.outAfter) { a.x = a.tx; a.walkT = 0; if (a.faceAfter != null) { a.dir = a.faceAfter; a.faceAfter = null; } if (a.outAfter) { a.vis = false; a.outAfter = false; } }
+    }
+    if (!this.playing) return;
+    this.sceneT += dt; this.pt += dt;
+    if (this.phase === 'title') { if (this.pt > 3) { this.enterScene(this.lines[0].si, 0); this.phase = 'fadein'; this.pt = 0; } return; }
+    if (this.phase === 'fadein') { if (this.pt > 0.5) { this.phase = 'line'; this.startLine(this.li); } return; }
+    if (this.phase === 'fadeout') { if (this.pt > 0.5) { this.li++; this.enterScene(this.lines[this.li].si, this.li); this.phase = 'fadein'; this.pt = 0; } return; }
+    if (this.phase === 'fin') { if (this.pt > 2.4 && !this.finished) this.end(); return; }
+    if (this.phase === 'line') {
+      if (this.lineDone || this.pt > this.safety) {
+        this.gap += dt;
+        if (this.gap > 0.55 / (S.cine.spd || 1)) {
+          const n = this.li + 1;
+          if (n >= this.lines.length) { this.phase = 'fin'; this.pt = 0; this.subs(); this.ui(); return; }
+          if (this.lines[n].si !== this.si) { this.phase = 'fadeout'; this.pt = 0; this.tok++; return; }
+          this.startLine(n);
+        }
+      }
+    }
+  },
+  draw() {
+    const g = this.g, f = this.f; if (!g || !f) return;
+    g.fillStyle = '#000'; g.fillRect(0, 0, FILM_W, FILM_H);
+    if (this.phase === 'title') { this.card(['CINE AVENIDA PRESENTA', f.title.replace(/[«»]/g, ''), f.lvl + ' · ' + f.genre]); return; }
+    const sc = f.scenes[this.si]; if (!sc) return;
+    g.drawImage(cached('fbg:' + sc.bg, () => (FILM_BG[sc.bg] || FILM_BG.salon)()), 0, 0);
+    const FY = FILM_FY, L1 = this.L1, L2 = this.L2;
+    L1.d.fill(0); L2.d.fill(0);
+    for (const [k, it] of Object.entries(this.items)) {
+      const I = FILM_ITEMS[k]; if (!I) continue;
+      const y = FY + (FILM_ITEM_Y[I.at] || 0);
+      if (I.at === 'table') filmTable(L1, Math.round(it.x), FY);
+      I.draw(L1, Math.round(it.x), y, this.sceneT - it.t0);
+    }
+    g.drawImage(L1.done(), 0, 0);
+    const cur = this.phase === 'line' ? this.lines[this.li] : null;
+    const list = Object.values(this.actors).filter(a => a.vis).sort((a, b) => a.x - b.x);
+    for (const a of list) {
+      const cast = f.cast[a.id]; if (!cast) continue;
+      const walking = Math.abs(a.tx - a.x) > 0.5, talk = cur && cur.who === a.id && !this.lineDone && this.playing;
+      if (cast.animal) {
+        const fr = walking ? ((a.walkT * 8) | 0) & 1 : (talk ? ((this.pt * 5) | 0) & 1 : ((this.sceneT * 1.5) | 0) & 1);
+        const img = filmAnimal(cast.animal, fr, a.dir === 1 ? 1 : 3), y = cast.animal === 'loro' ? FY - 25 - img.height : FY - img.height + 1;
+        g.drawImage(img, Math.round(a.x - img.width / 2), y);
+        if (a.emo) filmEmote(L2, a.emo, Math.round(a.x), y - 4);
+        continue;
+      }
+      const frames = cached('fc:' + f.id + ':' + a.id, () => makeCharacter(cast.look));
+      const fr = walking ? WALK[((a.walkT * 8) | 0) % WALK.length] : (((this.sceneT + a.x * 0.13) % 4) > 3.85 ? 3 : 0);
+      const img = frames[a.dir][fr] || frames[a.dir][0], bob = talk && ((this.pt * 6) | 0) % 2 ? -1 : 0;
+      const x = Math.round(a.x - img.width / 2), y = FY - img.height + 1 + bob;
+      g.drawImage(img, x, y);
+      if (a.emo) filmEmote(L2, a.emo, Math.round(a.x), y - 3);
+      else if (talk) { L2.px(Math.round(a.x), y - 4, KA('#ffffff')); L2.px(Math.round(a.x) - 1, y - 5, KA('#ffffff')); L2.px(Math.round(a.x) + 1, y - 5, KA('#ffffff')); }
+    }
+    g.drawImage(L2.done(), 0, 0);
+    if (sc.rain) {
+      g.fillStyle = 'rgba(20,30,70,0.2)'; g.fillRect(0, 0, FILM_W, FILM_H);
+      g.fillStyle = 'rgba(200,220,255,0.55)';
+      for (let i = 0; i < 70; i++) { const sp = 90 + hash2(i, 1, 3) * 50, x = (hash2(i, 2, 3) * (FILM_W + 30) - this.sceneT * sp * 0.25 + 400) % (FILM_W + 30), y = (hash2(i, 3, 3) * FILM_H + this.sceneT * sp) % FILM_H; g.fillRect(Math.round(x), Math.round(y), 1, 3); }
+    }
+    // Ein- und Ausblenden, Ende
+    let fade = 0;
+    if (this.phase === 'fadein') fade = 1 - this.pt / 0.5; else if (this.phase === 'fadeout') fade = this.pt / 0.5; else if (this.phase === 'fin') fade = Math.min(1, this.pt / 0.8);
+    if (fade > 0) { g.fillStyle = 'rgba(0,0,0,' + clamp(fade, 0, 1) + ')'; g.fillRect(0, 0, FILM_W, FILM_H); }
+    if (this.phase === 'fin' && this.pt > 0.8) { const k = 2, w = textW('FIN') * k; bigText(g, 'FIN', Math.round(FILM_W / 2 - w / 2), 36, '#f4efe6', k); }
+    if (!this.playing && !this.done && this.phase !== 'fin') { g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(0, 0, FILM_W, FILM_H); g.fillStyle = '#f4efe6'; g.fillRect(72, 36, 6, 18); g.fillRect(82, 36, 6, 18); }
+  },
+  card(rows) {
+    const g = this.g;
+    rows.forEach((t, i) => { const s = t.toUpperCase(), w = textW(s); pixText(g, s, Math.round(FILM_W / 2 - w / 2), [26, 42, 58][i], ['#d9a640', '#f4efe6', '#9a9aa8'][i]); });
+  },
+  subs() {
+    const el = $('#fSub'); if (!el) return;
+    const l = this.phase === 'line' || this.phase === 'fadeout' ? this.lines[this.li] : null, mode = S.cine.sub || 'es';
+    el.innerHTML = l ? subHTML(l.es, l.de, mode, this.f.cast[l.who].name) : this.phase === 'fin' ? '<span class="soff">Fin</span>' : '';
+  },
+  ui() {
+    const b = $('#fPlay'); if (b) { const st = this.playing ? 'p' : 's'; if (b.dataset.st !== st) { b.dataset.st = st; b.innerHTML = this.playing ? ICON_PAUSE : ICON_PLAY; b.setAttribute('aria-label', this.playing ? 'Pause' : 'Weiter'); } }
+    const p = $('#fPos'); if (p) p.textContent = (this.phase === 'title' ? 0 : this.li + 1) + ' / ' + this.lines.length;
+  },
+  end() {
+    this.finished = true; this.done = true; this.playing = false; Voice.stop();
+    const f = this.f; Cine.finished(f, this.free);
+    const passed = Cine.isPassed(f.id), ctl = $('#fCtl'); if (!ctl) return;
+    ctl.outerHTML = '<div class="fend"><p data-ctx="¡Fin! ¿Qué tal la película?">' + wordsHTML('¡Fin! ¿Qué tal la película?') + '</p><p class="hint">' + (passed ? 'Den Stempel für diesen Film hast du schon.' : 'Lies den ganzen Text und beantworte ' + f.q.length + ' Fragen – dann bekommst du einen Stempel auf deine Kinokarte.') + '</p><div class="row"><button class="btn" id="fTxt">Text und Fragen ▸</button><button class="btn sec" id="fAgain">Nochmal ansehen</button></div></div>';
+    $('#fTxt').onclick = () => Cine.transcript(f);
+    $('#fAgain').onclick = () => FilmPlayer.open(f, true);
+    if (!this.free && Cine.questCount() >= 2) UI.updateHud();
+  }
+};
+
+// =====================================================================
+// Eigene Videos mit antippbaren Untertiteln
+// =====================================================================
+const VideoPlayer = {
+  v: null, el: null, url: null, raf: 0, cur: -1, keyH: null,
+  open(v) {
+    this.halt();
+    this.v = v; this.cur = -1;
+    const c = S.cine, has = v.subs && v.subs.length;
+    let h = libHead(v.title, 'Mein Video');
+    h += '<div class="film"><div class="fscr vid"><video playsinline controls preload="metadata"></video></div><div class="fsub" id="vSub">' + (has ? '' : '<span class="soff">Keine Untertitel</span>') + '</div>';
+    h += '<div class="fctl"><button class="sb ap" id="vPrev" aria-label="Voriger Satz">' + ICON_PREV + '</button><button class="sb ap" id="vRep" aria-label="Satz wiederholen">' + ICON_REP + '</button><button class="sb ap" id="vNext" aria-label="Nächster Satz">' + ICON_NEXT + '</button>';
+    h += '<div class="seg" id="vSpd">' + [[0.75, '0,75×'], [1, '1×']].map(([r, l]) => '<button data-s="' + r + '" aria-pressed="' + (Math.abs((c.vspd || 1) - r) < 0.01) + '">' + l + '</button>').join('') + '</div>' + subSegHTML(c.sub || 'es') + '<button class="btn sec" id="vEdit">Untertitel…</button></div>';
+    if (has) h += '<details class="sinfo"><summary>' + libWord('Todos los subtítulos') + ' <small>' + v.subs.length + ' Zeilen · antippen zum Springen</small></summary><ol class="cues">' + v.subs.map((q, i) => '<li data-i="' + i + '"><span class="ct">' + fmtTime(q.a) + '</span>' + esc(q.t) + '</li>').join('') + '</ol></details>';
+    h += '</div>';
+    const P = UI.panel(h); P.querySelector('.sheet').classList.add('reader', 'filmp');
+    const el = this.el = P.querySelector('video');
+    try { this.url = URL.createObjectURL(v.blob); el.src = this.url; } catch (e) { UI.toast('Das Video konnte nicht geladen werden.'); }
+    el.playbackRate = c.vspd || 1;
+    el.onerror = () => UI.toast('Dein Browser kann dieses Video nicht abspielen (Format?).');
+    const on = (id, fn) => { const b = P.querySelector(id); if (b) b.onclick = fn; };
+    on('#vPrev', () => this.seekCue(Math.max(0, this.idxAt(el.currentTime - 0.3, true) - (this.cur >= 0 && el.currentTime - v.subs[this.cur].a < 1 ? 1 : 0))));
+    on('#vRep', () => this.seekCue(Math.max(0, this.cur >= 0 ? this.cur : this.idxAt(el.currentTime, true))));
+    on('#vNext', () => this.seekCue(Math.min((v.subs || []).length - 1, this.idxAt(el.currentTime, true) + 1)));
+    on('#vEdit', () => { this.halt(); Cine.addVideo(v); });
+    P.querySelectorAll('#vSpd button').forEach(b => b.onclick = () => { c.vspd = +b.dataset.s; el.playbackRate = c.vspd; Game.dirty = true; P.querySelectorAll('#vSpd button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+    P.querySelectorAll('#fSubM button').forEach(b => b.onclick = () => { c.sub = b.dataset.m; Game.dirty = true; P.querySelectorAll('#fSubM button').forEach(x => x.setAttribute('aria-pressed', x === b)); this.cur = -2; this.tick(); });
+    P.querySelectorAll('.cues li').forEach(li => li.onclick = () => { this.seekCue(+li.dataset.i); el.play().catch(() => { }); });
+    P.querySelector('#vSub').addEventListener('pointerdown', e => { if (e.target.closest('.w') && !el.paused) el.pause(); });
+    P.querySelector('[data-close]').onclick = () => { this.halt(); UI.closePanel(); };
+    const loop = () => { if (!this.v) return; this.tick(); this.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop);
+    if (!this.keyH) { this.keyH = e => { if (!this.v || !this.el || $('#panel').hidden || /INPUT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === ' ') { e.preventDefault(); this.el.paused ? this.el.play().catch(() => { }) : this.el.pause(); } }; addEventListener('keydown', this.keyH); }
+  },
+  idxAt(t, prev) { const s = (this.v && this.v.subs) || []; let k = -1; for (let i = 0; i < s.length; i++) { if (s[i].a <= t + 0.05) k = i; else break; } if (!prev && k >= 0 && t > s[k].b) return -1; return k; },
+  seekCue(i) { const q = this.v.subs && this.v.subs[i]; if (!q || !this.el) return; this.el.currentTime = q.a + 0.01; this.cur = -2; this.tick(); },
+  tick() {
+    const v = this.v, el = this.el; if (!v || !el || !(v.subs && v.subs.length)) return;
+    const i = this.idxAt(el.currentTime, false);
+    if (i === this.cur) return;
+    this.cur = i;
+    const q = v.subs[i], box = $('#vSub'); if (!box) return;
+    let de = '';
+    if (q && v.subsDe && v.subsDe.length) { const mid = (q.a + q.b) / 2, d = v.subsDe.find(x => x.a <= mid && x.b >= mid) || v.subsDe.find(x => x.a < q.b && x.b > q.a); de = d ? d.t : ''; }
+    box.innerHTML = q ? subHTML(q.t, de, S.cine.sub || 'es', '') : '';
+    document.querySelectorAll('#panel .cues li').forEach(li => li.classList.toggle('cur', +li.dataset.i === i));
+  },
+  halt() {
+    if (this.raf) cancelAnimationFrame(this.raf); this.raf = 0;
+    if (this.el) { try { this.el.pause(); this.el.removeAttribute('src'); this.el.load(); } catch (e) { } }
+    if (this.url) { try { URL.revokeObjectURL(this.url); } catch (e) { } }
+    this.el = null; this.url = null; this.v = null;
+  }
+};
+
 // ---- main.js ----
 // =====================================================================
 // Spiel: Zustand, Schleife, Bewegung, Interaktion, Speichern, Titel
@@ -7833,7 +9603,10 @@ const Game = {
     s.items = Array.isArray(s.items) ? s.items : [];
     s.myLex = s.myLex && typeof s.myLex === 'object' ? s.myLex : {};
     if ((o.v || 1) < 5 && s.quest === 'libre') s.quest = 'biblio';
-    s.v = 5;
+    // Block 6: Kino (Kinokarte, gesehene Filme, Stempel)
+    s.cine = Object.assign(cineState(), s.cine || {});
+    if ((o.v || 1) < 6 && s.quest === 'libre') s.quest = 'cine';
+    s.v = 6;
     return s;
   },
   snapshot() { if (!S) return null; const o = Object.assign({}, S); delete o.tmp; return o; },
@@ -7935,10 +9708,10 @@ const Game = {
       if (it.face != null) p.dir = it.face;
       Dlg.sign(it.sign);
     } else if (it.kind === 'prop') {
-      if (it.shop || it.lib) { // Regal: hingehen, dann Ware bzw. Bücher ansehen
+      if (it.shop || it.lib || it.cine) { // Regal: hingehen, dann Ware bzw. Bücher ansehen (Kino: Leinwand, Sessel, Videothek, Plakate)
         if (!this.inReach(it)) { this.walkTo(it); return; }
         const dx = it.x - p.x, dy = it.y - p.y; p.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : 3) : (dy < 0 ? 2 : 0);
-        if (it.lib) Library.shelf(it.lib); else Shop.shelf(it.shop);
+        if (it.cine) Cine.prop(it.cine); else if (it.lib) Library.shelf(it.lib); else Shop.shelf(it.shop);
         return;
       }
       if (this.pendingAct) { const k = this.pendingAct; this.pendingAct = null; this.doAct(it, k); return; }

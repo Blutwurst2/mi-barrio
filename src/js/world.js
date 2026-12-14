@@ -63,7 +63,7 @@ function buildMap(def) {
     const val = x => typeof x === 'function' ? x(v) : x; // Texte können von der Variante abhängen (Regale)
     const base = { es: val(PT.es), de: val(PT.de), x: bx, y: by - 6, rect, ent: e, type, tx, ty, fw: PT.fw };
     if (PT.sign) M.inter.push(Object.assign(base, { kind: 'sign', sign: val(PT.sign), verb: 'Leer', reach: PT.wall || PT.hang ? 4.5 : 1.6, tapAnywhere: true }));
-    else M.inter.push(Object.assign(base, { kind: 'prop', verb: PT.verb || (PT.act ? ACTS[PT.act[0]].verb : 'Mirar'), act: PT.act || null, shop: val(PT.shop) || null, lib: val(PT.lib) || null, side: !!PT.side, reach: PT.reach || (PT.wall ? 3.5 : PT.fw >= 4 ? 2.6 : 1.5) }));
+    else M.inter.push(Object.assign(base, { kind: 'prop', verb: PT.verb || (PT.act ? ACTS[PT.act[0]].verb : 'Mirar'), act: PT.act || null, shop: val(PT.shop) || null, lib: val(PT.lib) || null, cine: val(PT.cine) || null, side: !!PT.side, reach: PT.reach || (PT.wall ? 3.5 : PT.fw >= 4 ? 2.6 : 1.5) }));
     if (type === 'fuente') M.fountainEnt = e;
   }
   // Figuren

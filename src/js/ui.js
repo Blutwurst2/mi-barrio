@@ -86,12 +86,12 @@ function shortDe(de) { return String(de).split(/\s[–(]|;/)[0].trim(); }
 const Sel = {
   a: null, b: null, box: null, moved: false, touch: false, timer: 0, skip: 0, lastTouch: 0, x: 0, y: 0,
   init() {
-    document.addEventListener('mousedown', e => { const w = e.target.closest('.w'); if (!w || e.button !== 0 || w.closest('#pop') || Date.now() - this.lastTouch < 800) return; this.begin(w); }, true); // nach Touch kommen nachgeahmte Maus-Ereignisse
+    document.addEventListener('mousedown', e => { const w = e.target.closest('.w'); if (!w || e.button !== 0 || w.closest('#pop') || w.closest('button') || Date.now() - this.lastTouch < 800) return; this.begin(w); }, true); // nach Touch kommen nachgeahmte Maus-Ereignisse
     document.addEventListener('mousemove', e => { if (this.a && !this.touch) this.extend(document.elementFromPoint(e.clientX, e.clientY)); });
     document.addEventListener('mouseup', () => { if (this.a && !this.touch) this.finish(); });
     document.addEventListener('touchstart', e => {
       const w = e.target.closest && e.target.closest('.w');
-      if (!w || w.closest('#pop') || e.touches.length > 1) return;
+      if (!w || w.closest('#pop') || w.closest('button') || e.touches.length > 1) return;
       const t = e.touches[0]; this.x = t.clientX; this.y = t.clientY;
       clearTimeout(this.timer);
       this.timer = setTimeout(() => { this.begin(w); this.touch = true; this.paint(); try { navigator.vibrate && navigator.vibrate(12); } catch (er) { } }, 430);
@@ -182,7 +182,7 @@ const Pop = {
       const tr = e.target.closest('[data-tr]');
       if (tr && !tr.closest('#pop')) { e.stopPropagation(); this.phrase(tr.dataset.tr, tr.dataset.trde || '', tr.getBoundingClientRect(), tr.dataset.trn || ''); return; }
       const w = e.target.closest('.w');
-      if (w && !w.closest('#pop')) { e.stopPropagation(); this.word(w); return; }
+      if (w && !w.closest('#pop') && !w.closest('button')) { e.stopPropagation(); this.word(w); return; } // Wörter auf Knöpfen: Knopf geht vor
       if (!e.target.closest('#pop') && !this.el.hidden && !e.target.closest('.opt')) this.hide();
     }, true);
   },
@@ -552,7 +552,7 @@ const UI = {
   },
   refreshControls() { Game.refreshPrompt && Game.refreshPrompt(true); },
   panel(html) { const p = $('#panel'); p.innerHTML = '<div class="sheet" role="dialog">' + html + '</div>'; p.hidden = false; Pop.hide(); Game.stopWalking(); const c = p.querySelector('[data-close]'); if (c) c.onclick = () => this.closePanel(); return p; },
-  closePanel() { $('#panel').hidden = true; $('#panel').innerHTML = ''; Trainer.active = false; if (typeof Reader !== 'undefined') Reader.halt(); },
+  closePanel() { if (typeof FilmPlayer !== 'undefined') { FilmPlayer.halt(); VideoPlayer.halt(); } $('#panel').hidden = true; $('#panel').innerHTML = ''; Trainer.active = false; if (typeof Reader !== 'undefined') Reader.halt(); },
   vocabPanel() {
     const list = S.vocab, due = Srs.dueCount(), sr = S.srs || {};
     const lvl = v => '<span class="lv" title="' + ((v.box || 0) ? 'Stufe ' + v.box + ' von 5' : 'neu') + '">' + [1, 2, 3, 4, 5].map(i => '<i' + (i <= (v.box || 0) ? ' class="on"' : '') + '></i>').join('') + '</span>';

@@ -71,7 +71,22 @@ const PROP_TYPES = {
   librosPila: { art: () => libStackArt(), fw: 1, fh: 1, lift: 26, solid: false, onCounter: true, es: 'una pila de libros', de: 'ein Bücherstapel' },
   globo: { art: () => globeArt(), fw: 1, fh: 1, es: 'el globo terráqueo', de: 'der Globus', sh: [6, 2] },
   tablon: { art: () => corkBoardArt(), fw: 2, fh: 1, wall: true, lift: 8, solid: false, es: 'el tablón de anuncios', de: 'die Pinnwand', sign: 'tablonBib' },
-  relojBib: { art: () => clockArt(), fw: 1, fh: 1, wall: true, lift: 10, solid: false, es: 'el reloj', de: 'die Uhr', sign: 'reloj' }
+  relojBib: { art: () => clockArt(), fw: 1, fh: 1, wall: true, lift: 10, solid: false, es: 'el reloj', de: 'die Uhr', sign: 'reloj' },
+  // Kino
+  pantalla: { art: () => pantallaArt(), fw: 16, fh: 1, wall: true, lift: 2, solid: false, es: 'la pantalla', de: 'die Leinwand', cine: 'sala', verb: 'Ver la película', reach: 4.5 },
+  butacas: { art: () => butacasArt(), fw: 4, fh: 1, es: 'las butacas', de: 'die Kinosessel', cine: 'sala', verb: 'Sentarse', reach: 1.6, sh: [30, 2] },
+  taquilla: { art: () => taquillaArt(), fw: 5, fh: 1, es: 'la taquilla', de: 'die Kinokasse', sh: [38, 3] },
+  barCine: { art: () => barCineArt(), fw: 6, fh: 1, es: 'el bar', de: 'die Bar (Popcorn und Getränke)', sh: [46, 3] },
+  palomera: { art: () => palomeraArt(), fw: 2, fh: 1, lift: 24, solid: false, onCounter: true, es: 'la máquina de palomitas', de: 'die Popcornmaschine' },
+  refrescos: { art: () => refrescosArt(), fw: 2, fh: 1, lift: 24, solid: false, onCounter: true, es: 'los refrescos', de: 'die Erfrischungsgetränke' },
+  cartelera: { art: () => carteleraArt(), fw: 1, fh: 1, es: 'la cartelera', de: 'das Kinoprogramm', sign: 'cartelera', sh: [7, 2] },
+  carteleraIn: { art: () => carteleraInArt(), fw: 4, fh: 1, wall: true, lift: 4, solid: false, es: 'la cartelera', de: 'das Kinoprogramm', sign: 'cartelera' },
+  pizarraBar: { art: () => boardArt(), fw: 3, fh: 1, wall: true, lift: 4, solid: false, es: 'la pizarra del bar', de: 'die Preistafel der Bar', sign: 'barCine' },
+  posterCine: { art: v => posterCineArt(v), fw: 1, fh: 1, wall: true, lift: 6, solid: false, es: v => 'el cartel de «' + FILMS[v].title + '»', de: v => 'das Plakat zu „' + FILMS[v].titleDe + '"', cine: v => 'poster:' + FILMS[v].id, verb: 'Mirar', reach: 3.5 },
+  videoteca: { art: () => videotecaArt(), fw: 3, fh: 1, es: 'la videoteca', de: 'die Videothek – Filme nochmal sehen, eigene Videos', cine: 'videoteca', verb: 'Ver vídeos', reach: 1.8, sh: [24, 3] },
+  cordon: { art: () => cordonArt(), fw: 2, fh: 1, es: 'el cordón', de: 'die Absperrkordel', sh: [14, 2] },
+  rotuloSala: { art: () => rotuloSalaArt(), fw: 2, fh: 1, lift: 22, solid: false, hang: true, es: 'la sala', de: 'der Kinosaal' },
+  aplique: { art: () => apliqueArt(), fw: 1, fh: 1, wall: true, lift: 12, solid: false, es: 'la lámpara', de: 'die Wandlampe' }
 };
 
 // ---------- Gebäude ----------
@@ -80,7 +95,7 @@ const BUILDINGS = {
   cafe: { kind: 'cafe', es: 'el Café El Rincón', de: 'das Café El Rincón', enter: { map: 'cafe', tx: 7, ty: 10, dir: 2 } },
   super: { kind: 'super', es: 'el supermercado', de: 'der Supermarkt', enter: { map: 'super', tx: 9, ty: 14, dir: 2 } },
   library: { kind: 'library', es: 'la biblioteca', de: 'die Bibliothek', enter: { map: 'biblio', tx: 10, ty: 14, dir: 2 } },
-  cinema: { kind: 'cinema', es: 'el cine', de: 'das Kino', sign: 'cine', fps: 2 },
+  cinema: { kind: 'cinema', es: 'el Cine Avenida', de: 'das Kino „Avenida"', sign: 'cine', fps: 2, enter: { map: 'cine', tx: 9, ty: 14, dir: 2 } },
   home: { kind: 'house', es: 'tu casa', de: 'dein Zuhause', sign: 'casa', opts: { home: true, doorBay: 1 } },
   house: { kind: 'house', es: 'una casa', de: 'ein Haus', sign: 'vecinos' }
 };
@@ -120,7 +135,7 @@ function buildTown() {
       // Calle Mayor, Nordseite
       ['terraza', 12, 8], ['pizarraCalle', 15, 8], ['terraza', 19, 8], ['macetaG', 21, 8, 1], ['maceta', 14, 8, 0],
       ['bici', 8, 8], ['farola', 4, 9], ['farola', 26, 9], ['farola', 42, 9], ['senalEsquina', 24, 9],
-      ['buzon', 33, 9], ['papelera', 35, 9], ['parada', 47, 8],
+      ['buzon', 33, 9], ['papelera', 35, 9], ['parada', 47, 8], ['cartelera', 37, 8], ['cartelera', 42, 8],
       // Calle Mayor, Südseite
       ['farola', 8, 12], ['farola', 30, 12], ['farola', 46, 12], ['bolardo', 21, 12], ['bolardo', 24, 12],
       // Parque de los Niños
@@ -268,7 +283,45 @@ function buildBiblio() {
     npcs: ['carmen', 'lucia']
   };
 }
-const MAP_DEFS = { town: buildTown, cafe: buildCafe, super: buildSuper, biblio: buildBiblio };
+// Kino: Saal hinten (Leinwand, Sitzreihen mit Mittelgang), Foyer vorne mit Kasse (links) und Bar (rechts)
+function buildCine() {
+  const W = 20, H = 16, rows = [];
+  for (let y = 0; y < H; y++) {
+    let r = '';
+    for (let x = 0; x < W; x++) {
+      const door = x === 9 || x === 10;
+      r += (y === 0 || x === 0 || x === W - 1) ? '#' : y <= 2 ? 'M' : y <= 6 ? 'J' : y <= 8 ? (door ? (y === 7 ? 'J' : 'N') : 'M') : y === H - 1 ? (door ? 'D' : '#') : 'N';
+    }
+    rows.push(r);
+  }
+  return {
+    id: 'cine', w: W, h: H, tiles: rows.map(r => r.split('')), edge: '#', title: 'Cine Avenida', titleDe: 'Kino „Avenida"', outdoor: false,
+    solidTiles: '#M',
+    exits: [9, 10].map(tx => ({ tx, ty: H - 1, to: { map: 'town', tx: tx + 30, ty: 8, dir: 0 } })),
+    buildings: [],
+    props: [
+      // Saal: Leinwand, vier Blöcke mit Sesseln, Mittelgang
+      ['pantalla', 2, 2],
+      ['butacas', 1, 3], ['butacas', 5, 3], ['butacas', 11, 3], ['butacas', 15, 3],
+      ['butacas', 1, 5], ['butacas', 5, 5], ['butacas', 11, 5], ['butacas', 15, 5],
+      // Trennwand: Programm, Plakate, Lampen, Schild über der Tür
+      ['carteleraIn', 1, 8], ['posterCine', 5, 8, 0], ['posterCine', 7, 8, 2], ['aplique', 8, 7], ['rotuloSala', 9, 7], ['aplique', 11, 7],
+      ['posterCine', 12, 8, 5], ['posterCine', 14, 8, 7], ['pizarraBar', 15, 8],
+      // Foyer: Kasse, Bar, Videothek
+      ['taquilla', 1, 11], ['cordon', 6, 12],
+      ['barCine', 13, 11], ['palomera', 13, 11], ['refrescos', 16, 11],
+      ['videoteca', 1, 14], ['macetaG', 18, 14, 2], ['macetaG', 12, 14, 1]
+    ],
+    areas: [
+      [1, 1, 18, 6, 'Sala', 'Kinosaal'],
+      [1, 9, 7, 4, 'Taquilla', 'Kinokasse'],
+      [12, 9, 7, 4, 'Bar', 'Bar'],
+      [1, 7, 18, 8, 'Vestíbulo', 'Foyer']
+    ],
+    npcs: ['nacho', 'sole', 'alvaro']
+  };
+}
+const MAP_DEFS = { town: buildTown, cafe: buildCafe, super: buildSuper, biblio: buildBiblio, cine: buildCine };
 
 // ---------- Stadtkarte ----------
 // Orte auf dem Stadtplan: Gebäude (über die Tür) oder Bereich (Zielkachel go)
@@ -276,7 +329,7 @@ const PLACES = [
   { id: 'cafe', es: 'el Café El Rincón', short: 'Café', de: 'das Café „Die Ecke"', bld: 'cafe', map: 'cafe', kind: 'b' },
   { id: 'super', es: 'el supermercado', short: 'Supermercado', de: 'der Supermarkt', bld: 'super', map: 'super', kind: 'b' },
   { id: 'biblioteca', es: 'la biblioteca', short: 'Biblioteca', de: 'die Bibliothek', bld: 'library', map: 'biblio', kind: 'b' },
-  { id: 'cine', es: 'el cine', short: 'Cine', de: 'das Kino', bld: 'cinema', kind: 'b', soon: 'Öffnet bald (Block 6).' },
+  { id: 'cine', es: 'el Cine Avenida', short: 'Cine', de: 'das Kino „Avenida"', bld: 'cinema', map: 'cine', kind: 'b' },
   { id: 'casa', es: 'tu casa', short: 'Tu casa', de: 'dein Zuhause', bld: 'home', kind: 'h', soon: 'Deine Wohnung kommt in Block 7.' },
   { id: 'plaza', es: 'la Plaza de la Fuente', short: 'Plaza', de: 'der Brunnenplatz', go: [38, 21], kind: 'a' },
   { id: 'parque', es: 'el Parque de los Niños', short: 'Parque', de: 'der Kinderpark', go: [10, 17], kind: 'a' },
@@ -286,7 +339,7 @@ const PLACES = [
 // Straßennamen: [es, de, x, y (Kacheln, Mitte), senkrecht]
 const STREETS = [['Calle Mayor', 'Hauptstraße', 7, 11, false], ['Calle de las Flores', 'Blumenstraße', 9, 34, false], ['Calle del Sol', 'Sonnenstraße', 23, 4, true]];
 // Wer wohnt/arbeitet wo (für die Karte)
-const PLACE_NPCS = { cafe: ['marta', 'ernesto'], super: ['pilar', 'javier', 'paco'], biblioteca: ['carmen', 'lucia'] };
+const PLACE_NPCS = { cafe: ['marta', 'ernesto'], super: ['pilar', 'javier', 'paco'], biblioteca: ['carmen', 'lucia'], cine: ['nacho', 'sole', 'alvaro'] };
 
 // ---------- Figuren ----------
 const NPCS = {
@@ -334,6 +387,21 @@ const NPCS = {
     name: 'Lucía', role: 'estudiante', roleDe: 'Studentin', place: 'Biblioteca', mood: 'concentrada', moodDe: 'konzentriert',
     look: { skin: SKIN[2], hair: HAIR.black, hairStyle: 'long', top: '#3f6aa8', pants: '#2f3348' },
     map: 'biblio', tx: 9, ty: 10, dir: 0, sit: true, reach: 1.9, voice: { pitch: 1.2, female: true }, dlg: 'lucia'
+  },
+  nacho: {
+    name: 'Nacho', role: 'taquillero', roleDe: 'Kartenverkäufer', place: 'Cine Avenida', mood: 'simpático', moodDe: 'sympathisch',
+    look: { skin: SKIN[2], hair: HAIR.black, hairStyle: 'curly', top: '#f1ede4', pants: '#2f2f38', vest: '#8e2430' },
+    map: 'cine', tx: 3, ty: 10, dir: 0, reach: 2.3, voice: { pitch: 1.05 }, dlg: 'nacho'
+  },
+  sole: {
+    name: 'Sole', role: 'camarera', roleDe: 'Bedienung an der Bar', place: 'Cine Avenida', mood: 'alegre', moodDe: 'fröhlich',
+    look: { skin: SKIN[1], hair: HAIR.red, hairStyle: 'pony', top: '#f1ede4', pants: '#2f2f38', apron: '#8e2430', apronBib: true },
+    map: 'cine', tx: 15, ty: 10, dir: 0, reach: 2.3, voice: { pitch: 1.15, female: true }, dlg: 'sole'
+  },
+  alvaro: {
+    name: 'Álvaro', role: 'cinéfilo', roleDe: 'Filmfan', place: 'Cine Avenida', mood: 'entusiasmado', moodDe: 'begeistert',
+    look: { skin: SKIN[0], hair: HAIR.brown, hairStyle: 'side', top: '#2f4a7a', pants: '#3a3a44', glasses: true, scarf: '#c8442f' },
+    map: 'cine', tx: 12, ty: 9, dir: 2, reach: 1.8, voice: { pitch: 0.95 }, dlg: 'alvaro'
   }
 };
 const PLAYER_LOOKS = [
@@ -420,7 +488,9 @@ const SIGNS = {
       ['¿Has visto a este gato? Es gris y duerme en la Calle de las Flores. ¡No está perdido, solo es muy perezoso!', 'Hast du diese Katze gesehen? Sie ist grau und schläft in der Calle de las Flores. Sie ist nicht verloren, nur sehr faul!']
     ]
   },
-  cine: { title: 'Cine', lines: [['El cine está cerrado.', 'Das Kino ist geschlossen.'], ['Próximamente: películas en español para todos los niveles.', 'Demnächst: Filme auf Spanisch für alle Niveaus.']] },
+  cine: { title: 'Cine Avenida', lines: [['Películas cortas en español para todos los niveles.', 'Kurze Filme auf Spanisch für alle Niveaus.']] },
+  cartelera: () => ({ title: 'Cartelera · Cine Avenida', lines: FILMS.map(f => ['«' + f.title + '» (' + f.lvl + '): ' + filmTimes(f).map(([h, m]) => h + ':' + pad2(m)).join(' · '), '„' + f.titleDe + '" – ' + f.genreDe + ', Niveau ' + f.lvl]).concat([['Entrada: ' + fmtEUR(FILM_PRICE), 'Eintritt: ' + fmtEUR(FILM_PRICE)]]) }),
+  barCine: () => ({ title: 'Bar del cine', lines: CINE_SNACKS.map(x => [x.name + ': ' + fmtEUR(x.c), cap(x.de) + ': ' + fmtEUR(x.c)]) }),
   casa: { title: 'Calle de las Flores, 7', lines: [['Tu casa. Todavía no tienes las llaves.', 'Dein Zuhause. Du hast noch keine Schlüssel.']] },
   vecinos: { title: 'Una casa', lines: [['Aquí vive una familia. La puerta está cerrada.', 'Hier wohnt eine Familie. Die Tür ist geschlossen.']] },
   esquina: { title: 'Calle del Sol · Calle Mayor', lines: [['Calle del Sol', 'Sonnenstraße'], ['Calle Mayor', 'Hauptstraße']] },
@@ -453,7 +523,8 @@ const QUESTS = {
   deberes: { es: 'Ayuda a Leo con los deberes de alemán.', de: 'Hilf Leo bei seinen Deutsch-Hausaufgaben (Parque de los Niños).', count: () => Math.min(1, (S.job && S.job.total) || 0), total: 1, next: 'repasa', doneDe: 'Du hast dein erstes Geld verdient!' },
   repasa: { es: 'Repasa palabras en tu cuaderno de vocabulario.', de: 'Speichere Wörter mit „+" und übe sie im Vokabelheft.', count: () => Math.min(1, (S.srs && S.srs.sessions) || 0), total: 1, next: 'compra', doneDe: 'Deine erste Übungsrunde ist geschafft!' },
   compra: { es: 'Haz la compra para Rosa.', de: 'Erledige den Einkauf für Rosa – sie wartet auf der Plaza de la Fuente.', count: () => Math.min(1, (S.shop && S.shop.lists) || 0), total: 1, next: 'biblio', doneDe: 'Rosa ist begeistert!' },
-  biblio: { es: 'Saca el carné de la biblioteca y lee un libro.', de: 'Hol dir in der Bibliothek (Calle Mayor) einen Ausweis und lies ein Buch.', count: () => Library.questCount(), total: 2, next: 'libre', doneDe: 'Dein erster Stempel im Bibliotheksausweis!' },
+  biblio: { es: 'Saca el carné de la biblioteca y lee un libro.', de: 'Hol dir in der Bibliothek (Calle Mayor) einen Ausweis und lies ein Buch.', count: () => Library.questCount(), total: 2, next: 'cine', doneDe: 'Dein erster Stempel im Bibliotheksausweis!' },
+  cine: { es: 'Compra una entrada y mira una película.', de: 'Kauf im Cine Avenida (Calle Mayor) eine Kinokarte und schau dir einen Film an.', count: () => Cine.questCount(), total: 2, next: 'libre', doneDe: 'Dein erster Film im Cine Avenida!' },
   libre: { es: 'Explora el barrio. ¡Pronto abren más lugares!', de: 'Erkunde das Viertel. Bald öffnen weitere Orte!' }
 };
 
@@ -780,6 +851,92 @@ const DIALOGS = {
       m1: { s: '¡Me encanta! Yo también escribo canciones. Una se llama «Canción para Rosa».', d: 'Ich liebe sie! Ich schreibe auch selbst Lieder. Eins heißt „Lied für Rosa".', g: { escribo: '(ich) schreibe – von „escribir"' }, go: 'm2' },
       m2: { s: 'Es sobre Rosa y su marido Antonio. Está en el rincón de música, al lado de la puerta. ¡Escúchala y luego me dices qué te parece!', d: 'Es handelt von Rosa und ihrem Mann Antonio. Es ist in der Musikecke neben der Tür. Hör es dir an und sag mir dann, wie du es findest!', g: { escúchala: 'hör sie dir an – escucha + la (die Canción)', parece: '„qué te parece" = wie findest du es?' }, fx: () => Library.point('musica'), go: 'm3' },
       m3: { s: () => Library.isRead('s-rosa') ? '¿Ya la has escuchado? ¡Qué ilusión! Gracias por aprenderte mi canción.' : 'Allí también hay canciones famosas, ¡y puedes añadir las tuyas!', d: () => Library.isRead('s-rosa') ? 'Du hast es schon gehört? Wie schön! Danke, dass du mein Lied gelernt hast.' : 'Dort gibt es auch berühmte Lieder, und du kannst deine eigenen hinzufügen!', g: { aprenderte: 'dir … beibringen, lernen – „aprenderse algo" = sich etwas aneignen', tuyas: 'deine (eigenen)' }, end: true }
+    }
+  },
+  // ---------- Kino ----------
+  nacho: {
+    start: () => Cine.nachoStart(),
+    nodes: {
+      n0: {
+        s: '¡Hola! Bienvenid[o|a] al Cine Avenida. Soy Nacho, el taquillero. Aquí ponemos películas cortas en español, para todos los niveles.', d: 'Hallo! Willkommen im Kino Avenida. Ich bin Nacho, der Kartenverkäufer. Hier zeigen wir kurze Filme auf Spanisch, für alle Niveaus. (Nacho duzt dich.)',
+        g: { taquillero: 'der Kartenverkäufer – von „la taquilla" (die Kinokasse)', ponemos: 'wir zeigen (Filme) – von „poner"', cortas: 'kurze – von „corto"', niveles: 'die Niveaus' }, fx: () => meet('nacho'), go: 'n1'
+      },
+      n1: { s: 'Cada entrada cuesta cuatro euros con cincuenta. ¿Qué quieres hacer?', d: 'Jede Kinokarte kostet vier Euro fünfzig. Was möchtest du machen?', g: { entrada: 'die Eintrittskarte, Kinokarte', cuesta: 'kostet – von „costar"', cada: 'jede, jeder' }, opts: () => Cine.nachoOpts() },
+      again: { s: '¡Hola otra vez, {name}! ¿Vienes a ver una película?', d: 'Hallo nochmal, {name}! Kommst du einen Film ansehen?', opts: () => Cine.nachoOpts() },
+      tk: { s: () => Cine.ticketES(), d: () => Cine.ticketDe(), fx: () => Cine.point('sala'), opts: () => Cine.nachoOpts(true) },
+      rec: { s: () => Cine.recES(), d: () => Cine.recDe(), g: { recomiendo: '(ich) empfehle – von „recomendar"', sesión: 'die Vorstellung' }, go: 'more' },
+      sellos: { s: () => Cine.stampsES(), d: () => Cine.stampsDe(), g: { sello: 'der Stempel', tarjeta: 'die Karte (hier: Kundenkarte)' }, go: 'more' },
+      mis: {
+        s: 'Sí, claro. En la videoteca, al lado de la entrada, puedes ver tus propios vídeos con subtítulos. Y las películas que ya has visto, gratis.', d: 'Ja, klar. In der Videothek neben dem Eingang kannst du deine eigenen Videos mit Untertiteln ansehen. Und die Filme, die du schon gesehen hast, kostenlos.',
+        g: { videoteca: 'die Videothek', propios: 'eigene – von „propio"', subtítulos: 'die Untertitel', visto: 'gesehen – von „ver"' }, fx: () => Cine.point('videoteca'), go: 'more'
+      },
+      more: { s: '¿Algo más?', d: 'Sonst noch etwas?', opts: () => Cine.nachoOpts(true) },
+      bye: { s: '¡Hasta luego, {name}!', d: 'Bis später, {name}!', end: true },
+      // Kauf: Bestätigung, Bezahlen, Karte
+      conf: {
+        s: () => Cine.confES(), d: () => Cine.confDe(), fx: () => Cine.prepPay(), g: { fila: 'die Reihe', butaca: 'der Kinosessel, der Platz', correcto: 'richtig' },
+        opts: [
+          { t: 'Sí, perfecto.', d: 'Ja, perfekt.', go: () => S.money >= FILM_PRICE ? 'total' : 'short' },
+          { t: 'No, quiero cambiar algo.', d: 'Nein, ich möchte etwas ändern.', go: null, fx: () => { Dlg.after = () => Cine.taquilla(true); } }
+        ]
+      },
+      total: { s: 'Son {total}.', d: 'Das macht … – hör genau hin!', speak: true, pay: true, g: { son: 'das macht (beim Bezahlen) – von „ser"' } },
+      short: { s: 'Uy, son {total} y no tienes bastante dinero. ¡Lo siento!', d: 'Oh, das macht {totalDe}, und du hast nicht genug Geld. Tut mir leid! (Bei Leo im Park kannst du Geld verdienen.)', g: { bastante: 'genug' }, fx: () => Cine.cancel(), end: true },
+      payExact: { s: '¡Justo! Gracias. Aquí tienes tu entrada.', d: 'Passt genau ({totalDe})! Danke. Hier ist deine Kinokarte.', fx: () => Cine.sold(), go: 'tk1' },
+      payChange: { s: 'Me das {given}. Aquí tienes tu cambio: {change}. Y tu entrada.', d: 'Du gibst mir {givenDe}. Hier ist dein Wechselgeld: {changeDe}. Und deine Kinokarte.', g: { das: 'du gibst – von „dar"', cambio: 'das Wechselgeld' }, fx: () => Cine.sold(), go: 'tk1' },
+      payShort: { s: 'Aquí hay {given}. Faltan {missing}.', d: 'Hier liegen {givenDe}. Es fehlen noch {missingDe}.', speak: true, pay: true, g: { faltan: 'es fehlen – von „faltar"' } },
+      card: { s: 'Vale, con tarjeta… Ya está. Aquí tienes tu entrada.', d: 'Okay, mit Karte … Erledigt. Hier ist deine Kinokarte.', fx: () => Cine.sold(), go: 'tk1' },
+      tk1: { s: () => Cine.firstES(), d: () => Cine.firstDe(), g: { regalo: '(ich) schenke – von „regalar"', entiendes: 'du verstehst – von „entender"', pongo: '(ich) setze, gebe – von „poner"' }, go: 'tk2' },
+      tk2: { s: '¡Que disfrutes de la película! La sala está al fondo, detrás de la puerta.', d: 'Viel Spaß beim Film! Der Saal ist ganz hinten, hinter der Tür.', g: { disfrutes: '„¡que disfrutes!" = viel Spaß! – von „disfrutar"', fondo: '„al fondo" = ganz hinten', detrás: '„detrás de" = hinter' }, fx: () => Cine.point('sala'), end: true },
+      // drei Stempel: Geschenk
+      gift: { s: '¡{name}! Ya tienes tres sellos en tu tarjeta. ¡Eres un[|a] auténtic[o|a] cinéfil[o|a]!', d: '{name}! Du hast schon drei Stempel auf deiner Karte. Du bist ein echter Filmfan!', g: { auténtico: 'echt', cinéfilo: 'der Filmfan, Kinoliebhaber' }, go: 'gift2' },
+      gift2: {
+        s: 'Esto es para ti: un póster de cine de verdad. Es para tu casa.', d: 'Das ist für dich: ein echtes Kinoplakat. Es ist für deine Wohnung.', g: { póster: 'das Poster, Plakat', verdad: '„de verdad" = echt, richtig' }, fx: () => Cine.givePoster(),
+        opts: [
+          { t: '¡Qué guay! ¡Muchas gracias!', d: 'Wie cool! Vielen Dank!', go: 'gift3' },
+          { t: '¡Me encanta! Gracias, Nacho.', d: 'Ich liebe es! Danke, Nacho.', go: 'gift3' }
+        ]
+      },
+      gift3: { s: '¡De nada! Lo puedes colgar en tu salón. ¡Hasta pronto!', d: 'Gern geschehen! Du kannst es in deinem Wohnzimmer aufhängen. Bis bald!', g: { colgar: 'aufhängen', salón: 'das Wohnzimmer' }, end: true }
+    }
+  },
+  sole: {
+    start: () => S_met('sole') ? 's1' : 's0',
+    nodes: {
+      s0: { s: '¡Hola! Soy Sole. Tenemos palomitas, refrescos y agua. ¿Qué te pongo?', d: 'Hallo! Ich bin Sole. Wir haben Popcorn, Limo und Wasser. Was darf es sein?', g: { palomitas: 'das Popcorn', refrescos: 'die Erfrischungsgetränke, Limos', pongo: '„¿Qué te pongo?" = Was darf ich dir geben?' }, fx: () => meet('sole'), opts: () => Cine.barOpts() },
+      s1: { s: '¡Hola otra vez! ¿Qué te pongo?', d: 'Hallo nochmal! Was darf es sein?', opts: () => Cine.barOpts() },
+      total: { s: 'Son {total}.', d: 'Das macht … – hör genau hin!', speak: true, pay: true },
+      short: { s: 'Uy, son {total} y no tienes bastante dinero.', d: 'Oh, das macht {totalDe}, und du hast nicht genug Geld.', end: true },
+      payExact: { s: '¡Justo! Gracias.', d: 'Passt genau ({totalDe})! Danke.', fx: () => Cine.snackPaid(), go: 'enjoy' },
+      payChange: { s: 'Me das {given}. Tu cambio: {change}.', d: 'Du gibst mir {givenDe}. Dein Wechselgeld: {changeDe}.', fx: () => Cine.snackPaid(), go: 'enjoy' },
+      payShort: { s: 'Aquí hay {given}. Faltan {missing}.', d: 'Hier liegen {givenDe}. Es fehlen noch {missingDe}.', speak: true, pay: true },
+      card: { s: 'Vale, con tarjeta… Ya está.', d: 'Okay, mit Karte … Erledigt.', fx: () => Cine.snackPaid(), go: 'enjoy' },
+      enjoy: { s: () => Cine.snackES(), d: () => Cine.snackDe(), g: { disfrutes: '„¡que disfrutes!" = viel Spaß!' }, end: true },
+      s9: { s: 'Vale. Si luego tienes hambre, aquí estoy.', d: 'Okay. Wenn du später Hunger hast, ich bin hier.', end: true }
+    }
+  },
+  alvaro: {
+    start: () => Cine.alvaroStart(),
+    nodes: {
+      a0: { s: '¡Hola! Perdona, ¿tú también vienes al cine? Yo vengo todas las semanas. Me llamo Álvaro.', d: 'Hallo! Entschuldige, kommst du auch ins Kino? Ich komme jede Woche. Ich heiße Álvaro.', g: { semanas: '„todas las semanas" = jede Woche' }, fx: () => meet('alvaro'), go: 'a1' },
+      a1: {
+        s: 'Me encantan las películas en español. ¿A ti qué películas te gustan?', d: 'Ich liebe Filme auf Spanisch. Welche Filme magst du?',
+        opts: [
+          { t: 'Me gustan las comedias.', d: 'Ich mag Komödien.', go: 'a2', fx: () => Cine.taste('Comedia') },
+          { t: 'Me gustan las películas románticas.', d: 'Ich mag Liebesfilme.', go: 'a2', fx: () => Cine.taste('Romántica') },
+          { t: 'Me gustan los dramas.', d: 'Ich mag Dramen.', go: 'a2', fx: () => Cine.taste('Drama') },
+          { t: 'Me gustan las películas de misterio.', d: 'Ich mag Krimis und rätselhafte Filme.', go: 'a2', fx: () => Cine.taste('Misterio') }
+        ]
+      },
+      a2: { s: () => Cine.tasteES(), d: () => Cine.tasteDe(), fx: () => Cine.pointFilm(), go: 'a3' },
+      a3: { s: 'Un consejo: la primera vez, mira la película con subtítulos en español. Si no entiendes una palabra, tócala.', d: 'Ein Tipp: Schau den Film beim ersten Mal mit spanischen Untertiteln. Wenn du ein Wort nicht verstehst, tippe es an.', g: { consejo: 'der Tipp, der Rat', subtítulos: 'die Untertitel', tócala: 'tippe es an – toca + la (la palabra)' }, end: true },
+      again: { s: '¡Hola, {name}! ¿Qué tal? ¿Vas a ver una película hoy?', d: 'Hallo, {name}! Wie geht\'s? Schaust du heute einen Film?', opts: () => Cine.alvaroOpts() },
+      ask: { s: () => Cine.askES(), d: () => Cine.askDe(), g: { parecido: '„¿Qué te ha parecido?" = Wie fandest du es?' }, opts: () => Cine.opOpts() },
+      op: { s: () => Cine.opES(), d: () => Cine.opDe(), go: 'more' },
+      rec: { s: () => Cine.tasteES(true), d: () => Cine.tasteDe(true), fx: () => Cine.pointFilm(), go: 'more' },
+      fav: { s: 'Mi favorita es «La carta sin remitente». ¡El final es increíble! Pero es de nivel B2, bastante difícil.', d: 'Mein Lieblingsfilm ist „Der Brief ohne Absender". Das Ende ist unglaublich! Aber er ist Niveau B2, ziemlich schwer.', g: { favorita: 'Lieblings- (hier: Lieblingsfilm)', remitente: 'der Absender', bastante: 'ziemlich' }, go: 'more' },
+      more: { s: '¿Algo más?', d: 'Sonst noch etwas?', opts: () => Cine.alvaroOpts(true) },
+      bye: { s: '¡Hasta pronto! Nos vemos en el cine.', d: 'Bis bald! Wir sehen uns im Kino.', end: true }
     }
   },
   leo: {
