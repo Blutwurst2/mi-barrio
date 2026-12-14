@@ -482,14 +482,17 @@ function superArt(W, H, seed) {
     P.rect(x - 2, fy + 14, w + 4, 2, KA('#5a6066')); P.rect(x - 2, fy + 42, w + 4, 2, KA('#5a6066'));
   };
   shelf(6, 52); shelf(W - 58, 52);
-  // Schiebetür (geschlossen) mit Zettel
+  // Schiebetür (offen: hell erleuchteter Laden dahinter) mit Schild „ABIERTO"
   P.rect(W / 2 - 18, fy + 14, 36, 32, KA('#5a6066'));
-  glass(P, null, W / 2 - 16, fy + 16, 15, 30, { dark: '#7a8a94', dark2: '#9aaab4' }); glass(P, null, W / 2 + 1, fy + 16, 15, 30, { dark: '#7a8a94', dark2: '#9aaab4' });
+  glass(P, null, W / 2 - 16, fy + 16, 15, 30, { dark: '#c8d4d8', dark2: '#e4ecee' }); glass(P, null, W / 2 + 1, fy + 16, 15, 30, { dark: '#c8d4d8', dark2: '#e4ecee' });
+  for (let x = W / 2 - 14; x < W / 2 + 14; x += 4) P.rect(x, fy + 30, 3, 4, KA(['#e0463a', '#f2c33c', '#3f8a3e', '#3d7bd0'][(x >> 2) & 3]));
+  for (let y = fy + 16; y < fy + 46; y++) for (let x = W / 2 - 16; x < W / 2 + 16; x++) L.px(x, y, KA('#fff4d8'), 0.55);
   P.rect(W / 2 - 1, fy + 16, 2, 30, KA('#3a3d40'));
-  P.rect(W / 2 - 13, fy + 24, 26, 9, KA('#fbf8ee')); P.rect(W / 2 - 13, fy + 24, 26, 1, KA('#e8e0c8'));
-  signs.push({ x: Math.round(W / 2 - textW('CERRADO') / 2), y: fy + 27, col: '#b8382a', text: 'CERRADO' });
+  P.rect(W / 2 - 13, fy + 20, 26, 9, KA('#fbf8ee')); P.rect(W / 2 - 13, fy + 20, 26, 1, KA('#e8e0c8'));
+  signs.push({ x: Math.round(W / 2 - textW('ABIERTO') / 2), y: fy + 23, col: '#2f7a52', text: 'ABIERTO' });
+  for (const sx of [6, W - 58]) for (let y = fy + 16; y < fy + 42; y++) for (let x = sx; x < sx + 52; x++) L.px(x, y, KA('#fff0c8'), 0.4);
   plinth(P, 0, W, 3, '#8b9198', 4);
   lamps.push({ x: W / 2, y: fy + 6, r: 20 });
   const c = P.done(); paintSigns(c, signs);
-  return { frames: [c], lights: [L.done()], lamps, spills: [], chimneys: [], door: [4, 5] };
+  return { frames: [c], lights: [L.done()], lamps, spills: [[6, 52], [W / 2 - 18, 36], [W - 58, 52]], chimneys: [], door: [4, 5] };
 }

@@ -7,6 +7,7 @@
 // Kacheln: s Gehweg · c Kopfstein · z/Z Zebrastreifen (waagrechte/senkrechte Straße)
 //          p Plaza · g Wiese · d Erdweg · f Blumenbeet · b Beet · h Hecke
 //          innen: # Mauer · U Wand · L Fliesensockel · W Fliesenboden · K Holzboden · D Fußmatte
+//          Supermarkt: X Fliesenboden · V Wand mit grünem Streifen
 const SOFT = new Set(['g', 'd', 'p']);
 const STREET = new Set(['c', 'z', 'Z']);
 let _gc = null;
@@ -27,7 +28,8 @@ function groundCols() {
     plaster: KA('#efe2c6'), plasterD: KA('#dccaa6'), trim: KA('#7a4f32'),
     azBlue: KA('#2f5f98'), azWhite: KA('#eef0ea'), azYel: KA('#e3b13c'),
     hyd: [KA('#c4583a'), KA('#efe3c8'), KA('#2f5f98'), KA('#d9c39a')],
-    wallDark: KA('#3a2a24'), mat: KA('#8a3a2e'), matB: KA('#d0a43a')
+    wallDark: KA('#3a2a24'), mat: KA('#8a3a2e'), matB: KA('#d0a43a'),
+    sFloor: KA('#e2ddd2'), sGrout: KA('#a9a296'), sWall: KA('#f1efe8'), sGreen: KA('#2f7a52')
   });
 }
 
@@ -198,6 +200,19 @@ function paintGround(map) {
         col = dx + dy === 2 ? GC.azBlue : (dx === 0 && dy === 0) ? GC.azYel : (dx === 3 && dy === 3) ? GC.azBlue : GC.azWhite;
       }
       if (ly === 0) col = lit(GC.trim, 0.15);
+    } else if (m === 'X') { // Supermarkt: große helle Fliesen mit leichtem Glanz
+      col = lit(GC.sFloor, (hash2(tx, ty, 17) - 0.5) * 0.05 + (fbm(x, y, 10, 23) - 0.5) * 0.05);
+      if (lx === 0 || ly === 0) col = GC.sGrout;
+      else if (lx === 1 || ly === 1) col = lit(col, 0.07);
+      else if (lx === 15 || ly === 15) col = lit(col, -0.04);
+      else if (hash2(x, y, 29) < 0.06) col = lit(col, hash2(x, y, 31) < 0.5 ? -0.1 : 0.08);
+      if (lx > 2 && ly > 2 && Math.abs(lx - ly - 3) < 2 && hash2(tx, ty, 41) < 0.5) col = lit(col, 0.05); // Spiegelung
+    } else if (m === 'V') { // Supermarkt-Wand: weiß, grüner Streifen, Sockel
+      const below = at(tx, ty + 1), top = at(tx, ty - 1) !== 'V';
+      col = lit(GC.sWall, (fbm(x, y, 14, 93) - 0.5) * 0.05);
+      if (top && ly < 3) col = lit(col, -0.1 + ly * 0.03);
+      if (!top && ly >= 2 && ly < 6) col = ly === 2 || ly === 5 ? lit(GC.sGreen, -0.2) : GC.sGreen;
+      if (below !== 'V' && ly >= 13) col = ly === 13 ? lit(GC.sGrout, 0.1) : lit(GC.sGrout, -0.15);
     } else if (m === 'D') { // Fußmatte
       col = (lx <= 1 || lx >= 14 || ly <= 1 || ly >= 14) ? GC.matB : (((lx + ly) % 4 === 0) ? lit(GC.mat, 0.15) : GC.mat);
     } else if (m === '#') {

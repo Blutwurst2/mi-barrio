@@ -37,10 +37,10 @@ const Money = {
   }
 };
 
-// ---------- Bezahlen im Café (läuft im Dialog) ----------
+// ---------- Bezahlen im Café und an der Supermarktkasse (läuft im Dialog) ----------
 const Pay = {
   active: false, box: null,
-  price() { return menuItem(S.tmp.order).c; },
+  price() { return S.tmp.price != null ? S.tmp.price : menuItem(S.tmp.order).c; },
   sum() { return (S.tmp.tray || []).reduce((a, b) => a + b, 0); },
   render(box) {
     this.active = true; this.box = box; S.tmp.tray = S.tmp.tray || [];
@@ -70,19 +70,20 @@ const Pay = {
     const given = this.sum(), price = this.price();
     if (!given) return;
     this.active = false;
-    const v = S.tmp.v = { given: eurosES(given), givenDe: fmtEUR(given) };
+    const v = S.tmp.v = Object.assign(S.tmp.v || {}, { given: eurosES(given), givenDe: fmtEUR(given) });
+    const here = S.tmp.usted ? 'Aquí tiene.' : 'Aquí tienes.';
     if (given < price) {
       v.missing = eurosES(price - given); v.missingDe = fmtEUR(price - given);
-      Dlg.said('Aquí tienes.'); Dlg.go('payShort'); return;
+      Dlg.said(here); Dlg.go('payShort'); return;
     }
-    Money.add(-price); S.tmp.tray = [];
+    Money.add(-price); S.tmp.tray = []; S.tmp.given = given;
     S.stats.pay = (S.stats.pay || 0) + 1;
-    if (given === price) { S.stats.payExact = (S.stats.payExact || 0) + 1; Dlg.said('Aquí tienes.'); Dlg.go('payExact'); return; }
+    if (given === price) { S.stats.payExact = (S.stats.payExact || 0) + 1; Dlg.said(here); Dlg.go('payExact'); return; }
     v.change = eurosES(given - price); v.changeDe = fmtEUR(given - price);
-    Dlg.said('Aquí tienes.'); Dlg.go('payChange');
+    Dlg.said(here); Dlg.go('payChange');
   },
   card() {
-    this.active = false; S.tmp.tray = [];
+    this.active = false; S.tmp.tray = []; S.tmp.card = true;
     Money.add(-this.price());
     Dlg.said('¿Puedo pagar con tarjeta?'); Dlg.go('card');
   }
@@ -188,9 +189,9 @@ const Srs = {
   },
   // Antwortmöglichkeiten: aus dem Heft, sonst aus dem Grundwortschatz
   pool() {
-    const p = S.vocab.map(v => [v.es, cleanDe(v.de)]).concat(TUTOR_WORDS.map(w => [w[0], w[1]]), Object.values(PROP_TYPES).map(t => [t.es, t.de]));
+    const p = S.vocab.map(v => [v.es, cleanDe(v.de)]).concat(TUTOR_WORDS.map(w => [w[0], w[1]]), Object.values(PROP_TYPES).map(t => [t.es, t.de]), Object.values(PRODUCTS).map(t => [t.es, cleanDe(t.de)]));
     const seen = new Set(), out = [];
-    for (const [es, de] of p) { const k = es.toLowerCase(); if (!de || seen.has(k)) continue; seen.add(k); out.push([es, de]); }
+    for (const [es, de] of p) { if (typeof es !== 'string' || typeof de !== 'string') continue; const k = es.toLowerCase(); if (!de || seen.has(k)) continue; seen.add(k); out.push([es, de]); }
     return out;
   },
   choices(v, dir) { // dir 'de': deutsche Antworten · 'es': spanische Antworten

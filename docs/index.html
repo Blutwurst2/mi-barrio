@@ -50,8 +50,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 @keyframes mfx{0%{opacity:0;transform:translateY(-6px)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
 .ib{width:48px;height:48px;display:grid;place-items:center;background:var(--cream);border:0;box-shadow:0 0 0 3px var(--ink),0 5px 0 3px rgba(0,0,0,.28);border-radius:6px;position:relative;padding:0}
 .ib svg{width:28px;height:28px;shape-rendering:crispEdges}
-#vcount{position:absolute;top:-9px;right:-9px;background:var(--terra);color:#fff;font-size:12px;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;box-shadow:0 0 0 2px var(--ink);padding:0 5px}
-#vcount:empty{display:none}
+#vcount,.badge{position:absolute;top:-9px;right:-9px;background:var(--terra);color:#fff;font-size:12px;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;box-shadow:0 0 0 2px var(--ink);padding:0 5px}
+#vcount:empty,.badge:empty{display:none}
+.badge.list{background:var(--blue)}
+#cart{font-size:16px;white-space:nowrap;cursor:pointer}
+#cart b{color:var(--terra)}
+#cart::before{content:'';display:inline-block;width:14px;height:10px;margin:0 7px 1px 0;vertical-align:middle;background:#c8442f;box-shadow:0 0 0 2px var(--ink);border-radius:0 0 3px 3px}
 /* Wörter */
 .w{cursor:pointer;border-radius:3px;padding:0 1px;margin:0 -1px}
 .w:hover{background:rgba(242,194,60,.5)}
@@ -116,7 +120,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .hint{font-size:14px;color:var(--muted)}
 #dnext{margin-left:auto}
 /* Popup */
-#pop{position:absolute;z-index:35;width:min(330px,calc(100% - 20px));background:var(--paper);box-shadow:0 0 0 3px var(--ink),0 8px 0 3px rgba(0,0,0,.28);border-radius:6px;padding:12px 14px}
+#pop{position:absolute;z-index:45;width:min(330px,calc(100% - 20px));background:var(--paper);box-shadow:0 0 0 3px var(--ink),0 8px 0 3px rgba(0,0,0,.28);border-radius:6px;padding:12px 14px}
 #pop .pw{display:flex;align-items:center;gap:10px}
 #pop .w0{font-size:25px;font-weight:700;line-height:1.1}
 #pop .lem{color:var(--blue);font-size:15px;margin-top:2px}
@@ -197,6 +201,38 @@ textarea{width:100%;min-height:90px;font:14px/1.3 ui-monospace,Menlo,monospace;b
 .tfb .res{font-size:21px;font-weight:700}.tfb .res.ok{color:var(--green)}.tfb .res.no{color:var(--terra)}
 .tfb .sol{display:flex;align-items:center;gap:10px;font-size:19px;margin-top:4px}.tfb .sol .sb{margin-left:auto;min-width:40px;height:38px}
 .tfb .vx{font-size:14px;color:var(--muted);margin-top:4px}
+/* Supermarkt: Regal, Korb, Tasche, Kassenbon */
+.shop .prods{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.prod{display:flex;align-items:center;gap:10px;background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:7px 9px}
+.prod.on{background:#fff1c9}
+.prod .pic{width:42px;height:42px;image-rendering:pixelated;flex:none;background:#efe6d2;border-radius:4px}
+.prod .pi{flex:1;min-width:0}
+.prod .pn{font-size:19px;font-weight:700;display:block;line-height:1.15}
+.prod small{display:block;color:var(--muted);font-size:14px}
+.ptag{display:inline-block;background:#fff6c8;box-shadow:0 0 0 2px var(--ink);border-radius:3px;padding:0 6px;font-size:15px;margin-top:3px}
+.ptag small{display:inline;font-size:13px}
+.ptag s{color:var(--muted)}
+.poff{display:inline-block;background:var(--terra);color:#fff;border-radius:3px;padding:0 6px;font-size:14px;margin:3px 0 0 6px;font-weight:700}
+.pq{display:flex;align-items:center;gap:6px;flex:none}
+.pq .sb{min-width:40px;height:40px;font-size:18px;font-weight:700}
+.pq .qv{min-width:44px;text-align:center;font-weight:700}
+.cbar{display:flex;align-items:center;gap:10px;margin-top:12px;background:#fff1c9;box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:9px 10px}
+.cbar span{flex:1}.cbar small{display:block;color:var(--muted);font-size:14px}
+.ctot{display:flex;justify-content:space-between;font-size:22px;margin-top:12px;padding-top:8px;border-top:2px dashed #e2cfa6}
+.rlist{background:#e8f0fa;box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:10px 12px;margin-top:8px}
+.rlist h3{margin:0 0 6px;color:var(--blue)}
+.rlist ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rlist li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:18px}
+.rlist li i{width:20px;height:20px;flex:none;display:grid;place-items:center;font-style:normal;background:#fff;box-shadow:0 0 0 2px var(--ink);border-radius:3px;font-size:14px;align-self:center}
+.rlist li.ok i{background:#c9e8b5}.rlist li small{width:100%;padding-left:28px;color:var(--muted);font-size:14px}
+.tique{background:#fffdf6;box-shadow:0 0 0 2px var(--ink);border-radius:2px;padding:14px 14px 16px;margin-top:8px;font-size:16px;background-image:linear-gradient(#fffdf6,#f6f1e4)}
+.tique .rh{text-align:center;line-height:1.35;padding-bottom:8px;margin-bottom:8px;border-bottom:2px dashed #cbbf9f}
+.tique .rl{display:flex;gap:8px;padding:2px 0}
+.tique .rn{flex:1}.tique .rq{color:var(--muted);font-size:14px;white-space:nowrap;align-self:center}.tique .rp{min-width:62px;text-align:right;white-space:nowrap}
+.tique .disc{color:var(--terra);padding-left:14px;font-size:15px}
+.tique .tot{font-weight:700;font-size:20px;border-top:2px dashed #cbbf9f;margin-top:6px;padding-top:6px}
+.tique .rf{text-align:center;margin-top:10px;padding-top:8px;border-top:2px dashed #cbbf9f}
+@media (max-width:480px){.prod .pn{font-size:17px}.pq .sb{min-width:36px}.prod .pic{width:36px;height:36px}}
 .empty{background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:16px;margin-top:10px}
 .ai{background:#e8f0fa;box-shadow:inset 4px 0 0 var(--blue);padding:10px 12px;border-radius:4px;margin-top:8px;font-size:15px}
 /* Toast & Überblendung */
@@ -250,10 +286,15 @@ textarea{width:100%;min-height:90px;font:14px/1.3 ui-monospace,Menlo,monospace;b
         <svg viewBox="0 0 16 16"><path fill="#2a1d17" d="M2 2h5v1h1V2h6v11H9v1H7v-1H2z"/><path fill="#1f5fa8" d="M3 3h4v9H3z"/><path fill="#f2c23c" d="M9 3h4v9H9z"/><path fill="#fbf3e2" d="M4 5h2v1H4zm0 2h2v1H4zm6-2h2v1h-2zm0 2h2v1h-2z"/></svg>
         <span id="vcount"></span>
       </button>
+      <button id="bBag" class="ib" aria-label="Einkaufstasche" title="Einkaufstasche">
+        <svg viewBox="0 0 16 16"><path fill="#2a1d17" d="M5 1h6v1h1v3h2v10H2V5h2V2h1zm1 1v3h4V2z"/><path fill="#c8442f" d="M3 6h10v8H3z"/><path fill="#e8725a" d="M3 6h10v1H3z"/><path fill="#2a1d17" d="M5 6h1v2H5zm5 0h1v2h-1z"/><path fill="#f2c23c" d="M6 10h4v2H6z"/></svg>
+        <span id="bcount" class="badge"></span>
+      </button>
       <button id="bOpts" class="ib" aria-label="Optionen" title="Optionen">
         <svg viewBox="0 0 16 16"><path fill="#2a1d17" d="M7 1h2v2h2v1h1v1h1v2h2v2h-2v2h-1v1h-1v1H9v2H7v-2H5v-1H4v-1H3V9H1V7h2V5h1V4h1V3h2z"/><path fill="#f2c23c" d="M7 4h2v1h1v1h1v4h-1v1H9v1H7v-1H6v-1H5V6h1V5h1z"/><path fill="#2a1d17" d="M7 6h2v1h1v2H9v1H7V9H6V7h1z"/></svg>
       </button></div>
       <div id="money" class="chip" title="Geldbeutel"></div>
+      <button id="cart" class="chip" hidden title="Einkaufskorb"></button>
     </div>
   </div>
   <div id="prompt" hidden></div>
@@ -319,7 +360,7 @@ textarea{width:100%;min-height:90px;font:14px/1.3 ui-monospace,Menlo,monospace;b
 // ---- core.js ----
 // ---------- Grundlagen ----------
 const T = 16; // Kachelgröße in Pixeln (Pixelart-Einheit)
-const VERSION = '0.3 · Block 3';
+const VERSION = '0.4 · Block 4';
 const $ = (s, r = document) => r.querySelector(s);
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -642,6 +683,7 @@ function tintOf(src, hex, key) {
 // Kacheln: s Gehweg · c Kopfstein · z/Z Zebrastreifen (waagrechte/senkrechte Straße)
 //          p Plaza · g Wiese · d Erdweg · f Blumenbeet · b Beet · h Hecke
 //          innen: # Mauer · U Wand · L Fliesensockel · W Fliesenboden · K Holzboden · D Fußmatte
+//          Supermarkt: X Fliesenboden · V Wand mit grünem Streifen
 const SOFT = new Set(['g', 'd', 'p']);
 const STREET = new Set(['c', 'z', 'Z']);
 let _gc = null;
@@ -662,7 +704,8 @@ function groundCols() {
     plaster: KA('#efe2c6'), plasterD: KA('#dccaa6'), trim: KA('#7a4f32'),
     azBlue: KA('#2f5f98'), azWhite: KA('#eef0ea'), azYel: KA('#e3b13c'),
     hyd: [KA('#c4583a'), KA('#efe3c8'), KA('#2f5f98'), KA('#d9c39a')],
-    wallDark: KA('#3a2a24'), mat: KA('#8a3a2e'), matB: KA('#d0a43a')
+    wallDark: KA('#3a2a24'), mat: KA('#8a3a2e'), matB: KA('#d0a43a'),
+    sFloor: KA('#e2ddd2'), sGrout: KA('#a9a296'), sWall: KA('#f1efe8'), sGreen: KA('#2f7a52')
   });
 }
 
@@ -833,6 +876,19 @@ function paintGround(map) {
         col = dx + dy === 2 ? GC.azBlue : (dx === 0 && dy === 0) ? GC.azYel : (dx === 3 && dy === 3) ? GC.azBlue : GC.azWhite;
       }
       if (ly === 0) col = lit(GC.trim, 0.15);
+    } else if (m === 'X') { // Supermarkt: große helle Fliesen mit leichtem Glanz
+      col = lit(GC.sFloor, (hash2(tx, ty, 17) - 0.5) * 0.05 + (fbm(x, y, 10, 23) - 0.5) * 0.05);
+      if (lx === 0 || ly === 0) col = GC.sGrout;
+      else if (lx === 1 || ly === 1) col = lit(col, 0.07);
+      else if (lx === 15 || ly === 15) col = lit(col, -0.04);
+      else if (hash2(x, y, 29) < 0.06) col = lit(col, hash2(x, y, 31) < 0.5 ? -0.1 : 0.08);
+      if (lx > 2 && ly > 2 && Math.abs(lx - ly - 3) < 2 && hash2(tx, ty, 41) < 0.5) col = lit(col, 0.05); // Spiegelung
+    } else if (m === 'V') { // Supermarkt-Wand: weiß, grüner Streifen, Sockel
+      const below = at(tx, ty + 1), top = at(tx, ty - 1) !== 'V';
+      col = lit(GC.sWall, (fbm(x, y, 14, 93) - 0.5) * 0.05);
+      if (top && ly < 3) col = lit(col, -0.1 + ly * 0.03);
+      if (!top && ly >= 2 && ly < 6) col = ly === 2 || ly === 5 ? lit(GC.sGreen, -0.2) : GC.sGreen;
+      if (below !== 'V' && ly >= 13) col = ly === 13 ? lit(GC.sGrout, 0.1) : lit(GC.sGrout, -0.15);
     } else if (m === 'D') { // Fußmatte
       col = (lx <= 1 || lx >= 14 || ly <= 1 || ly >= 14) ? GC.matB : (((lx + ly) % 4 === 0) ? lit(GC.mat, 0.15) : GC.mat);
     } else if (m === '#') {
@@ -1345,16 +1401,19 @@ function superArt(W, H, seed) {
     P.rect(x - 2, fy + 14, w + 4, 2, KA('#5a6066')); P.rect(x - 2, fy + 42, w + 4, 2, KA('#5a6066'));
   };
   shelf(6, 52); shelf(W - 58, 52);
-  // Schiebetür (geschlossen) mit Zettel
+  // Schiebetür (offen: hell erleuchteter Laden dahinter) mit Schild „ABIERTO"
   P.rect(W / 2 - 18, fy + 14, 36, 32, KA('#5a6066'));
-  glass(P, null, W / 2 - 16, fy + 16, 15, 30, { dark: '#7a8a94', dark2: '#9aaab4' }); glass(P, null, W / 2 + 1, fy + 16, 15, 30, { dark: '#7a8a94', dark2: '#9aaab4' });
+  glass(P, null, W / 2 - 16, fy + 16, 15, 30, { dark: '#c8d4d8', dark2: '#e4ecee' }); glass(P, null, W / 2 + 1, fy + 16, 15, 30, { dark: '#c8d4d8', dark2: '#e4ecee' });
+  for (let x = W / 2 - 14; x < W / 2 + 14; x += 4) P.rect(x, fy + 30, 3, 4, KA(['#e0463a', '#f2c33c', '#3f8a3e', '#3d7bd0'][(x >> 2) & 3]));
+  for (let y = fy + 16; y < fy + 46; y++) for (let x = W / 2 - 16; x < W / 2 + 16; x++) L.px(x, y, KA('#fff4d8'), 0.55);
   P.rect(W / 2 - 1, fy + 16, 2, 30, KA('#3a3d40'));
-  P.rect(W / 2 - 13, fy + 24, 26, 9, KA('#fbf8ee')); P.rect(W / 2 - 13, fy + 24, 26, 1, KA('#e8e0c8'));
-  signs.push({ x: Math.round(W / 2 - textW('CERRADO') / 2), y: fy + 27, col: '#b8382a', text: 'CERRADO' });
+  P.rect(W / 2 - 13, fy + 20, 26, 9, KA('#fbf8ee')); P.rect(W / 2 - 13, fy + 20, 26, 1, KA('#e8e0c8'));
+  signs.push({ x: Math.round(W / 2 - textW('ABIERTO') / 2), y: fy + 23, col: '#2f7a52', text: 'ABIERTO' });
+  for (const sx of [6, W - 58]) for (let y = fy + 16; y < fy + 42; y++) for (let x = sx; x < sx + 52; x++) L.px(x, y, KA('#fff0c8'), 0.4);
   plinth(P, 0, W, 3, '#8b9198', 4);
   lamps.push({ x: W / 2, y: fy + 6, r: 20 });
   const c = P.done(); paintSigns(c, signs);
-  return { frames: [c], lights: [L.done()], lamps, spills: [], chimneys: [], door: [4, 5] };
+  return { frames: [c], lights: [L.done()], lamps, spills: [[6, 52], [W / 2 - 18, 36], [W - 58, 52]], chimneys: [], door: [4, 5] };
 }
 
 // ---- art-props.js ----
@@ -1737,6 +1796,294 @@ function fridgeArt() {
   return outlineSel(P.done());
 }
 
+// ---- art-shop.js ----
+// =====================================================================
+// Supermarkt-Grafik: Produkte (klein), Regale, Kühlregale, Obststände,
+// Kasse, Frischetheke, Schilder
+// =====================================================================
+
+// ---------- Produkte im Kleinformat ----------
+// Breite je Art; gezeichnet wird mit Unterkante auf yb (Regalbrett)
+const ITEM_W = { carton: 5, bottle: 4, bottleW: 5, wine: 3, can: 4, canL: 6, jar: 5, bag: 5, bagT: 6, box: 6, biscuit: 7, baguette: 3, loaf: 7, muffin: 5, eggs: 8, yogurt: 7, butter: 6, sack: 7, rolls: 8, pump: 4, tub: 6, pizza: 8, ham: 8, cheese: 7, sausage: 7, york: 7 };
+function drawItem(P, k, x, yb, c1, c2) {
+  const a = KA(c1), b = c2 ? KA(c2) : lit(a, -0.3), al = lit(a, 0.28), ad = lit(a, -0.28), wh = KA('#f6f4ee'), st = KA('#b9bdc2'), y = yb;
+  switch (k) {
+    case 'carton': // Tetrapak
+      P.rect(x, y - 7, 5, 7, a); P.rect(x + 1, y - 9, 3, 2, lit(a, -0.08)); P.px(x + 2, y - 9, ad); P.rect(x, y - 4, 5, 2, b); P.rect(x, y - 7, 1, 7, al); P.rect(x + 4, y - 7, 1, 7, ad); break;
+    case 'bottle': // Ölflasche
+      P.rect(x + 1, y - 10, 2, 1, KA('#3a3d40')); P.rect(x + 1, y - 9, 2, 2, a); P.rect(x, y - 7, 4, 7, a); P.rect(x, y - 5, 4, 2, b); P.px(x, y - 7, al); P.rect(x + 3, y - 7, 1, 7, ad); break;
+    case 'bottleW': // Wasserflasche
+      P.rect(x + 1, y - 10, 3, 1, b); P.rect(x + 1, y - 9, 3, 1, lit(a, 0.1)); for (let j = 8; j >= 1; j--) for (let i = 0; i < 5; i++) P.px(x + i, y - j, i === 0 ? al : i === 4 ? ad : a, 0.9); P.rect(x, y - 5, 5, 2, b); break;
+    case 'wine':
+      P.rect(x + 1, y - 11, 1, 3, KA('#2a1a1f')); P.rect(x, y - 8, 3, 8, a); P.rect(x, y - 5, 3, 3, b); P.px(x, y - 8, al); break;
+    case 'can':
+      P.rect(x, y - 6, 4, 6, a); P.rect(x, y - 6, 4, 1, st); P.rect(x, y - 4, 4, 2, b); P.rect(x, y - 5, 1, 5, al); P.rect(x + 3, y - 5, 1, 5, ad); break;
+    case 'canL': // flache Dose
+      P.rect(x, y - 4, 6, 4, a); P.rect(x, y - 4, 6, 1, st); P.rect(x + 1, y - 3, 3, 2, b); P.rect(x + 5, y - 3, 1, 3, ad); break;
+    case 'jar':
+      P.rect(x, y - 7, 5, 2, b); P.rect(x, y - 7, 5, 1, lit(b, 0.2)); P.rect(x, y - 5, 5, 5, a); P.rect(x + 1, y - 4, 3, 2, wh); P.px(x, y - 5, al); P.rect(x + 4, y - 5, 1, 5, ad); break;
+    case 'bag': // Vakuum-Packung (Reis, Kaffee)
+      P.rect(x, y - 8, 5, 8, a); P.rect(x, y - 8, 5, 1, lit(a, -0.12)); P.rect(x, y - 5, 5, 2, b); P.px(x, y - 7, al); P.rect(x + 4, y - 7, 1, 7, ad); break;
+    case 'bagT': // Nudelbeutel mit Fenster
+      P.rect(x, y - 7, 6, 7, a); P.rect(x + 1, y - 5, 4, 3, b); P.px(x + 2, y - 4, lit(b, 0.3)); P.rect(x, y - 7, 6, 1, lit(a, 0.2)); P.rect(x + 5, y - 6, 1, 6, ad); break;
+    case 'box': // Müslischachtel
+      P.rect(x, y - 9, 6, 9, a); P.rect(x, y - 9, 6, 1, al); P.ell(x + 3, y - 3, 2, 1, wh); P.rect(x + 1, y - 7, 4, 2, b); P.rect(x + 5, y - 8, 1, 8, ad); break;
+    case 'biscuit': // Kekspackung, liegend
+      P.rect(x, y - 4, 7, 4, a); P.rect(x, y - 4, 7, 1, al); P.rect(x + 2, y - 3, 3, 2, b); P.px(x + 6, y - 2, ad); P.px(x, y - 1, ad); break;
+    case 'baguette': // stehende Stange
+      P.rect(x, y - 11, 3, 11, a); P.rect(x, y - 11, 1, 11, al); P.rect(x + 2, y - 11, 1, 11, ad); for (let j = 9; j > 1; j -= 3) P.px(x + 1, y - j, lit(a, 0.4)); P.rect(x, y - 3, 3, 3, KA('#e9dcc0')); break;
+    case 'loaf': // Toastbrot im Beutel
+      P.rect(x, y - 6, 7, 6, a); P.rect(x + 1, y - 7, 5, 1, a); P.rect(x, y - 6, 7, 1, al); P.rect(x + 2, y - 4, 3, 2, KA('#3d7bd0')); P.rect(x + 6, y - 6, 1, 6, ad); break;
+    case 'muffin':
+      P.rect(x + 1, y - 3, 3, 3, KA('#e9dcc0')); P.px(x + 2, y - 2, KA('#c9b896')); P.ell(x + 2, y - 4, 2, 1, a); P.px(x + 1, y - 5, al); break;
+    case 'eggs': // Eierkarton
+      P.rect(x, y - 3, 8, 3, a); P.rect(x, y - 3, 8, 1, lit(a, 0.15)); for (let i = 0; i < 3; i++) { P.rect(x + 1 + i * 2 + (i > 0 ? i - 1 : 0), y - 5, 2, 2, b); P.px(x + 1 + i * 2 + (i > 0 ? i - 1 : 0), y - 5, lit(b, 0.3)); } P.rect(x + 7, y - 3, 1, 3, ad); break;
+    case 'yogurt': // Viererpack
+      for (let i = 0; i < 2; i++) { P.rect(x + i * 4, y - 5, 3, 5, a); P.rect(x + i * 4, y - 5, 3, 1, b); P.px(x + i * 4, y - 4, al); } P.rect(x, y - 2, 7, 1, b); break;
+    case 'butter':
+      P.rect(x, y - 3, 6, 3, a); P.rect(x, y - 3, 6, 1, al); P.rect(x + 2, y - 3, 2, 3, b); P.px(x + 5, y - 1, ad); break;
+    case 'sack': // Tierfutter-Beutel
+      P.rect(x + 1, y - 10, 5, 1, lit(a, -0.1)); P.rect(x, y - 9, 7, 9, a); P.rect(x, y - 9, 1, 9, al); P.rect(x + 6, y - 9, 1, 9, ad);
+      P.ell(x + 3, y - 4, 2, 1, b); P.px(x + 2, y - 6, b); P.px(x + 4, y - 6, b); break;
+    case 'rolls': // Toilettenpapier
+      for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) { P.rect(x + i * 4, y - 6 + j * 3, 4, 3, a); P.px(x + 1 + i * 4, y - 5 + j * 3, KA('#d8d8d0')); }
+      P.rect(x, y - 4, 8, 1, b); break;
+    case 'pump': // Seifenspender
+      P.rect(x + 1, y - 9, 2, 1, KA('#f4f4f0')); P.px(x + 3, y - 9, KA('#f4f4f0')); P.rect(x + 1, y - 8, 2, 1, KA('#d8d8d0')); P.rect(x, y - 7, 4, 7, a); P.rect(x, y - 4, 4, 2, wh); P.px(x, y - 7, al); P.rect(x + 3, y - 6, 1, 6, ad); break;
+    case 'tub': // Eisbecher
+      P.rect(x, y - 4, 6, 4, a); P.rect(x - 0, y - 5, 6, 1, b); P.rect(x + 1, y - 3, 4, 1, b); P.px(x + 5, y - 2, ad); break;
+    case 'pizza': // Pizzakarton
+      P.rect(x, y - 3, 8, 3, KA('#f4f0e6')); P.ell(x + 4, y - 2, 2, 1, a); P.px(x + 3, y - 2, b); P.px(x + 5, y - 2, b); P.rect(x, y - 3, 8, 1, KA('#ffffff')); break;
+    case 'ham': // Schinkenkeule (liegend)
+      P.ell(x + 4, y - 3, 4, 2, a); P.rect(x + 7, y - 3, 2, 1, KA('#e9dcc0')); P.ell(x + 3, y - 3, 2, 1, b); P.px(x + 2, y - 5, al); break;
+    case 'cheese': // Käselaib
+      P.ell(x + 3, y - 3, 3, 2, a); P.rect(x, y - 3, 7, 2, a); P.rect(x, y - 2, 7, 1, ad); P.px(x + 2, y - 4, al); P.px(x + 4, y - 3, b); break;
+    case 'sausage':
+      for (let i = 0; i < 6; i++) P.px(x + i, y - 2 - (i === 0 || i === 5 ? 0 : 1), a); for (let i = 1; i < 5; i++) P.px(x + i, y - 2, ad); P.px(x + 6, y - 1, KA('#e9dcc0')); P.px(x + 2, y - 3, al); break;
+    case 'york':
+      P.rect(x, y - 4, 7, 4, a); P.rect(x, y - 4, 7, 1, al); P.rect(x + 6, y - 4, 1, 4, ad); P.rect(x, y - 1, 7, 1, b); break;
+    default:
+      P.rect(x, y - 6, 5, 6, a);
+  }
+  return ITEM_W[k] || 5;
+}
+// Lose Ware in Kisten (Obst & Gemüse) – Fläche w×h ab (x, y) füllen
+function fillLoose(P, x, y, w, h, kind, hex) {
+  const a = KA(hex), al = lit(a, 0.32), ad = lit(a, -0.3), seed = hex.length * 7 + kind.length;
+  if (kind === 'banana') {
+    for (let j = 0; j < h; j += 2) for (let i = (j / 2) % 2 ? 1 : 0; i < w - 3; i += 4) { P.rect(x + i, y + j + 1, 4, 1, a); P.px(x + i, y + j, a); P.px(x + i + 3, y + j, ad); P.px(x + i + 1, y + j + 1, al); P.px(x + i + 4, y + j + 1, KA('#5a4a2a')); }
+    return;
+  }
+  if (kind === 'lettuce') {
+    for (let i = 0; i < w - 3; i += 5) { P.ell(x + i + 2, y + h - 3, 2.5, 2, a); P.px(x + i + 2, y + h - 4, al); P.px(x + i + 1, y + h - 3, lit(a, 0.15)); P.px(x + i + 4, y + h - 2, ad); }
+    return;
+  }
+  for (let j = 0; j < h - 1; j += 2) for (let i = (j / 2) % 2; i < w - 1; i += 3) {
+    const v = hash2(x + i, y + j, seed), c = kind === 'potato' ? lit(a, (v - 0.5) * 0.2) : a;
+    P.px(x + i, y + j, kind === 'potato' ? c : al); P.px(x + i + 1, y + j, c); P.px(x + i, y + j + 1, c); P.px(x + i + 1, y + j + 1, ad);
+    if (kind === 'tomato' && v < 0.6) P.px(x + i, y + j, KA('#4f7a34'));
+  }
+}
+// Kleines Bild eines Produkts für die Oberfläche (Data-URL, zwischengespeichert)
+const _icons = {};
+function productIcon(p) {
+  if (_icons[p.id]) return _icons[p.id];
+  const P = painter(14, 14), [k, c1, c2] = p.ic || ['box', '#999999'];
+  if (['fruit', 'tomato', 'potato', 'banana', 'lettuce'].includes(k)) {
+    const crate = KA('#8a6440');
+    P.rect(0, 8, 14, 6, crate); P.rect(0, 8, 14, 1, lit(crate, 0.2)); P.rect(0, 11, 14, 1, lit(crate, -0.3));
+    fillLoose(P, 1, 3, 12, 6, k === 'fruit' ? 'round' : k, c1);
+  } else {
+    const w = ITEM_W[k] || 5, sc = w <= 4 ? 1 : 1;
+    drawItem(P, k, Math.floor((14 - w * sc) / 2), 13, c1, c2);
+  }
+  const c = outlineSel(P.done());
+  return (_icons[p.id] = c.toDataURL());
+}
+
+// ---------- Schilder-Hilfen ----------
+function bigText(g, s, x, y, col, k = 2) { // Pixelschrift vergrößert
+  const t = mkCanvas(textW(s) + 2, 8); pixText(t.g, s, 0, 2, col);
+  g.imageSmoothingEnabled = false; g.drawImage(t.c, 0, 0, t.c.width, 8, x, y - 2 * k, t.c.width * k, 8 * k);
+}
+function centerText(c, s, y, col, w) { pixText(c.getContext('2d'), s, Math.round(((w || c.width) - textW(s)) / 2), y, col); }
+
+// ---------- Regale ----------
+// Gondel (3 Kacheln breit): Kopfschild mit Kategorie, drei Böden mit Ware
+function shelfItems(sec) { const S0 = SECTIONS[sec]; const ids = typeof S0.items === 'function' ? [] : S0.items; return ids.map(id => PRODUCTS[id]).filter(Boolean); }
+function gondolaArt(sec) {
+  const W = 48, H = 42, P = painter(W, H);
+  const fr = KA('#d9dcdf'), frd = lit(fr, -0.25), back = KA('#c4c8cc'), hd = KA('#2f7a52');
+  P.rect(0, 0, W, H, fr); P.rect(2, 7, W - 4, H - 10, back);
+  for (let y = 8; y < H - 3; y++) for (let x = 2; x < W - 2; x++) if ((x + y) % 7 === 0) P.px(x, y, lit(back, -0.05));
+  P.rect(0, 0, W, 7, hd); P.rect(0, 0, W, 1, lit(hd, 0.25)); P.rect(0, 6, W, 1, lit(hd, -0.3));
+  P.rect(0, 7, 2, H - 7, lit(fr, 0.1)); P.rect(W - 2, 7, 2, H - 7, frd);
+  const items = shelfItems(sec), n = items.length, lv = n >= 3 ? [0, 1, 2] : n === 2 ? [0, 0, 1] : [0, 0, 0];
+  for (let L = 0; L < 3; L++) {
+    const yb = 17 + L * 11, p = items[lv[L]];
+    if (p) { const [k, c1, c2] = p.ic; const w = ITEM_W[k] || 5; for (let x = 3; x + w <= W - 3; x += w + 1) drawItem(P, k, x, yb, c1, c2); }
+    P.rect(2, yb, W - 4, 2, KA('#eef0f2')); P.rect(2, yb + 1, W - 4, 1, frd);
+    for (let x = 5; x < W - 6; x += 14) { P.rect(x, yb, 4, 2, KA('#fff6c8')); P.px(x + 1, yb + 1, KA('#c84a3a')); }
+  }
+  P.rect(0, H - 3, W, 3, lit(fr, -0.4)); P.rect(2, H - 2, W - 4, 1, lit(fr, -0.55));
+  const c = outlineSel(P.done());
+  centerText(c, SECTIONS[sec].sign || '', 3, '#ffffff');
+  return c;
+}
+// Angebots-Ständer (Paletten mit bunten Kartons und Prozent-Schild)
+function promoArt() {
+  const W = 48, H = 40, P = painter(W, H), red = KA('#c8442f'), yel = KA('#f2c33c');
+  P.rect(0, 0, W, 7, red); P.rect(0, 0, W, 1, lit(red, 0.25)); P.rect(0, 6, W, 1, lit(red, -0.3));
+  const cols = ['#3d7bd0', '#e8892a', '#3f8a3e', '#d84a3a', '#f2c33c', '#8a4ab0'];
+  for (let r = 0; r < 3; r++) for (let i = 0; i < 4; i++) {
+    const x = 2 + i * 11 + (r % 2) * 2, y = 9 + r * 9, c = KA(cols[(i + r * 2) % cols.length]);
+    P.rect(x, y, 10, 8, c); P.rect(x, y, 10, 1, lit(c, 0.25)); P.rect(x + 9, y, 1, 8, lit(c, -0.3)); P.rect(x + 2, y + 3, 6, 2, KA('#f6f4ee'));
+  }
+  P.rect(0, H - 4, W, 4, KA('#b8945c')); P.rect(0, H - 4, W, 1, KA('#d8b47c'));
+  for (let i = 4; i < W; i += 10) P.rect(i, H - 3, 4, 3, KA('#8a6a3a'));
+  P.ell(37, 13, 8, 6, yel); P.ell(37, 13, 7, 5, lit(yel, 0.15));
+  const c = outlineSel(P.done());
+  centerText(c, 'OFERTAS', 3, '#ffffff');
+  pixText(c.getContext('2d'), '2X1', 32, 11, cHex(red));
+  return c;
+}
+// Kühlregal mit Glastüren (3 Kacheln), steht an der Rückwand
+function coolerArt(sec) {
+  const W = 48, H = 46, P = painter(W, H), fr = KA('#eef0f1'), frd = lit(fr, -0.22), hd = KA('#2a5f8a'), gl = KA('#b8dcec');
+  P.rect(0, 0, W, H, fr); P.rect(0, 0, W, 8, hd); P.rect(0, 0, W, 1, lit(hd, 0.3)); P.rect(0, 7, W, 1, lit(hd, -0.3));
+  P.rect(2, 9, W - 4, H - 14, KA('#7a9cae'));
+  const items = shelfItems(sec), n = items.length, lv = n >= 3 ? [0, 1, 2] : n === 2 ? [0, 1, 0] : [0, 0, 0];
+  for (let L = 0; L < 3; L++) {
+    const yb = 19 + L * 10, p = items[lv[L]];
+    if (p) { const [k, c1, c2] = p.ic; const w = ITEM_W[k] || 5; for (let x = 3; x + w <= W - 3; x += w + 1) drawItem(P, k, x, yb, c1, c2); }
+    P.rect(2, yb, W - 4, 1, KA('#dfe6ea'));
+  }
+  for (let y = 9; y < H - 5; y++) for (let x = 2; x < W - 2; x++) P.px(x, y, gl, ((x - y * 0.6 + 60) % 19 < 3) ? 0.45 : 0.16);
+  P.rect(23, 9, 2, H - 14, frd); P.rect(20, 18, 1, 10, KA('#8a9096')); P.rect(27, 18, 1, 10, KA('#8a9096'));
+  P.rect(0, 9, 2, H - 9, lit(fr, 0.1)); P.rect(W - 2, 9, 2, H - 9, frd);
+  P.rect(0, H - 5, W, 5, lit(fr, -0.45)); for (let x = 3; x < W - 3; x += 3) P.rect(x, H - 4, 2, 3, lit(fr, -0.65));
+  const c = outlineSel(P.done());
+  centerText(c, SECTIONS[sec].sign || '', 3, '#ffffff');
+  c._light = (() => { const L2 = painter(W + 2, H + 2); for (let y = 10; y < H - 4; y++) for (let x = 3; x < W - 1; x++) L2.px(x, y, KA('#e8f6ff'), 0.25); return L2.done(); })();
+  return c;
+}
+// Gefriertruhe (niedrig, Glasdeckel)
+function freezerArt(sec) {
+  const W = 48, H = 26, P = painter(W, H), fr = KA('#eef0f1'), gl = KA('#cfe8f2');
+  P.rect(0, 0, W, 12, KA('#9ab8c8'));
+  const items = shelfItems(sec);
+  for (let r = 0; r < 2; r++) for (let x = 2, i = 0; x < W - 8; i++) { const p = items[(i + r) % Math.max(1, items.length)]; if (!p) break; const [k, c1, c2] = p.ic; x += drawItem(P, k, x + (r ? 2 : 0), 5 + r * 5, c1, c2) + 1; }
+  for (let y = 0; y < 12; y++) for (let x = 0; x < W; x++) P.px(x, y, gl, (x + y * 2) % 23 < 4 ? 0.5 : 0.22);
+  P.rect(0, 0, W, 1, KA('#ffffff')); P.rect(0, 11, W, 1, KA('#8a9aa4'));
+  P.rect(0, 12, W, H - 12, fr); P.rect(0, 14, W, 7, KA('#2a5f8a')); P.rect(0, H - 3, W, 3, lit(fr, -0.45));
+  const c = outlineSel(P.done());
+  const t = SECTIONS[sec].sign || ''; pixText(c.getContext('2d'), t, c.width - textW(t) - 3, 16, '#ffffff'); // rechts, damit das Gangschild den Text nicht verdeckt
+  return c;
+}
+// Obst- und Gemüsestand: drei schräge Kisten auf einem Holzgestell
+function fruitStandArt(sec) {
+  const W = 48, H = 28, P = painter(W, H), wd = KA('#9a6a40'), wl = lit(wd, 0.2), wdd = lit(wd, -0.32);
+  P.rect(1, 14, W - 2, H - 14, wd); P.rect(1, 14, W - 2, 1, wl);
+  for (let x = 3; x < W - 3; x += 15) P.rect(x, 16, 1, H - 17, wdd);
+  P.rect(1, H - 2, W - 2, 2, wdd);
+  const items = shelfItems(sec);
+  for (let i = 0; i < 3; i++) {
+    const p = items[i], x = 1 + i * 16;
+    P.rect(x, 4, 14, 11, KA('#7a5434'));
+    if (p) { const [k, c1] = p.ic; fillLoose(P, x + 1, 1, 12, 9, k === 'fruit' ? 'round' : k, c1); }
+    P.rect(x, 10, 14, 5, KA('#a87a4a')); P.rect(x, 10, 14, 1, KA('#c8945a')); P.rect(x, 12, 14, 1, KA('#7a5434'));
+    P.rect(x + 4, 16, 7, 5, KA('#fbf8ee')); P.rect(x + 4, 16, 7, 1, KA('#c84a3a'));
+    for (let j = 0; j < 3; j++) P.px(x + 5 + j * 2, 18 + (j & 1), KA('#3a3d40'));
+  }
+  return outlineSel(P.done());
+}
+// Kasse: Laufband, Kassenbildschirm, Kartenleser
+function checkoutArt() {
+  const W = 48, H = 34, P = painter(W, H), top = KA('#c9ced3'), belt = KA('#2c2e31'), fr = KA('#f1efe8'), gr = KA('#2f7a52');
+  P.rect(0, 10, W, 8, top); P.rect(0, 10, W, 1, lit(top, 0.25));
+  P.rect(1, 11, 30, 6, belt); for (let x = 2; x < 31; x += 3) P.px(x, 13, lit(belt, 0.15));
+  P.rect(4, 12, 4, 3, KA('#f2c33c')); P.rect(10, 11, 3, 5, KA('#3d7bd0')); P.rect(15, 13, 5, 2, KA('#e8892a'));
+  P.rect(31, 11, 1, 6, KA('#e0463a'));
+  P.rect(36, 2, 1, 9, KA('#5a6066')); P.rect(33, 0, 10, 6, KA('#3a3d40')); P.rect(34, 1, 8, 4, KA('#8fd8a0')); P.px(35, 2, KA('#dff8e6'));
+  P.rect(40, 12, 6, 4, KA('#3a3d40')); P.rect(41, 13, 4, 1, KA('#8fd8a0'));
+  P.rect(0, 18, W, H - 18, fr); P.rect(0, 20, W, 4, gr); P.rect(0, 20, W, 1, lit(gr, 0.25));
+  P.rect(0, H - 3, W, 3, lit(fr, -0.45)); P.rect(W - 2, 18, 2, H - 18, lit(fr, -0.2));
+  return outlineSel(P.done());
+}
+// Frischetheke mit Glasvitrine: Schinken, Käse, Würste
+function deliArt(wT) {
+  const W = wT * 16, H = 30, P = painter(W, H), st = KA('#c9ced3'), wd = KA('#6b3e25');
+  P.rect(0, 0, W, 3, st); P.rect(0, 0, W, 1, lit(st, 0.3));
+  P.rect(0, 3, W, 13, KA('#f4f1ea'));
+  const goods = [['ham', '#a8443a', '#f4e8dc'], ['cheese', '#e8c45a', '#f6e8a8'], ['sausage', '#a8302a', '#e8d0b0'], ['york', '#f0a8a0', '#f8e0d8']];
+  for (let i = 0, x = 3; x < W - 8; i++) { const [k, c1, c2] = goods[i % goods.length]; x += drawItem(P, k, x, 13, c1, c2) + 3; if (i % 2) { P.rect(x - 4, 12, 3, 2, KA('#fff6c8')); } }
+  for (let y = 3; y < 16; y++) for (let x = 0; x < W; x++) P.px(x, y, KA('#d8eef6'), (x + y * 2) % 31 < 4 ? 0.55 : 0.18);
+  P.rect(0, 15, W, 1, KA('#8a9aa4'));
+  P.rect(0, 16, W, H - 16, wd); P.rect(0, 16, W, 1, lit(wd, 0.25));
+  for (let x = 3; x < W - 12; x += 16) { P.rect(x, 18, 12, 9, lit(wd, -0.25)); P.rect(x + 1, 19, 10, 7, lit(wd, 0.12)); }
+  P.rect(0, H - 2, W, 2, lit(wd, -0.4));
+  return outlineSel(P.done());
+}
+function scaleArt() {
+  const P = painter(14, 12), s = KA('#e9ecee');
+  P.rect(1, 4, 12, 8, s); P.rect(1, 4, 12, 1, KA('#ffffff')); P.rect(0, 2, 14, 2, KA('#c9ced3')); P.rect(3, 6, 8, 3, KA('#3a3d40')); P.rect(4, 7, 6, 1, KA('#ff8a5a'));
+  return outlineSel(P.done());
+}
+// Schinken an der Wand
+function hamsArt() {
+  const P = painter(44, 24), r = KA('#a8443a'), rd = lit(r, -0.3), fat = KA('#f4e8dc'), rope = KA('#c9a86a');
+  P.rect(0, 0, 44, 2, KA('#5a6066'));
+  for (let i = 0; i < 3; i++) {
+    const x = 6 + i * 15;
+    P.rect(x, 2, 1, 4, rope); P.rect(x - 1, 6, 3, 3, fat);
+    for (let y = 9; y < 23; y++) { const w = Math.round(2 + (y - 9) * 0.45); P.rect(x - w, y, w * 2 + 1, 1, y > 19 ? rd : r); P.px(x - w, y, lit(r, 0.2)); }
+    P.rect(x - 3, 13, 2, 5, lit(r, 0.15));
+  }
+  return outlineSel(P.done());
+}
+// Preistafel der Theke
+function deliBoardArt() {
+  const P = painter(40, 22), fr = KA('#6b3e25');
+  P.rect(0, 0, 40, 22, fr); P.rect(2, 2, 36, 18, KA('#2c3a33'));
+  for (let i = 0; i < 4; i++) { const y = 10 + i * 3; P.rect(4, y, 16 + (i * 3) % 7, 1, KA('#cfd6cf')); P.rect(30, y, 6, 1, KA('#f2d27a')); }
+  const c = outlineSel(P.done()); centerText(c, 'PRECIOS', 4, '#f4f1e8');
+  return c;
+}
+// Uhr an der Wand
+function clockArt() {
+  const P = painter(13, 13), w = KA('#fbfaf5'), rim = KA('#2f7a52');
+  P.ell(6, 6, 6, 6, rim); P.ell(6, 6, 5, 5, w);
+  for (const [x, y] of [[6, 2], [10, 6], [6, 10], [2, 6]]) P.px(x, y, KA('#3a3d40'));
+  P.rect(6, 3, 1, 4, KA('#2a1d17')); P.rect(6, 6, 3, 1, KA('#2a1d17')); P.px(6, 6, KA('#c84a3a'));
+  return outlineSel(P.done());
+}
+// Angebotsplakat
+function posterArt() {
+  const P = painter(32, 15), y = KA('#f2c33c'), r = KA('#c8442f');
+  P.rect(0, 0, 32, 15, y); P.rect(0, 0, 32, 6, r);
+  const c = outlineSel(P.done());
+  centerText(c, 'OFERTA', 2, '#ffffff'); centerText(c, '2X1', 9, '#c8442f');
+  return c;
+}
+// Stapel Einkaufskörbe
+function basketsArt() {
+  const P = painter(16, 18), r = KA('#c8442f'), rd = lit(r, -0.3);
+  for (let i = 0; i < 4; i++) { const y = 14 - i * 3; P.rect(1, y, 14, 3, i === 3 ? r : rd); P.rect(1, y, 14, 1, lit(r, 0.2)); for (let x = 3; x < 14; x += 3) P.px(x, y + 1, lit(r, -0.45)); }
+  P.rect(3, 2, 1, 4, KA('#3a3d40')); P.rect(12, 2, 1, 4, KA('#3a3d40')); P.rect(3, 1, 10, 1, KA('#3a3d40'));
+  return outlineSel(P.done());
+}
+// Hängeschild über dem Gang: „PASILLO" + große Nummer
+function aisleSignArt(n) {
+  const W = 38, H = 26, P = painter(W, H), g = KA('#2f7a52');
+  P.rect(6, 0, 1, 6, KA('#6a6e72')); P.rect(W - 7, 0, 1, 6, KA('#6a6e72'));
+  P.rect(0, 6, W, 20, g); P.rect(0, 6, W, 1, lit(g, 0.3)); P.rect(0, 25, W, 1, lit(g, -0.35));
+  P.rect(W / 2 - 7, 13, 14, 11, KA('#fbfaf5'));
+  const c = outlineSel(P.done()), cg = c.getContext('2d');
+  centerText(c, 'PASILLO', 9, '#ffffff');
+  const s = String(n), tw = textW(s) * 2; bigText(cg, s, Math.round((c.width - tw) / 2), 16, cHex(g));
+  return c;
+}
+
 // ---- art-people.js ----
 // =====================================================================
 // Figuren 16×32 (Fassung 1): vorn, hinten, seitlich, sitzend, Kinder
@@ -2083,14 +2430,30 @@ const PROP_TYPES = {
   mesa: { art: () => cafeTableArt(), fw: 1, fh: 1, es: 'la mesa', de: 'der Tisch', sh: [7, 2] },
   silla: { art: () => chairArt(), fw: 1, fh: 1, es: 'la silla', de: 'der Stuhl', sh: [6, 2] },
   planta: { art: () => plantArt(), fw: 1, fh: 1, es: 'la planta', de: 'die Pflanze', sh: [8, 2] },
-  nevera: { art: () => fridgeArt(), fw: 1, fh: 1, es: 'la nevera', de: 'der Kühlschrank' }
+  nevera: { art: () => fridgeArt(), fw: 1, fh: 1, es: 'la nevera', de: 'der Kühlschrank' },
+  // Supermarkt (Variante = Regal aus SECTIONS; es/de/shop dürfen Funktionen der Variante sein)
+  gondola: { art: v => gondolaArt(v), fw: 3, fh: 1, es: v => SECTIONS[v].es, de: v => SECTIONS[v].de, shop: v => v, verb: 'Comprar', sh: [24, 3] },
+  promo: { art: () => promoArt(), fw: 3, fh: 1, es: 'las ofertas', de: 'die Angebote', shop: 'ofertas', verb: 'Comprar', sh: [24, 3] },
+  cooler: { art: v => coolerArt(v), fw: 3, fh: 1, es: v => SECTIONS[v].es, de: v => SECTIONS[v].de, shop: v => v, verb: 'Comprar' },
+  freezer: { art: v => freezerArt(v), fw: 3, fh: 1, es: 'el congelador', de: 'die Tiefkühltruhe', shop: v => v, verb: 'Comprar' },
+  fruitStand: { art: v => fruitStandArt(v), fw: 3, fh: 1, es: v => SECTIONS[v].es, de: v => SECTIONS[v].de, shop: v => v, verb: 'Comprar', sh: [24, 3] },
+  checkout: { art: () => checkoutArt(), fw: 3, fh: 1, es: 'la caja', de: 'die Kasse', sh: [24, 3] },
+  deli: { art: () => deliArt(6), fw: 6, fh: 1, es: 'la charcutería', de: 'die Frischetheke (Wurst und Käse)' },
+  balanza: { art: () => scaleArt(), fw: 1, fh: 1, lift: 27, solid: false, es: 'la balanza', de: 'die Waage', onCounter: true },
+  jamones: { art: () => hamsArt(), fw: 3, fh: 1, wall: true, lift: 2, solid: false, es: 'los jamones', de: 'die Schinken' },
+  preciosDeli: { art: () => deliBoardArt(), fw: 3, fh: 1, wall: true, lift: 2, solid: false, es: 'la tabla de precios', de: 'die Preistafel', sign: 'charcuteria' },
+  reloj: { art: () => clockArt(), fw: 1, fh: 1, wall: true, lift: 2, solid: false, es: 'el reloj', de: 'die Uhr', sign: 'reloj' },
+  cartelOfertas: { art: () => posterArt(), fw: 2, fh: 1, wall: true, lift: 2, solid: false, es: 'el cartel de ofertas', de: 'das Angebotsplakat', sign: 'ofertas' },
+  pizarraOfertas: { art: () => chalkArt(), fw: 1, fh: 1, es: 'la pizarra de ofertas', de: 'die Angebotstafel', sign: 'ofertas', sh: [6, 2] },
+  cestas: { art: () => basketsArt(), fw: 1, fh: 1, es: 'las cestas', de: 'die Einkaufskörbe', sh: [7, 2] },
+  pasillo: { art: v => aisleSignArt(v), fw: 1, fh: 1, lift: 26, solid: false, hang: true, es: v => 'el pasillo ' + numES(v), de: v => 'Gang ' + v, sign: v => 'pasillo' + v }
 };
 
 // ---------- Gebäude ----------
 // enter: Zielkarte · sonst Schild-Text an der Tür
 const BUILDINGS = {
   cafe: { kind: 'cafe', es: 'el Café El Rincón', de: 'das Café El Rincón', enter: { map: 'cafe', tx: 7, ty: 10, dir: 2 } },
-  super: { kind: 'super', es: 'el supermercado', de: 'der Supermarkt', sign: 'super' },
+  super: { kind: 'super', es: 'el supermercado', de: 'der Supermarkt', enter: { map: 'super', tx: 9, ty: 14, dir: 2 } },
   library: { kind: 'library', es: 'la biblioteca', de: 'die Bibliothek', sign: 'biblioteca' },
   cinema: { kind: 'cinema', es: 'el cine', de: 'das Kino', sign: 'cine', fps: 2 },
   home: { kind: 'house', es: 'tu casa', de: 'dein Zuhause', sign: 'casa', opts: { home: true, doorBay: 1 } },
@@ -2204,7 +2567,46 @@ function buildCafe() {
     npcs: ['marta', 'ernesto']
   };
 }
-const MAP_DEFS = { town: buildTown, cafe: buildCafe };
+// Supermarkt: vier Gänge (Pasillo 1 vorne bis 4 hinten), Frischetheke hinten rechts, Kasse vorne rechts
+function buildSuper() {
+  const W = 20, H = 16, rows = [];
+  for (let y = 0; y < H; y++) {
+    let r = '';
+    for (let x = 0; x < W; x++) r += (y === 0 || x === 0 || x === W - 1) ? '#' : y <= 2 ? 'V' : y === H - 1 ? (x === 9 || x === 10 ? 'D' : '#') : 'X';
+    rows.push(r);
+  }
+  return {
+    id: 'super', w: W, h: H, tiles: rows.map(r => r.split('')), edge: '#', title: 'Supermercado', titleDe: 'Supermarkt', outdoor: false,
+    solidTiles: '#V',
+    exits: [9, 10].map(tx => ({ tx, ty: H - 1, to: { map: 'town', tx: tx + 19, ty: 31, dir: 0 } })),
+    buildings: [],
+    props: [
+      // Gang 4: Kühlregale, Tiefkühltruhe, Frischetheke
+      ['cooler', 1, 3, 'lacteos'], ['cooler', 4, 3, 'bebidas1'], ['cooler', 7, 3, 'bebidas2'], ['freezer', 10, 3, 'congelados'],
+      ['reloj', 10, 1], ['cartelOfertas', 11, 1],
+      ['deli', 13, 4], ['balanza', 17, 4], ['jamones', 13, 2], ['preciosDeli', 16, 2],
+      // Gang 3 und 2: Regale links und rechts vom Mittelgang
+      ['gondola', 2, 6, 'despensa1'], ['gondola', 5, 6, 'despensa2'], ['gondola', 11, 6, 'mascotas'], ['gondola', 14, 6, 'hogar'],
+      ['gondola', 2, 9, 'pan'], ['gondola', 5, 9, 'huevos'], ['gondola', 11, 9, 'desayuno'], ['promo', 14, 9],
+      // Gang 1: Obst und Gemüse · Kasse · Eingang
+      ['fruitStand', 2, 12, 'fruta'], ['fruitStand', 5, 12, 'verdura'], ['checkout', 14, 12],
+      ['pizarraOfertas', 8, 14], ['cestas', 11, 14], ['planta', 1, 14], ['planta', 18, 14],
+      // Hängeschilder über dem Mittelgang
+      ['pasillo', 9, 13, 1], ['pasillo', 9, 10, 2], ['pasillo', 9, 7, 3], ['pasillo', 9, 5, 4]
+    ],
+    areas: [
+      [7, 13, 5, 2, 'Entrada', 'Eingang'],
+      [1, 3, 12, 3, 'Pasillo 4: lácteos y bebidas', 'Gang 4: Milchprodukte und Getränke'],
+      [13, 3, 6, 3, 'Charcutería', 'Frischetheke'],
+      [1, 6, 18, 3, 'Pasillo 3: despensa y mascotas', 'Gang 3: Vorräte und Tierbedarf'],
+      [1, 9, 18, 3, 'Pasillo 2: pan y desayuno', 'Gang 2: Brot und Frühstück'],
+      [1, 12, 9, 3, 'Pasillo 1: fruta y verdura', 'Gang 1: Obst und Gemüse'],
+      [10, 12, 9, 3, 'Caja', 'Kasse']
+    ],
+    npcs: ['pilar', 'javier', 'paco']
+  };
+}
+const MAP_DEFS = { town: buildTown, cafe: buildCafe, super: buildSuper };
 
 // ---------- Figuren ----------
 const NPCS = {
@@ -2227,6 +2629,21 @@ const NPCS = {
     name: 'Leo', role: 'niño', roleDe: 'Kind', place: 'Parque de los Niños', mood: 'con energía', moodDe: 'voller Energie',
     look: { child: true, skin: SKIN[2], hair: HAIR.black, hairStyle: 'short', top: '#e8742f', pants: '#3f62a0' },
     map: 'town', tx: 6, ty: 18, dir: 0, reach: 1.7, voice: { pitch: 1.45 }, dlg: 'leo'
+  },
+  pilar: {
+    name: 'Pilar', role: 'cajera', roleDe: 'Kassiererin', place: 'Supermercado', mood: 'amable', moodDe: 'freundlich',
+    look: { skin: SKIN[1], hair: HAIR.black, hairStyle: 'pony', top: '#2f7a52', pants: '#33363f', glasses: true },
+    map: 'super', tx: 17, ty: 12, dir: 0, reach: 2.2, voice: { pitch: 1.05, female: true }, dlg: 'pilar'
+  },
+  javier: {
+    name: 'Javier', role: 'empleado', roleDe: 'Angestellter', place: 'Supermercado', mood: 'ocupado', moodDe: 'beschäftigt',
+    look: { skin: SKIN[2], hair: HAIR.chestnut, hairStyle: 'short', top: '#2f7a52', pants: '#3b3f58', beard: '#4a3020' },
+    map: 'super', tx: 12, ty: 11, dir: 0, reach: 1.7, voice: { pitch: 0.95 }, dlg: 'javier'
+  },
+  paco: {
+    name: 'Paco', role: 'charcutero', roleDe: 'Verkäufer an der Frischetheke', place: 'Supermercado', mood: 'bromista', moodDe: 'zu Späßen aufgelegt',
+    look: { skin: SKIN[0], hair: HAIR.gray, hairStyle: 'bald', top: '#f4f1ea', pants: '#3a3a44', apron: '#e9e2d2', apronBib: true, beard: HAIR.gray },
+    map: 'super', tx: 15, ty: 3, dir: 0, reach: 2.6, voice: { pitch: 0.85 }, dlg: 'paco'
   }
 };
 const PLAYER_LOOKS = [
@@ -2300,7 +2717,10 @@ function busSign(d = new Date()) {
 
 // ---------- Schilder & Texte ----------
 const SIGNS = {
-  super: { title: 'Supermercado', lines: [['El supermercado está cerrado por reformas.', 'Der Supermarkt ist wegen Umbau geschlossen.'], ['Abrimos pronto. ¡Hasta pronto!', 'Wir öffnen bald. Bis bald!']] },
+  ofertas: () => Shop.offerSign(),
+  charcuteria: () => Shop.deliSign(),
+  pasillo1: () => Shop.aisleSign(1), pasillo2: () => Shop.aisleSign(2), pasillo3: () => Shop.aisleSign(3), pasillo4: () => Shop.aisleSign(4),
+  reloj: () => { const d = new Date(), h = d.getHours(), m = d.getMinutes(), one = (m < 35 ? h : h + 1) % 12 === 1; return { title: 'El reloj', lines: [[(one ? 'Es ' : 'Son ') + timeES(h, m) + '.', 'Es ist ' + h + ':' + pad2(m) + ' Uhr.']] }; },
   biblioteca: { title: 'Biblioteca', lines: [['La biblioteca está cerrada. Abre muy pronto.', 'Die Bibliothek ist geschlossen. Sie öffnet sehr bald.']] },
   cine: { title: 'Cine', lines: [['El cine está cerrado.', 'Das Kino ist geschlossen.'], ['Próximamente: películas en español para todos los niveles.', 'Demnächst: Filme auf Spanisch für alle Niveaus.']] },
   casa: { title: 'Calle de las Flores, 7', lines: [['Tu casa. Todavía no tienes las llaves.', 'Dein Zuhause. Du hast noch keine Schlüssel.']] },
@@ -2333,7 +2753,8 @@ const QUESTS = {
   vecinos: { es: 'Conoce a los vecinos del barrio.', de: 'Lerne die Nachbarn im Viertel kennen.', count: () => ['marta', 'ernesto', 'rosa', 'leo'].filter(k => S.mem[k] && S.mem[k].met).length, total: 4, next: 'cosas', doneDe: 'Du kennst jetzt alle Nachbarn!' },
   cosas: { es: 'Descubre cinco cosas en el barrio.', de: 'Entdecke fünf Dinge im Viertel (z. B. Bank, Brunnen, Katze).', count: () => Math.min(ACT_TOTAL, Object.keys(S.acts || {}).length), total: ACT_TOTAL, next: 'deberes', doneDe: 'Du kennst dich jetzt im Viertel aus!' },
   deberes: { es: 'Ayuda a Leo con los deberes de alemán.', de: 'Hilf Leo bei seinen Deutsch-Hausaufgaben (Parque de los Niños).', count: () => Math.min(1, (S.job && S.job.total) || 0), total: 1, next: 'repasa', doneDe: 'Du hast dein erstes Geld verdient!' },
-  repasa: { es: 'Repasa palabras en tu cuaderno de vocabulario.', de: 'Speichere Wörter mit „+" und übe sie im Vokabelheft.', count: () => Math.min(1, (S.srs && S.srs.sessions) || 0), total: 1, next: 'libre', doneDe: 'Deine erste Übungsrunde ist geschafft!' },
+  repasa: { es: 'Repasa palabras en tu cuaderno de vocabulario.', de: 'Speichere Wörter mit „+" und übe sie im Vokabelheft.', count: () => Math.min(1, (S.srs && S.srs.sessions) || 0), total: 1, next: 'compra', doneDe: 'Deine erste Übungsrunde ist geschafft!' },
+  compra: { es: 'Haz la compra para Rosa.', de: 'Erledige den Einkauf für Rosa – sie wartet auf der Plaza de la Fuente.', count: () => Math.min(1, (S.shop && S.shop.lists) || 0), total: 1, next: 'libre', doneDe: 'Rosa ist begeistert!' },
   libre: { es: 'Explora el barrio. ¡Pronto abren más lugares!', de: 'Erkunde das Viertel. Bald öffnen weitere Orte!' }
 };
 
@@ -2452,7 +2873,15 @@ const DIALOGS = {
     }
   },
   rosa: {
-    start: () => !(S.mem.rosa && S.mem.rosa.met) ? 'r1' : (S.job && S.job.total) ? 'again2' : !S.mem.rosa.job ? 'rj' : 'again',
+    start: () => {
+      if (!(S.mem.rosa && S.mem.rosa.met)) return 'r1';
+      if (!S.mem.rosa.job) return 'rj';
+      const L = Shop.list();
+      if (L.state === 'active') return 'rw';
+      if (L.state === 'new') return 'rl';
+      if (L.state === 'done') return 'rdone';
+      return (S.job && S.job.total) ? 'again2' : 'again';
+    },
     nodes: {
       r1: {
         s: '¡Hola! ¿Te gustan las palomas? Les doy pan todos los días.', d: 'Hallo! Magst du Tauben? Ich gebe ihnen jeden Tag Brot.',
@@ -2479,7 +2908,98 @@ const DIALOGS = {
         ]
       },
       rj2: { s: '¡Qué amable! Leo está en el Parque de los Niños. Te pago un euro por cada respuesta correcta.', d: 'Wie nett! Leo ist im Kinderpark. Ich zahle dir einen Euro für jede richtige Antwort.', end: true },
-      rj3: { s: 'Vale, no pasa nada. ¡Otro día!', d: 'Okay, kein Problem. Ein andermal!', end: true }
+      rj3: { s: 'Vale, no pasa nada. ¡Otro día!', d: 'Okay, kein Problem. Ein andermal!', end: true },
+      // Einkaufsliste (eine pro Tag)
+      rl: {
+        s: 'Oye, {name}, ¿me haces un favor? Necesito unas cosas del supermercado, pero hoy me duelen las piernas.',
+        d: 'Sag mal, {name}, tust du mir einen Gefallen? Ich brauche ein paar Sachen aus dem Supermarkt, aber heute tun mir die Beine weh.',
+        g: { duelen: 'tun weh – von „doler" (me duele = mir tut … weh)', haces: 'du machst – „¿me haces un favor?" = tust du mir einen Gefallen?' },
+        opts: [
+          { t: '¡Claro! ¿Qué necesitas?', d: 'Klar! Was brauchst du?', go: 'rl2', fx: () => Shop.listAccept() },
+          { t: 'Hoy no puedo, lo siento.', d: 'Heute kann ich nicht, tut mir leid.', go: 'rl3', fx: () => Shop.listDecline() }
+        ]
+      },
+      rl2: { s: () => 'Apunta: ' + Shop.listES() + '. Luego te devuelvo el dinero, claro.', d: () => 'Schreib auf: ' + Shop.listDe() + '. Das Geld gebe ich dir danach natürlich zurück.', showDe: true, g: { apunta: 'schreib auf – von „apuntar"', devuelvo: '(ich) gebe zurück – von „devolver"' }, go: 'rl4' },
+      rl4: { s: '¡Gracias, eres un sol! En el supermercado hay de todo, y Javier te ayuda si no encuentras algo.', d: 'Danke, du bist ein Schatz! Im Supermarkt gibt es alles, und Javier hilft dir, wenn du etwas nicht findest.', g: { sol: 'die Sonne – „eres un sol" = du bist ein Schatz', encuentras: 'du findest – von „encontrar"' }, end: true, fx: () => UI.toast('Rosas Liste liegt in deiner Einkaufstasche (oben rechts).') },
+      rl3: { s: 'Vale, no pasa nada. ¡Mañana te pregunto otra vez!', d: 'Okay, kein Problem. Morgen frage ich dich nochmal!', end: true },
+      rw: {
+        s: '¡Hola, {name}! ¿Tienes mi compra?', d: 'Hallo, {name}! Hast du meinen Einkauf?', g: { compra: 'der Einkauf – „hacer la compra" = einkaufen' },
+        opts: [
+          { t: 'Sí, aquí tienes.', d: 'Ja, hier, bitte.', go: () => Shop.listGo() },
+          { t: '¿Qué necesitabas?', d: 'Was brauchtest du noch mal?', go: 'rlist' },
+          { t: 'Todavía no. ¡Ahora voy!', d: 'Noch nicht. Ich gehe gleich!', go: 'rlater' }
+        ]
+      },
+      rlist: { s: () => 'Necesito ' + Shop.listES() + '. ¡Gracias!', d: () => 'Ich brauche ' + Shop.listDe() + '. Danke!', end: true },
+      rlater: { s: 'Vale, sin prisa. Las palomas y yo te esperamos aquí.', d: 'Okay, keine Eile. Die Tauben und ich warten hier auf dich.', end: true },
+      rbad: { s: () => Shop.listBadES(), d: () => Shop.listBadDe(), g: { pedí: '(ich) bat um – von „pedir"', falta: 'fehlt – von „faltar"' }, end: true },
+      rok: { fx: () => Shop.listDeliver(), s: '¡Todo perfecto! Aquí tienes {refund} de la compra y {tip} para ti. ¡Muchas gracias, {name}!', d: 'Alles perfekt! Hier hast du {refundDe} für den Einkauf und {tipDe} für dich. Vielen Dank, {name}!', speak: true, end: true },
+      rdone: { s: '¡Gracias otra vez por la compra, {name}! Mañana te doy otra lista, si quieres.', d: 'Nochmal danke für den Einkauf, {name}! Morgen gebe ich dir eine neue Liste, wenn du willst.', end: true }
+    }
+  },
+  // ---------- Supermarkt ----------
+  pilar: {
+    start: () => Shop.count() ? 'c1' : S_met('pilar') ? 'empty' : 'p0',
+    nodes: {
+      p0: {
+        s: '{Saludo}. Soy Pilar, la cajera. Cuando tenga su compra, venga aquí a la caja.', d: '{SaludoDe}. Ich bin Pilar, die Kassiererin. Wenn Sie Ihren Einkauf haben, kommen Sie hier an die Kasse. (Pilar siezt dich: Im Laden sagt man „usted".)',
+        g: { tenga: 'Sie haben – Höflichkeitsform (usted) von „tener"', venga: 'kommen Sie – Höflichkeitsform von „venir"', cuando: 'wenn, sobald' }, fx: () => meet('pilar'), end: true
+      },
+      empty: { s: 'Hola otra vez. Su cesta está vacía. ¡Coja lo que necesite!', d: 'Hallo nochmal. Ihr Korb ist leer. Nehmen Sie, was Sie brauchen!', g: { coja: 'nehmen Sie – Höflichkeitsform von „coger"', necesite: 'Sie brauchen – von „necesitar"' }, end: true },
+      c1: {
+        s: () => '{Saludo}. A ver: ' + Shop.cartES() + '. ¿Algo más?', d: () => '{SaludoDe}. Mal sehen: ' + Shop.cartDe() + '. Sonst noch etwas?',
+        g: { ver: '„a ver" = mal sehen' }, fx: () => meet('pilar'),
+        opts: [
+          { t: 'No, nada más, gracias.', d: 'Nein, nichts weiter, danke.', go: 'bolsa' },
+          { t: 'Sí, perdone. Me falta algo.', d: 'Ja, Entschuldigung. Mir fehlt noch etwas.', go: 'wait' }
+        ]
+      },
+      wait: { s: 'Vale, sin prisa. Aquí le espero.', d: 'Okay, keine Eile. Ich warte hier auf Sie.', end: true },
+      bolsa: {
+        s: '¿Quiere una bolsa? Son diez céntimos.', d: 'Möchten Sie eine Tüte? Sie kostet zehn Cent.', g: { quiere: 'möchten Sie – Höflichkeitsform von „querer"', bolsa: 'die Tüte, die Tasche' },
+        opts: [
+          { t: 'Sí, por favor.', d: 'Ja, bitte.', go: () => Shop.totalGo(), fx: () => { S.tmp.bag = true; } },
+          { t: 'No, gracias. Tengo bolsa.', d: 'Nein, danke. Ich habe eine Tasche.', go: () => Shop.totalGo(), fx: () => { S.tmp.bag = false; } }
+        ]
+      },
+      total: { s: 'Son {total}.', d: 'Das macht … – hör genau hin!', speak: true, pay: true, g: { son: 'das macht (beim Bezahlen) – von „ser"' } },
+      short: { s: 'Uy, son {total} y no tiene bastante dinero. ¿Quiere dejar algo?', d: 'Oh, das macht {totalDe}, und Sie haben nicht genug Geld. Möchten Sie etwas dalassen? (Öffne den Korb oben rechts und leg etwas zurück.)', g: { dejar: 'lassen, dalassen' }, end: true },
+      payExact: { s: '¡Justo! Muchas gracias. Aquí tiene su tique.', d: 'Passt genau ({totalDe})! Vielen Dank. Hier ist Ihr Kassenbon.', g: { tique: 'der Kassenbon' }, fx: () => Shop.paid(), go: 'bye' },
+      payChange: {
+        s: 'Me da {given}. Aquí tiene el cambio: {change}. Y su tique.', d: 'Sie geben mir {givenDe}. Hier ist Ihr Wechselgeld: {changeDe}. Und Ihr Kassenbon.',
+        g: { da: 'Sie geben – Höflichkeitsform von „dar"', cambio: 'das Wechselgeld (auch: „la vuelta")' }, fx: () => Shop.paid(), go: 'bye'
+      },
+      payShort: { s: 'Aquí hay {given}. Faltan {missing}.', d: 'Hier liegen {givenDe}. Es fehlen noch {missingDe}.', speak: true, pay: true, g: { faltan: 'es fehlen – von „faltar"' } },
+      card: { s: 'Claro. Acerque la tarjeta, por favor… Ya está. Aquí tiene su tique.', d: 'Natürlich. Halten Sie bitte die Karte an das Gerät … Erledigt. Hier ist Ihr Kassenbon.', g: { acerque: 'nähern Sie / halten Sie hin – Höflichkeitsform von „acercar"' }, fx: () => Shop.paid(), go: 'bye' },
+      bye: { s: 'Gracias a usted. ¡Que tenga un buen día!', d: 'Ich danke Ihnen. Einen schönen Tag noch!', g: { tenga: '„que tenga un buen día" = haben Sie einen schönen Tag' }, end: true }
+    }
+  },
+  javier: {
+    start: () => S_met('javier') ? 'j1' : 'j0',
+    nodes: {
+      j0: { s: '¡Hola! Soy Javier. Trabajo aquí y conozco todos los pasillos. ¿Le puedo ayudar?', d: 'Hallo! Ich bin Javier. Ich arbeite hier und kenne alle Gänge. Kann ich Ihnen helfen?', g: { pasillos: 'die Gänge – von „el pasillo"', le: 'Ihnen (usted)' }, fx: () => meet('javier'), opts: () => Shop.whereOpts() },
+      j1: { s: '¡Hola otra vez! ¿Busca algo?', d: 'Hallo nochmal! Suchen Sie etwas?', g: { busca: 'suchen Sie – Höflichkeitsform von „buscar"' }, opts: () => Shop.whereOpts() },
+      jw: { s: () => Shop.whereES(), d: () => Shop.whereDe(), fx: () => Shop.point(), g: { lado: '„al lado de" = neben', fondo: '„al fondo" = ganz hinten' }, go: 'j2' },
+      j2: { s: '¿Algo más?', d: 'Sonst noch etwas?', opts: () => Shop.whereOpts() },
+      jbye: { s: '¡De nada! Si necesita algo, aquí estoy.', d: 'Gern geschehen! Wenn Sie etwas brauchen, ich bin hier.', end: true }
+    }
+  },
+  paco: {
+    start: () => S_met('paco') ? 'd1' : 'd0',
+    nodes: {
+      d0: { s: '¡Buenas! Soy Paco. Aquí tiene el mejor jamón del barrio. Todo se vende al peso.', d: 'Hallo! Ich bin Paco. Hier gibt es den besten Schinken im Viertel. Alles wird nach Gewicht verkauft.', g: { peso: 'das Gewicht – „al peso" = nach Gewicht', buenas: 'kurz für „buenas tardes/días" – Hallo' }, fx: () => meet('paco'), go: 'd1' },
+      d1: { s: '¿Qué le pongo?', d: 'Was darf es sein?', g: { pongo: '(ich) lege hin, gebe – „¿Qué le pongo?" = Was darf ich Ihnen geben?' }, opts: () => Shop.deliOpts() },
+      d1b: { s: '¿Qué más le pongo?', d: 'Was darf es noch sein?', opts: () => Shop.deliOpts() },
+      d2: { s: () => 'Muy bien, ' + PRODUCTS[S.tmp.deli].n + '. ¿Cuánto le pongo?', d: () => 'Sehr gut, ' + PRODUCTS[S.tmp.deli].deN + '. Wie viel darf es sein?', g: { cuánto: 'wie viel' }, opts: () => Shop.gramOpts() },
+      d3: {
+        s: () => Shop.deliES(), d: () => Shop.deliDe(),
+        opts: [
+          { t: 'Sí, quiero algo más.', d: 'Ja, ich möchte noch etwas.', go: 'd1b' },
+          { t: 'No, nada más. Gracias.', d: 'Nein, nichts weiter. Danke.', go: 'd4' }
+        ]
+      },
+      d4: { s: 'A usted. Lo paga todo junto en la caja.', d: 'Ich danke Ihnen. Sie bezahlen alles zusammen an der Kasse.', g: { junto: 'zusammen' }, end: true },
+      dno: { s: 'Vale, ¡hasta luego!', d: 'Okay, bis später!', end: true }
     }
   },
   leo: {
@@ -2693,9 +3213,51 @@ const LEX = {
   grande: ['groß', 'Adjektiv'], pequeño: ['klein', 'Adjektiv'], caliente: ['heiß, warm', 'Adjektiv'], viejo: ['alt', 'Adjektiv'], contento: ['froh, zufrieden', 'Adjektiv'], correcto: ['richtig, korrekt', 'Adjektiv'],
   difícil: ['schwer, schwierig', 'Adjektiv'], amable: ['nett, freundlich', 'Adjektiv'], exacto: ['genau', 'Adjektiv'], alto: ['hoch, groß; laut (Stimme)', 'Adjektiv'], debajo: ['unten – „debajo de" = unter', 'Adverb'],
   lejos: ['weit weg – „lejos de" = weit weg von', 'Adverb'], así: ['so', 'Adverb'], ella: ['sie', 'Pronomen'], eso: ['das (da)', 'Pronomen'], esto: ['das (hier), dies', 'Pronomen'],
-  cuándo: ['wann?', 'Fragewort'], cuánto: ['wie viel?', 'Fragewort'], uy: ['oh! huch!', 'Ausruf'], mmm: ['hmm', 'Ausruf']
+  cuándo: ['wann?', 'Fragewort'], cuánto: ['wie viel?', 'Fragewort'], uy: ['oh! huch!', 'Ausruf'], mmm: ['hmm', 'Ausruf'],
+  // Block 4: Supermarkt
+  aceite: ['das Öl – „aceite de oliva" = Olivenöl', 'Substantiv m'], arroz: ['der Reis', 'Substantiv m'], atún: ['der Thunfisch', 'Substantiv m'],
+  balanza: ['die Waage', 'Substantiv f'], barra: ['die Stange – „una barra de pan" = ein Baguette (Stangenbrot)', 'Substantiv f'], bebida: ['das Getränk', 'Substantiv f'],
+  bolsa: ['die Tüte, die Tasche; der Beutel', 'Substantiv f'], bote: ['das Glas, die Dose (Behälter)', 'Substantiv m'], botella: ['die Flasche', 'Substantiv f'],
+  bromista: ['zu Späßen aufgelegt; der Spaßvogel', 'Adjektiv / Substantiv'], cajero: ['der Kassierer – „la cajera" = die Kassiererin', 'Substantiv m'],
+  cambiar: ['(sich) ändern, wechseln', 'Verb'], cambio: ['das Wechselgeld; die Änderung', 'Substantiv m'], cartel: ['das Plakat, das Schild', 'Substantiv m'],
+  cereal: ['das Getreide – „los cereales" = Frühstücksflocken (Cornflakes, Müsli)', 'Substantiv m'], cerveza: ['das Bier', 'Substantiv f'], cesta: ['der Korb, der Einkaufskorb', 'Substantiv f'],
+  charcutero: ['der Verkäufer an der Wurst- und Käsetheke', 'Substantiv m'], charcutería: ['die Wurst- und Käsetheke; die Metzgerei', 'Substantiv f'], chorizo: ['die Chorizo (Paprikawurst)', 'Substantiv m'],
+  comida: ['das Essen – „comida para gatos" = Katzenfutter', 'Substantiv f'], congelador: ['die Tiefkühltruhe, das Gefrierfach', 'Substantiv m'], congelado: ['tiefgekühlt – „los congelados" = Tiefkühlkost', 'Adjektiv'],
+  conserva: ['die Konserve', 'Substantiv f'], cuando: ['wenn, als (ohne Akzent: kein Fragewort)', 'Konjunktion'], dejar: ['lassen, dalassen; liegen lassen', 'Verb'],
+  derecha: ['die rechte Seite – „a la derecha" = rechts', 'Substantiv f'], desayuno: ['das Frühstück', 'Substantiv m'], despensa: ['die Speisekammer; die Vorräte', 'Substantiv f'],
+  devolver: ['zurückgeben', 'Verb'], docena: ['das Dutzend (12 Stück) – „media docena" = 6 Stück', 'Substantiv f'], doler: ['wehtun – „me duele la pierna" = mir tut das Bein weh', 'Verb'],
+  empleado: ['der Angestellte, der Mitarbeiter', 'Substantiv m'], encontrar: ['finden', 'Verb'], entrada: ['der Eingang; die Eintrittskarte', 'Substantiv f'],
+  entregar: ['übergeben, abgeben', 'Verb'], esperar: ['warten; hoffen', 'Verb'], frito: ['frittiert, gebraten – „tomate frito" = Tomatensoße', 'Adjektiv'],
+  fruta: ['das Obst, die Frucht', 'Substantiv f'], galleta: ['der Keks', 'Substantiv f'], gramo: ['das Gramm', 'Substantiv m'], helado: ['das Eis (Speiseeis)', 'Substantiv m'],
+  higiénico: ['hygienisch – „papel higiénico" = Toilettenpapier', 'Adjektiv'], hogar: ['das Zuhause, der Haushalt', 'Substantiv m'], jabón: ['die Seife', 'Substantiv m'],
+  jamón: ['der Schinken – „jamón serrano" = luftgetrockneter Schinken', 'Substantiv m'], javier: ['Javier', 'Name'], junto: ['zusammen', 'Adjektiv/Adverb'], kg: ['Kilogramm (Abkürzung)', 'Abkürzung'],
+  kilo: ['das Kilo', 'Substantiv m'], lata: ['die Dose', 'Substantiv f'], lechuga: ['der (Kopf-)Salat', 'Substantiv f'], legumbre: ['die Hülsenfrucht (Linsen, Bohnen …)', 'Substantiv f'],
+  lenteja: ['die Linse (zum Essen)', 'Substantiv f'], limpieza: ['das Putzen; die Putzmittel', 'Substantiv f'], lista: ['die Liste', 'Substantiv f'], litro: ['der Liter', 'Substantiv m'],
+  lácteo: ['Milch- – „los lácteos" = Milchprodukte', 'Adjektiv'], magdalena: ['die Magdalena (kleiner spanischer Rührkuchen)', 'Substantiv f'], manchego: ['aus La Mancha – „queso manchego" = Manchego (Schafskäse)', 'Adjektiv'],
+  mantequilla: ['die Butter', 'Substantiv f'], mascota: ['das Haustier', 'Substantiv f'], medio: ['halb – „medio kilo" = ein halbes Kilo', 'Adjektiv'],
+  molde: ['die Form – „pan de molde" = Toastbrot', 'Substantiv m'], ocupado: ['beschäftigt; besetzt', 'Adjektiv'], oferta: ['das Angebot', 'Substantiv f'], oliva: ['die Olive – „aceite de oliva" = Olivenöl', 'Substantiv f'],
+  paco: ['Paco (Kurzform von Francisco)', 'Name'], papel: ['das Papier', 'Substantiv m'], paquete: ['das Paket, die Packung', 'Substantiv m'], pasillo: ['der Gang, der Flur', 'Substantiv m'],
+  pasta: ['die Nudeln, die Pasta', 'Substantiv f'], patata: ['die Kartoffel', 'Substantiv f'], perfecto: ['perfekt', 'Adjektiv'], peso: ['das Gewicht – „al peso" = nach Gewicht', 'Substantiv m'],
+  pienso: ['das Trockenfutter (für Tiere); auch: ich denke (von „pensar")', 'Substantiv m'], pierna: ['das Bein', 'Substantiv f'], pilar: ['Pilar (Name); „el pilar" = der Pfeiler', 'Name'], pizza: ['die Pizza', 'Substantiv f'],
+  plátano: ['die Banane', 'Substantiv m'], precio: ['der Preis', 'Substantiv m'], preguntar: ['fragen', 'Verb'], prisa: ['die Eile – „sin prisa" = ohne Eile', 'Substantiv f'],
+  refresco: ['die Limonade, das Erfrischungsgetränk', 'Substantiv m'], reloj: ['die Uhr', 'Substantiv m'], serrano: ['aus den Bergen – „jamón serrano" = Serranoschinken', 'Adjektiv'],
+  si: ['wenn, falls; ob (ohne Akzent!) – „¡pero si …!" = aber … doch!', 'Konjunktion'], tabla: ['die Tafel, das Brett', 'Substantiv f'], tarrina: ['der Becher (Eis, Butter)', 'Substantiv f'],
+  tarro: ['das (Einmach-)Glas', 'Substantiv m'], tinto: ['rot (beim Wein) – „vino tinto" = Rotwein', 'Adjektiv'], tique: ['der Kassenbon, der Beleg', 'Substantiv m'], tomate: ['die Tomate', 'Substantiv m'],
+  total: ['gesamt; die Summe', 'Adjektiv / Substantiv m'], unidad: ['das Stück, die Einheit', 'Substantiv f'], usted: ['Sie (Höflichkeitsform)', 'Pronomen'], vacío: ['leer', 'Adjektiv'],
+  vender: ['verkaufen', 'Verb'], ver: ['sehen – „a ver" = mal sehen', 'Verb'], verdura: ['das Gemüse', 'Substantiv f'], vino: ['der Wein', 'Substantiv m'], visita: ['der Besuch', 'Substantiv f'],
+  yogur: ['der Joghurt', 'Substantiv m'], york: ['„jamón de York" = Kochschinken', 'Name'], acercar: ['nähern, (heran)halten', 'Verb'], apuntar: ['aufschreiben, notieren', 'Verb'], atender: ['bedienen; sich kümmern um', 'Verb']
 };
 const FORMS = {
+  acerque: ['acercar', 'halten Sie hin, nähern Sie – Höflichkeitsform (usted), Imperativ'], apunta: ['apuntar', 'Imperativ (du): schreib auf!'], atiende: ['atender', 'er/sie bedient (e → ie)'],
+  cambian: ['cambiar', 'sie ändern sich, wechseln – 3. Person Plural'], coja: ['coger', 'nehmen Sie – Höflichkeitsform (usted), Imperativ'], da: ['dar', 'er/sie gibt; Sie geben (usted)'],
+  devuelvo: ['devolver', 'ich gebe zurück (o → ue)'], duelen: ['doler', 'sie tun weh (o → ue) – „me duelen las piernas" = mir tun die Beine weh'], encuentras: ['encontrar', 'du findest (o → ue)'],
+  entregado: ['entregar', 'Partizip: gegeben (auf dem Kassenbon: der gegebene Betrag)'], esperamos: ['esperar', 'wir warten'], espero: ['esperar', 'ich warte; ich hoffe'],
+  están: ['estar', 'sie sind (Ort) – „¿dónde están …?" = wo sind …?'], haz: ['hacer', 'Imperativ (du): mach!'], jamones: ['jamón', 'Plural'],
+  mirando: ['mirar', 'Gerundium – „estoy mirando" = ich schaue (gerade)'], necesita: ['necesitar', 'er/sie braucht; Sie brauchen (usted)'], necesitabas: ['necesitar', 'du brauchtest – Imperfekt'],
+  necesite: ['necesitar', 'Subjuntivo – „lo que necesite" = was Sie brauchen'], necesito: ['necesitar', 'ich brauche'], pagado: ['pagar', 'Partizip: bezahlt'],
+  pedí: ['pedir', 'ich bat (um), ich bestellte – Indefinido'], pone: ['poner', '„¿me pone …?" = geben Sie mir …? (beim Einkaufen)'], pregunto: ['preguntar', 'ich frage'],
+  quiere: ['querer', 'er/sie will; Sie möchten (usted)'], tenga: ['tener', 'Subjuntivo – „cuando tenga …" = wenn Sie … haben; „que tenga …" = haben Sie …'],
+  tiene: ['tener', 'er/sie hat; Sie haben (usted) – „aquí tiene" = bitte schön'], vende: ['vender', '„se vende" = wird verkauft'], venga: ['venir', 'kommen Sie – Höflichkeitsform (usted), Imperativ'],
   abre: ['abrir', 'er/sie öffnet – 3. Person Singular Präsens'], abren: ['abrir', 'sie öffnen – 3. Person Plural'], abrimos: ['abrir', 'wir öffnen – 1. Person Plural'],
   acabo: ['acabar', '„acabo de …" = ich habe gerade … – 1. Person Singular'], alguna: ['alguno', 'weibliche Form'], aprende: ['aprender', 'Imperativ (du): lerne! / er/sie lernt'],
   bienvenida: ['bienvenido', 'weibliche Form'], bonitas: ['bonito', 'weiblich Plural'], buen: ['bueno', 'Kurzform vor männlichem Substantiv'],
@@ -2735,7 +3297,7 @@ const FORMS = {
   tiras: ['tirar', 'du wirfst – 2. Person Singular'], vienen: ['venir', 'sie kommen – 3. Person Plural (unregelmäßig)'],
   acertado: ['acertar', 'Partizip – „has acertado" = du hast richtig geantwortet'], ayudarle: ['ayudar', 'ihm/ihr helfen – ayudar + le'], ayudo: ['ayudar', 'ich helfe – 1. Person Singular'],
   bebo: ['beber', 'ich trinke – 1. Person Singular'], busca: ['buscar', 'er/sie sucht – 3. Person Singular'], cierra: ['cerrar', 'er/sie/es schließt (e → ie)'], come: ['comer', 'er/sie isst – 3. Person Singular'],
-  como: ['comer', 'ich esse – 1. Person Singular; sonst bedeutet „como" = wie / als'], compra: ['comprar', 'er/sie kauft – 3. Person Singular'], creo: ['creer', 'ich glaube – „creo que no" = ich glaube nicht'],
+  como: ['comer', 'ich esse – 1. Person Singular; sonst bedeutet „como" = wie / als'], compra: ['comprar', 'er/sie kauft – 3. Person Singular; „la compra" = der Einkauf'], creo: ['creer', 'ich glaube – „creo que no" = ich glaube nicht'],
   cuesta: ['costar', 'es kostet; „le cuesta" = es fällt ihm/ihr schwer (o → ue)'], dice: ['decir', 'er/sie sagt – 3. Person Singular (unregelmäßig)'], duerme: ['dormir', 'er/sie schläft (o → ue)'],
   entiendo: ['entender', 'ich verstehe (e → ie)'], escribiendo: ['escribir', 'Gerundium – „estoy escribiendo" = ich schreibe gerade'], estudiado: ['estudiar', 'Partizip – „hemos estudiado" = wir haben gelernt'],
   estuve: ['estar', 'ich war – Indefinido (Vergangenheit)'], estás: ['estar', 'du bist – „¿cómo estás?" = wie geht es dir?'], ha: ['haber', 'hat (Hilfsverb) – „ha ido bien" = es ist gut gelaufen'],
@@ -2773,7 +3335,18 @@ const PHRASES = [
   ['aquí tienes la vuelta', 'hier ist dein Wechselgeld'], ['con tarjeta', 'mit Karte'], ['claro que sí', 'aber klar!'], ['le cuesta mucho', 'es fällt ihm/ihr schwer'], ['más despacio', 'langsamer'], ['más alto', 'lauter'],
   ['creo que no', 'ich glaube nicht'], ['eso es', 'genau so'], ['qué difícil', 'wie schwer!'], ['por cada', 'für jede(n)'], ['cuaderno de vocabulario', 'das Vokabelheft'], ['ha ido bien', 'es ist gut gelaufen'],
   ['estoy leyendo', 'ich lese gerade'], ['estoy escribiendo', 'ich schreibe gerade'], ['voy a leer', 'ich werde lesen'], ['seis de seis', 'sechs von sechs'], ['con premio', 'mit Bonus'], ['cómo se dice', 'wie sagt man'],
-  ['no tienes bastante dinero', 'du hast nicht genug Geld'], ['qué amable', 'wie nett!']
+  ['no tienes bastante dinero', 'du hast nicht genug Geld'], ['qué amable', 'wie nett!'],
+  // Block 4: Supermarkt
+  ['al lado de', 'neben'], ['al lado del', 'neben dem'], ['al fondo', 'ganz hinten'], ['a la derecha', 'rechts'], ['a la entrada', 'am Eingang'], ['a ver', 'mal sehen'],
+  ['aquí tiene', 'bitte schön (Sie-Form, beim Überreichen)'], ['qué le pongo', 'was darf es sein? (an der Theke)'], ['me pone', 'geben Sie mir … (beim Einkaufen)'],
+  ['algo más', 'sonst noch etwas?'], ['nada más', 'nichts weiter'], ['dos por uno', 'zwei zum Preis von einem (2 x 1)'], ['por ciento', 'Prozent'],
+  ['medio kilo', 'ein halbes Kilo (500 g)'], ['un cuarto de kilo', 'ein Viertelkilo (250 g)'], ['media docena', 'ein halbes Dutzend (6 Stück)'], ['una docena', 'ein Dutzend (12 Stück)'],
+  ['papel higiénico', 'das Toilettenpapier'], ['aceite de oliva', 'das Olivenöl'], ['tomate frito', 'die Tomatensoße'], ['pan de molde', 'das Toastbrot'],
+  ['jamón serrano', 'der Serranoschinken'], ['jamón de york', 'der Kochschinken'], ['queso manchego', 'der Manchego (Schafskäse)'], ['vino tinto', 'der Rotwein'],
+  ['comida para gatos', 'das Katzenfutter'], ['eres un sol', 'du bist ein Schatz'], ['la compra', 'der Einkauf'], ['mi compra', 'mein Einkauf'], ['haz la compra', 'erledige den Einkauf'],
+  ['que tenga un buen día', 'einen schönen Tag noch (Sie-Form)'], ['sin prisa', 'ohne Eile'], ['al peso', 'nach Gewicht'], ['me duelen', 'mir tun … weh'],
+  ['me haces un favor', 'tust du mir einen Gefallen?'], ['lo que necesite', 'was Sie brauchen'], ['se vende', 'wird verkauft'], ['le atiende', 'bedient Sie'],
+  ['me falta', 'mir fehlt'], ['estoy mirando', 'ich schaue nur'], ['de nada', 'gern geschehen']
 ];
 // Spanische Texte der Oberfläche (für die Wörterbuchprüfung)
 const UI_ES = ['Aprende español en tu barrio', '¡Misión cumplida!', 'Misión', '¿Cómo te llamas?', '¡Vamos!', 'Tu nombre', 'Hola'];
@@ -2866,16 +3439,17 @@ function buildMap(def) {
     const frames = PT.frames ? cached(type, () => Array.from({ length: PT.frames }, (_, f) => PT.art(f))) : [cached(type + ':' + v, () => PT.art(v))];
     const bx = (tx + PT.fw / 2) * T, by = (ty + PT.fh) * T, lift = PT.lift || 0;
     const fr = frames[0];
-    const sy = PT.wall ? -1000 : PT.onCounter ? by - 3.5 : by - 4;
-    const e = { kind: 'prop', type, frames, fps: PT.fps || 0, loop: PT.loop || frames.length, x: bx, y: by - lift, ax: fr.width / 2, ay: fr.height, sy, phase: (tx * 7 + ty * 3) % 5, fade: !!PT.fade, fa: 1, light: fr._light || null };
+    const sy = PT.hang ? 1e6 : PT.wall ? -1000 : PT.onCounter ? by - 3.5 : by - 4;
+    const e = { kind: 'prop', type, frames, fps: PT.fps || 0, loop: PT.loop || frames.length, x: bx, y: by - lift, ax: fr.width / 2, ay: fr.height, sy, phase: (tx * 7 + ty * 3) % 5, fade: !!(PT.fade || PT.hang), hang: !!PT.hang, fa: 1, light: fr._light || null };
     M.ents.push(e);
     if (fr._glow) M.glows.push({ x: bx + fr._glow.dx, y: by + fr._glow.dy, r: fr._glow.r, k: type === 'farola' ? 'lantern' : 'soft', gx: bx, gy: by });
     if (PT.sh && !PT.wall && !PT.onCounter) groundShadow(P, bx + 2, by - 2, PT.sh[0], PT.sh[1], 0.24);
     if (PT.solid !== false && !PT.wall && !PT.onCounter) for (let j = 0; j < PT.fh; j++) for (let i = 0; i < PT.fw; i++) setSolid(tx + i, ty + j);
     const rect = PT.fade ? [bx - 8, by - lift - fr.height, 16, fr.height] : [bx - fr.width / 2, by - lift - fr.height, fr.width, fr.height];
-    const base = { es: PT.es, de: PT.de, x: bx, y: by - 6, rect, ent: e, type, tx, ty, fw: PT.fw };
-    if (PT.sign) M.inter.push(Object.assign(base, { kind: 'sign', sign: PT.sign, verb: 'Leer', reach: PT.wall ? 4.5 : 1.6, tapAnywhere: true }));
-    else M.inter.push(Object.assign(base, { kind: 'prop', verb: PT.act ? ACTS[PT.act[0]].verb : 'Mirar', act: PT.act || null, side: !!PT.side, reach: PT.wall ? 3.5 : PT.fw >= 4 ? 2.6 : 1.5 }));
+    const val = x => typeof x === 'function' ? x(v) : x; // Texte können von der Variante abhängen (Regale)
+    const base = { es: val(PT.es), de: val(PT.de), x: bx, y: by - 6, rect, ent: e, type, tx, ty, fw: PT.fw };
+    if (PT.sign) M.inter.push(Object.assign(base, { kind: 'sign', sign: val(PT.sign), verb: 'Leer', reach: PT.wall || PT.hang ? 4.5 : 1.6, tapAnywhere: true }));
+    else M.inter.push(Object.assign(base, { kind: 'prop', verb: PT.verb || (PT.act ? ACTS[PT.act[0]].verb : 'Mirar'), act: PT.act || null, shop: val(PT.shop) || null, side: !!PT.side, reach: PT.wall ? 3.5 : PT.fw >= 4 ? 2.6 : 1.5 }));
     if (type === 'fuente') M.fountainEnt = e;
   }
   // Figuren
@@ -3062,6 +3636,16 @@ const Render = {
       }
       b.globalAlpha = 1;
     }
+    // Verdeckt ein Regal o. Ä. die Spielfigur, zeichnen wir sie halb durchsichtig darüber
+    if (pl && !pl.seat) {
+      const px = pl.x - 6, py = pl.y - 30;
+      for (let i = list.indexOf(pl) + 1; i < list.length; i++) {
+        const e = list[i];
+        if ((e.kind !== 'prop' && e.kind !== 'bld') || e.fade) continue;
+        const w = e.frames[0].width, h = e.frames[0].height, X = e.x - e.ax, Y = e.y - e.ay;
+        if (px < X + w && px + 12 > X && py < Y + h && py + 26 > Y) { b.globalAlpha = 0.42; this.person(b, pl, ox, oy, TI, true); b.globalAlpha = 1; break; }
+      }
+    }
     this.particles(b, M, ox, oy, t);
     this.lighting(b, M, ph, t, ox, oy);
     // Markierungen über Figuren (noch nicht kennengelernt)
@@ -3072,6 +3656,14 @@ const Render = {
       b.fillStyle = '#2a1d17'; b.fillRect(X - 1, Y - 1, 8, 9);
       b.fillStyle = '#ffd34d'; b.fillRect(X, Y, 6, 7);
       b.fillStyle = '#2a1d17'; b.fillRect(X + 2, Y + 1, 2, 3); b.fillRect(X + 2, Y + 5, 2, 1); b.fillRect(X + 2, Y + 8, 2, 1);
+    }
+    // Hinweis nach einer Wegbeschreibung (gelber, hüpfender Pfeil)
+    if (extra && extra.hl) {
+      const h = extra.hl, bob = Math.round(Math.abs(Math.sin(t * 5)) * -4);
+      const X = Math.round(h.x - 4 - ox), Y = Math.round(h.y - 9 + bob - oy);
+      const arrow = (dx, dy, c) => { b.fillStyle = c; b.fillRect(X + 2 + dx, Y + dy, 4, 4); b.fillRect(X + dx, Y + 4 + dy, 8, 1); b.fillRect(X + 1 + dx, Y + 5 + dy, 6, 1); b.fillRect(X + 2 + dx, Y + 6 + dy, 4, 1); b.fillRect(X + 3 + dx, Y + 7 + dy, 2, 1); };
+      for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) arrow(dx, dy, '#2a1d17');
+      arrow(0, 0, '#ffd34d');
     }
     // Zielhinweis über dem gewählten Objekt
     if (extra && extra.focus) {
@@ -3087,7 +3679,7 @@ const Render = {
     g.imageSmoothingEnabled = false;
     g.drawImage(this.buf, 0, 0, bw, bh, Math.round(-(this.camX - ox) * S), Math.round(-(this.camY - oy) * S), bw * S, bh * S);
   },
-  person(b, e, ox, oy, TI) {
+  person(b, e, ox, oy, TI, ghost) {
     if (e.seat) { // auf der Bank
       const img = TI(e.frames.sit[e.fr === 3 ? 1 : 0]);
       b.drawImage(img, Math.round(e.seat.x - 9 - ox), Math.round(e.seat.y - oy));
@@ -3097,7 +3689,7 @@ const Render = {
       b.drawImage(TI(e.frames.sit[e.fr === 3 ? 1 : 0]), Math.round(e.x - 9 - ox), Math.round(e.y - 24 - oy)); // Tisch davor verdeckt den Schoß
       return;
     }
-    b.drawImage(SHADOW_SPR, Math.round(e.x - 7 - ox), Math.round(e.y - 3 - oy));
+    if (!ghost) b.drawImage(SHADOW_SPR, Math.round(e.x - 7 - ox), Math.round(e.y - 3 - oy));
     const img = TI(e.frames[e.dir][e.fr]);
     b.drawImage(img, Math.round(e.x - 9 - ox), Math.round(e.y - 33 - oy));
   },
@@ -3450,7 +4042,7 @@ const Dlg = {
   },
   start(key, npc) {
     Pop.hide(); Game.stopWalking(); Say.hide();
-    this.def = DIALOGS[key]; this.npc = npc; this.signKey = null; S.tmp = {};
+    this.def = DIALOGS[key]; this.npc = npc; this.signKey = null; S.tmp = {}; this.after = null;
     if (npc) {
       const N = NPCS[npc.id];
       this.head(N.name, N.role + ' · ' + N.place, N.mood, Game.portrait('npc:' + npc.id, N.look));
@@ -3567,6 +4159,7 @@ const Dlg = {
     if (this.npc) this.npc.dir = this.npc.dir0;
     this.npc = null;
     Game.save(); UI.updateHud(); UI.refreshControls();
+    const after = this.after; this.after = null; if (after) after(); // z. B. Kassenbon nach dem Bezahlen
   },
   num(k) { if (this.active && !this.typing && Pay.active) { Pay.num(k); return; } if (this.active && !this.typing && this.opts.length >= k) this.choose(k - 1); }
 };
@@ -3578,6 +4171,8 @@ const UI = {
     Pop.init(); Dlg.init(); Voice.init(); Say.init();
     $('#bVocab').onclick = () => this.vocabPanel();
     $('#bOpts').onclick = () => this.optionsPanel();
+    $('#bBag').onclick = () => Shop.bagPanel();
+    $('#cart').onclick = () => Shop.cartPanel();
     $('#panel').addEventListener('click', e => { if (e.target.id === 'panel') this.closePanel(); });
     addEventListener('pointerdown', e => { const t = e.pointerType === 'touch' || e.pointerType === 'pen'; if (t !== this.touch) { this.touch = t; this.refreshControls(); } }, true);
     this.touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
@@ -3601,7 +4196,7 @@ const UI = {
     const due = Srs.dueCount();
     $('#vcount').textContent = due ? String(due) : '';
     $('#bVocab').title = 'Vokabelheft' + (due ? ' · ' + due + ' fällig' : '');
-    Money.show(0);
+    Money.show(0); Shop.hud();
     if (q.next && q.count && q.count() >= q.total) { S.quest = q.next; Game.questDone('¡Misión cumplida!', q.doneDe || ''); this.updateHud(); }
   },
   refreshControls() { Game.refreshPrompt && Game.refreshPrompt(true); },
@@ -3730,10 +4325,10 @@ const Money = {
   }
 };
 
-// ---------- Bezahlen im Café (läuft im Dialog) ----------
+// ---------- Bezahlen im Café und an der Supermarktkasse (läuft im Dialog) ----------
 const Pay = {
   active: false, box: null,
-  price() { return menuItem(S.tmp.order).c; },
+  price() { return S.tmp.price != null ? S.tmp.price : menuItem(S.tmp.order).c; },
   sum() { return (S.tmp.tray || []).reduce((a, b) => a + b, 0); },
   render(box) {
     this.active = true; this.box = box; S.tmp.tray = S.tmp.tray || [];
@@ -3763,19 +4358,20 @@ const Pay = {
     const given = this.sum(), price = this.price();
     if (!given) return;
     this.active = false;
-    const v = S.tmp.v = { given: eurosES(given), givenDe: fmtEUR(given) };
+    const v = S.tmp.v = Object.assign(S.tmp.v || {}, { given: eurosES(given), givenDe: fmtEUR(given) });
+    const here = S.tmp.usted ? 'Aquí tiene.' : 'Aquí tienes.';
     if (given < price) {
       v.missing = eurosES(price - given); v.missingDe = fmtEUR(price - given);
-      Dlg.said('Aquí tienes.'); Dlg.go('payShort'); return;
+      Dlg.said(here); Dlg.go('payShort'); return;
     }
-    Money.add(-price); S.tmp.tray = [];
+    Money.add(-price); S.tmp.tray = []; S.tmp.given = given;
     S.stats.pay = (S.stats.pay || 0) + 1;
-    if (given === price) { S.stats.payExact = (S.stats.payExact || 0) + 1; Dlg.said('Aquí tienes.'); Dlg.go('payExact'); return; }
+    if (given === price) { S.stats.payExact = (S.stats.payExact || 0) + 1; Dlg.said(here); Dlg.go('payExact'); return; }
     v.change = eurosES(given - price); v.changeDe = fmtEUR(given - price);
-    Dlg.said('Aquí tienes.'); Dlg.go('payChange');
+    Dlg.said(here); Dlg.go('payChange');
   },
   card() {
-    this.active = false; S.tmp.tray = [];
+    this.active = false; S.tmp.tray = []; S.tmp.card = true;
     Money.add(-this.price());
     Dlg.said('¿Puedo pagar con tarjeta?'); Dlg.go('card');
   }
@@ -3881,9 +4477,9 @@ const Srs = {
   },
   // Antwortmöglichkeiten: aus dem Heft, sonst aus dem Grundwortschatz
   pool() {
-    const p = S.vocab.map(v => [v.es, cleanDe(v.de)]).concat(TUTOR_WORDS.map(w => [w[0], w[1]]), Object.values(PROP_TYPES).map(t => [t.es, t.de]));
+    const p = S.vocab.map(v => [v.es, cleanDe(v.de)]).concat(TUTOR_WORDS.map(w => [w[0], w[1]]), Object.values(PROP_TYPES).map(t => [t.es, t.de]), Object.values(PRODUCTS).map(t => [t.es, cleanDe(t.de)]));
     const seen = new Set(), out = [];
-    for (const [es, de] of p) { const k = es.toLowerCase(); if (!de || seen.has(k)) continue; seen.add(k); out.push([es, de]); }
+    for (const [es, de] of p) { if (typeof es !== 'string' || typeof de !== 'string') continue; const k = es.toLowerCase(); if (!de || seen.has(k)) continue; seen.add(k); out.push([es, de]); }
     return out;
   },
   choices(v, dir) { // dir 'de': deutsche Antworten · 'es': spanische Antworten
@@ -4027,6 +4623,435 @@ const Trainer = {
   enter() { if (!this.active) return false; if (this.answered) this.next(); return true; }
 };
 
+// ---- shop.js ----
+// =====================================================================
+// Supermarkt: Produkte, Angebote, Korb, Kasse, Kassenbon,
+// Einkaufstasche und Rosas Einkaufsliste
+// =====================================================================
+
+// ---------- Verpackungen: [Einzahl, Mehrzahl, Geschlecht, ohne Artikel] ----------
+const PACKS = {
+  barra: ['barra', 'barras', 'f'], paquete: ['paquete', 'paquetes', 'm'], caja: ['caja', 'cajas', 'f'], tarro: ['tarro', 'tarros', 'm'],
+  bote: ['bote', 'botes', 'm'], botella: ['botella', 'botellas', 'f'], lata: ['lata', 'latas', 'f'], bolsa: ['bolsa', 'bolsas', 'f'],
+  litro: ['litro', 'litros', 'm'], docena: ['docena', 'docenas', 'f'], media: ['media docena', 'medias docenas', 'f', true], tarrina: ['tarrina', 'tarrinas', 'f']
+};
+
+// ---------- Produkte ----------
+// es: mit Artikel · n: nach „de" · pl: Mehrzahl · c: Preis in Cent (bei w: pro Kilo) · sec: Regal · ic: Bildchen
+const PRODUCTS = {
+  // Gang 1: Obst & Gemüse (nach Gewicht)
+  manzanas: { es: 'las manzanas', n: 'manzanas', pl: true, de: 'die Äpfel', deN: 'Äpfel', w: true, c: 220, sec: 'fruta', ic: ['fruit', '#c8423a'] },
+  platanos: { es: 'los plátanos', n: 'plátanos', pl: true, de: 'die Bananen', deN: 'Bananen', w: true, c: 180, sec: 'fruta', ic: ['banana', '#f2cf3c'] },
+  naranjas: { es: 'las naranjas', n: 'naranjas', pl: true, de: 'die Orangen', deN: 'Orangen', w: true, c: 160, sec: 'fruta', ic: ['fruit', '#e8892a'] },
+  tomates: { es: 'los tomates', n: 'tomates', pl: true, de: 'die Tomaten', deN: 'Tomaten', w: true, c: 240, sec: 'verdura', ic: ['tomato', '#d8402e'] },
+  patatas: { es: 'las patatas', n: 'patatas', pl: true, de: 'die Kartoffeln', deN: 'Kartoffeln', w: true, c: 120, sec: 'verdura', ic: ['potato', '#c9a063'] },
+  lechuga: { es: 'la lechuga', n: 'lechuga', npl: 'lechugas', g: 'f', de: 'der Salat', deU: ['ein Salatkopf', 'Salatköpfe'], c: 90, sec: 'verdura', ic: ['lettuce', '#6aa84f'] },
+  // Gang 2: Brot & Frühstück
+  barra: { es: 'el pan', n: 'pan', pack: 'barra', rec: 'Barra de pan', de: 'das Brot', deU: ['ein Baguette', 'Baguettes'], c: 90, sec: 'pan', ic: ['baguette', '#d9a050'] },
+  molde: { es: 'el pan de molde', n: 'pan de molde', pack: 'paquete', de: 'das Toastbrot', deU: ['eine Packung Toastbrot', 'Packungen Toastbrot'], c: 150, sec: 'pan', ic: ['loaf', '#e8c88a'] },
+  magdalenas: { es: 'las magdalenas', n: 'magdalenas', pl: true, pack: 'paquete', de: 'die Magdalenas', deU: ['eine Packung Magdalenas', 'Packungen Magdalenas'], c: 180, sec: 'pan', ic: ['muffin', '#e0a040'] },
+  huevos6: { es: 'los huevos', n: 'huevos', pl: true, pack: 'media', rec: 'Huevos (6)', base: 'huevo', amt: 6, de: 'die Eier', deU: ['6 Eier', 'Packungen mit 6 Eiern'], c: 140, sec: 'huevos', ic: ['eggs', '#cdb995', '#f4ecdc'] },
+  huevos12: { es: 'los huevos', n: 'huevos', pl: true, pack: 'docena', rec: 'Huevos (12)', base: 'huevo', amt: 12, de: 'die Eier', deU: ['12 Eier (ein Dutzend)', 'Packungen mit 12 Eiern'], c: 250, sec: 'huevos', ic: ['eggs', '#b9a07a', '#e8c8a0'] },
+  galletas: { es: 'las galletas', n: 'galletas', pl: true, pack: 'paquete', de: 'die Kekse', deU: ['eine Packung Kekse', 'Packungen Kekse'], c: 130, sec: 'huevos', ic: ['biscuit', '#c98a3a', '#3d7bd0'] },
+  cafe: { es: 'el café', n: 'café', pack: 'paquete', de: 'der Kaffee', deU: ['eine Packung Kaffee', 'Packungen Kaffee'], c: 320, sec: 'desayuno', ic: ['bag', '#5a3a26', '#c94a3a'] },
+  cereales: { es: 'los cereales', n: 'cereales', pl: true, pack: 'caja', de: 'die Cornflakes', deU: ['eine Packung Cornflakes', 'Packungen Cornflakes'], c: 240, sec: 'desayuno', ic: ['box', '#e8b830', '#d84a3a'] },
+  mermelada: { es: 'la mermelada', n: 'mermelada', pack: 'tarro', de: 'die Marmelade', deU: ['ein Glas Marmelade', 'Gläser Marmelade'], c: 190, sec: 'desayuno', ic: ['jar', '#b83a4a', '#e8e0d0'] },
+  // Gang 3: Vorräte, Tierfutter, Haushalt
+  arroz: { es: 'el arroz', n: 'arroz', pack: 'paquete', de: 'der Reis', deU: ['eine Packung Reis', 'Packungen Reis'], c: 130, sec: 'despensa1', ic: ['bag', '#f4f1e8', '#d8a030'] },
+  pasta: { es: 'la pasta', n: 'pasta', pack: 'paquete', de: 'die Nudeln', deU: ['eine Packung Nudeln', 'Packungen Nudeln'], c: 100, sec: 'despensa1', ic: ['bagT', '#3d7bd0', '#e8d080'] },
+  lentejas: { es: 'las lentejas', n: 'lentejas', pl: true, pack: 'bote', de: 'die Linsen', deU: ['ein Glas Linsen', 'Gläser Linsen'], c: 110, sec: 'despensa1', ic: ['jar', '#8a5a2a', '#e8e0d0'] },
+  aceite: { es: 'el aceite de oliva', n: 'aceite de oliva', pack: 'botella', de: 'das Olivenöl', deU: ['eine Flasche Olivenöl', 'Flaschen Olivenöl'], c: 650, sec: 'despensa2', ic: ['bottle', '#a8b030', '#2f5a2a'] },
+  tomate: { es: 'el tomate frito', n: 'tomate frito', pack: 'bote', de: 'die Tomatensoße', deU: ['ein Glas Tomatensoße', 'Gläser Tomatensoße'], c: 90, sec: 'despensa2', ic: ['jar', '#c8302a', '#f2d040'] },
+  atun: { es: 'el atún', n: 'atún', pack: 'lata', de: 'der Thunfisch', deU: ['eine Dose Thunfisch', 'Dosen Thunfisch'], c: 120, sec: 'despensa2', ic: ['canL', '#3d6ab0', '#e8e8e0'] },
+  gatoLata: { es: 'la comida para gatos', n: 'comida para gatos', pack: 'lata', de: 'das Katzenfutter', deU: ['eine Dose Katzenfutter', 'Dosen Katzenfutter'], c: 90, sec: 'mascotas', ic: ['canL', '#e8892a', '#5a3a26'] },
+  piensoGato: { es: 'el pienso para gatos', n: 'pienso para gatos', pack: 'bolsa', de: 'das Trockenfutter für Katzen', deU: ['ein Beutel Katzen-Trockenfutter', 'Beutel Katzen-Trockenfutter'], c: 390, sec: 'mascotas', ic: ['sack', '#8a4ab0', '#f2c33c'] },
+  piensoPerro: { es: 'el pienso para perros', n: 'pienso para perros', pack: 'bolsa', de: 'das Hundefutter', deU: ['ein Beutel Hundefutter', 'Beutel Hundefutter'], c: 450, sec: 'mascotas', ic: ['sack', '#c8442f', '#f4f1e8'] },
+  papel: { es: 'el papel higiénico', n: 'papel higiénico', pack: 'paquete', de: 'das Toilettenpapier', deU: ['eine Packung Toilettenpapier', 'Packungen Toilettenpapier'], c: 290, sec: 'hogar', ic: ['rolls', '#f4f4f0', '#7ab0e0'] },
+  jabon: { es: 'el jabón', n: 'jabón', pack: 'bote', de: 'die Seife', deU: ['eine Flasche Flüssigseife', 'Flaschen Flüssigseife'], c: 140, sec: 'hogar', ic: ['pump', '#7ac0a0'] },
+  // Gang 4: Kühlregal, Getränke, Tiefkühltruhe
+  leche: { es: 'la leche', n: 'leche', pack: 'litro', de: 'die Milch', deU: ['ein Liter Milch', 'Liter Milch'], c: 100, sec: 'lacteos', ic: ['carton', '#f4f4f0', '#3d7bd0'] },
+  yogures: { es: 'los yogures', n: 'yogures', pl: true, pack: 'paquete', de: 'die Joghurts', deU: ['eine Packung Joghurt (4 Becher)', 'Packungen Joghurt'], c: 160, sec: 'lacteos', ic: ['yogurt', '#f4f4f0', '#e886a8'] },
+  mantequilla: { es: 'la mantequilla', n: 'mantequilla', pack: 'paquete', de: 'die Butter', deU: ['ein Stück Butter', 'Stück Butter'], c: 210, sec: 'lacteos', ic: ['butter', '#f2e08a', '#3d7bd0'] },
+  agua: { es: 'el agua', n: 'agua', pack: 'botella', de: 'das Wasser', deU: ['eine Flasche Wasser', 'Flaschen Wasser'], c: 60, sec: 'bebidas1', ic: ['bottleW', '#a8d8f0', '#3d7bd0'] },
+  zumo: { es: 'el zumo de naranja', n: 'zumo de naranja', pack: 'litro', de: 'der Orangensaft', deU: ['ein Liter Orangensaft', 'Liter Orangensaft'], c: 190, sec: 'bebidas1', ic: ['carton', '#f2a030', '#3f8a3e'] },
+  refresco: { es: 'el refresco de limón', n: 'refresco de limón', pack: 'lata', de: 'die Zitronenlimonade', deU: ['eine Dose Zitronenlimonade', 'Dosen Zitronenlimonade'], c: 70, sec: 'bebidas1', ic: ['can', '#f2e040', '#3f8a3e'] },
+  cerveza: { es: 'la cerveza', n: 'cerveza', pack: 'lata', de: 'das Bier', deU: ['eine Dose Bier', 'Dosen Bier'], c: 80, sec: 'bebidas2', ic: ['can', '#d8b030', '#c8302a'] },
+  vino: { es: 'el vino tinto', n: 'vino tinto', pack: 'botella', de: 'der Rotwein', deU: ['eine Flasche Rotwein', 'Flaschen Rotwein'], c: 450, sec: 'bebidas2', ic: ['wine', '#5a1a2a', '#f4ecd8'] },
+  helado: { es: 'el helado', n: 'helado', pack: 'tarrina', de: 'das Eis', deU: ['ein Becher Eis', 'Becher Eis'], c: 290, sec: 'congelados', ic: ['tub', '#f4e0c0', '#8a4a2a'] },
+  pizza: { es: 'la pizza', n: 'pizza', npl: 'pizzas', g: 'f', de: 'die Tiefkühlpizza', deU: ['eine Tiefkühlpizza', 'Tiefkühlpizzas'], c: 250, sec: 'congelados', ic: ['pizza', '#e8c060', '#c8302a'] },
+  // Frischetheke (nach Gewicht, Preis pro Kilo)
+  jamon: { es: 'el jamón serrano', n: 'jamón serrano', de: 'der Serranoschinken', deN: 'Serranoschinken', w: true, deli: true, c: 2400, ic: ['ham', '#a8443a', '#f4e8dc'] },
+  queso: { es: 'el queso manchego', n: 'queso manchego', de: 'der Manchego (Schafskäse)', deN: 'Manchego', w: true, deli: true, c: 1600, ic: ['cheese', '#e8c45a', '#f6e8a8'] },
+  chorizo: { es: 'el chorizo', n: 'chorizo', de: 'die Chorizo (Paprikawurst)', deN: 'Chorizo', w: true, deli: true, c: 2000, ic: ['sausage', '#a8302a', '#e8d0b0'] },
+  york: { es: 'el jamón de York', n: 'jamón de York', de: 'der Kochschinken', deN: 'Kochschinken', w: true, deli: true, c: 1200, ic: ['york', '#f0a8a0', '#f8e0d8'] }
+};
+for (const id in PRODUCTS) PRODUCTS[id].id = id;
+const DELI = ['jamon', 'queso', 'chorizo', 'york'];
+
+// ---------- Regale ----------
+const SECTIONS = {
+  fruta: { es: 'la fruta', de: 'das Obst', title: 'Fruta', aisle: 1, where: 'a la entrada', whereDe: 'am Eingang', items: ['manzanas', 'platanos', 'naranjas'] },
+  verdura: { es: 'la verdura', de: 'das Gemüse', title: 'Verdura', aisle: 1, where: 'a la entrada', whereDe: 'am Eingang', items: ['tomates', 'patatas', 'lechuga'] },
+  pan: { es: 'el pan', de: 'das Brot', title: 'Pan', sign: 'PAN', aisle: 2, items: ['barra', 'molde', 'magdalenas'] },
+  huevos: { es: 'los huevos', de: 'die Eier', title: 'Huevos y galletas', sign: 'HUEVOS', aisle: 2, items: ['huevos6', 'huevos12', 'galletas'] },
+  desayuno: { es: 'el desayuno', de: 'das Frühstück', title: 'Desayuno', sign: 'DESAYUNO', aisle: 2, items: ['cafe', 'cereales', 'mermelada'] },
+  ofertas: { es: 'las ofertas', de: 'die Angebote', title: 'Ofertas del día', aisle: 2, items: () => Object.keys(Shop.offers()) },
+  despensa1: { es: 'el arroz y la pasta', de: 'Reis und Nudeln', title: 'Arroz, pasta y legumbres', sign: 'ARROZ', aisle: 3, items: ['arroz', 'pasta', 'lentejas'] },
+  despensa2: { es: 'las conservas', de: 'die Konserven', title: 'Aceite y conservas', sign: 'CONSERVAS', aisle: 3, items: ['aceite', 'tomate', 'atun'] },
+  mascotas: { es: 'la comida para mascotas', de: 'das Tierfutter', title: 'Mascotas', sign: 'MASCOTAS', aisle: 3, items: ['gatoLata', 'piensoGato', 'piensoPerro'] },
+  hogar: { es: 'la limpieza', de: 'die Putzmittel', title: 'Hogar y limpieza', sign: 'HOGAR', aisle: 3, items: ['papel', 'jabon'] },
+  lacteos: { es: 'los lácteos', de: 'die Milchprodukte', title: 'Lácteos', sign: 'LÁCTEOS', aisle: 4, where: 'en la nevera', whereDe: 'im Kühlregal', items: ['leche', 'yogures', 'mantequilla'] },
+  bebidas1: { es: 'las bebidas', de: 'die Getränke', title: 'Agua, zumos y refrescos', sign: 'BEBIDAS', aisle: 4, where: 'en la nevera', whereDe: 'im Kühlregal', items: ['agua', 'zumo', 'refresco'] },
+  bebidas2: { es: 'las bebidas', de: 'die Getränke', title: 'Cerveza y vino', sign: 'BEBIDAS', aisle: 4, where: 'en la nevera', whereDe: 'im Kühlregal', items: ['cerveza', 'vino'] },
+  congelados: { es: 'los congelados', de: 'die Tiefkühlkost', title: 'Congelados', sign: 'HELADOS', aisle: 4, where: 'en el congelador', whereDe: 'in der Tiefkühltruhe', items: ['helado', 'pizza'] }
+};
+const AISLES = { 1: ['Fruta y verdura', 'Obst und Gemüse'], 2: ['Pan y desayuno', 'Brot und Frühstück'], 3: ['Despensa y mascotas', 'Vorräte und Tierbedarf'], 4: ['Lácteos y bebidas', 'Milchprodukte und Getränke'] };
+// Angebote: nur Packungsware
+const OFFER_POOL = ['leche', 'yogures', 'mantequilla', 'galletas', 'magdalenas', 'molde', 'cafe', 'cereales', 'mermelada', 'arroz', 'pasta', 'aceite', 'atun', 'tomate', 'zumo', 'refresco', 'cerveza', 'gatoLata', 'papel', 'helado', 'pizza'];
+const BAG_FEE = 10;
+// Rosas Einkaufsliste: [Grundware, Menge (Stück, Eier oder Gramm), spanisch, deutsch]
+const ROSA_LIST = [
+  ['barra', 1, 'una barra de pan', 'ein Baguette'], ['leche', 1, 'un litro de leche', 'einen Liter Milch'], ['leche', 2, 'dos litros de leche', 'zwei Liter Milch'],
+  ['huevo', 6, 'seis huevos', 'sechs Eier'], ['huevo', 12, 'una docena de huevos', 'ein Dutzend Eier'],
+  ['tomates', 500, 'medio kilo de tomates', 'ein halbes Kilo Tomaten'], ['naranjas', 1000, 'un kilo de naranjas', 'ein Kilo Orangen'],
+  ['manzanas', 1000, 'un kilo de manzanas', 'ein Kilo Äpfel'], ['patatas', 2000, 'dos kilos de patatas', 'zwei Kilo Kartoffeln'],
+  ['platanos', 500, 'medio kilo de plátanos', 'ein halbes Kilo Bananen'], ['arroz', 1, 'un paquete de arroz', 'eine Packung Reis'],
+  ['aceite', 1, 'una botella de aceite de oliva', 'eine Flasche Olivenöl'], ['tomate', 2, 'dos botes de tomate frito', 'zwei Gläser Tomatensoße'],
+  ['galletas', 1, 'un paquete de galletas', 'eine Packung Kekse'], ['yogures', 1, 'un paquete de yogures', 'eine Packung Joghurt'],
+  ['mantequilla', 1, 'un paquete de mantequilla', 'ein Stück Butter'], ['cafe', 1, 'un paquete de café', 'eine Packung Kaffee'],
+  ['queso', 200, 'doscientos gramos de queso manchego', '200 Gramm Manchego'], ['jamon', 100, 'cien gramos de jamón serrano', '100 Gramm Serranoschinken'],
+  ['gatoLata', 2, 'dos latas de comida para gatos', 'zwei Dosen Katzenfutter'], ['lechuga', 1, 'una lechuga', 'einen Salatkopf'], ['agua', 2, 'dos botellas de agua', 'zwei Flaschen Wasser']
+];
+
+// ---------- Mengen auf Spanisch ----------
+// zufällig, aber pro Tag gleich
+function seeded(n) { let a = (n * 2654435761) >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const numG = (n, g) => g === 'f' ? numES(n).replace(/uno$/, 'una') : numM(n);
+function kgES(g) {
+  if (g === 250) return 'un cuarto de kilo';
+  if (g === 500) return 'medio kilo';
+  if (g === 750) return 'tres cuartos de kilo';
+  if (g < 1000) return numES(g) + ' gramos';
+  const k = Math.floor(g / 1000), r = g % 1000, base = k === 1 ? 'un kilo' : numM(k) + ' kilos';
+  return !r ? base : r === 500 ? base + ' y medio' : base + ' y ' + numES(r) + ' gramos';
+}
+const kgDe = g => g < 1000 ? g + ' g' : String(g / 1000).replace('.', ',') + ' kg';
+function qtyES(id, q) {
+  const p = PRODUCTS[id];
+  if (p.w) return kgES(q) + ' de ' + p.n;
+  if (!p.pack) return q === 1 ? (p.g === 'f' ? 'una ' : 'un ') + p.n : numG(q, p.g) + ' ' + p.npl;
+  const [s1, s2, g, noArt] = PACKS[p.pack];
+  return (q === 1 ? (noArt ? '' : g === 'f' ? 'una ' : 'un ') + s1 : numG(q, g) + ' ' + s2) + ' de ' + p.n;
+}
+function qtyDe(id, q) {
+  const p = PRODUCTS[id];
+  if (p.w) return kgDe(q) + ' ' + p.deN;
+  return q === 1 ? p.deU[0] : q + ' ' + p.deU[1];
+}
+// „a, b y c"
+function joinES(a) { return a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1]; }
+function joinDe(a) { return a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' und ' + a[a.length - 1]; }
+const delES = es => /^el /.test(es) ? 'del ' + es.slice(3) : 'de ' + es; // „al lado del arroz"
+function datDe(de, pl) { // „die Milch" → „der Milch" (neben …)
+  const m = /^(der|die|das) (.+)$/.exec(cleanDe(de)); if (!m) return cleanDe(de);
+  if (pl) return 'den ' + (/[ns]$/.test(m[2]) ? m[2] : m[2] + 'n');
+  return (m[1] === 'die' ? 'der ' : 'dem ') + m[2];
+}
+
+// ---------- Laden ----------
+const Shop = {
+  st() { S.cart = S.cart || []; S.bag = S.bag || []; S.shop = S.shop || { lists: 0, buys: 0, spent: 0 }; return S.shop; },
+  count() { return (S && S.cart) ? S.cart.length : 0; },
+  // Angebote wechseln jeden Tag: ein „2 x 1" und ein „−20 %"
+  offers(day = dayNum()) {
+    if (this._of && this._of.day === day) return this._of.o;
+    const r = seeded(day * 7 + 3), a = OFFER_POOL[Math.floor(r() * OFFER_POOL.length)];
+    let b = a; while (b === a || PRODUCTS[b].c % 50) b = OFFER_POOL[Math.floor(r() * OFFER_POOL.length)]; // −20 % ergibt so glatte 10-Cent-Beträge
+    const o = { [a]: '2x1', [b]: '-20' };
+    this._of = { day, o };
+    return o;
+  },
+  offerES(o) { return o === '2x1' ? 'dos por uno' : 'veinte por ciento menos'; },
+  unitPrice(id) { const p = PRODUCTS[id]; return this.offers()[id] === '-20' ? Math.round(p.c * 0.8 / 10) * 10 : p.c; },
+  fullCost(id, q) { const p = PRODUCTS[id]; return p.w ? Math.round(p.c * q / 10000) * 10 : q * p.c; },
+  cost(id, q) {
+    const p = PRODUCTS[id], o = this.offers()[id];
+    if (p.w) return this.fullCost(id, q);
+    if (o === '2x1') return Math.ceil(q / 2) * p.c;
+    return q * this.unitPrice(id);
+  },
+  // ---------- Korb ----------
+  inCart(id) { const e = (S.cart || []).find(x => x.id === id); return e ? e.q : 0; },
+  cartSet(id, q) {
+    this.st();
+    const e = S.cart.find(x => x.id === id);
+    if (q <= 0) S.cart = S.cart.filter(x => x.id !== id);
+    else if (e) e.q = q; else S.cart.push({ id, q });
+    Game.dirty = true; this.hud();
+  },
+  cartAdd(id, q) { this.cartSet(id, this.inCart(id) + q); },
+  bill(bag) {
+    const lines = (S.cart || []).map(({ id, q }) => {
+      const p = PRODUCTS[id], full = this.fullCost(id, q), cost = this.cost(id, q);
+      return { id, q, name: p.rec || cap(p.n), qty: p.w ? kgDe(q) + ' × ' + fmtEUR(p.c) + '/kg' : q + ' × ' + fmtEUR(p.c), full, cost, disc: full - cost, offer: p.w ? null : this.offers()[id] || null };
+    });
+    const total = lines.reduce((a, l) => a + l.cost, 0) + (bag ? BAG_FEE : 0);
+    return { lines, bag: !!bag, total };
+  },
+  total() { return this.bill(false).total; },
+  cartES() { return joinES((S.cart || []).map(e => qtyES(e.id, e.q))); },
+  cartDe() { return joinDe((S.cart || []).map(e => qtyDe(e.id, e.q))); },
+  // ---------- Kasse (Dialog mit Pilar) ----------
+  totalGo() {
+    const t = this.bill(S.tmp.bag).total;
+    S.tmp.price = t; S.tmp.usted = true;
+    S.tmp.v = Object.assign(S.tmp.v || {}, { total: eurosES(t), totalDe: fmtEUR(t) });
+    return S.money >= t ? 'total' : 'short';
+  },
+  paid() {
+    const st = this.st(), r = this.bill(S.tmp.bag);
+    r.card = !!S.tmp.card; r.given = r.card ? 0 : (S.tmp.given || r.total); r.t = Date.now();
+    for (const l of r.lines) {
+      const e = S.bag.find(x => x.id === l.id);
+      if (e) { e.q += l.q; e.c += l.cost; } else S.bag.push({ id: l.id, q: l.q, c: l.cost });
+    }
+    S.cart = []; st.buys = (st.buys || 0) + 1; st.spent = (st.spent || 0) + r.total; st.last = r;
+    meet('pilar');
+    Dlg.after = () => this.receipt(r);
+    this.hud(); Game.save();
+  },
+  // ---------- Frischetheke (Paco) ----------
+  deliOpts() {
+    const o = DELI.map(id => { const p = PRODUCTS[id]; return { t: cap(p.n) + ', por favor.', d: cleanDe(p.de) + ', bitte.', go: 'd2', fx: () => { S.tmp.deli = id; } }; });
+    o.push({ t: 'Nada, gracias. Solo estoy mirando.', d: 'Nichts, danke. Ich schaue nur.', go: 'dno' });
+    return o;
+  },
+  gramOpts() {
+    return [100, 200, 250, 500].map(g => ({ t: '¿Me pone ' + kgES(g) + '?', d: 'Geben Sie mir ' + kgDe(g) + '?', go: 'd3', fx: () => { S.tmp.g = g; this.cartAdd(S.tmp.deli, g); } }));
+  },
+  deliES() { const id = S.tmp.deli, g = S.tmp.g; return 'Aquí tiene: ' + qtyES(id, g) + '. Son ' + eurosES(this.fullCost(id, g)) + '. ¿Algo más?'; },
+  deliDe() { const id = S.tmp.deli, g = S.tmp.g; return 'Bitte schön: ' + qtyDe(id, g) + '. Das macht ' + fmtEUR(this.fullCost(id, g)) + '. Sonst noch etwas? (Bezahlt wird an der Kasse.)'; },
+  // ---------- „¿Dónde está …?" (Javier) ----------
+  whereOpts() {
+    const want = [], L = this.st().list;
+    if (L && L.state === 'active') for (const i of L.items) { const it = ROSA_LIST[i]; if (this.have(it[0]) < it[1]) want.push(it[0] === 'huevo' ? 'huevos6' : it[0]); }
+    const seen = new Set(), out = [];
+    for (const id of want.concat(shuffle(Object.keys(PRODUCTS)))) {
+      const p = PRODUCTS[id]; if (seen.has(p.es)) continue; seen.add(p.es); out.push(id); if (out.length === 3) break;
+    }
+    const o = out.map(id => { const p = PRODUCTS[id]; return { t: '¿Dónde ' + (p.pl ? 'están ' : 'está ') + p.es + '?', d: 'Wo ' + (p.pl ? 'sind ' : 'ist ') + cleanDe(p.de) + '?', go: 'jw', fx: () => { S.tmp.find = id; } }; });
+    o.push({ t: 'Nada más, gracias.', d: 'Nichts weiter, danke.', go: 'jbye' });
+    return o;
+  },
+  neighbor(p) { const s = SECTIONS[p.sec], i = s.items.indexOf(p.id), c = s.items.slice(i + 1).concat(s.items.slice(0, i).reverse()); const k = c.find(k => PRODUCTS[k].es !== p.es); return k ? PRODUCTS[k] : null; },
+  whereES(id = S.tmp.find) {
+    const p = PRODUCTS[id], v = p.pl ? ' están ' : ' está ';
+    if (p.deli) return cap(p.es) + v + 'en la charcutería, al fondo a la derecha. Allí le atiende Paco.';
+    const s = SECTIONS[p.sec], nb = this.neighbor(p);
+    return cap(p.es) + v + 'en el pasillo ' + numES(s.aisle) + (s.where ? ', ' + s.where : '') + (nb ? ', al lado ' + delES(nb.es) : '') + '.';
+  },
+  whereDe(id = S.tmp.find) {
+    const p = PRODUCTS[id], v = p.pl ? ' sind ' : ' ist ', D = cap(cleanDe(p.de));
+    if (p.deli) return D + v + 'an der Frischetheke, ganz hinten rechts. Dort bedient Sie Paco.';
+    const s = SECTIONS[p.sec], nb = this.neighbor(p);
+    return D + v + 'in Gang ' + s.aisle + (s.whereDe ? ', ' + s.whereDe : '') + (nb ? ', neben ' + datDe(nb.de, nb.pl) : '') + '.';
+  },
+  // Regal kurz markieren, nachdem Javier es erklärt hat
+  point(id = S.tmp.find) {
+    const p = PRODUCTS[id], M = Game.M; if (!M || !p) return;
+    const it = M.inter.find(i => p.deli ? i.type === 'deli' : i.shop === p.sec);
+    if (it) Game.hl = { x: it.x, y: it.rect ? it.rect[1] - 3 : it.y - 20, t: 9 };
+  },
+  // ---------- Einkaufstasche ----------
+  have(base) {
+    let n = 0;
+    for (const e of S.bag || []) { const p = PRODUCTS[e.id]; if (!p || (p.base || e.id) !== base) continue; n += p.w ? e.q : e.q * (p.amt || 1); }
+    return n;
+  },
+  // ---------- Rosas Einkaufsliste ----------
+  list() {
+    const st = this.st(), t = dayNum();
+    let L = st.list;
+    if (!L || ((L.state === 'done' || L.state === 'no') && L.day !== t)) {
+      const r = seeded(t * 13 + 5), pick = [], bases = new Set();
+      const order = ROSA_LIST.map((x, i) => [r(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+      for (const i of order) { const b = ROSA_LIST[i][0]; if (bases.has(b)) continue; bases.add(b); pick.push(i); if (pick.length === 3) break; }
+      L = st.list = { day: t, items: pick, state: 'new' };
+    }
+    return L;
+  },
+  listItems() { const L = this.st().list; return L ? L.items.map(i => ROSA_LIST[i]) : []; },
+  listES() { return joinES(this.listItems().map(x => x[2])); },
+  listDe() { return joinDe(this.listItems().map(x => x[3])); },
+  listAccept() { const L = this.list(); L.state = 'active'; L.day = dayNum(); Game.save(); this.hud(); },
+  listDecline() { const L = this.list(); L.state = 'no'; L.day = dayNum(); },
+  missing() { return this.listItems().filter(x => this.have(x[0]) < x[1]); },
+  listGo() { return this.missing().length ? 'rbad' : 'rok'; },
+  listBadES() {
+    const m = this.missing();
+    if (!(S.bag || []).length) return '¡Uy! Pero si tu bolsa está vacía. Necesito ' + joinES(m.map(x => x[2])) + '.';
+    return '¡Uy, esto no es lo que te pedí! Me falta ' + joinES(m.map(x => x[2])) + '.';
+  },
+  listBadDe() {
+    const m = this.missing();
+    if (!(S.bag || []).length) return 'Oh! Deine Tasche ist ja leer. Ich brauche ' + joinDe(m.map(x => x[3])) + '.';
+    return 'Oh, das ist nicht das, worum ich dich gebeten habe! Mir fehlt noch: ' + joinDe(m.map(x => x[3])) + '.';
+  },
+  // Rosa nimmt ihre Sachen, zahlt sie zurück und gibt Trinkgeld
+  listDeliver() {
+    const st = this.st(), L = st.list;
+    let refund = 0;
+    for (const [base, need] of this.listItems()) {
+      let rest = need;
+      for (const e of S.bag) {
+        const p = PRODUCTS[e.id]; if (rest <= 0 || (p.base || e.id) !== base) continue;
+        const take = p.w ? Math.min(e.q, rest) : Math.min(e.q, Math.ceil(rest / (p.amt || 1))); // angebrochene Packungen nimmt sie ganz
+        const part = Math.round(e.c * take / e.q);
+        refund += part; e.c -= part; e.q -= take; rest -= p.w ? take : take * (p.amt || 1);
+      }
+    }
+    S.bag = S.bag.filter(e => e.q > 0);
+    refund = Math.round(refund / 10) * 10;
+    const tip = [200, 250, 300][Math.floor(seeded(dayNum() * 3 + 1)() * 3)];
+    Money.add(refund + tip);
+    L.state = 'done'; L.day = dayNum(); st.lists = (st.lists || 0) + 1; st.tips = (st.tips || 0) + tip;
+    S.tmp.v = Object.assign(S.tmp.v || {}, { refund: eurosES(refund), refundDe: fmtEUR(refund), tip: eurosES(tip), tipDe: fmtEUR(tip) });
+    this.hud(); Game.save();
+  },
+  // ---------- Oberfläche ----------
+  hud() {
+    if (!S) return;
+    const c = $('#cart'), n = this.count(), inShop = Game.mapId === 'super';
+    if (c) {
+      c.hidden = !(inShop || n);
+      c.innerHTML = '<b>La cesta</b> ' + (n ? n + ' · ' + fmtEUR(this.total()) : 'vacía');
+    }
+    const b = $('#bcount');
+    if (b) { const L = S.shop && S.shop.list, act = L && L.state === 'active'; b.textContent = act ? '!' : (S.bag || []).length ? String(S.bag.length) : ''; b.classList.toggle('list', !!act); }
+  },
+  word(text, cls = '') { return '<span class="' + cls + '" data-ctx="' + esc(text) + '">' + wordsHTML(text) + '</span>'; },
+  tagHTML(p) {
+    const o = p.w ? null : this.offers()[p.id];
+    const unit = p.w ? 'kg' : p.pack ? PACKS[p.pack][0] : 'unidad';
+    let h = '<span class="ptag">' + (o === '-20' ? '<s>' + fmtEUR(p.c) + '</s> ' : '') + fmtEUR(p.w ? p.c : this.unitPrice(p.id)) + '<small> / ' + unit + '</small></span>';
+    if (o) h += '<span class="poff">' + (o === '2x1' ? '2 x 1' : '−20 %') + '</span>';
+    return h;
+  },
+  // Regal ansehen und Ware in den Korb legen
+  shelf(sec) {
+    const s = SECTIONS[sec]; if (!s) return;
+    this.st(); this.sec = sec;
+    const ids = typeof s.items === 'function' ? s.items() : s.items;
+    let h = '<div class="sh"><h2>' + this.word(s.title) + '</h2><span class="tag">' + (s.aisle ? 'Pasillo ' + s.aisle : '') + '</span><button class="sb" data-close aria-label="Schließen">✕</button></div>';
+    h += '<p class="hint">' + esc(cap(s.de)) + (sec === 'ofertas' ? ' · Heute im Angebot – die Preise gelten an der Kasse.' : ' · Tippe auf + oder −, um etwas in den Korb zu legen.') + '</p><div class="prods">';
+    for (const id of ids) {
+      const p = PRODUCTS[id], q = this.inCart(id);
+      h += '<div class="prod' + (q ? ' on' : '') + '"><img class="pic" alt="" src="' + productIcon(p) + '"><div class="pi">' + this.word(cap(p.es), 'pn') + '<small>' + esc(cleanDe(p.de)) + '</small><div>' + this.tagHTML(p) + '</div></div>';
+      if (p.w) h += '<div class="pq"><button class="sb" data-m="' + id + '" aria-label="weniger"' + (q ? '' : ' disabled') + '>−</button><span class="qv">' + (q ? kgDe(q) : '–') + '</span><button class="sb" data-p="' + id + '" aria-label="ein halbes Kilo mehr">+½ kg</button></div>';
+      else h += '<div class="pq"><button class="sb" data-m="' + id + '" aria-label="weniger"' + (q ? '' : ' disabled') + '>−</button><span class="qv">' + (q || '–') + '</span><button class="sb" data-p="' + id + '" aria-label="mehr">+</button></div>';
+      h += '</div>';
+    }
+    h += '</div>' + this.cartBar();
+    const P = UI.panel(h); P.querySelector('.sheet').classList.add('shop');
+    this.bindShop(P, () => this.shelf(sec));
+  },
+  cartBar() {
+    const n = this.count();
+    return '<div class="cbar"><span>' + (n ? '<b>' + n + (n === 1 ? ' Produkt' : ' Produkte') + '</b> im Korb · ' + fmtEUR(this.total()) : 'Der Korb ist leer.') + '<small>Geldbeutel: ' + fmtEUR(S.money) + '</small></span><button class="btn sec" data-cart>Korb ▸</button></div>';
+  },
+  bindShop(P, redraw) {
+    P.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const id = b.dataset.p, p = PRODUCTS[id]; if (this.inCart(id) >= (p.w ? 5000 : 9)) { UI.toast('Mehr passt nicht in den Korb.'); return; } this.cartAdd(id, p.w ? 500 : 1); redraw(); });
+    P.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const id = b.dataset.m, p = PRODUCTS[id]; this.cartSet(id, this.inCart(id) - (p.w ? (p.deli ? this.inCart(id) : 500) : 1)); redraw(); });
+    const c = P.querySelector('[data-cart]'); if (c) c.onclick = () => this.cartPanel();
+  },
+  cartPanel() {
+    this.st();
+    const b = this.bill(false);
+    let h = '<div class="sh"><h2>' + this.word('La cesta') + '</h2><span class="tag">Korb</span><button class="sb" data-close aria-label="Schließen">✕</button></div>';
+    if (!b.lines.length) h += '<div class="empty">Dein Korb ist leer. Tippe im Supermarkt auf ein Regal und lege Produkte in den Korb. Bezahlt wird an der Kasse bei Pilar.</div>';
+    else {
+      h += '<div class="prods">' + b.lines.map(l => {
+        const p = PRODUCTS[l.id];
+        return '<div class="prod"><img class="pic" alt="" src="' + productIcon(p) + '"><div class="pi">' + this.word(cap(qtyES(l.id, l.q)), 'pn') + '<small>' + esc(qtyDe(l.id, l.q)) + '</small><div><span class="ptag">' + (l.disc ? '<s>' + fmtEUR(l.full) + '</s> ' : '') + fmtEUR(l.cost) + '</span>' + (l.offer ? '<span class="poff">' + (l.offer === '2x1' ? '2 x 1' : '−20 %') + '</span>' : '') + '</div></div>' +
+          '<div class="pq"><button class="sb" data-m="' + l.id + '" aria-label="weniger">−</button><button class="sb" data-p="' + l.id + '" aria-label="mehr">+</button></div></div>';
+      }).join('') + '</div>';
+      const short = b.total > S.money;
+      h += '<div class="ctot"><span>' + this.word('Total') + '</span><b>' + fmtEUR(b.total) + '</b></div>';
+      h += '<p class="hint">' + (short ? '<b style="color:var(--terra)">Dein Geld reicht nicht (' + fmtEUR(S.money) + ').</b> Leg etwas zurück. ' : 'Geldbeutel: ' + fmtEUR(S.money) + '. ') + 'Bezahlen: an der Kasse bei Pilar (vorne rechts). Mit Tüte kommen 10 Cent dazu.</p>';
+      h += '<div class="row"><button class="btn sec" data-clear>Alles zurücklegen</button></div>';
+    }
+    const P = UI.panel(h); P.querySelector('.sheet').classList.add('shop');
+    this.bindShop(P, () => this.cartPanel());
+    const cl = P.querySelector('[data-clear]'); if (cl) cl.onclick = () => { S.cart = []; this.hud(); Game.dirty = true; this.cartPanel(); };
+  },
+  bagPanel() {
+    this.st();
+    const L = S.shop.list;
+    let h = '<div class="sh"><h2>' + this.word('Mi bolsa') + '</h2><span class="tag">Einkaufstasche</span><button class="sb" data-close aria-label="Schließen">✕</button></div>';
+    if (L && L.state === 'active') {
+      h += '<div class="rlist"><h3>' + this.word('La lista de Rosa') + '</h3><ul>' + this.listItems().map(x => { const ok = this.have(x[0]) >= x[1]; return '<li class="' + (ok ? 'ok' : '') + '"><i>' + (ok ? '✓' : '') + '</i>' + this.word(x[2]) + '<small>' + esc(x[3]) + '</small></li>'; }).join('') + '</ul><p class="hint">' + (this.missing().length ? 'Kauf alles im Supermarkt und bring es Rosa (Plaza de la Fuente).' : 'Alles da! Bring die Sachen zu Rosa auf die Plaza de la Fuente.') + '</p></div>';
+    }
+    if (!(S.bag || []).length) h += '<div class="empty">Deine Einkaufstasche ist leer. Was du im Supermarkt kaufst, landet hier.</div>';
+    else h += '<div class="prods">' + S.bag.map(e => { const p = PRODUCTS[e.id]; return p ? '<div class="prod"><img class="pic" alt="" src="' + productIcon(p) + '"><div class="pi">' + this.word(cap(qtyES(e.id, e.q)), 'pn') + '<small>' + esc(qtyDe(e.id, e.q)) + '</small></div></div>' : ''; }).join('') + '</div><p class="hint">Deine Einkäufe bleiben in der Tasche – bald kommen sie in deine Wohnung (Kühlschrank, Katzenfutter …).</p>';
+    if (S.shop.last) h += '<div class="row"><button class="btn sec" data-rec>Letzter Kassenbon</button></div>';
+    const P = UI.panel(h); P.querySelector('.sheet').classList.add('shop');
+    const r = P.querySelector('[data-rec]'); if (r) r.onclick = () => this.receipt(S.shop.last);
+  },
+  // Kassenbon (alle Wörter antippbar)
+  receipt(r) {
+    if (!r) return;
+    const d = new Date(r.t || Date.now()), ln = (a, b, c, cls = '') => '<div class="rl ' + cls + '">' + this.word(a, 'rn') + '<span class="rq">' + esc(b || '') + '</span><span class="rp">' + esc(c || '') + '</span></div>';
+    let h = '<div class="sh"><h2>' + this.word('El tique') + '</h2><span class="tag">Kassenbon</span><button class="sb" data-close aria-label="Schließen">✕</button></div><div class="tique">';
+    h += '<div class="rh">' + this.word('SUPERMERCADO DEL BARRIO') + '<br>' + this.word('Calle de las Flores, 9') + '<br>' + pad2(d.getDate()) + '/' + pad2(d.getMonth() + 1) + '/' + d.getFullYear() + '  ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + '</div>';
+    for (const l of r.lines) {
+      h += ln(l.name, l.qty, fmtEUR(l.full).replace(' €', ''));
+      if (l.disc) h += ln(l.offer === '2x1' ? 'Oferta dos por uno' : 'Oferta veinte por ciento', '', '−' + fmtEUR(l.disc).replace(' €', ''), 'disc');
+    }
+    if (r.bag) h += ln('Bolsa', '', fmtEUR(BAG_FEE).replace(' €', ''));
+    h += ln('TOTAL', '', fmtEUR(r.total), 'tot');
+    if (r.card) h += ln('Pagado con tarjeta', '', fmtEUR(r.total));
+    else { h += ln('Entregado', '', fmtEUR(r.given)); h += ln('Cambio', '', fmtEUR(r.given - r.total)); }
+    h += '<div class="rf">' + this.word('¡Gracias por su visita!') + '</div></div>';
+    h += '<p class="hint">Tippe auf ein Wort für die Übersetzung. Den Bon findest du auch in deiner Einkaufstasche.</p><div class="row"><button class="btn" data-ok style="margin-left:auto">Fertig ✓</button></div>';
+    const P = UI.panel(h); P.querySelector('.sheet').classList.add('shop');
+    P.querySelector('[data-ok]').onclick = () => UI.closePanel();
+  },
+  // Spieler will mit vollem Korb hinaus
+  blockExit() {
+    const p = Game.player, M = Game.M;
+    Game.stopWalking(); Game.marker = null;
+    p.y = (M.h - 2) * T + 12; p.dir = 2; Game.lastTile = Game.tileIndex(p.x, p.y);
+    Say.show('¡Perdone! Primero tiene que pagar en la caja.', 'Entschuldigung! Sie müssen zuerst an der Kasse bezahlen.', 'Pilar ruft dir nach. Bezahle bei ihr – oder leg im Korb alles zurück.');
+  },
+  // Schilder im Laden
+  offerSign() {
+    const o = this.offers(), lines = [['Ofertas de hoy:', 'Heutige Angebote:']];
+    for (const id in o) { const p = PRODUCTS[id]; lines.push([cap(p.n) + ': ' + (o[id] === '2x1' ? 'dos por uno. Compra dos y paga uno.' : 'veinte por ciento menos. Ahora a ' + eurosES(this.unitPrice(id)) + '.'), cleanDe(p.de) + ': ' + (o[id] === '2x1' ? '2 für 1 – kauf zwei, zahl eins.' : '20 % billiger – jetzt ' + fmtEUR(this.unitPrice(id)) + '.')]); }
+    lines.push(['Las ofertas cambian cada día.', 'Die Angebote wechseln jeden Tag.']);
+    return { title: 'Ofertas', lines };
+  },
+  aisleSign(n) {
+    const lines = Object.keys(SECTIONS).filter(k => SECTIONS[k].aisle === n && typeof SECTIONS[k].items !== 'function').map(k => {
+      const s = SECTIONS[k], ps = s.items.map(id => PRODUCTS[id]).filter((p, i, a) => a.findIndex(x => x.es === p.es) === i);
+      return [s.title + ': ' + joinES(ps.map(p => p.es)) + '.', cleanDe(cap(s.de)) + ': ' + joinDe(ps.map(p => cleanDe(p.de))) + '.'];
+    });
+    return { title: 'Pasillo ' + n + ' · ' + AISLES[n][0], lines };
+  },
+  deliSign() {
+    return { title: 'Charcutería · Precios', lines: DELI.map(id => { const p = PRODUCTS[id]; return [cap(p.n) + ': ' + fmtEUR(p.c) + ' el kilo', cleanDe(p.de) + ': ' + fmtEUR(p.c) + ' pro Kilo']; }).concat([['Se vende al peso: cien gramos, un cuarto, medio kilo…', 'Verkauf nach Gewicht: 100 Gramm, ein Viertelkilo, ein halbes Kilo …']]) };
+  }
+};
+// Alle spanischen Texte des Ladens (für die Wörterbuch-Prüfung)
+function shopTexts() {
+  const out = [];
+  for (const id in PRODUCTS) { const p = PRODUCTS[id]; out.push(p.es, p.n, p.rec || ''); for (const q of p.w ? [100, 200, 250, 500, 1000, 1500, 2000, 2500, 3000] : [1, 2, 3, 4, 5, 6, 7, 8, 9]) out.push(qtyES(id, q)); }
+  for (const k in PACKS) out.push(PACKS[k][0], PACKS[k][1]);
+  for (const k in SECTIONS) out.push(SECTIONS[k].es, SECTIONS[k].title, SECTIONS[k].where || '');
+  for (const n in AISLES) out.push(AISLES[n][0]);
+  ROSA_LIST.forEach(x => out.push(x[2]));
+  return out;
+}
+
 // ---- main.js ----
 // =====================================================================
 // Spiel: Zustand, Schleife, Bewegung, Interaktion, Speichern, Titel
@@ -4037,14 +5062,15 @@ const SPEED = 74; // Pixel pro Sekunde
 const START = { tx: 18, ty: 31, dir: 0 }; // vor deiner Haustür
 
 const Game = {
-  mapId: null, M: null, player: null, path: null, pending: null, focus: null,
+  mapId: null, M: null, player: null, path: null, pending: null, focus: null, hl: null,
   t: 0, last: 0, busy: false, marker: null, markerA: 0, lastTile: -1, dirty: false, saveT: 0, walkT: 0, stuckT: 0,
   ptr: null, joy: null, title: true, titleT: 0, portraits: {}, phase: 'day', phaseT: 0, pendingAct: null,
 
   newState(name, gender, look) {
     return {
-      v: 3, name, gender, look, map: 'town', x: START.tx * T + 8, y: START.ty * T + 12, dir: START.dir, mem: {}, tmp: {}, vocab: [], quest: 'cafe', from: null, acts: {},
+      v: 4, name, gender, look, map: 'town', x: START.tx * T + 8, y: START.ty * T + 12, dir: START.dir, mem: {}, tmp: {}, vocab: [], quest: 'cafe', from: null, acts: {},
       money: START_MONEY, job: { day: 0, n: 0, total: 0, earned: 0, seen: {} }, srs: { sessions: 0, answers: 0, streak: 0, last: -1 }, stats: {},
+      cart: [], bag: [], shop: { lists: 0, buys: 0, spent: 0 },
       settings: { tts: true, auto: false, rate: 0.9, voice: '', deHints: true, deAlways: false, ai: false, tod: 'auto' }, introDone: false, created: Date.now(), ts: Date.now()
     };
   },
@@ -4062,7 +5088,12 @@ const Game = {
     s.stats = s.stats || {};
     for (const v of s.vocab) { v.box = v.box || 0; v.due = v.due || 0; }
     if ((o.v || 1) < 3 && s.quest === 'libre') s.quest = 'deberes';
-    s.v = 3;
+    // Block 4: Supermarkt, Einkaufstasche, Rosas Liste
+    s.cart = Array.isArray(s.cart) ? s.cart.filter(e => PRODUCTS[e.id]) : [];
+    s.bag = Array.isArray(s.bag) ? s.bag.filter(e => PRODUCTS[e.id]) : [];
+    s.shop = Object.assign({ lists: 0, buys: 0, spent: 0 }, s.shop || {});
+    if ((o.v || 1) < 4 && s.quest === 'libre') s.quest = 'compra';
+    s.v = 4;
     return s;
   },
   snapshot() { if (!S) return null; const o = Object.assign({}, S); delete o.tmp; return o; },
@@ -4099,9 +5130,10 @@ const Game = {
     this.mapId = id; this.M = World.get(id);
     if (this.player) { this.player.x = x; this.player.y = y; this.player.dir = dir; this.player.sy = y; this.player.seat = null; }
     this.lastTile = this.tileIndex(x, y);
-    this.path = null; this.pending = null;
+    this.path = null; this.pending = null; this.hl = null;
     Render.follow(this.M, x, y, true);
     this.updateLocation(true);
+    if (S) Shop.hud();
   },
   tileIndex(x, y) { return Math.floor((y - 2) / T) * (this.M ? this.M.w : 1) + Math.floor(x / T); },
   updateLocation(force) {
@@ -4142,6 +5174,11 @@ const Game = {
       if (it.face != null) p.dir = it.face;
       Dlg.sign(it.sign);
     } else if (it.kind === 'prop') {
+      if (it.shop) { // Regal: hingehen, dann Ware ansehen
+        if (!this.inReach(it)) { this.walkTo(it); return; }
+        const dx = it.x - p.x, dy = it.y - p.y; p.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : 3) : (dy < 0 ? 2 : 0);
+        Shop.shelf(it.shop); return;
+      }
       if (this.pendingAct) { const k = this.pendingAct; this.pendingAct = null; this.doAct(it, k); return; }
       const [sx, sy] = Render.toScreen(it.x, it.rect ? it.rect[1] : it.y - 16);
       Pop.card(it.es, it.de, sx, sy, it.act, it);
@@ -4303,7 +5340,7 @@ const Game = {
     this.last = now; this.t += dt;
     if (this.title) this.updateTitle(dt); else if (this.player) this.update(dt);
     this.phaseT -= dt; if (this.phaseT <= 0) { this.phaseT = 5; this.updatePhase(); }
-    if (this.M) Render.draw(this.M, this.t, this.title ? null : { player: this.player, focus: this.blocked() ? null : this.focus, marker: this.marker, markerA: this.markerA }, this.phase);
+    if (this.M) Render.draw(this.M, this.t, this.title ? null : { player: this.player, focus: this.blocked() ? null : this.focus, marker: this.marker, markerA: this.markerA, hl: this.hl }, this.phase);
     requestAnimationFrame(n => this.loop(n));
   },
   updateTitle(dt) {
@@ -4319,9 +5356,10 @@ const Game = {
   animateNPCs(dt) {
     for (const e of this.M.ents) if (e.awakeT > 0) e.awakeT -= dt;
     const p = this.player;
-    for (const e of this.M.ents) if (e.fade) { // Baumkronen durchsichtig, wenn man dahinter steht
-      const behind = p && !this.title && p.y < e.y - 2 && p.y > e.y - e.ay + 12 && Math.abs(p.x - e.x) < e.ax - 4;
-      e.fa += ((behind ? 0.45 : 1) - e.fa) * Math.min(1, dt * 8);
+    for (const e of this.M.ents) if (e.fade) { // Baumkronen und Hängeschilder durchsichtig, wenn man dahinter/darunter steht
+      const behind = p && !this.title && (e.hang ? Math.abs(p.x - e.x) < e.ax + 5 && p.y > e.y - e.ay && p.y - 28 < e.y
+        : p.y < e.y - 2 && p.y > e.y - e.ay + 12 && Math.abs(p.x - e.x) < e.ax - 4);
+      e.fa += ((behind ? (e.hang ? 0.3 : 0.45) : 1) - e.fa) * Math.min(1, dt * 8);
     }
     for (const n of this.M.npcs) {
       n.blinkT -= dt;
@@ -4363,13 +5401,14 @@ const Game = {
     if (ti !== this.lastTile) {
       this.lastTile = ti;
       const to = M.trig.get(ti);
-      if (to) { this.transition(to); }
+      if (to) { if (this.mapId === 'super' && Shop.count()) Shop.blockExit(); else this.transition(to); }
       this.updateLocation();
     }
     this.animateNPCs(dt);
     updateBirds(M, dt, p.x, p.y);
     updateBalls(M, dt);
     updateFx(M, dt, this.viewRect());
+    if (this.hl && (this.hl.t -= dt) <= 0) this.hl = null;
     this.focus = this.findFocus();
     this.refreshPrompt();
     let fx = p.x, fy = p.y, inset = 0;

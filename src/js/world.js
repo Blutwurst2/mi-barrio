@@ -53,16 +53,17 @@ function buildMap(def) {
     const frames = PT.frames ? cached(type, () => Array.from({ length: PT.frames }, (_, f) => PT.art(f))) : [cached(type + ':' + v, () => PT.art(v))];
     const bx = (tx + PT.fw / 2) * T, by = (ty + PT.fh) * T, lift = PT.lift || 0;
     const fr = frames[0];
-    const sy = PT.wall ? -1000 : PT.onCounter ? by - 3.5 : by - 4;
-    const e = { kind: 'prop', type, frames, fps: PT.fps || 0, loop: PT.loop || frames.length, x: bx, y: by - lift, ax: fr.width / 2, ay: fr.height, sy, phase: (tx * 7 + ty * 3) % 5, fade: !!PT.fade, fa: 1, light: fr._light || null };
+    const sy = PT.hang ? 1e6 : PT.wall ? -1000 : PT.onCounter ? by - 3.5 : by - 4;
+    const e = { kind: 'prop', type, frames, fps: PT.fps || 0, loop: PT.loop || frames.length, x: bx, y: by - lift, ax: fr.width / 2, ay: fr.height, sy, phase: (tx * 7 + ty * 3) % 5, fade: !!(PT.fade || PT.hang), hang: !!PT.hang, fa: 1, light: fr._light || null };
     M.ents.push(e);
     if (fr._glow) M.glows.push({ x: bx + fr._glow.dx, y: by + fr._glow.dy, r: fr._glow.r, k: type === 'farola' ? 'lantern' : 'soft', gx: bx, gy: by });
     if (PT.sh && !PT.wall && !PT.onCounter) groundShadow(P, bx + 2, by - 2, PT.sh[0], PT.sh[1], 0.24);
     if (PT.solid !== false && !PT.wall && !PT.onCounter) for (let j = 0; j < PT.fh; j++) for (let i = 0; i < PT.fw; i++) setSolid(tx + i, ty + j);
     const rect = PT.fade ? [bx - 8, by - lift - fr.height, 16, fr.height] : [bx - fr.width / 2, by - lift - fr.height, fr.width, fr.height];
-    const base = { es: PT.es, de: PT.de, x: bx, y: by - 6, rect, ent: e, type, tx, ty, fw: PT.fw };
-    if (PT.sign) M.inter.push(Object.assign(base, { kind: 'sign', sign: PT.sign, verb: 'Leer', reach: PT.wall ? 4.5 : 1.6, tapAnywhere: true }));
-    else M.inter.push(Object.assign(base, { kind: 'prop', verb: PT.act ? ACTS[PT.act[0]].verb : 'Mirar', act: PT.act || null, side: !!PT.side, reach: PT.wall ? 3.5 : PT.fw >= 4 ? 2.6 : 1.5 }));
+    const val = x => typeof x === 'function' ? x(v) : x; // Texte können von der Variante abhängen (Regale)
+    const base = { es: val(PT.es), de: val(PT.de), x: bx, y: by - 6, rect, ent: e, type, tx, ty, fw: PT.fw };
+    if (PT.sign) M.inter.push(Object.assign(base, { kind: 'sign', sign: val(PT.sign), verb: 'Leer', reach: PT.wall || PT.hang ? 4.5 : 1.6, tapAnywhere: true }));
+    else M.inter.push(Object.assign(base, { kind: 'prop', verb: PT.verb || (PT.act ? ACTS[PT.act[0]].verb : 'Mirar'), act: PT.act || null, shop: val(PT.shop) || null, side: !!PT.side, reach: PT.wall ? 3.5 : PT.fw >= 4 ? 2.6 : 1.5 }));
     if (type === 'fuente') M.fountainEnt = e;
   }
   // Figuren
@@ -249,6 +250,16 @@ const Render = {
       }
       b.globalAlpha = 1;
     }
+    // Verdeckt ein Regal o. Ä. die Spielfigur, zeichnen wir sie halb durchsichtig darüber
+    if (pl && !pl.seat) {
+      const px = pl.x - 6, py = pl.y - 30;
+      for (let i = list.indexOf(pl) + 1; i < list.length; i++) {
+        const e = list[i];
+        if ((e.kind !== 'prop' && e.kind !== 'bld') || e.fade) continue;
+        const w = e.frames[0].width, h = e.frames[0].height, X = e.x - e.ax, Y = e.y - e.ay;
+        if (px < X + w && px + 12 > X && py < Y + h && py + 26 > Y) { b.globalAlpha = 0.42; this.person(b, pl, ox, oy, TI, true); b.globalAlpha = 1; break; }
+      }
+    }
     this.particles(b, M, ox, oy, t);
     this.lighting(b, M, ph, t, ox, oy);
     // Markierungen über Figuren (noch nicht kennengelernt)
@@ -259,6 +270,14 @@ const Render = {
       b.fillStyle = '#2a1d17'; b.fillRect(X - 1, Y - 1, 8, 9);
       b.fillStyle = '#ffd34d'; b.fillRect(X, Y, 6, 7);
       b.fillStyle = '#2a1d17'; b.fillRect(X + 2, Y + 1, 2, 3); b.fillRect(X + 2, Y + 5, 2, 1); b.fillRect(X + 2, Y + 8, 2, 1);
+    }
+    // Hinweis nach einer Wegbeschreibung (gelber, hüpfender Pfeil)
+    if (extra && extra.hl) {
+      const h = extra.hl, bob = Math.round(Math.abs(Math.sin(t * 5)) * -4);
+      const X = Math.round(h.x - 4 - ox), Y = Math.round(h.y - 9 + bob - oy);
+      const arrow = (dx, dy, c) => { b.fillStyle = c; b.fillRect(X + 2 + dx, Y + dy, 4, 4); b.fillRect(X + dx, Y + 4 + dy, 8, 1); b.fillRect(X + 1 + dx, Y + 5 + dy, 6, 1); b.fillRect(X + 2 + dx, Y + 6 + dy, 4, 1); b.fillRect(X + 3 + dx, Y + 7 + dy, 2, 1); };
+      for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) arrow(dx, dy, '#2a1d17');
+      arrow(0, 0, '#ffd34d');
     }
     // Zielhinweis über dem gewählten Objekt
     if (extra && extra.focus) {
@@ -274,7 +293,7 @@ const Render = {
     g.imageSmoothingEnabled = false;
     g.drawImage(this.buf, 0, 0, bw, bh, Math.round(-(this.camX - ox) * S), Math.round(-(this.camY - oy) * S), bw * S, bh * S);
   },
-  person(b, e, ox, oy, TI) {
+  person(b, e, ox, oy, TI, ghost) {
     if (e.seat) { // auf der Bank
       const img = TI(e.frames.sit[e.fr === 3 ? 1 : 0]);
       b.drawImage(img, Math.round(e.seat.x - 9 - ox), Math.round(e.seat.y - oy));
@@ -284,7 +303,7 @@ const Render = {
       b.drawImage(TI(e.frames.sit[e.fr === 3 ? 1 : 0]), Math.round(e.x - 9 - ox), Math.round(e.y - 24 - oy)); // Tisch davor verdeckt den Schoß
       return;
     }
-    b.drawImage(SHADOW_SPR, Math.round(e.x - 7 - ox), Math.round(e.y - 3 - oy));
+    if (!ghost) b.drawImage(SHADOW_SPR, Math.round(e.x - 7 - ox), Math.round(e.y - 3 - oy));
     const img = TI(e.frames[e.dir][e.fr]);
     b.drawImage(img, Math.round(e.x - 9 - ox), Math.round(e.y - 33 - oy));
   },

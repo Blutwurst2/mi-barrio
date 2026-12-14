@@ -240,7 +240,7 @@ const Dlg = {
   },
   start(key, npc) {
     Pop.hide(); Game.stopWalking(); Say.hide();
-    this.def = DIALOGS[key]; this.npc = npc; this.signKey = null; S.tmp = {};
+    this.def = DIALOGS[key]; this.npc = npc; this.signKey = null; S.tmp = {}; this.after = null;
     if (npc) {
       const N = NPCS[npc.id];
       this.head(N.name, N.role + ' · ' + N.place, N.mood, Game.portrait('npc:' + npc.id, N.look));
@@ -357,6 +357,7 @@ const Dlg = {
     if (this.npc) this.npc.dir = this.npc.dir0;
     this.npc = null;
     Game.save(); UI.updateHud(); UI.refreshControls();
+    const after = this.after; this.after = null; if (after) after(); // z. B. Kassenbon nach dem Bezahlen
   },
   num(k) { if (this.active && !this.typing && Pay.active) { Pay.num(k); return; } if (this.active && !this.typing && this.opts.length >= k) this.choose(k - 1); }
 };
@@ -368,6 +369,8 @@ const UI = {
     Pop.init(); Dlg.init(); Voice.init(); Say.init();
     $('#bVocab').onclick = () => this.vocabPanel();
     $('#bOpts').onclick = () => this.optionsPanel();
+    $('#bBag').onclick = () => Shop.bagPanel();
+    $('#cart').onclick = () => Shop.cartPanel();
     $('#panel').addEventListener('click', e => { if (e.target.id === 'panel') this.closePanel(); });
     addEventListener('pointerdown', e => { const t = e.pointerType === 'touch' || e.pointerType === 'pen'; if (t !== this.touch) { this.touch = t; this.refreshControls(); } }, true);
     this.touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
@@ -391,7 +394,7 @@ const UI = {
     const due = Srs.dueCount();
     $('#vcount').textContent = due ? String(due) : '';
     $('#bVocab').title = 'Vokabelheft' + (due ? ' · ' + due + ' fällig' : '');
-    Money.show(0);
+    Money.show(0); Shop.hud();
     if (q.next && q.count && q.count() >= q.total) { S.quest = q.next; Game.questDone('¡Misión cumplida!', q.doneDe || ''); this.updateHud(); }
   },
   refreshControls() { Game.refreshPrompt && Game.refreshPrompt(true); },

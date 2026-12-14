@@ -8,14 +8,15 @@ const SPEED = 74; // Pixel pro Sekunde
 const START = { tx: 18, ty: 31, dir: 0 }; // vor deiner Haustür
 
 const Game = {
-  mapId: null, M: null, player: null, path: null, pending: null, focus: null,
+  mapId: null, M: null, player: null, path: null, pending: null, focus: null, hl: null,
   t: 0, last: 0, busy: false, marker: null, markerA: 0, lastTile: -1, dirty: false, saveT: 0, walkT: 0, stuckT: 0,
   ptr: null, joy: null, title: true, titleT: 0, portraits: {}, phase: 'day', phaseT: 0, pendingAct: null,
 
   newState(name, gender, look) {
     return {
-      v: 3, name, gender, look, map: 'town', x: START.tx * T + 8, y: START.ty * T + 12, dir: START.dir, mem: {}, tmp: {}, vocab: [], quest: 'cafe', from: null, acts: {},
+      v: 4, name, gender, look, map: 'town', x: START.tx * T + 8, y: START.ty * T + 12, dir: START.dir, mem: {}, tmp: {}, vocab: [], quest: 'cafe', from: null, acts: {},
       money: START_MONEY, job: { day: 0, n: 0, total: 0, earned: 0, seen: {} }, srs: { sessions: 0, answers: 0, streak: 0, last: -1 }, stats: {},
+      cart: [], bag: [], shop: { lists: 0, buys: 0, spent: 0 },
       settings: { tts: true, auto: false, rate: 0.9, voice: '', deHints: true, deAlways: false, ai: false, tod: 'auto' }, introDone: false, created: Date.now(), ts: Date.now()
     };
   },
@@ -33,7 +34,12 @@ const Game = {
     s.stats = s.stats || {};
     for (const v of s.vocab) { v.box = v.box || 0; v.due = v.due || 0; }
     if ((o.v || 1) < 3 && s.quest === 'libre') s.quest = 'deberes';
-    s.v = 3;
+    // Block 4: Supermarkt, Einkaufstasche, Rosas Liste
+    s.cart = Array.isArray(s.cart) ? s.cart.filter(e => PRODUCTS[e.id]) : [];
+    s.bag = Array.isArray(s.bag) ? s.bag.filter(e => PRODUCTS[e.id]) : [];
+    s.shop = Object.assign({ lists: 0, buys: 0, spent: 0 }, s.shop || {});
+    if ((o.v || 1) < 4 && s.quest === 'libre') s.quest = 'compra';
+    s.v = 4;
     return s;
   },
   snapshot() { if (!S) return null; const o = Object.assign({}, S); delete o.tmp; return o; },
@@ -70,9 +76,10 @@ const Game = {
     this.mapId = id; this.M = World.get(id);
     if (this.player) { this.player.x = x; this.player.y = y; this.player.dir = dir; this.player.sy = y; this.player.seat = null; }
     this.lastTile = this.tileIndex(x, y);
-    this.path = null; this.pending = null;
+    this.path = null; this.pending = null; this.hl = null;
     Render.follow(this.M, x, y, true);
     this.updateLocation(true);
+    if (S) Shop.hud();
   },
   tileIndex(x, y) { return Math.floor((y - 2) / T) * (this.M ? this.M.w : 1) + Math.floor(x / T); },
   updateLocation(force) {
@@ -113,6 +120,11 @@ const Game = {
       if (it.face != null) p.dir = it.face;
       Dlg.sign(it.sign);
     } else if (it.kind === 'prop') {
+      if (it.shop) { // Regal: hingehen, dann Ware ansehen
+        if (!this.inReach(it)) { this.walkTo(it); return; }
+        const dx = it.x - p.x, dy = it.y - p.y; p.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : 3) : (dy < 0 ? 2 : 0);
+        Shop.shelf(it.shop); return;
+      }
       if (this.pendingAct) { const k = this.pendingAct; this.pendingAct = null; this.doAct(it, k); return; }
       const [sx, sy] = Render.toScreen(it.x, it.rect ? it.rect[1] : it.y - 16);
       Pop.card(it.es, it.de, sx, sy, it.act, it);
@@ -274,7 +286,7 @@ const Game = {
     this.last = now; this.t += dt;
     if (this.title) this.updateTitle(dt); else if (this.player) this.update(dt);
     this.phaseT -= dt; if (this.phaseT <= 0) { this.phaseT = 5; this.updatePhase(); }
-    if (this.M) Render.draw(this.M, this.t, this.title ? null : { player: this.player, focus: this.blocked() ? null : this.focus, marker: this.marker, markerA: this.markerA }, this.phase);
+    if (this.M) Render.draw(this.M, this.t, this.title ? null : { player: this.player, focus: this.blocked() ? null : this.focus, marker: this.marker, markerA: this.markerA, hl: this.hl }, this.phase);
     requestAnimationFrame(n => this.loop(n));
   },
   updateTitle(dt) {
@@ -290,9 +302,10 @@ const Game = {
   animateNPCs(dt) {
     for (const e of this.M.ents) if (e.awakeT > 0) e.awakeT -= dt;
     const p = this.player;
-    for (const e of this.M.ents) if (e.fade) { // Baumkronen durchsichtig, wenn man dahinter steht
-      const behind = p && !this.title && p.y < e.y - 2 && p.y > e.y - e.ay + 12 && Math.abs(p.x - e.x) < e.ax - 4;
-      e.fa += ((behind ? 0.45 : 1) - e.fa) * Math.min(1, dt * 8);
+    for (const e of this.M.ents) if (e.fade) { // Baumkronen und Hängeschilder durchsichtig, wenn man dahinter/darunter steht
+      const behind = p && !this.title && (e.hang ? Math.abs(p.x - e.x) < e.ax + 5 && p.y > e.y - e.ay && p.y - 28 < e.y
+        : p.y < e.y - 2 && p.y > e.y - e.ay + 12 && Math.abs(p.x - e.x) < e.ax - 4);
+      e.fa += ((behind ? (e.hang ? 0.3 : 0.45) : 1) - e.fa) * Math.min(1, dt * 8);
     }
     for (const n of this.M.npcs) {
       n.blinkT -= dt;
@@ -334,13 +347,14 @@ const Game = {
     if (ti !== this.lastTile) {
       this.lastTile = ti;
       const to = M.trig.get(ti);
-      if (to) { this.transition(to); }
+      if (to) { if (this.mapId === 'super' && Shop.count()) Shop.blockExit(); else this.transition(to); }
       this.updateLocation();
     }
     this.animateNPCs(dt);
     updateBirds(M, dt, p.x, p.y);
     updateBalls(M, dt);
     updateFx(M, dt, this.viewRect());
+    if (this.hl && (this.hl.t -= dt) <= 0) this.hl = null;
     this.focus = this.findFocus();
     this.refreshPrompt();
     let fx = p.x, fy = p.y, inset = 0;

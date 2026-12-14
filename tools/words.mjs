@@ -1,9 +1,9 @@
 // Sammelt alle spanischen Wörter aus den Spielinhalten und prüft das Wörterbuch.
 import fs from 'fs'; import vm from 'vm';
-const src = ['core.js','font.js','pix.js','art-people.js','content.js','lexicon.js','learn.js'].filter(f=>fs.existsSync('src/js/'+f)).map(f=>fs.readFileSync('src/js/'+f,'utf8')).join('\n');
-const ctx = { console, document:{createElement:()=>({getContext:()=>new Proxy({},{get:(t,k)=>k==='createImageData'?(()=>({data:[]})):k==='getImageData'?(()=>({data:[]})):(()=>{})})})}, window:{}, addEventListener(){}, S:{mem:{},tmp:{}}, Game:{} };
+const src = ['core.js','font.js','pix.js','art-people.js','content.js','lexicon.js','learn.js','shop.js'].filter(f=>fs.existsSync('src/js/'+f)).map(f=>fs.readFileSync('src/js/'+f,'utf8')).join('\n');
+const ctx = { console, $: () => null, document:{createElement:()=>({getContext:()=>new Proxy({},{get:(t,k)=>k==='createImageData'?(()=>({data:[]})):k==='getImageData'?(()=>({data:[]})):(()=>{})})})}, window:{}, addEventListener(){}, S:{mem:{},tmp:{}}, Game:{} };
 vm.createContext(ctx);
-vm.runInContext(src + '\n;globalThis.__x={Lesson,eurosES,numES,TUTOR_WORDS,TUTOR_SENTS,TUTOR_OK,TUTOR_NO,ACTS,busSign,DIALOGS,SIGNS,PROP_TYPES,BUILDINGS,NPCS,QUESTS,MENU,MAP_DEFS,typeof_lex: typeof LEX!=="undefined"?LEX:null, forms: typeof FORMS!=="undefined"?FORMS:null, lookup: typeof lookupWord!=="undefined"?lookupWord:null, extra: typeof UI_ES!=="undefined"?UI_ES:[]};', ctx);
+vm.runInContext(src + '\n;S.cart=[];S.bag=[];S.shop={lists:0};globalThis.__x={ctx:globalThis,Shop,shopTexts,PRODUCTS,SECTIONS,ROSA_LIST,DELI,kgES,qtyES,Lesson,eurosES,numES,TUTOR_WORDS,TUTOR_SENTS,TUTOR_OK,TUTOR_NO,ACTS,busSign,DIALOGS,SIGNS,PROP_TYPES,BUILDINGS,NPCS,QUESTS,MENU,MAP_DEFS,typeof_lex: typeof LEX!=="undefined"?LEX:null, forms: typeof FORMS!=="undefined"?FORMS:null, lookup: typeof lookupWord!=="undefined"?lookupWord:null, extra: typeof UI_ES!=="undefined"?UI_ES:[]};', ctx);
 const X = ctx.__x; const texts = [];
 const expand = s => { let out=[s]; out = out.flatMap(t=>[t.replace(/\[(\w*)\|(\w*)\]/g,'$1'), t.replace(/\[(\w*)\|(\w*)\]/g,'$2')]);
   out = out.flatMap(t=>t.includes('{saludo}')||t.includes('{Saludo}')?['buenos días','buenas tardes','buenas noches'].map(x=>t.replace(/\{[sS]aludo\}/g,x)):[t]);
@@ -22,7 +22,16 @@ X.TUTOR_WORDS.forEach(w => texts.push(w[0])); X.TUTOR_SENTS.forEach(s => texts.p
 for (const k in X.SIGNS) { const sg = typeof X.SIGNS[k]==='function' ? X.SIGNS[k]() : X.SIGNS[k]; texts.push(sg.title); sg.lines.forEach(l=>texts.push(l[0])); }
 for (let h=0; h<24; h++) for (let m=0; m<60; m++) { const sg = X.busSign({getHours:()=>h,getMinutes:()=>m}); sg.lines.forEach(l=>texts.push(l[0])); }
 for (const k in X.ACTS) texts.push(X.ACTS[k].verb, X.ACTS[k].es);
-for (const k in X.PROP_TYPES) texts.push(X.PROP_TYPES[k].es);
+for (const k in X.PROP_TYPES) { const e = X.PROP_TYPES[k].es; if (typeof e === 'string') texts.push(e); }
+// Block 4: Supermarkt
+texts.push(...X.shopTexts());
+for (const id in X.PRODUCTS) { X.ctx.S.tmp.find = id; texts.push(X.Shop.whereES(id)); for (const o of X.Shop.whereOpts()) texts.push(o.t); }
+for (const id of X.DELI) for (const g of [100, 200, 250, 500]) { X.ctx.S.tmp.deli = id; X.ctx.S.tmp.g = g; texts.push(X.Shop.deliES(), 'Muy bien, ' + X.PRODUCTS[id].n + '. ¿Cuánto le pongo?'); }
+X.Shop.deliOpts().forEach(o => texts.push(o.t)); X.Shop.gramOpts().forEach(o => texts.push(o.t));
+for (let d = 0; d < 60; d++) { X.Shop._of = null; const o = X.Shop.offers(d); X.Shop._of = { day: X.ctx.dayNum(), o }; X.Shop.offerSign().lines.forEach(l => texts.push(l[0])); }
+for (const n of [1,2,3,4]) { const sg = X.Shop.aisleSign(n); texts.push(sg.title); sg.lines.forEach(l => texts.push(l[0])); }
+X.Shop.deliSign().lines.forEach(l => texts.push(l[0])); texts.push(X.Shop.deliSign().title);
+texts.push('Apunta', 'Luego te devuelvo el dinero, claro.', 'Necesito', 'Me falta', '¡Uy! Pero si tu bolsa está vacía.', '¡Uy, esto no es lo que te pedí!', 'A ver', 'Aquí tiene.', 'La cesta', 'Mi bolsa', 'La lista de Rosa', 'El tique', 'SUPERMERCADO DEL BARRIO', 'Calle de las Flores', 'Oferta dos por uno', 'Oferta veinte por ciento', 'Bolsa', 'TOTAL', 'Total', 'Pagado con tarjeta', 'Entregado', 'Cambio', '¡Gracias por su visita!', 'Comprar', 'vacía', 'unidad', 'kg', 'Es', 'Son', 'el reloj', 'Ofertas', 'Charcutería · Precios', 'el kilo');
 for (const k in X.BUILDINGS) texts.push(X.BUILDINGS[k].es);
 for (const k in X.NPCS) { const n=X.NPCS[k]; texts.push(n.role,n.mood,n.place); }
 for (const k in X.QUESTS) texts.push(X.QUESTS[k].es);

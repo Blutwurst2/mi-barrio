@@ -41,14 +41,30 @@ const PROP_TYPES = {
   mesa: { art: () => cafeTableArt(), fw: 1, fh: 1, es: 'la mesa', de: 'der Tisch', sh: [7, 2] },
   silla: { art: () => chairArt(), fw: 1, fh: 1, es: 'la silla', de: 'der Stuhl', sh: [6, 2] },
   planta: { art: () => plantArt(), fw: 1, fh: 1, es: 'la planta', de: 'die Pflanze', sh: [8, 2] },
-  nevera: { art: () => fridgeArt(), fw: 1, fh: 1, es: 'la nevera', de: 'der Kühlschrank' }
+  nevera: { art: () => fridgeArt(), fw: 1, fh: 1, es: 'la nevera', de: 'der Kühlschrank' },
+  // Supermarkt (Variante = Regal aus SECTIONS; es/de/shop dürfen Funktionen der Variante sein)
+  gondola: { art: v => gondolaArt(v), fw: 3, fh: 1, es: v => SECTIONS[v].es, de: v => SECTIONS[v].de, shop: v => v, verb: 'Comprar', sh: [24, 3] },
+  promo: { art: () => promoArt(), fw: 3, fh: 1, es: 'las ofertas', de: 'die Angebote', shop: 'ofertas', verb: 'Comprar', sh: [24, 3] },
+  cooler: { art: v => coolerArt(v), fw: 3, fh: 1, es: v => SECTIONS[v].es, de: v => SECTIONS[v].de, shop: v => v, verb: 'Comprar' },
+  freezer: { art: v => freezerArt(v), fw: 3, fh: 1, es: 'el congelador', de: 'die Tiefkühltruhe', shop: v => v, verb: 'Comprar' },
+  fruitStand: { art: v => fruitStandArt(v), fw: 3, fh: 1, es: v => SECTIONS[v].es, de: v => SECTIONS[v].de, shop: v => v, verb: 'Comprar', sh: [24, 3] },
+  checkout: { art: () => checkoutArt(), fw: 3, fh: 1, es: 'la caja', de: 'die Kasse', sh: [24, 3] },
+  deli: { art: () => deliArt(6), fw: 6, fh: 1, es: 'la charcutería', de: 'die Frischetheke (Wurst und Käse)' },
+  balanza: { art: () => scaleArt(), fw: 1, fh: 1, lift: 27, solid: false, es: 'la balanza', de: 'die Waage', onCounter: true },
+  jamones: { art: () => hamsArt(), fw: 3, fh: 1, wall: true, lift: 2, solid: false, es: 'los jamones', de: 'die Schinken' },
+  preciosDeli: { art: () => deliBoardArt(), fw: 3, fh: 1, wall: true, lift: 2, solid: false, es: 'la tabla de precios', de: 'die Preistafel', sign: 'charcuteria' },
+  reloj: { art: () => clockArt(), fw: 1, fh: 1, wall: true, lift: 2, solid: false, es: 'el reloj', de: 'die Uhr', sign: 'reloj' },
+  cartelOfertas: { art: () => posterArt(), fw: 2, fh: 1, wall: true, lift: 2, solid: false, es: 'el cartel de ofertas', de: 'das Angebotsplakat', sign: 'ofertas' },
+  pizarraOfertas: { art: () => chalkArt(), fw: 1, fh: 1, es: 'la pizarra de ofertas', de: 'die Angebotstafel', sign: 'ofertas', sh: [6, 2] },
+  cestas: { art: () => basketsArt(), fw: 1, fh: 1, es: 'las cestas', de: 'die Einkaufskörbe', sh: [7, 2] },
+  pasillo: { art: v => aisleSignArt(v), fw: 1, fh: 1, lift: 26, solid: false, hang: true, es: v => 'el pasillo ' + numES(v), de: v => 'Gang ' + v, sign: v => 'pasillo' + v }
 };
 
 // ---------- Gebäude ----------
 // enter: Zielkarte · sonst Schild-Text an der Tür
 const BUILDINGS = {
   cafe: { kind: 'cafe', es: 'el Café El Rincón', de: 'das Café El Rincón', enter: { map: 'cafe', tx: 7, ty: 10, dir: 2 } },
-  super: { kind: 'super', es: 'el supermercado', de: 'der Supermarkt', sign: 'super' },
+  super: { kind: 'super', es: 'el supermercado', de: 'der Supermarkt', enter: { map: 'super', tx: 9, ty: 14, dir: 2 } },
   library: { kind: 'library', es: 'la biblioteca', de: 'die Bibliothek', sign: 'biblioteca' },
   cinema: { kind: 'cinema', es: 'el cine', de: 'das Kino', sign: 'cine', fps: 2 },
   home: { kind: 'house', es: 'tu casa', de: 'dein Zuhause', sign: 'casa', opts: { home: true, doorBay: 1 } },
@@ -162,7 +178,46 @@ function buildCafe() {
     npcs: ['marta', 'ernesto']
   };
 }
-const MAP_DEFS = { town: buildTown, cafe: buildCafe };
+// Supermarkt: vier Gänge (Pasillo 1 vorne bis 4 hinten), Frischetheke hinten rechts, Kasse vorne rechts
+function buildSuper() {
+  const W = 20, H = 16, rows = [];
+  for (let y = 0; y < H; y++) {
+    let r = '';
+    for (let x = 0; x < W; x++) r += (y === 0 || x === 0 || x === W - 1) ? '#' : y <= 2 ? 'V' : y === H - 1 ? (x === 9 || x === 10 ? 'D' : '#') : 'X';
+    rows.push(r);
+  }
+  return {
+    id: 'super', w: W, h: H, tiles: rows.map(r => r.split('')), edge: '#', title: 'Supermercado', titleDe: 'Supermarkt', outdoor: false,
+    solidTiles: '#V',
+    exits: [9, 10].map(tx => ({ tx, ty: H - 1, to: { map: 'town', tx: tx + 19, ty: 31, dir: 0 } })),
+    buildings: [],
+    props: [
+      // Gang 4: Kühlregale, Tiefkühltruhe, Frischetheke
+      ['cooler', 1, 3, 'lacteos'], ['cooler', 4, 3, 'bebidas1'], ['cooler', 7, 3, 'bebidas2'], ['freezer', 10, 3, 'congelados'],
+      ['reloj', 10, 1], ['cartelOfertas', 11, 1],
+      ['deli', 13, 4], ['balanza', 17, 4], ['jamones', 13, 2], ['preciosDeli', 16, 2],
+      // Gang 3 und 2: Regale links und rechts vom Mittelgang
+      ['gondola', 2, 6, 'despensa1'], ['gondola', 5, 6, 'despensa2'], ['gondola', 11, 6, 'mascotas'], ['gondola', 14, 6, 'hogar'],
+      ['gondola', 2, 9, 'pan'], ['gondola', 5, 9, 'huevos'], ['gondola', 11, 9, 'desayuno'], ['promo', 14, 9],
+      // Gang 1: Obst und Gemüse · Kasse · Eingang
+      ['fruitStand', 2, 12, 'fruta'], ['fruitStand', 5, 12, 'verdura'], ['checkout', 14, 12],
+      ['pizarraOfertas', 8, 14], ['cestas', 11, 14], ['planta', 1, 14], ['planta', 18, 14],
+      // Hängeschilder über dem Mittelgang
+      ['pasillo', 9, 13, 1], ['pasillo', 9, 10, 2], ['pasillo', 9, 7, 3], ['pasillo', 9, 5, 4]
+    ],
+    areas: [
+      [7, 13, 5, 2, 'Entrada', 'Eingang'],
+      [1, 3, 12, 3, 'Pasillo 4: lácteos y bebidas', 'Gang 4: Milchprodukte und Getränke'],
+      [13, 3, 6, 3, 'Charcutería', 'Frischetheke'],
+      [1, 6, 18, 3, 'Pasillo 3: despensa y mascotas', 'Gang 3: Vorräte und Tierbedarf'],
+      [1, 9, 18, 3, 'Pasillo 2: pan y desayuno', 'Gang 2: Brot und Frühstück'],
+      [1, 12, 9, 3, 'Pasillo 1: fruta y verdura', 'Gang 1: Obst und Gemüse'],
+      [10, 12, 9, 3, 'Caja', 'Kasse']
+    ],
+    npcs: ['pilar', 'javier', 'paco']
+  };
+}
+const MAP_DEFS = { town: buildTown, cafe: buildCafe, super: buildSuper };
 
 // ---------- Figuren ----------
 const NPCS = {
@@ -185,6 +240,21 @@ const NPCS = {
     name: 'Leo', role: 'niño', roleDe: 'Kind', place: 'Parque de los Niños', mood: 'con energía', moodDe: 'voller Energie',
     look: { child: true, skin: SKIN[2], hair: HAIR.black, hairStyle: 'short', top: '#e8742f', pants: '#3f62a0' },
     map: 'town', tx: 6, ty: 18, dir: 0, reach: 1.7, voice: { pitch: 1.45 }, dlg: 'leo'
+  },
+  pilar: {
+    name: 'Pilar', role: 'cajera', roleDe: 'Kassiererin', place: 'Supermercado', mood: 'amable', moodDe: 'freundlich',
+    look: { skin: SKIN[1], hair: HAIR.black, hairStyle: 'pony', top: '#2f7a52', pants: '#33363f', glasses: true },
+    map: 'super', tx: 17, ty: 12, dir: 0, reach: 2.2, voice: { pitch: 1.05, female: true }, dlg: 'pilar'
+  },
+  javier: {
+    name: 'Javier', role: 'empleado', roleDe: 'Angestellter', place: 'Supermercado', mood: 'ocupado', moodDe: 'beschäftigt',
+    look: { skin: SKIN[2], hair: HAIR.chestnut, hairStyle: 'short', top: '#2f7a52', pants: '#3b3f58', beard: '#4a3020' },
+    map: 'super', tx: 12, ty: 11, dir: 0, reach: 1.7, voice: { pitch: 0.95 }, dlg: 'javier'
+  },
+  paco: {
+    name: 'Paco', role: 'charcutero', roleDe: 'Verkäufer an der Frischetheke', place: 'Supermercado', mood: 'bromista', moodDe: 'zu Späßen aufgelegt',
+    look: { skin: SKIN[0], hair: HAIR.gray, hairStyle: 'bald', top: '#f4f1ea', pants: '#3a3a44', apron: '#e9e2d2', apronBib: true, beard: HAIR.gray },
+    map: 'super', tx: 15, ty: 3, dir: 0, reach: 2.6, voice: { pitch: 0.85 }, dlg: 'paco'
   }
 };
 const PLAYER_LOOKS = [
@@ -258,7 +328,10 @@ function busSign(d = new Date()) {
 
 // ---------- Schilder & Texte ----------
 const SIGNS = {
-  super: { title: 'Supermercado', lines: [['El supermercado está cerrado por reformas.', 'Der Supermarkt ist wegen Umbau geschlossen.'], ['Abrimos pronto. ¡Hasta pronto!', 'Wir öffnen bald. Bis bald!']] },
+  ofertas: () => Shop.offerSign(),
+  charcuteria: () => Shop.deliSign(),
+  pasillo1: () => Shop.aisleSign(1), pasillo2: () => Shop.aisleSign(2), pasillo3: () => Shop.aisleSign(3), pasillo4: () => Shop.aisleSign(4),
+  reloj: () => { const d = new Date(), h = d.getHours(), m = d.getMinutes(), one = (m < 35 ? h : h + 1) % 12 === 1; return { title: 'El reloj', lines: [[(one ? 'Es ' : 'Son ') + timeES(h, m) + '.', 'Es ist ' + h + ':' + pad2(m) + ' Uhr.']] }; },
   biblioteca: { title: 'Biblioteca', lines: [['La biblioteca está cerrada. Abre muy pronto.', 'Die Bibliothek ist geschlossen. Sie öffnet sehr bald.']] },
   cine: { title: 'Cine', lines: [['El cine está cerrado.', 'Das Kino ist geschlossen.'], ['Próximamente: películas en español para todos los niveles.', 'Demnächst: Filme auf Spanisch für alle Niveaus.']] },
   casa: { title: 'Calle de las Flores, 7', lines: [['Tu casa. Todavía no tienes las llaves.', 'Dein Zuhause. Du hast noch keine Schlüssel.']] },
@@ -291,7 +364,8 @@ const QUESTS = {
   vecinos: { es: 'Conoce a los vecinos del barrio.', de: 'Lerne die Nachbarn im Viertel kennen.', count: () => ['marta', 'ernesto', 'rosa', 'leo'].filter(k => S.mem[k] && S.mem[k].met).length, total: 4, next: 'cosas', doneDe: 'Du kennst jetzt alle Nachbarn!' },
   cosas: { es: 'Descubre cinco cosas en el barrio.', de: 'Entdecke fünf Dinge im Viertel (z. B. Bank, Brunnen, Katze).', count: () => Math.min(ACT_TOTAL, Object.keys(S.acts || {}).length), total: ACT_TOTAL, next: 'deberes', doneDe: 'Du kennst dich jetzt im Viertel aus!' },
   deberes: { es: 'Ayuda a Leo con los deberes de alemán.', de: 'Hilf Leo bei seinen Deutsch-Hausaufgaben (Parque de los Niños).', count: () => Math.min(1, (S.job && S.job.total) || 0), total: 1, next: 'repasa', doneDe: 'Du hast dein erstes Geld verdient!' },
-  repasa: { es: 'Repasa palabras en tu cuaderno de vocabulario.', de: 'Speichere Wörter mit „+" und übe sie im Vokabelheft.', count: () => Math.min(1, (S.srs && S.srs.sessions) || 0), total: 1, next: 'libre', doneDe: 'Deine erste Übungsrunde ist geschafft!' },
+  repasa: { es: 'Repasa palabras en tu cuaderno de vocabulario.', de: 'Speichere Wörter mit „+" und übe sie im Vokabelheft.', count: () => Math.min(1, (S.srs && S.srs.sessions) || 0), total: 1, next: 'compra', doneDe: 'Deine erste Übungsrunde ist geschafft!' },
+  compra: { es: 'Haz la compra para Rosa.', de: 'Erledige den Einkauf für Rosa – sie wartet auf der Plaza de la Fuente.', count: () => Math.min(1, (S.shop && S.shop.lists) || 0), total: 1, next: 'libre', doneDe: 'Rosa ist begeistert!' },
   libre: { es: 'Explora el barrio. ¡Pronto abren más lugares!', de: 'Erkunde das Viertel. Bald öffnen weitere Orte!' }
 };
 
@@ -410,7 +484,15 @@ const DIALOGS = {
     }
   },
   rosa: {
-    start: () => !(S.mem.rosa && S.mem.rosa.met) ? 'r1' : (S.job && S.job.total) ? 'again2' : !S.mem.rosa.job ? 'rj' : 'again',
+    start: () => {
+      if (!(S.mem.rosa && S.mem.rosa.met)) return 'r1';
+      if (!S.mem.rosa.job) return 'rj';
+      const L = Shop.list();
+      if (L.state === 'active') return 'rw';
+      if (L.state === 'new') return 'rl';
+      if (L.state === 'done') return 'rdone';
+      return (S.job && S.job.total) ? 'again2' : 'again';
+    },
     nodes: {
       r1: {
         s: '¡Hola! ¿Te gustan las palomas? Les doy pan todos los días.', d: 'Hallo! Magst du Tauben? Ich gebe ihnen jeden Tag Brot.',
@@ -437,7 +519,98 @@ const DIALOGS = {
         ]
       },
       rj2: { s: '¡Qué amable! Leo está en el Parque de los Niños. Te pago un euro por cada respuesta correcta.', d: 'Wie nett! Leo ist im Kinderpark. Ich zahle dir einen Euro für jede richtige Antwort.', end: true },
-      rj3: { s: 'Vale, no pasa nada. ¡Otro día!', d: 'Okay, kein Problem. Ein andermal!', end: true }
+      rj3: { s: 'Vale, no pasa nada. ¡Otro día!', d: 'Okay, kein Problem. Ein andermal!', end: true },
+      // Einkaufsliste (eine pro Tag)
+      rl: {
+        s: 'Oye, {name}, ¿me haces un favor? Necesito unas cosas del supermercado, pero hoy me duelen las piernas.',
+        d: 'Sag mal, {name}, tust du mir einen Gefallen? Ich brauche ein paar Sachen aus dem Supermarkt, aber heute tun mir die Beine weh.',
+        g: { duelen: 'tun weh – von „doler" (me duele = mir tut … weh)', haces: 'du machst – „¿me haces un favor?" = tust du mir einen Gefallen?' },
+        opts: [
+          { t: '¡Claro! ¿Qué necesitas?', d: 'Klar! Was brauchst du?', go: 'rl2', fx: () => Shop.listAccept() },
+          { t: 'Hoy no puedo, lo siento.', d: 'Heute kann ich nicht, tut mir leid.', go: 'rl3', fx: () => Shop.listDecline() }
+        ]
+      },
+      rl2: { s: () => 'Apunta: ' + Shop.listES() + '. Luego te devuelvo el dinero, claro.', d: () => 'Schreib auf: ' + Shop.listDe() + '. Das Geld gebe ich dir danach natürlich zurück.', showDe: true, g: { apunta: 'schreib auf – von „apuntar"', devuelvo: '(ich) gebe zurück – von „devolver"' }, go: 'rl4' },
+      rl4: { s: '¡Gracias, eres un sol! En el supermercado hay de todo, y Javier te ayuda si no encuentras algo.', d: 'Danke, du bist ein Schatz! Im Supermarkt gibt es alles, und Javier hilft dir, wenn du etwas nicht findest.', g: { sol: 'die Sonne – „eres un sol" = du bist ein Schatz', encuentras: 'du findest – von „encontrar"' }, end: true, fx: () => UI.toast('Rosas Liste liegt in deiner Einkaufstasche (oben rechts).') },
+      rl3: { s: 'Vale, no pasa nada. ¡Mañana te pregunto otra vez!', d: 'Okay, kein Problem. Morgen frage ich dich nochmal!', end: true },
+      rw: {
+        s: '¡Hola, {name}! ¿Tienes mi compra?', d: 'Hallo, {name}! Hast du meinen Einkauf?', g: { compra: 'der Einkauf – „hacer la compra" = einkaufen' },
+        opts: [
+          { t: 'Sí, aquí tienes.', d: 'Ja, hier, bitte.', go: () => Shop.listGo() },
+          { t: '¿Qué necesitabas?', d: 'Was brauchtest du noch mal?', go: 'rlist' },
+          { t: 'Todavía no. ¡Ahora voy!', d: 'Noch nicht. Ich gehe gleich!', go: 'rlater' }
+        ]
+      },
+      rlist: { s: () => 'Necesito ' + Shop.listES() + '. ¡Gracias!', d: () => 'Ich brauche ' + Shop.listDe() + '. Danke!', end: true },
+      rlater: { s: 'Vale, sin prisa. Las palomas y yo te esperamos aquí.', d: 'Okay, keine Eile. Die Tauben und ich warten hier auf dich.', end: true },
+      rbad: { s: () => Shop.listBadES(), d: () => Shop.listBadDe(), g: { pedí: '(ich) bat um – von „pedir"', falta: 'fehlt – von „faltar"' }, end: true },
+      rok: { fx: () => Shop.listDeliver(), s: '¡Todo perfecto! Aquí tienes {refund} de la compra y {tip} para ti. ¡Muchas gracias, {name}!', d: 'Alles perfekt! Hier hast du {refundDe} für den Einkauf und {tipDe} für dich. Vielen Dank, {name}!', speak: true, end: true },
+      rdone: { s: '¡Gracias otra vez por la compra, {name}! Mañana te doy otra lista, si quieres.', d: 'Nochmal danke für den Einkauf, {name}! Morgen gebe ich dir eine neue Liste, wenn du willst.', end: true }
+    }
+  },
+  // ---------- Supermarkt ----------
+  pilar: {
+    start: () => Shop.count() ? 'c1' : S_met('pilar') ? 'empty' : 'p0',
+    nodes: {
+      p0: {
+        s: '{Saludo}. Soy Pilar, la cajera. Cuando tenga su compra, venga aquí a la caja.', d: '{SaludoDe}. Ich bin Pilar, die Kassiererin. Wenn Sie Ihren Einkauf haben, kommen Sie hier an die Kasse. (Pilar siezt dich: Im Laden sagt man „usted".)',
+        g: { tenga: 'Sie haben – Höflichkeitsform (usted) von „tener"', venga: 'kommen Sie – Höflichkeitsform von „venir"', cuando: 'wenn, sobald' }, fx: () => meet('pilar'), end: true
+      },
+      empty: { s: 'Hola otra vez. Su cesta está vacía. ¡Coja lo que necesite!', d: 'Hallo nochmal. Ihr Korb ist leer. Nehmen Sie, was Sie brauchen!', g: { coja: 'nehmen Sie – Höflichkeitsform von „coger"', necesite: 'Sie brauchen – von „necesitar"' }, end: true },
+      c1: {
+        s: () => '{Saludo}. A ver: ' + Shop.cartES() + '. ¿Algo más?', d: () => '{SaludoDe}. Mal sehen: ' + Shop.cartDe() + '. Sonst noch etwas?',
+        g: { ver: '„a ver" = mal sehen' }, fx: () => meet('pilar'),
+        opts: [
+          { t: 'No, nada más, gracias.', d: 'Nein, nichts weiter, danke.', go: 'bolsa' },
+          { t: 'Sí, perdone. Me falta algo.', d: 'Ja, Entschuldigung. Mir fehlt noch etwas.', go: 'wait' }
+        ]
+      },
+      wait: { s: 'Vale, sin prisa. Aquí le espero.', d: 'Okay, keine Eile. Ich warte hier auf Sie.', end: true },
+      bolsa: {
+        s: '¿Quiere una bolsa? Son diez céntimos.', d: 'Möchten Sie eine Tüte? Sie kostet zehn Cent.', g: { quiere: 'möchten Sie – Höflichkeitsform von „querer"', bolsa: 'die Tüte, die Tasche' },
+        opts: [
+          { t: 'Sí, por favor.', d: 'Ja, bitte.', go: () => Shop.totalGo(), fx: () => { S.tmp.bag = true; } },
+          { t: 'No, gracias. Tengo bolsa.', d: 'Nein, danke. Ich habe eine Tasche.', go: () => Shop.totalGo(), fx: () => { S.tmp.bag = false; } }
+        ]
+      },
+      total: { s: 'Son {total}.', d: 'Das macht … – hör genau hin!', speak: true, pay: true, g: { son: 'das macht (beim Bezahlen) – von „ser"' } },
+      short: { s: 'Uy, son {total} y no tiene bastante dinero. ¿Quiere dejar algo?', d: 'Oh, das macht {totalDe}, und Sie haben nicht genug Geld. Möchten Sie etwas dalassen? (Öffne den Korb oben rechts und leg etwas zurück.)', g: { dejar: 'lassen, dalassen' }, end: true },
+      payExact: { s: '¡Justo! Muchas gracias. Aquí tiene su tique.', d: 'Passt genau ({totalDe})! Vielen Dank. Hier ist Ihr Kassenbon.', g: { tique: 'der Kassenbon' }, fx: () => Shop.paid(), go: 'bye' },
+      payChange: {
+        s: 'Me da {given}. Aquí tiene el cambio: {change}. Y su tique.', d: 'Sie geben mir {givenDe}. Hier ist Ihr Wechselgeld: {changeDe}. Und Ihr Kassenbon.',
+        g: { da: 'Sie geben – Höflichkeitsform von „dar"', cambio: 'das Wechselgeld (auch: „la vuelta")' }, fx: () => Shop.paid(), go: 'bye'
+      },
+      payShort: { s: 'Aquí hay {given}. Faltan {missing}.', d: 'Hier liegen {givenDe}. Es fehlen noch {missingDe}.', speak: true, pay: true, g: { faltan: 'es fehlen – von „faltar"' } },
+      card: { s: 'Claro. Acerque la tarjeta, por favor… Ya está. Aquí tiene su tique.', d: 'Natürlich. Halten Sie bitte die Karte an das Gerät … Erledigt. Hier ist Ihr Kassenbon.', g: { acerque: 'nähern Sie / halten Sie hin – Höflichkeitsform von „acercar"' }, fx: () => Shop.paid(), go: 'bye' },
+      bye: { s: 'Gracias a usted. ¡Que tenga un buen día!', d: 'Ich danke Ihnen. Einen schönen Tag noch!', g: { tenga: '„que tenga un buen día" = haben Sie einen schönen Tag' }, end: true }
+    }
+  },
+  javier: {
+    start: () => S_met('javier') ? 'j1' : 'j0',
+    nodes: {
+      j0: { s: '¡Hola! Soy Javier. Trabajo aquí y conozco todos los pasillos. ¿Le puedo ayudar?', d: 'Hallo! Ich bin Javier. Ich arbeite hier und kenne alle Gänge. Kann ich Ihnen helfen?', g: { pasillos: 'die Gänge – von „el pasillo"', le: 'Ihnen (usted)' }, fx: () => meet('javier'), opts: () => Shop.whereOpts() },
+      j1: { s: '¡Hola otra vez! ¿Busca algo?', d: 'Hallo nochmal! Suchen Sie etwas?', g: { busca: 'suchen Sie – Höflichkeitsform von „buscar"' }, opts: () => Shop.whereOpts() },
+      jw: { s: () => Shop.whereES(), d: () => Shop.whereDe(), fx: () => Shop.point(), g: { lado: '„al lado de" = neben', fondo: '„al fondo" = ganz hinten' }, go: 'j2' },
+      j2: { s: '¿Algo más?', d: 'Sonst noch etwas?', opts: () => Shop.whereOpts() },
+      jbye: { s: '¡De nada! Si necesita algo, aquí estoy.', d: 'Gern geschehen! Wenn Sie etwas brauchen, ich bin hier.', end: true }
+    }
+  },
+  paco: {
+    start: () => S_met('paco') ? 'd1' : 'd0',
+    nodes: {
+      d0: { s: '¡Buenas! Soy Paco. Aquí tiene el mejor jamón del barrio. Todo se vende al peso.', d: 'Hallo! Ich bin Paco. Hier gibt es den besten Schinken im Viertel. Alles wird nach Gewicht verkauft.', g: { peso: 'das Gewicht – „al peso" = nach Gewicht', buenas: 'kurz für „buenas tardes/días" – Hallo' }, fx: () => meet('paco'), go: 'd1' },
+      d1: { s: '¿Qué le pongo?', d: 'Was darf es sein?', g: { pongo: '(ich) lege hin, gebe – „¿Qué le pongo?" = Was darf ich Ihnen geben?' }, opts: () => Shop.deliOpts() },
+      d1b: { s: '¿Qué más le pongo?', d: 'Was darf es noch sein?', opts: () => Shop.deliOpts() },
+      d2: { s: () => 'Muy bien, ' + PRODUCTS[S.tmp.deli].n + '. ¿Cuánto le pongo?', d: () => 'Sehr gut, ' + PRODUCTS[S.tmp.deli].deN + '. Wie viel darf es sein?', g: { cuánto: 'wie viel' }, opts: () => Shop.gramOpts() },
+      d3: {
+        s: () => Shop.deliES(), d: () => Shop.deliDe(),
+        opts: [
+          { t: 'Sí, quiero algo más.', d: 'Ja, ich möchte noch etwas.', go: 'd1b' },
+          { t: 'No, nada más. Gracias.', d: 'Nein, nichts weiter. Danke.', go: 'd4' }
+        ]
+      },
+      d4: { s: 'A usted. Lo paga todo junto en la caja.', d: 'Ich danke Ihnen. Sie bezahlen alles zusammen an der Kasse.', g: { junto: 'zusammen' }, end: true },
+      dno: { s: 'Vale, ¡hasta luego!', d: 'Okay, bis später!', end: true }
     }
   },
   leo: {
