@@ -65,10 +65,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .sb[aria-pressed=true]{background:var(--sun)}
 .sb:active{transform:translateY(2px);box-shadow:0 0 0 2px var(--ink),0 1px 0 2px var(--ink)}
 #dprev{font-size:15px;color:var(--muted)}
+.dh,#dprev,#dde,.dfoot{flex:none}
 #dprev b{color:var(--green)}
-#dtext{font-size:21px;line-height:1.45;overflow:auto;min-height:1.45em}
+#dtext{font-size:21px;line-height:1.45;overflow:auto;min-height:1.45em;flex:0 1 auto}
 #dde{font-size:17px;color:#5a4636;border-left:4px solid var(--sun);padding:2px 0 2px 10px}
-#dopts{display:flex;flex-direction:column;gap:8px;overflow:auto;padding:3px}
+#dopts{display:flex;flex-direction:column;gap:8px;overflow:auto;padding:3px;flex:1 1 auto;min-height:100px}
+#dopts[hidden]{display:none!important}
 .opt{flex:none;display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--paper);border:0;box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:9px 12px;min-height:46px;font-size:19px;width:100%}
 .opt:hover,.opt:focus-visible{background:#ffe9a8;outline:none}
 .opt .n{flex:none;width:26px;height:26px;display:grid;place-items:center;background:var(--ink);color:var(--cream);border-radius:3px;font-size:14px;margin-top:1px}
@@ -86,6 +88,18 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #pop .ph{margin-top:8px;background:#fff1c9;border-radius:4px;padding:6px 9px;font-size:15px}
 #pop .ph b{color:var(--terra)}
 #pop .x{margin-left:auto}
+#pop .acts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+#pop .acts .opt{font-size:18px;min-height:44px}
+/* Satz-Blase */
+#say{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));width:min(640px,calc(100% - 28px));background:var(--cream);box-shadow:0 0 0 3px var(--ink),0 6px 0 3px rgba(0,0,0,.28);border-radius:6px;padding:10px 12px;z-index:15;display:flex;gap:10px;align-items:flex-start}
+#say.on{animation:sayIn .22s ease-out}
+@keyframes sayIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+#say .sx{flex:1}
+#sayEs{font-size:20px;line-height:1.4}
+#sayDe{font-size:15px;color:#5a4636;border-left:4px solid var(--sun);padding-left:8px;margin-top:4px}
+#sayNote{font-size:14px;color:var(--muted);margin-top:4px}
+#say .sb{min-width:40px;height:38px}
+@media (pointer:coarse){#say{left:12px;transform:none;width:calc(100% - 128px);bottom:max(22px,env(safe-area-inset-bottom))}@keyframes sayIn{from{opacity:0}to{opacity:1}}}
 .row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
 .btn{min-height:44px;padding:8px 14px;border:0;border-radius:4px;background:var(--sun);box-shadow:0 0 0 2px var(--ink),0 4px 0 2px var(--ink);font-weight:700;font-size:16px}
 .btn.sec{background:var(--cream2)}
@@ -141,7 +155,9 @@ textarea{width:100%;min-height:90px;font:14px/1.3 ui-monospace,Menlo,monospace;b
 .tbtns .btn{font-size:20px;min-height:54px}
 .ver{color:#f3e2c2;font-size:14px;text-shadow:0 2px 0 var(--ink)}
 .make{width:min(560px,100%)}
-.make input[type=text]{width:100%;font:22px/1.3 var(--f);min-height:52px;padding:10px 12px;border:0;border-radius:4px;box-shadow:inset 0 0 0 3px var(--ink);background:var(--paper);user-select:text}
+.make input[type=text]{width:100%;font:22px/1.3 var(--f);min-height:52px;padding:10px 12px;border:0;border-radius:4px;box-shadow:inset 0 0 0 3px var(--ink);background:#fffdf6!important;color:#2a1d17!important;-webkit-text-fill-color:#2a1d17!important;opacity:1!important;user-select:text;-webkit-user-select:text}
+.make input[type=text]::placeholder{color:#9a8470;-webkit-text-fill-color:#9a8470;opacity:1}
+#namePrev{font-size:22px;color:var(--blue);min-height:1.4em;margin:8px 2px 0;font-weight:700}
 .looks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:6px}
 .looks button{border:0;padding:4px;border-radius:4px;background:var(--paper);box-shadow:0 0 0 2px var(--ink);aspect-ratio:1/1.05;display:grid;place-items:center}
 .looks button[aria-pressed=true]{background:var(--sun);box-shadow:0 0 0 3px var(--ink)}
@@ -202,6 +218,7 @@ textarea{width:100%;min-height:90px;font:14px/1.3 ui-monospace,Menlo,monospace;b
     <div class="dfoot"><span class="hint" id="dhint"></span><button id="dnext" class="btn">Weiter ▸</button></div>
   </section>
 
+  <div id="say" hidden aria-live="polite"><div class="sx"><div id="sayEs"></div><div id="sayDe"></div><div id="sayNote"></div></div><button id="saySay" class="sb" aria-label="Vorlesen"><svg viewBox="0 0 16 16"><path fill="#2a1d17" d="M2 6h3l4-3v10L5 10H2z"/><path fill="#1f5fa8" d="M11 5h1v1h1v4h-1v1h-1v-1h1V6h-1z"/></svg></button><button id="sayX" class="sb" aria-label="Schließen">✕</button></div>
   <div id="pop" hidden></div>
   <div id="panel" hidden></div>
   <div id="toast"></div>
@@ -223,7 +240,8 @@ textarea{width:100%;min-height:90px;font:14px/1.3 ui-monospace,Menlo,monospace;b
     <div class="sheet make" id="tmake" hidden>
       <div class="sh"><h2>¿Cómo te llamas?</h2></div>
       <p class="hint">Wie heißt du? Die Figuren sprechen dich mit diesem Namen an.</p>
-      <input type="text" id="inName" maxlength="16" autocomplete="off" placeholder="Tu nombre">
+      <input type="text" id="inName" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Tu nombre">
+      <div id="namePrev" aria-live="polite"></div>
       <h3>Anrede</h3>
       <p class="hint">Bestimmt, ob Figuren dich mit männlichen oder weiblichen Formen ansprechen (nuevo / nueva).</p>
       <div class="seg wide" id="segG"><button data-g="m" aria-pressed="true">él · nuevo</button><button data-g="f" aria-pressed="false">ella · nueva</button></div>

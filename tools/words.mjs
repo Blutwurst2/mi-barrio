@@ -1,9 +1,9 @@
 // Sammelt alle spanischen Wörter aus den Spielinhalten und prüft das Wörterbuch.
 import fs from 'fs'; import vm from 'vm';
-const src = ['core.js','font.js','art.js','content.js','lexicon.js'].filter(f=>fs.existsSync('src/js/'+f)).map(f=>fs.readFileSync('src/js/'+f,'utf8')).join('\n');
+const src = ['core.js','font.js','pix.js','art-people.js','content.js','lexicon.js'].filter(f=>fs.existsSync('src/js/'+f)).map(f=>fs.readFileSync('src/js/'+f,'utf8')).join('\n');
 const ctx = { console, document:{createElement:()=>({getContext:()=>new Proxy({},{get:(t,k)=>k==='createImageData'?(()=>({data:[]})):k==='getImageData'?(()=>({data:[]})):(()=>{})})})}, window:{}, addEventListener(){}, S:{mem:{},tmp:{}}, Game:{} };
 vm.createContext(ctx);
-vm.runInContext(src + '\n;globalThis.__x={DIALOGS,SIGNS,PROP_TYPES,BUILDINGS,NPCS,QUESTS,MENU,MAP_DEFS,typeof_lex: typeof LEX!=="undefined"?LEX:null, forms: typeof FORMS!=="undefined"?FORMS:null, lookup: typeof lookupWord!=="undefined"?lookupWord:null, extra: typeof UI_ES!=="undefined"?UI_ES:[]};', ctx);
+vm.runInContext(src + '\n;globalThis.__x={ACTS,busSign,DIALOGS,SIGNS,PROP_TYPES,BUILDINGS,NPCS,QUESTS,MENU,MAP_DEFS,typeof_lex: typeof LEX!=="undefined"?LEX:null, forms: typeof FORMS!=="undefined"?FORMS:null, lookup: typeof lookupWord!=="undefined"?lookupWord:null, extra: typeof UI_ES!=="undefined"?UI_ES:[]};', ctx);
 const X = ctx.__x; const texts = [];
 const expand = s => { let out=[s]; out = out.flatMap(t=>[t.replace(/\[(\w*)\|(\w*)\]/g,'$1'), t.replace(/\[(\w*)\|(\w*)\]/g,'$2')]);
   out = out.flatMap(t=>t.includes('{saludo}')||t.includes('{Saludo}')?['buenos días','buenas tardes','buenas noches'].map(x=>t.replace(/\{[sS]aludo\}/g,x)):[t]);
@@ -11,7 +11,9 @@ const expand = s => { let out=[s]; out = out.flatMap(t=>[t.replace(/\[(\w*)\|(\w
   out = out.flatMap(t=>/\{price\}/.test(t)?X.MENU.map(m=>t.replace(/\{price\}/g,m.pEs)):[t]);
   return out.map(t=>t.replace(/\{\w+\}/g,'')); };
 for (const k in X.DIALOGS) for (const n of Object.values(X.DIALOGS[k].nodes)) { texts.push(n.s); const o = typeof n.opts==='function'?n.opts():n.opts||[]; o.forEach(x=>texts.push(x.t)); }
-for (const k in X.SIGNS) { texts.push(X.SIGNS[k].title); X.SIGNS[k].lines.forEach(l=>texts.push(l[0])); }
+for (const k in X.SIGNS) { const sg = typeof X.SIGNS[k]==='function' ? X.SIGNS[k]() : X.SIGNS[k]; texts.push(sg.title); sg.lines.forEach(l=>texts.push(l[0])); }
+for (let h=0; h<24; h++) for (let m=0; m<60; m++) { const sg = X.busSign({getHours:()=>h,getMinutes:()=>m}); sg.lines.forEach(l=>texts.push(l[0])); }
+for (const k in X.ACTS) texts.push(X.ACTS[k].verb, X.ACTS[k].es);
 for (const k in X.PROP_TYPES) texts.push(X.PROP_TYPES[k].es);
 for (const k in X.BUILDINGS) texts.push(X.BUILDINGS[k].es);
 for (const k in X.NPCS) { const n=X.NPCS[k]; texts.push(n.role,n.mood,n.place); }

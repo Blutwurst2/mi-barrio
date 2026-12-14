@@ -5,24 +5,27 @@
 const PWA_BUILD = !!window.__PWA__;
 let S = null; // Spielstand
 const SPEED = 74; // Pixel pro Sekunde
+const START = { tx: 18, ty: 31, dir: 0 }; // vor deiner Haustür
 
 const Game = {
   mapId: null, M: null, player: null, path: null, pending: null, focus: null,
   t: 0, last: 0, busy: false, marker: null, markerA: 0, lastTile: -1, dirty: false, saveT: 0, walkT: 0, stuckT: 0,
-  ptr: null, joy: null, title: true, titleT: 0, portraits: {},
+  ptr: null, joy: null, title: true, titleT: 0, portraits: {}, phase: 'day', phaseT: 0, pendingAct: null,
 
   newState(name, gender, look) {
     return {
-      v: 1, name, gender, look, map: 'town', x: 5 * T + 8, y: 28 * T + 12, dir: 0, mem: {}, tmp: {}, vocab: [], quest: 'cafe', from: null,
-      settings: { tts: true, auto: false, rate: 0.9, voice: '', deHints: true, deAlways: false, ai: false }, introDone: false, created: Date.now(), ts: Date.now()
+      v: 2, name, gender, look, map: 'town', x: START.tx * T + 8, y: START.ty * T + 12, dir: START.dir, mem: {}, tmp: {}, vocab: [], quest: 'cafe', from: null, acts: {},
+      settings: { tts: true, auto: false, rate: 0.9, voice: '', deHints: true, deAlways: false, ai: false, tod: 'auto' }, introDone: false, created: Date.now(), ts: Date.now()
     };
   },
   migrate(o) {
     const d = this.newState(o.name || 'Amigo', o.gender || 'm', o.look || PLAYER_LOOKS[0]);
     const defs = d.settings, s = Object.assign(d, o);
     s.settings = Object.assign(defs, o.settings || {});
-    s.mem = s.mem || {}; s.vocab = Array.isArray(s.vocab) ? s.vocab : []; s.tmp = {};
-    if (!MAP_DEFS[s.map]) { s.map = 'town'; s.x = 5 * T + 8; s.y = 28 * T + 12; }
+    s.mem = s.mem || {}; s.vocab = Array.isArray(s.vocab) ? s.vocab : []; s.tmp = {}; s.acts = s.acts || {};
+    // Block 2: neue Karte – Position aus älteren Spielständen zurücksetzen
+    if (!MAP_DEFS[s.map] || (o.v || 1) < 2) { s.map = 'town'; s.x = START.tx * T + 8; s.y = START.ty * T + 12; s.dir = START.dir; }
+    s.v = 2;
     return s;
   },
   snapshot() { if (!S) return null; const o = Object.assign({}, S); delete o.tmp; return o; },
@@ -41,7 +44,8 @@ const Game = {
     S = this.migrate(state);
     this.title = false;
     $('#title').hidden = true; $('#hud').hidden = false;
-    this.player = { kind: 'player', frames: makeCharacter(S.look), dir: S.dir || 0, x: S.x, y: S.y, fr: 0, sy: S.y };
+    this.player = { kind: 'player', frames: makeCharacter(S.look), dir: S.dir || 0, x: S.x, y: S.y, fr: 0, sy: S.y, seat: null };
+    this.updatePhase(true);
     this.enterMap(S.map, S.x, S.y, S.dir, true);
     UI.updateHud();
     if (!S.introDone) { S.introDone = true; setTimeout(() => { Dlg.start('intro', null); UI.toast(UI.touch ? 'Tippe auf den Boden, um zu laufen.' : 'Laufen: WASD oder Pfeiltasten · Sprechen: E'); }, 350); }
@@ -56,7 +60,7 @@ const Game = {
   },
   enterMap(id, x, y, dir, snap) {
     this.mapId = id; this.M = World.get(id);
-    if (this.player) { this.player.x = x; this.player.y = y; this.player.dir = dir; this.player.sy = y; }
+    if (this.player) { this.player.x = x; this.player.y = y; this.player.dir = dir; this.player.sy = y; this.player.seat = null; }
     this.lastTile = this.tileIndex(x, y);
     this.path = null; this.pending = null;
     Render.follow(this.M, x, y, true);
@@ -101,9 +105,57 @@ const Game = {
       if (it.face != null) p.dir = it.face;
       Dlg.sign(it.sign);
     } else if (it.kind === 'prop') {
+      if (this.pendingAct) { const k = this.pendingAct; this.pendingAct = null; this.doAct(it, k); return; }
       const [sx, sy] = Render.toScreen(it.x, it.rect ? it.rect[1] : it.y - 16);
-      Pop.card(it.es, it.de, sx, sy);
+      Pop.card(it.es, it.de, sx, sy, it.act, it);
     }
+  },
+  // ---------- Aktionen auf der Karte ----------
+  act(it, key) {
+    Pop.hide();
+    const p = this.player, beside = !it.side || (Math.floor((p.y - 2) / T) === it.ty && Math.abs(Math.floor(p.x / T) - it.tx) === 1);
+    if (this.inReach(it) && beside) { this.doAct(it, key); return; }
+    this.pendingAct = key; this.walkTo(it);
+  },
+  doAct(it, key) {
+    const p = this.player, M = this.M, A = ACTS[key];
+    if (!A) return;
+    const face = (x, y) => { const dx = x - p.x, dy = y - p.y; p.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : 3) : (dy < 0 ? 2 : 0); };
+    if (key === 'sentarse') {
+      const by = (it.ty + 1) * T, cx = (it.tx + 1) * T;
+      p.seat = { x: cx, y: by - 33, stand: [cx, by + 11] }; p.x = cx; p.y = by + 1; p.sy = p.y; p.dir = 0; this.stopWalking(); this.marker = null;
+    } else if (key === 'acariciar') {
+      face(it.x, it.y); it.ent.awakeT = 3.2;
+      for (let i = 0; i < 4; i++) fxAdd(M, 'heart', it.x - 3 + Math.random() * 8, it.y - 10, { vz: 12 + i * 4, vx: (Math.random() - 0.5) * 8, life: 1.4 + i * 0.15, max: 1.6 });
+    } else if (key === 'moneda' || key === 'agua') {
+      const f = M.fountain || { x: it.x, y: it.y - 20 }; face(f.x, f.y);
+      if (key === 'moneda') {
+        const tt = 0.7;
+        fxAdd(M, 'coin', p.x, p.y - 18, { vx: (f.x - p.x) / tt, vy: (f.y - (p.y - 18)) / tt, vz: 50, g: 140, life: tt, max: tt });
+        setTimeout(() => { for (let i = 0; i < 8; i++) fxAdd(M, 'drop', f.x, f.y, { vx: (Math.random() - 0.5) * 30, vy: (Math.random() - 0.5) * 12, vz: 30 + Math.random() * 25, g: 120, life: 0.6, max: 0.6 }); fxAdd(M, 'ring', f.x, f.y, { r: 2, life: 1.2, max: 1.2 }); }, tt * 1000);
+      } else fxAdd(M, 'ring', f.x - 6, f.y + 3, { r: 2, life: 1.4, max: 1.4 });
+    } else if (key === 'migas') {
+      const fx = p.x + [0, -14, 0, 14][p.dir], fy = p.y + [10, 0, -8, 0][p.dir];
+      M.feed = { x: fx, y: fy, t: 9 };
+      for (let i = 0; i < 10; i++) fxAdd(M, 'crumb', p.x, p.y - 14, { vx: (fx - p.x) * 1.6 + (Math.random() - 0.5) * 30, vy: (fy - p.y) * 1.6 + (Math.random() - 0.5) * 16, vz: 20, g: 90, life: 9, max: 9 });
+      for (const b of M.birds) if (b.mode === 'gone') b.t = Math.random() * 1.2;
+    } else if (key === 'naranja') {
+      face(it.x, it.y - 10);
+    } else if (key === 'patada') {
+      const b = it.ball, a = Math.atan2(b.y - p.y, b.x - p.x);
+      face(b.x, b.y); b.vx = Math.cos(a) * 160; b.vy = Math.sin(a) * 120; b.vz = 70;
+    }
+    S.acts[key] = (S.acts[key] || 0) + 1;
+    Say.show(A.es, A.d, A.note);
+    UI.updateHud(); this.dirty = true;
+  },
+  standUp() {
+    const p = this.player; if (!p || !p.seat) return;
+    p.x = p.seat.stand[0]; p.y = p.seat.stand[1]; p.sy = p.y; p.seat = null;
+  },
+  updatePhase(force) {
+    const ph = phaseNow(S ? S.settings.tod : 'auto');
+    if (ph !== this.phase || force) this.phase = ph;
   },
   inReach(it) {
     const p = this.player;
@@ -112,10 +164,16 @@ const Game = {
   },
   walkTo(target, wx, wy) {
     const M = this.M, p = this.player;
+    this.standUp();
     const sx = Math.floor(p.x / T), sy = Math.floor((p.y - 2) / T);
     let goal;
+    let fallback = null;
     if (target) {
       if (target.goal) goal = (x, y) => x === target.goal.tx && y === target.goal.ty;
+      else if (target.side) { // kleine Dinge (Katze): seitlich daneben stellen, nicht davor
+        goal = (x, y) => y === target.ty && Math.abs(x - target.tx) === 1;
+        fallback = (x, y) => Math.hypot(x * T + 8 - target.x, y * T + 11 - 4 - target.y) / T <= target.reach - 0.15;
+      }
       else goal = (x, y) => Math.hypot(x * T + 8 - target.x, y * T + 11 - 4 - target.y) / T <= target.reach - 0.15;
       this.marker = null;
     } else {
@@ -124,8 +182,9 @@ const Game = {
       goal = (x, y) => x === tx && y === ty;
       this.marker = [tx * T + 8, ty * T + 11]; this.markerA = 1;
     }
-    const path = findPath(M, sx, sy, goal);
-    if (!path) { UI.toast('Dorthin kommst du nicht.'); return; }
+    let path = findPath(M, sx, sy, goal);
+    if (!path && fallback) path = findPath(M, sx, sy, fallback);
+    if (!path) { this.pendingAct = null; UI.toast('Dorthin kommst du nicht.'); return; }
     this.path = path.slice(1).map(([x, y]) => [x * T + 8, y * T + 11]);
     if (!target && this.path.length && wx != null) { const lastP = this.path[this.path.length - 1]; const ok = !tileSolid(M, Math.floor(wx / T), Math.floor(wy / T)); if (ok) { lastP[0] = clamp(wx, lastP[0] - 4, lastP[0] + 4); lastP[1] = clamp(wy, lastP[1] - 3, lastP[1] + 3); } }
     this.pending = target && target.kind !== 'door' ? target : null;
@@ -136,7 +195,7 @@ const Game = {
     let best = null, bsy = -1e9;
     for (const it of this.M.inter) {
       let r = it.rect;
-      if (it.kind === 'npc') r = [it.x - 8, it.y - 27, 16, 29];
+      if (it.kind === 'npc') { const n = it.npc, top = headTop(n); r = [it.x - 8, top, 16, it.y - top + 1]; }
       if (!r) continue;
       if (wx >= r[0] && wx < r[0] + r[2] && wy >= r[1] && wy < r[1] + r[3]) {
         const prio = (it.kind === 'npc' ? 3000 : it.kind === 'door' ? 2000 : it.kind === 'sign' ? 1000 : 0) + (it.tapOnly ? -5000 : 0) + it.y;
@@ -150,6 +209,7 @@ const Game = {
     Pop.hide();
     const [wx, wy] = Render.toWorld(cx, cy);
     const it = this.pickAt(wx, wy);
+    this.pendingAct = null;
     if (it) {
       if (it.kind === 'prop') { this.interact(it); return; }
       if (it.kind === 'sign' && it.tapAnywhere && Math.hypot(it.x - this.player.x, it.y - this.player.y) < 7 * T) { this.interact(it); return; }
@@ -178,9 +238,13 @@ const Game = {
     if (this.title) return;
     if (!$('#panel').hidden) return;
     if (Dlg.active) { Dlg.next(); return; }
-    if (!Pop.el.hidden) { Pop.hide(); return; }
+    if (!Pop.el.hidden) { if (Pop.cur && Pop.cur.acts && Pop.cur.it) { this.act(Pop.cur.it, Pop.cur.acts[0]); return; } Pop.hide(); return; }
     if (this.busy) return;
-    if (this.focus) this.interact(this.focus);
+    if (this.focus) {
+      const f = this.focus;
+      if (f.act && f.kind === 'prop' && f.act.length === 1 && this.inReach(f)) { this.doAct(f, f.act[0]); return; }
+      this.interact(f);
+    }
   },
   refreshPrompt(force) {
     const f = this.blocked() ? null : this.focus;
@@ -199,7 +263,8 @@ const Game = {
     const dt = Math.min(0.05, (now - (this.last || now)) / 1000);
     this.last = now; this.t += dt;
     if (this.title) this.updateTitle(dt); else if (this.player) this.update(dt);
-    if (this.M) Render.draw(this.M, this.t, this.title ? null : { player: this.player, focus: this.blocked() ? null : this.focus, marker: this.marker, markerA: this.markerA });
+    this.phaseT -= dt; if (this.phaseT <= 0) { this.phaseT = 5; this.updatePhase(); }
+    if (this.M) Render.draw(this.M, this.t, this.title ? null : { player: this.player, focus: this.blocked() ? null : this.focus, marker: this.marker, markerA: this.markerA }, this.phase);
     requestAnimationFrame(n => this.loop(n));
   },
   updateTitle(dt) {
@@ -209,8 +274,16 @@ const Game = {
     Render.follow(M, cx, cy, false);
     this.animateNPCs(dt);
     updateBirds(M, dt, -999, -999);
+    updateFx(M, dt, this.viewRect());
   },
+  viewRect() { return [Render.camX, Render.camY, Render.camX + Render.vw, Render.camY + Render.vh]; },
   animateNPCs(dt) {
+    for (const e of this.M.ents) if (e.awakeT > 0) e.awakeT -= dt;
+    const p = this.player;
+    for (const e of this.M.ents) if (e.fade) { // Baumkronen durchsichtig, wenn man dahinter steht
+      const behind = p && !this.title && p.y < e.y - 2 && p.y > e.y - e.ay + 12 && Math.abs(p.x - e.x) < e.ax - 4;
+      e.fa += ((behind ? 0.45 : 1) - e.fa) * Math.min(1, dt * 8);
+    }
     for (const n of this.M.npcs) {
       n.blinkT -= dt;
       if (n.blinkT < 0) { n.fr = 3; if (n.blinkT < -0.13) { n.fr = 0; n.blinkT = 2 + Math.random() * 3.5; } }
@@ -223,7 +296,7 @@ const Game = {
       const ax = Input.axis();
       if (this.joy && this.joy.on) { ax.x = this.joy.vx; ax.y = this.joy.vy; }
       if (ax.x || ax.y) {
-        this.stopWalking(); this.marker = null;
+        this.stopWalking(); this.marker = null; this.pendingAct = null; this.standUp();
         const l = Math.hypot(ax.x, ax.y), m = Math.min(1, l);
         vx = ax.x / l * SPEED * m; vy = ax.y / l * SPEED * m;
       } else if (this.path && this.path.length) {
@@ -242,7 +315,8 @@ const Game = {
       if (this.path && !moving) { this.stuckT += dt; if (this.stuckT > 0.35) { this.stopWalking(); this.marker = null; } } else this.stuckT = 0;
       this.dirty = true;
     }
-    if (moving) { this.walkT += dt * 9; p.fr = [1, 0, 2, 0][Math.floor(this.walkT) % 4]; } else { this.walkT = 0; p.fr = 0; }
+    if (moving) { this.walkT += dt * 9; p.fr = WALK[Math.floor(this.walkT) % 4]; }
+    else { this.walkT = 0; p.blinkT = (p.blinkT || 3) - dt; p.fr = p.blinkT < 0 ? 3 : 0; if (p.blinkT < -0.13) p.blinkT = 2.5 + Math.random() * 3; }
     p.sy = p.y;
     if (this.marker) { this.markerA -= dt * 1.2; if (this.markerA <= 0 || !this.path) this.marker = this.path ? this.marker : null; }
     // Türen
@@ -255,6 +329,8 @@ const Game = {
     }
     this.animateNPCs(dt);
     updateBirds(M, dt, p.x, p.y);
+    updateBalls(M, dt);
+    updateFx(M, dt, this.viewRect());
     this.focus = this.findFocus();
     this.refreshPrompt();
     let fx = p.x, fy = p.y, inset = 0;
@@ -312,6 +388,8 @@ const Title = {
     $('#looks').querySelectorAll('button').forEach(b => b.onclick = () => { this.look = +b.dataset.l; $('#looks').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
     $('#bStart').onclick = () => this.begin();
     $('#inName').addEventListener('keydown', e => { if (e.key === 'Enter') this.begin(); });
+    const prev = () => { const v = $('#inName').value.trim(); $('#namePrev').textContent = v ? '¡Hola, ' + v + '!' : ''; };
+    $('#inName').addEventListener('input', prev); prev();
   },
   show(saved) {
     $('#title').hidden = false; $('#tmain').hidden = false; $('#tmake').hidden = true;
@@ -340,8 +418,8 @@ function boot(hot) {
   Render.init($('#cv'));
   addEventListener('resize', () => Render.resize());
   Input.onAction = () => Game.action();
-  Input.onEsc = () => { if (!$('#panel').hidden) UI.closePanel(); else if (!Pop.el.hidden) Pop.hide(); else if (Dlg.active) Dlg.end(); };
-  Input.onNum = k => Dlg.num(k);
+  Input.onEsc = () => { if (!$('#panel').hidden) UI.closePanel(); else if (!Pop.el.hidden) Pop.hide(); else if (Dlg.active) Dlg.end(); else Say.hide(); };
+  Input.onNum = k => { if (!Pop.el.hidden && Pop.num(k)) return; Dlg.num(k); };
   Game.bindPointer();
   addEventListener('pagehide', () => Game.save(true));
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') Game.save(true); });

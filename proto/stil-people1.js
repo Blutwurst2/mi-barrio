@@ -1,4 +1,6 @@
 'use strict';
+// Figuren, Variante 1 (vorherige Fassung): weiche Formen, selektiver Umriss
+const FIG1 = (() => {
 // =====================================================================
 // Figuren 16×32 (erwachsenere Proportionen), selektiver Umriss
 // =====================================================================
@@ -159,3 +161,5 @@ function dogSide(f) {
   P.px(11, 5, KA('#c43a3a')); P.px(12, 5, KA('#c43a3a'));
   return outlineSel(P.done());
 }
+return { personFront, personSide, personSit, dogSide };
+})();

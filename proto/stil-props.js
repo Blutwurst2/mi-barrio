@@ -146,7 +146,7 @@ function catArt(f) { // schlafende Katze, eingerollt
   P.ell(3, 5, 2.4, 2, o); P.px(1, 2, o); P.px(1, 3, o); P.px(4, 2, o); P.px(4, 3, o); P.px(2, 2 + 1, ol);
   P.px(2, 5, KA('#3a2418')); P.px(4, 5, KA('#3a2418')); P.px(3, 6, KA('#c98a8a'));
   P.rect(5, 8 - 1, 8, 1, od); P.px(13, 6 - f, o); P.px(12, 7, o); P.px(14, 5 - f, od);
-  return outlineSel(P.done());
+  return outlineChar(P.done());
 }
 // ---------- Brunnen ----------
 function fountainArt(fr) {

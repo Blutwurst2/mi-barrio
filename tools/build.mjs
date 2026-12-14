@@ -1,6 +1,6 @@
 // Baut dist/artifact/index.html (eine Datei für Claude) und docs/ (GitHub Pages: installierbare Offline-Web-App)
 import fs from 'fs'; import path from 'path';
-const ORDER = ['core','font','art','content','lexicon','world','ui','main'];
+const ORDER = ['core','font','pix','art-ground','art-build','art-props','art-people','content','lexicon','world','ui','main'];
 const tpl = fs.readFileSync('src/index.html','utf8');
 const font = w => fs.readFileSync(`src/fonts/pixelify-sans-latin-${w}-normal.woff2`).toString('base64');
 const fonts = [400,700].map(w=>`@font-face{font-family:'Pixelify Sans';src:url(data:font/woff2;base64,${font(w)}) format('woff2');font-weight:${w};font-display:block}`).join('\n');

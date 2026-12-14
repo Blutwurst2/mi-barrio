@@ -1,6 +1,6 @@
 // Baut die Stilprobe: dist/stilprobe/index.html (eine Datei)
 import fs from 'fs';
-const parts = ['src/js/core.js', 'src/js/font.js', 'proto/stil-base.js', 'proto/stil-ground.js', 'proto/stil-objects.js', 'proto/stil-props.js', 'proto/stil-people.js', 'proto/stil-main.js'];
+const parts = ['src/js/core.js', 'src/js/font.js', 'proto/stil-base.js', 'proto/stil-ground.js', 'proto/stil-objects.js', 'proto/stil-props.js', 'proto/stil-people1.js', 'proto/stil-people2.js', 'proto/stil-main.js'];
 const js = parts.filter(f => fs.existsSync(f)).map(f => `// ---- ${f} ----\n` + fs.readFileSync(f, 'utf8').replace(/^'use strict';\n/, '')).join('\n');
 const tpl = fs.readFileSync('proto/stilprobe.html', 'utf8');
 const font = w => fs.readFileSync(`src/fonts/pixelify-sans-latin-${w}-normal.woff2`).toString('base64');

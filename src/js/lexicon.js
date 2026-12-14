@@ -73,7 +73,22 @@ const LEX = {
   vale: ['okay, in Ordnung', 'Ausruf'], vecino: ['der Nachbar', 'Substantiv m'], venir: ['kommen', 'Verb'], ventana: ['das Fenster', 'Substantiv f'],
   verdad: ['die Wahrheit; „¿verdad?" = nicht wahr?; „la verdad" = ehrlich gesagt', 'Substantiv f'], verde: ['grün', 'Adjektiv'], vez: ['das Mal; „otra vez" = noch einmal', 'Substantiv f'],
   viena: ['Wien', 'Name (Stadt)'], vitrina: ['die Vitrine', 'Substantiv f'], vivir: ['wohnen, leben', 'Verb'], y: ['und', 'Konjunktion'],
-  ya: ['schon; „ya está" = fertig, erledigt', 'Adverb'], yo: ['ich', 'Pronomen'], zumo: ['der Saft', 'Substantiv m'], árbol: ['der Baum', 'Substantiv m']
+  ya: ['schon; „ya está" = fertig, erledigt', 'Adverb'], yo: ['ich', 'Pronomen'], zumo: ['der Saft', 'Substantiv m'], árbol: ['der Baum', 'Substantiv m'],
+  // Block 2: Aktionen, Uhrzeit, Zahlen
+  acariciar: ['streicheln', 'Verb'], amargo: ['bitter', 'Adjektiv'], bolardo: ['der Poller', 'Substantiv m'], cada: ['jede(r, s); „cada doce minutos" = alle zwölf Minuten', 'Begleiter'],
+  coger: ['nehmen; pflücken (in Spanien)', 'Verb'], comer: ['essen; „dar de comer" = füttern', 'Verb'], cuarto: ['das Viertel; „y cuarto" = Viertel nach, „menos cuarto" = Viertel vor', 'Substantiv m'],
+  descubrir: ['entdecken', 'Verb'], deseo: ['der Wunsch', 'Substantiv m'], detrás: ['hinten; „detrás de" = hinter', 'Adverb'], faltar: ['fehlen; „faltan cinco minutos" = noch fünf Minuten', 'Verb'],
+  fondo: ['der Grund, der Boden (eines Gefäßes); der Hintergrund', 'Substantiv m'], fuerte: ['stark, kräftig', 'Adjektiv'], lavanda: ['der Lavendel', 'Substantiv f'],
+  media: ['halb; „y media" = halb (bei der Uhrzeit)', 'Adjektiv'], menos: ['weniger; bei der Uhrzeit: vor („las dos menos diez" = zehn vor zwei)', 'Adverb'],
+  mermelada: ['die Marmelade', 'Substantiv f'], miga: ['der Krümel', 'Substantiv f'], moneda: ['die Münze', 'Substantiv f'], patada: ['der Tritt; „dar una patada" = kicken', 'Substantiv f'],
+  puaj: ['igitt, bäh', 'Ausruf'], punto: ['der Punkt; „en punto" = genau (Uhrzeit: „las tres en punto" = Punkt drei)', 'Substantiv m'], ronronear: ['schnurren', 'Verb'],
+  sentarse: ['sich setzen', 'Verb (reflexiv)'], servir: ['dienen; „sirve para …" = man kann damit …', 'Verb'], sol: ['die Sonne', 'Substantiv m'], tirar: ['werfen', 'Verb'],
+  tranquilidad: ['die Ruhe', 'Substantiv f'], nombre: ['der Name', 'Substantiv m'],
+  tres: ['drei', 'Zahl'], cuatro: ['vier', 'Zahl'], seis: ['sechs', 'Zahl'], siete: ['sieben', 'Zahl'], ocho: ['acht', 'Zahl'], nueve: ['neun', 'Zahl'], diez: ['zehn', 'Zahl'],
+  once: ['elf', 'Zahl'], doce: ['zwölf', 'Zahl'], trece: ['dreizehn', 'Zahl'], catorce: ['vierzehn', 'Zahl'], quince: ['fünfzehn', 'Zahl'], dieciséis: ['sechzehn', 'Zahl'],
+  diecisiete: ['siebzehn', 'Zahl'], dieciocho: ['achtzehn', 'Zahl'], diecinueve: ['neunzehn', 'Zahl'], veinte: ['zwanzig', 'Zahl'], veintiuno: ['einundzwanzig', 'Zahl'],
+  veintidós: ['zweiundzwanzig', 'Zahl'], veintitrés: ['dreiundzwanzig', 'Zahl'], veinticuatro: ['vierundzwanzig', 'Zahl'], veinticinco: ['fünfundzwanzig', 'Zahl'],
+  veintiséis: ['sechsundzwanzig', 'Zahl'], veintisiete: ['siebenundzwanzig', 'Zahl'], veintiocho: ['achtundzwanzig', 'Zahl'], veintinueve: ['neunundzwanzig', 'Zahl'], treinta: ['dreißig', 'Zahl']
 };
 const FORMS = {
   abre: ['abrir', 'er/sie öffnet – 3. Person Singular Präsens'], abren: ['abrir', 'sie öffnen – 3. Person Plural'], abrimos: ['abrir', 'wir öffnen – 1. Person Plural'],
@@ -108,7 +123,11 @@ const FORMS = {
   tienes: ['tener', 'du hast – „aquí tienes" = bitte schön (beim Überreichen)'], todas: ['todo', 'weiblich Plural'], todos: ['todo', 'männlich Plural – „todos los días" = jeden Tag'],
   un: ['uno', 'männlich – ein'], una: ['uno', 'weiblich – eine'], va: ['ir', 'er/sie/es geht – „va a llover" = es wird regnen'], vamos: ['ir', 'wir gehen – „¡vamos!" = los geht\'s!'],
   ve: ['ir', 'Imperativ (du): geh!'], vecina: ['vecino', 'die Nachbarin (weiblich)'], vecinos: ['vecino', 'Plural – die Nachbarn'], vengo: ['venir', 'ich komme – 1. Person Singular (unregelmäßig)'],
-  vive: ['vivir', 'er/sie wohnt – 3. Person Singular'], vivo: ['vivir', 'ich wohne – 1. Person Singular']
+  vive: ['vivir', 'er/sie wohnt – 3. Person Singular'], vivo: ['vivir', 'ich wohne – 1. Person Singular'],
+  amargas: ['amargo', 'weiblich Plural'], das: ['dar', 'du gibst – 2. Person Singular'], descubre: ['descubrir', 'Imperativ (du): entdecke!'], falta: ['faltar', '„falta un minuto" = noch eine Minute'],
+  faltan: ['faltar', '„faltan … minutos" = noch … Minuten'], migas: ['miga', 'Plural – „migas de pan" = Brotkrümel'], monedas: ['moneda', 'Plural'], pides: ['pedir', 'du bittest / wünschst – „pedir un deseo" = sich etwas wünschen'],
+  ronronea: ['ronronear', 'er/sie/es schnurrt – 3. Person Singular'], sientas: ['sentarse', '„te sientas" = du setzt dich'], sirven: ['servir', '„sirven para …" = man kann damit … (wörtlich: sie dienen zu)'],
+  tiras: ['tirar', 'du wirfst – 2. Person Singular'], vienen: ['venir', 'sie kommen – 3. Person Plural (unregelmäßig)']
 };
 // Feste Ausdrücke (werden beim Antippen eines enthaltenen Wortes mit angezeigt)
 const PHRASES = [
@@ -125,10 +144,15 @@ const PHRASES = [
   ['zumo de naranja', 'der Orangensaft'], ['té verde', 'der grüne Tee'], ['parada de autobús', 'die Bushaltestelle'], ['calle mayor', 'die Hauptstraße'],
   ['de buen humor', 'gut gelaunt'], ['por reformas', 'wegen Umbau'], ['de dónde eres', 'woher kommst du?'], ['jugar al fútbol', 'Fußball spielen'],
   ['otro día', 'ein andermal'], ['ja ja', 'haha'], ['qué te pongo', 'was darf ich dir bringen?'], ['cómo te llamas', 'wie heißt du?'],
-  ['todos los niveles', 'alle Niveaus'], ['en la esquina', 'an der Ecke'], ['muy bien', 'sehr gut'], ['a mí', 'mir (betont)'], ['con energía', 'voller Energie']
+  ['todos los niveles', 'alle Niveaus'], ['en la esquina', 'an der Ecke'], ['muy bien', 'sehr gut'], ['a mí', 'mir (betont)'], ['con energía', 'voller Energie'],
+  ['pides un deseo', 'du wünschst dir etwas'], ['dar de comer', 'füttern'], ['das unas migas', 'du gibst ein paar Krümel'], ['migas de pan', 'Brotkrümel'],
+  ['dar una patada', 'kicken, einen Tritt geben'], ['le das una patada', 'du kickst (ihn/es)'], ['qué tranquilidad', 'wie ruhig!'], ['qué fuerte', 'wie kräftig! / krass!'],
+  ['le gusta', 'es gefällt ihm/ihr'], ['sirven para', 'man kann damit …'], ['en punto', 'genau, Punkt (Uhrzeit)'], ['y cuarto', 'Viertel nach'], ['y media', 'halb (nach der vollen Stunde)'],
+  ['menos cuarto', 'Viertel vor'], ['cada doce minutos', 'alle zwölf Minuten'], ['detrás del', 'hinter dem'], ['cerca de', 'in der Nähe von'], ['te sientas', 'du setzt dich'],
+  ['calle del sol', 'Sonnenstraße'], ['calle de las flores', 'Blumenstraße'], ['ahora son', 'jetzt ist es (Uhrzeit)']
 ];
 // Spanische Texte der Oberfläche (für die Wörterbuchprüfung)
-const UI_ES = ['Aprende español en tu barrio', '¡Misión cumplida!', 'Misión', '¿Cómo te llamas?', '¡Vamos!'];
+const UI_ES = ['Aprende español en tu barrio', '¡Misión cumplida!', 'Misión', '¿Cómo te llamas?', '¡Vamos!', 'Tu nombre', 'Hola'];
 
 function lookupWord(word) {
   const k = String(word).toLowerCase();

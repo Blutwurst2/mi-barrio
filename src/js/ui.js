@@ -153,13 +153,15 @@ const Pop = {
     this.place(span.getBoundingClientRect());
     if (S && S.settings.tts) Voice.say(word);
   },
-  card(es, de, sx, sy) {
+  card(es, de, sx, sy, acts, it) {
     if (this.sel) { this.sel.classList.remove('sel'); this.sel = null; }
     let h = '<div class="pw"><span class="w0" data-ctx="' + esc(es) + '">' + wordsHTML(es) + '</span><button class="sb" data-a="say" aria-label="Vorlesen">' + ICON_SAY + '</button><button class="sb x" data-a="x" aria-label="Schließen">✕</button></div>';
     h += '<div class="de">' + esc(de) + '</div>';
-    h += '<div class="row"><button class="btn" data-a="saveo">+ Ins Vokabelheft</button></div>';
+    if (acts && acts.length) h += '<div class="acts">' + acts.map((k, i) => '<button class="opt" data-act="' + k + '"><span class="n">' + (i + 1) + '</span><span>' + esc(ACTS[k].verb) + '<small>' + esc(ACTS[k].de) + '</small></span></button>').join('') + '</div>';
+    h += '<div class="row"><button class="btn' + (acts && acts.length ? ' sec' : '') + '" data-a="saveo">+ Ins Vokabelheft</button></div>';
     this.el.innerHTML = h;
-    this.cur = { obj: { es, de } };
+    this.cur = { obj: { es, de }, acts: acts && acts.length ? acts : null, it };
+    this.el.querySelectorAll('[data-act]').forEach(b => b.onclick = ev => { ev.stopPropagation(); Game.act(it, b.dataset.act); });
     this.bind();
     this.place({ left: sx - 1, top: sy, width: 2, height: 2, bottom: sy + 2 });
     if (S && S.settings.tts) Voice.say(es);
@@ -176,7 +178,28 @@ const Pop = {
       if (a.startsWith('save')) { b.disabled = true; b.textContent = '✓ Gespeichert'; }
     });
   },
-  hide() { this.el.hidden = true; if (this.sel) { this.sel.classList.remove('sel'); this.sel = null; } }
+  num(k) { const c = this.cur; if (!c || !c.acts || !c.acts[k - 1]) return false; Game.act(c.it, c.acts[k - 1]); return true; },
+  hide() { this.el.hidden = true; this.cur = null; if (this.sel) { this.sel.classList.remove('sel'); this.sel = null; } }
+};
+
+// ---------- Satz-Blase (Aktionen, blockiert das Spiel nicht) ----------
+const Say = {
+  timer: 0,
+  show(es, de, note) {
+    const el = $('#say');
+    setWords($('#sayEs'), es);
+    $('#sayDe').textContent = de || ''; $('#sayDe').hidden = !de;
+    $('#sayNote').textContent = note || ''; $('#sayNote').hidden = !note;
+    el.hidden = false; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+    Voice.say(es);
+    this.arm(note ? 11000 : 7500);
+  },
+  arm(ms) { clearTimeout(this.timer); this.timer = setTimeout(() => { if (!Pop.el.hidden && Pop.sel && Pop.sel.closest('#say')) { this.arm(3000); return; } this.hide(); }, ms); },
+  hide() { clearTimeout(this.timer); $('#say').hidden = true; },
+  init() {
+    $('#sayX').onclick = () => this.hide();
+    $('#saySay').onclick = () => Voice.say($('#sayEs').dataset.ctx || '');
+  }
 };
 
 // ---------- Vokabelheft ----------
@@ -215,7 +238,7 @@ const Dlg = {
     if (img) $('#dpor').src = img;
   },
   start(key, npc) {
-    Pop.hide(); Game.stopWalking();
+    Pop.hide(); Game.stopWalking(); Say.hide();
     this.def = DIALOGS[key]; this.npc = npc; this.signKey = null; S.tmp = {};
     if (npc) {
       const N = NPCS[npc.id];
@@ -227,7 +250,7 @@ const Dlg = {
   },
   sign(key) {
     Pop.hide(); Game.stopWalking();
-    const sg = SIGNS[key]; this.def = null; this.npc = null; this.signKey = key;
+    const sg = signOf(key); this.def = null; this.npc = null; this.signKey = key; Say.hide();
     this.head(sg.title, '', '', null);
     $('#dprev').hidden = true;
     this.open();
@@ -332,7 +355,7 @@ const Dlg = {
 const UI = {
   touch: false, toastT: 0,
   init() {
-    Pop.init(); Dlg.init(); Voice.init();
+    Pop.init(); Dlg.init(); Voice.init(); Say.init();
     $('#bVocab').onclick = () => this.vocabPanel();
     $('#bOpts').onclick = () => this.optionsPanel();
     $('#panel').addEventListener('click', e => { if (e.target.id === 'panel') this.closePanel(); });
@@ -356,7 +379,7 @@ const UI = {
     setWords(el.querySelector('.qt'), q.es);
     el.title = q.de;
     $('#vcount').textContent = S.vocab.length ? String(S.vocab.length) : '';
-    if (S.quest === 'vecinos' && q.count() >= q.total) { S.quest = 'libre'; Game.questDone('¡Misión cumplida!', 'Du kennst jetzt alle Nachbarn!'); this.updateHud(); }
+    if (q.next && q.count && q.count() >= q.total) { S.quest = q.next; Game.questDone('¡Misión cumplida!', q.doneDe || ''); this.updateHud(); }
   },
   refreshControls() { Game.refreshPrompt && Game.refreshPrompt(true); },
   panel(html) { const p = $('#panel'); p.innerHTML = '<div class="sheet" role="dialog">' + html + '</div>'; p.hidden = false; Pop.hide(); Game.stopWalking(); const c = p.querySelector('[data-close]'); if (c) c.onclick = () => this.closePanel(); return p; },
@@ -367,7 +390,7 @@ const UI = {
     if (list.length) h += '<p class="hint">' + list.length + (list.length === 1 ? ' Eintrag' : ' Einträge') + ' · Tippe auf den Lautsprecher, um ein Wort zu hören.</p>';
     if (!list.length) h += '<div class="empty">Noch keine Wörter gespeichert. Tippe im Spiel auf ein spanisches Wort oder ein Objekt und dann auf <b>„+ Ins Vokabelheft"</b>.</div>';
     else h += '<ul class="vl">' + list.map(v => '<li><span class="vt"><b>' + esc(v.es) + '</b> <span class="tag" style="font-size:12px">' + esc(v.pos || '') + '</span><span class="vd">' + esc(v.de) + '</span>' + (v.ex ? '<span class="vx">„' + esc(v.ex) + '"</span>' : '') + '</span><button class="sb" data-say="' + esc(v.es) + '" aria-label="Vorlesen">' + ICON_SAY + '</button><button class="sb" data-del="' + esc(v.k) + '" aria-label="Löschen">' + ICON_DEL + '</button></li>').join('') + '</ul>';
-    h += '<p class="hint" style="margin-top:14px">Abfrage mit Wiederholung in Abständen kommt in Block 6.</p>';
+    h += '<p class="hint" style="margin-top:14px">Abfrage mit Wiederholung in Abständen kommt in Block 3.</p>';
     const p = this.panel(h);
     p.querySelectorAll('[data-say]').forEach(b => b.onclick = () => Voice.say(b.dataset.say));
     p.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { Vocab.remove(b.dataset.del); this.vocabPanel(); });
@@ -386,9 +409,12 @@ const UI = {
       h += '<details class="tip"><summary>Klingt die Stimme roboterhaft?</summary><p>Die Stimme kommt vom Gerät. Natürlichere Stimmen bekommst du so:</p><ul><li><b>Mac / iPhone:</b> Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Spanisch → z. B. „Mónica" oder „Paulina" in der Qualität <i>Premium</i> oder <i>Erweitert</i> laden.</li><li><b>Windows:</b> In Microsoft Edge gibt es „Natural"-Stimmen (online).</li><li><b>Chrome:</b> „Google español" klingt deutlich besser (online).</li><li><b>Android:</b> Einstellungen → Text-in-Sprache → Sprachdaten für Spanisch installieren.</li></ul><p>Danach hier unter „Stimme" auswählen.</p></details>';
     }
     h += tog('oHints', st.deHints, 'Deutsche Hilfe bei Antworten', 'Übersetzung unter jeder Antwortmöglichkeit');
+    h += '<h3>Welt</h3>';
+    const tod = st.tod || 'auto';
+    h += '<div class="set"><label>Tageszeit<small>„Auto" folgt der echten Uhrzeit: abends gehen Laternen und Fenster an.</small></label><div class="seg" id="oTod">' + [['auto', 'Auto'], ['day', 'Tag'], ['dusk', 'Abend'], ['night', 'Nacht']].map(([k, l]) => '<button data-t="' + k + '" aria-pressed="' + (tod === k) + '">' + l + '</button>').join('') + '</div></div>';
     h += tog('oDe', st.deAlways, 'Satzübersetzung immer zeigen', 'Sonst über den Knopf „DE" im Dialog');
     h += '<h3>KI-Modus</h3>';
-    h += tog('oAi', false, 'Freie Gespräche mit KI', 'Kommt in Block 8', true);
+    h += tog('oAi', false, 'Freie Gespräche mit KI', 'Kommt in Block 9', true);
     h += '<div class="ai">' + (inClaude ? 'Das Spiel ist <b>in Claude geöffnet</b>: Der KI-Modus kann später über dein Claude-Abo laufen, ohne API-Schlüssel.' : 'Offline-Version: Der KI-Modus ist nur verfügbar, wenn das Spiel in Claude geöffnet ist. Alles andere funktioniert ohne Internet.') + '</div>';
     h += '<h3>Spielstand</h3>';
     h += '<p>Gespeichert ' + (Store.ref ? '<b>auf diesem Gerät und in deinem Claude-Konto</b> (geräteübergreifend).' : '<b>auf diesem Gerät</b>.') + ' Mit dem Code überträgst du ihn auf ein anderes Gerät.</p>';
@@ -401,6 +427,7 @@ const UI = {
     bindT('oTts', 'tts'); bindT('oAuto', 'auto'); bindT('oHints', 'deHints'); bindT('oDe', 'deAlways');
     const vs = p.querySelector('#oVoice');
     if (vs) vs.onchange = () => { st.voice = vs.value || ''; Game.save(); Voice.say('Hola, ¿qué tal? Encantada de conocerte.', { female: true }); };
+    p.querySelectorAll('#oTod button').forEach(b => b.onclick = () => { st.tod = b.dataset.t; Game.updatePhase(true); Game.save(); p.querySelectorAll('#oTod button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
     p.querySelectorAll('#oRate button').forEach(b => b.onclick = () => { st.rate = +b.dataset.r; Game.save(); p.querySelectorAll('#oRate button').forEach(x => x.setAttribute('aria-pressed', x === b)); Voice.say('Hola, ¿qué tal?'); });
     const box = p.querySelector('#oBox');
     p.querySelector('#oExp').onclick = () => {

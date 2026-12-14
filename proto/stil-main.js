@@ -26,14 +26,17 @@ function build() {
     tables: tablesArt(), chalk: chalkArt(), stand: fruitStand(), pot: [plantPot(4, true), plantPot(6, false)], bike: bikeArt(),
     pigeon: [pigeonArt(0), pigeonArt(1)], cat: [catArt(0), catArt(1)], fountain: [0, 1, 2, 3, 4, 5].map(fountainArt),
     lav: [lavender(1), lavender(2), lavender(3)],
-    player: [personFront(PEOPLE.player, 0), personFront(PEOPLE.player, 1)],
-    waiter: [personFront(PEOPLE.waiter, 0), personFront(PEOPLE.waiter, 1)],
-    vendor: [personFront(PEOPLE.vendor, 0), personFront(PEOPLE.vendor, 1)],
-    oldman: [personSit(PEOPLE.oldman, 0), personSit(PEOPLE.oldman, 1)],
-    walker: [0, 1, 2, 3].map(f => personSide(PEOPLE.walker, f)), dog: [dogSide(0), dogSide(1)]
+    ...people()
   };
   // Schattenebene (statisch)
   A.shadow = shadowLayer();
+}
+function people() { // Figuren der gewählten Variante
+  const G = ST.fig === '1' ? FIG1 : FIG2, two = (fn, sp) => [fn(sp, 0), fn(sp, 1)];
+  return {
+    player: two(G.personFront, PEOPLE.player), waiter: two(G.personFront, PEOPLE.waiter), vendor: two(G.personFront, PEOPLE.vendor),
+    oldman: two(G.personSit, PEOPLE.oldman), walker: [0, 1, 2, 3].map(f => G.personSide(PEOPLE.walker, f)), dog: [G.dogSide(0), G.dogSide(1)]
+  };
 }
 function lavender(seed) {
   const P = painter(16, 14), r = rng(seed), g1 = KA('#5f7a48'), g2 = KA('#7d9660'), fl = KA('#8e6ab0'), fll = lit(fl, 0.25);
@@ -172,28 +175,35 @@ function fit() {
   cv.style.width = cssW + 'px'; cv.style.height = cssW * PH / PW + 'px';
 }
 function setVar(v) { ST.v = v; build(); syncUI(); }
+function setFig(f) { ST.fig = f; Object.assign(A, people()); _night = new Map(); syncUI(); }
 function setNight(n) { ST.night = n; syncUI(); }
 function syncUI() {
   document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === ST.v));
   document.querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.n === '1') === ST.night));
-  const d = document.getElementById('desc'); if (d) d.innerHTML = DESC0[ST.v] + ' Tasten: A, B, N (Tag/Abend).';
+  document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === ST.fig));
+  const d = document.getElementById('desc'); if (d) d.innerHTML = DESCF[ST.fig] + ' Tasten: 1, 2 (Figuren), N (Tag/Abend).';
 }
 const DESC0 = {
   A: '<b>A · Cálido</b> – warme, klare Farben, deutliche Konturen, freundliches Tageslicht. Näher an Stardew Valley, aber gedeckter.',
   B: '<b>B · Sobrio</b> – gedeckte, erdige Farben, mehr Patina (Moos, Flecken, abgeplatzter Putz), Lichtstimmung mit Vignette. Näher an Graveyard Keeper.'
 };
+const DESCF = {
+  '1': '<b>Figuren 1 · vorherige Fassung</b> – schmalere Köpfe, weiche, farbige Kontur.',
+  '2': '<b>Figuren 2 · Stardew-Form</b> – kantige Köpfe mit abgeschrägten Ecken, kräftige dunkle Kontur, klare Linien an Armen und Beinen.'
+};
 function loop(t) { render(t); requestAnimationFrame(loop); }
 (function init() {
   const q = new URLSearchParams(location.search);
-  ST.v = q.get('v') || 'A'; ST.night = q.get('n') === '1';
+  ST.v = q.get('v') || 'A'; ST.night = q.get('n') === '1'; ST.fig = q.get('f') || '2';
   build();
   document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => setVar(b.dataset.v));
   document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => setNight(b.dataset.n === '1'));
+  document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => setFig(b.dataset.f));
   const zi = document.getElementById('zin'), zo = document.getElementById('zout');
   if (zi) zi.onclick = () => { fit.user = true; scale = Math.min(6, scale + 1); fit(); };
   if (zo) zo.onclick = () => { fit.user = true; scale = Math.max(1, scale - 1); fit(); };
   addEventListener('resize', fit);
-  addEventListener('keydown', e => { if (e.key === 'a' || e.key === 'A') setVar('A'); if (e.key === 'b' || e.key === 'B') setVar('B'); if (e.key === 'n' || e.key === 'N') setNight(!ST.night); });
+  addEventListener('keydown', e => { if (e.key === 'n' || e.key === 'N') setNight(!ST.night); if (e.key === '1' || e.key === '2') setFig(e.key); });
   if (q.get('sheet')) { sheet(); return; }
   syncUI(); fit();
   requestAnimationFrame(loop);

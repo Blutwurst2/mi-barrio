@@ -4,7 +4,7 @@
 // Zwei Varianten: A „Cálido“ (warm, klar) und B „Sobrio“ (gedeckt, Licht & Patina)
 // =====================================================================
 const SW = 30, SH = 22, PW = SW * T, PH = SH * T;
-const ST = { v: 'A', night: false };
+const ST = { v: 'A', night: false, fig: '2' };
 const GRIT = () => ST.v === 'B' ? 1 : 0.35;
 
 // ---------- Farbe ----------
