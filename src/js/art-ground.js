@@ -264,6 +264,20 @@ function paintGround(map) {
       col = lit(GC.cSala, (hash2(x, y, 83) - 0.5) * 0.08);
       if ((ox === 3 && oy === 3) || (ox === 3 && (oy === 2 || oy === 4) && hash2(x >> 3, y >> 3, 5) < 0.5)) col = lit(GC.cGold, -0.25);
       if ((tx === 9 || tx === 10) && (lx === (tx === 9 ? 1 : 14)) && (ly % 8 === 4)) col = KA('#ffe08a'); // Lichter am Mittelgang
+    } else if (m === 'E') { // Wohnung: gestrichene Wand (Farbe je Zimmer), Fußleiste unten
+      const base = KA(map.wallCol ? map.wallCol(tx, ty) : '#efe2c6'), top = at(tx, ty - 1) !== 'E', bot = at(tx, ty + 1) !== 'E';
+      col = lit(base, (fbm(x, y, 14, 99) - 0.5) * 0.06);
+      if (top && ly < 3) col = lit(base, -0.3 + ly * 0.09);
+      if (bot && ly >= 12) col = ly === 12 ? lit(base, -0.12) : ly === 13 ? KA('#f4efe4') : ly === 15 ? KA('#b9ab92') : KA('#e2d8c4');
+    } else if (m === 'O') { // weiße Wandfliesen (Küche, Bad) mit blauer Bordüre
+      const top = at(tx, ty - 1) !== 'O', bot = at(tx, ty + 1) !== 'O', ox = x % 8, oy = y % 8;
+      col = (ox === 0 || oy === 0) ? KA('#c9cbc6') : lit(KA('#f1f2ee'), (hash2(x >> 3, y >> 3, 61) - 0.5) * 0.05 + (ox === 1 || oy === 1 ? 0.05 : 0));
+      if (top && ly < 3) col = lit(KA('#e8e8e2'), -0.3 + ly * 0.09);
+      if (!top && !bot && ly >= 6 && ly < 9) col = ly === 7 ? KA('#2f5f98') : KA('#e3b13c');
+      if (bot && ly >= 14) col = ly === 14 ? KA('#c9cbc6') : KA('#9a9c98');
+    } else if (m === 'G') { // Bad: kleine Mosaikfliesen
+      const ox = x % 5, oy = y % 5, k = hash2(x / 5 | 0, y / 5 | 0, 71);
+      col = (ox === 0 || oy === 0) ? KA('#b7c2c4') : k < 0.18 ? KA('#7fb0c8') : k < 0.3 ? KA('#a8cfd8') : KA('#e6eeee');
     } else if (m === 'D') { // Fußmatte
       col = (lx <= 1 || lx >= 14 || ly <= 1 || ly >= 14) ? GC.matB : (((lx + ly) % 4 === 0) ? lit(GC.mat, 0.15) : GC.mat);
     } else if (m === '#') {

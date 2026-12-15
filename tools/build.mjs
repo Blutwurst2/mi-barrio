@@ -1,6 +1,6 @@
 // Baut dist/artifact/index.html (eine Datei für Claude) und docs/ (GitHub Pages: installierbare Offline-Web-App)
 import fs from 'fs'; import path from 'path';
-const ORDER = ['core','font','pix','art-ground','art-build','art-props','art-shop','art-lib','art-cine','art-people','content','texts','songs','films','lexicon','lexlib','lexsong','lexcine','g2p','voz','world','ui','learn','shop','map','library','music','cine','main'];
+const ORDER = ['core','font','pix','art-ground','art-build','art-props','art-shop','art-lib','art-cine','art-people','art-home','content','texts','songs','films','lexicon','lexlib','lexsong','lexcine','lexhome','g2p','voz','world','ui','learn','shop','map','library','music','cine','home','pet','main'];
 const tpl = fs.readFileSync('src/index.html','utf8');
 const font = w => fs.readFileSync(`src/fonts/pixelify-sans-latin-${w}-normal.woff2`).toString('base64');
 const digits = w => fs.readFileSync(`src/fonts/mb-digits-${w}.woff2`).toString('base64'); // eindeutige Ziffern (tools/digits.py)

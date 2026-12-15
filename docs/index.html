@@ -194,6 +194,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .sheet h3{margin:18px 0 4px;font-size:19px;color:var(--terra)}
 .sheet p{margin:6px 0}
 .sh .sb{margin-left:auto}
+.sh .tag{min-width:min-content}
 .set{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0;border-bottom:2px dashed #e2cfa6}
 .set label{flex:1}
 .set small{display:block;color:var(--muted);font-size:14px}
@@ -467,6 +468,7 @@ p.ctr{font-size:20px}
 @media (max-width:520px){.msort{margin-left:0}.abar #aTime{font-size:12px}.syncbar #sTap{flex:1}}
 @media (max-width:520px){.mtabs button small{display:none}.mtabs button{flex:1 1 auto;font-size:12px;padding:4px 2px}.disc.big{width:64px;height:64px}}
 .empty{background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:16px;margin-top:10px}
+.ai small{display:block;color:var(--muted);font-size:13px}
 .ai{background:#e8f0fa;box-shadow:inset 4px 0 0 var(--blue);padding:10px 12px;border-radius:4px;margin-top:8px;font-size:15px}
 /* Toast & Überblendung */
 #toast{position:absolute;left:50%;top:calc(72px + env(safe-area-inset-top));transform:translate(-50%,-10px);background:var(--ink);color:var(--cream);border-radius:4px;padding:8px 14px;font-size:16px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:60;max-width:calc(100% - 24px);text-align:center}
@@ -504,6 +506,59 @@ p.ctr{font-size:20px}
   .plaque::before,.plaque::after{display:none}
 }
 @media (prefers-reduced-motion:reduce){#fade,#toast,.sw::after{transition:none}}
+/* Block 7: Wohnung, Einrichten, Möbelhaus, Haustier */
+#bDeco{cursor:pointer;font-weight:700;background:var(--sun)}
+#bDeco small{font-weight:400;font-size:12px;margin-left:6px;opacity:.8}
+#deco{position:absolute;left:50%;transform:translateX(-50%);bottom:max(14px,calc(env(safe-area-inset-bottom) + 6px));width:min(780px,calc(100% - 24px));max-height:min(46%,430px);overflow:auto;background:var(--cream);box-shadow:0 0 0 3px var(--ink),0 10px 0 3px rgba(0,0,0,.28);border-radius:6px;padding:10px 12px 12px;z-index:18;display:flex;flex-direction:column;gap:8px}
+#deco[hidden]{display:none}
+#deco .dh{display:flex;align-items:center;gap:8px}
+#deco .dh b{font-size:20px}
+#deco .dh small,#deco .dlab small,.dn small{color:var(--muted);font-size:13px;font-weight:400}
+#deco .sp{flex:1}
+#deco .hint{margin:0}
+.dmsg{background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:6px 10px;font-size:17px}
+.dmsg small{display:block;color:var(--muted);font-size:13px}
+.dmsg.bad{background:#f8dcd2;color:#7a2416}
+.drow{display:flex;gap:10px;align-items:center}
+.drow img,.ditem img{width:56px;height:56px;image-rendering:pixelated;background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;flex:none}
+.dn{display:flex;flex-direction:column;font-size:18px}
+.dbtns{display:flex;flex-wrap:wrap;gap:8px}
+.dstore{display:flex;gap:10px;overflow-x:auto;padding:4px 3px 6px}
+.ditem{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:96px;background:var(--cream2);border:0;box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:6px 4px;font-size:13px;line-height:1.15;cursor:pointer}
+.dpaint{display:flex;flex-direction:column;gap:6px}
+.swc{display:inline-block;width:14px;height:14px;border-radius:3px;box-shadow:0 0 0 2px var(--ink);vertical-align:middle;margin-right:6px}
+.btn.sm{min-height:38px;padding:5px 12px;font-size:16px}
+.btn small{display:block;font-size:12px;font-weight:400;opacity:.75;line-height:1.1}
+.furns{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.fitem{display:flex;gap:10px;align-items:center;background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:8px 10px}
+.fpic{width:64px;height:64px;image-rendering:pixelated;flex:none;background:#efe6d2;border-radius:4px}
+.fi{flex:1;min-width:0}
+.fi .pn{font-size:19px;font-weight:700;display:block;line-height:1.15}
+.fi small{display:block;color:var(--muted);font-size:14px}
+.fcols{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.fcols button{border:0;background:var(--cream);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:3px 8px;min-height:34px;font-size:15px}
+.fcols button[aria-pressed=true]{background:var(--sun);box-shadow:0 0 0 3px var(--ink)}
+.fbuy{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+@media (max-width:480px){.fitem{flex-wrap:wrap;row-gap:6px}.fpic{width:52px;height:52px}.fi{flex:1 1 200px}.fcols button{min-height:32px;padding:2px 7px;font-size:14px}.fbuy{flex:1 1 100%;flex-direction:row;align-items:center;justify-content:flex-end;gap:10px}}
+.ptag{font-weight:700;font-size:17px}
+.libs .prods{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.libs h3{margin:14px 0 4px;font-size:18px}
+.libs h3 small{font-weight:400;color:var(--muted);font-size:13px}
+.pw3{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.inv{margin:2px 0;font-size:17px;line-height:1.5}
+.ctext{background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:8px 12px;margin-top:8px}
+.ctext p{margin:4px 0;font-size:17px}
+.ctext small{display:block;color:var(--muted);font-size:13px}
+.pets{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.petc{display:flex;gap:12px;align-items:flex-start;background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:8px 10px}
+.petc.rec{box-shadow:0 0 0 3px var(--terra)}
+.petc img{width:64px;height:64px;image-rendering:pixelated;flex:none;background:#e9f0d8;border-radius:4px}
+.petc .pi{flex:1;min-width:0}
+.petc b{font-size:20px}
+.petc p{margin:3px 0;font-size:16px}
+.petc small{display:block;color:var(--muted);font-size:13px}
+.petc .btn{margin-top:6px}
+@media (max-width:480px){.fpic,.petc img{width:48px;height:48px}.fi .pn{font-size:17px}.ditem{width:84px}}
 </style>
 </head>
 <body>
@@ -514,6 +569,7 @@ p.ctr{font-size:20px}
       <div id="loc" class="chip"></div>
       <div id="quest" class="chip"></div>
       <div id="task" class="chip" hidden title="Auftrag"></div>
+      <button id="bDeco" class="chip" hidden title="Wohnung einrichten">Decorar<small>Einrichten</small></button>
     </div>
     <div class="hr"><div class="hb">
       <button id="bVocab" class="ib" aria-label="Vokabelheft" title="Vokabelheft">
@@ -537,6 +593,7 @@ p.ctr{font-size:20px}
   <div id="prompt" hidden></div>
   <button id="act" hidden></button>
   <div id="joy" hidden><i></i></div>
+  <section id="deco" hidden aria-label="Einrichten"></section>
 
   <section id="dlg" hidden aria-live="polite">
     <div class="dh">
@@ -597,7 +654,7 @@ p.ctr{font-size:20px}
 // ---- core.js ----
 // ---------- Grundlagen ----------
 const T = 16; // Kachelgröße in Pixeln (Pixelart-Einheit)
-const VERSION = '0.6b · Stimme';
+const VERSION = '0.7 · Wohnung';
 const $ = (s, r = document) => r.querySelector(s);
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1178,6 +1235,20 @@ function paintGround(map) {
       col = lit(GC.cSala, (hash2(x, y, 83) - 0.5) * 0.08);
       if ((ox === 3 && oy === 3) || (ox === 3 && (oy === 2 || oy === 4) && hash2(x >> 3, y >> 3, 5) < 0.5)) col = lit(GC.cGold, -0.25);
       if ((tx === 9 || tx === 10) && (lx === (tx === 9 ? 1 : 14)) && (ly % 8 === 4)) col = KA('#ffe08a'); // Lichter am Mittelgang
+    } else if (m === 'E') { // Wohnung: gestrichene Wand (Farbe je Zimmer), Fußleiste unten
+      const base = KA(map.wallCol ? map.wallCol(tx, ty) : '#efe2c6'), top = at(tx, ty - 1) !== 'E', bot = at(tx, ty + 1) !== 'E';
+      col = lit(base, (fbm(x, y, 14, 99) - 0.5) * 0.06);
+      if (top && ly < 3) col = lit(base, -0.3 + ly * 0.09);
+      if (bot && ly >= 12) col = ly === 12 ? lit(base, -0.12) : ly === 13 ? KA('#f4efe4') : ly === 15 ? KA('#b9ab92') : KA('#e2d8c4');
+    } else if (m === 'O') { // weiße Wandfliesen (Küche, Bad) mit blauer Bordüre
+      const top = at(tx, ty - 1) !== 'O', bot = at(tx, ty + 1) !== 'O', ox = x % 8, oy = y % 8;
+      col = (ox === 0 || oy === 0) ? KA('#c9cbc6') : lit(KA('#f1f2ee'), (hash2(x >> 3, y >> 3, 61) - 0.5) * 0.05 + (ox === 1 || oy === 1 ? 0.05 : 0));
+      if (top && ly < 3) col = lit(KA('#e8e8e2'), -0.3 + ly * 0.09);
+      if (!top && !bot && ly >= 6 && ly < 9) col = ly === 7 ? KA('#2f5f98') : KA('#e3b13c');
+      if (bot && ly >= 14) col = ly === 14 ? KA('#c9cbc6') : KA('#9a9c98');
+    } else if (m === 'G') { // Bad: kleine Mosaikfliesen
+      const ox = x % 5, oy = y % 5, k = hash2(x / 5 | 0, y / 5 | 0, 71);
+      col = (ox === 0 || oy === 0) ? KA('#b7c2c4') : k < 0.18 ? KA('#7fb0c8') : k < 0.3 ? KA('#a8cfd8') : KA('#e6eeee');
     } else if (m === 'D') { // Fußmatte
       col = (lx <= 1 || lx >= 14 || ly <= 1 || ly >= 14) ? GC.matB : (((lx + ly) % 4 === 0) ? lit(GC.mat, 0.15) : GC.mat);
     } else if (m === '#') {
@@ -1480,7 +1551,7 @@ const HOUSE_PALS = [
 function buildingArt(kind, wT, hT, seed = 1, o = {}) {
   const W = wT * T, H = hT * T;
   BASE = H;
-  const fn = { cafe: cafeArt, library: libraryArt, cinema: cinemaArt, super: superArt }[kind] || houseArt;
+  const fn = { cafe: cafeArt, library: libraryArt, cinema: cinemaArt, super: superArt, muebles: (W, H, s) => mueblesArt(W, H, s) }[kind] || houseArt;
   return fn(W, H, seed, Object.assign({ kind }, o));
 }
 function houseArt(W, H, seed, o) {
@@ -2492,17 +2563,17 @@ function newsRackArt() {
   return outlineSel(P.done());
 }
 // Ausleihtheke aus Holz mit Schild
-function libDeskArt(wT) {
+function libDeskArt(wT, label = 'PRÉSTAMO') {
   const w = wT * 16, P = painter(w, 30), wd = KA('#6b4029'), wl = lit(wd, 0.16), wdd = lit(wd, -0.3), top = KA('#8a5a3a');
   for (let y = 0; y < 6; y++) for (let x = 0; x < w; x++) P.px(x, y, y === 0 ? lit(top, 0.22) : y === 5 ? lit(top, -0.3) : lit(top, (vnoise(x, y * 3, 6, 5) - 0.5) * 0.14));
   for (let y = 6; y < 30; y++) for (let x = 0; x < w; x++) P.px(x, y, wd);
   for (let x = 3; x < w - 12; x += 19) { P.rect(x, 9, 15, 15, wdd); P.rect(x + 1, 10, 13, 13, wl); P.rect(x + 2, 11, 11, 11, wd); P.rect(x + 1, 10, 13, 1, lit(wl, 0.15)); }
   P.rect(0, 26, w, 4, wdd); P.rect(0, 6, w, 1, lit(wd, -0.4));
   // Schild „PRÉSTAMO"
-  const sw = textW('PRÉSTAMO') + 8, sx = Math.round(w / 2 - sw / 2);
+  const sw = textW(label) + 8, sx = Math.round(w / 2 - sw / 2);
   P.rect(sx, 11, sw, 10, KA('#efe6cf')); P.rect(sx, 11, sw, 1, KA('#ffffff')); P.rect(sx, 20, sw, 1, KA('#b9a984'));
   const c = outlineSel(P.done());
-  pixText(c.getContext('2d'), 'PRÉSTAMO', sx + 5, 14, '#5a3826');
+  pixText(c.getContext('2d'), label, sx + 5, 14, '#5a3826');
   return c;
 }
 // Computer auf der Theke (von vorn)
@@ -3311,6 +3382,536 @@ function portraitURL(look, scale = 4) {
   g.imageSmoothingEnabled = false;
   g.drawImage(src, 0, y0, 18, 18, 0, 0, 18 * scale, 18 * scale);
   return c.toDataURL();
+}
+
+// ---- art-home.js ----
+// =====================================================================
+// Wohnung, Möbelhaus „Muebles Sol", Tierhilfe „Patitas": Möbel, Einbauten,
+// Haustiere (Katze, Hund) – alles prozedural gezeichnet
+// =====================================================================
+// Farben der Möbel (Schlüssel = spanisches Farbwort, männlich)
+const FCOL = { blanco: '#ece6d8', negro: '#3b3539', gris: '#8c9094', rojo: '#b5413a', azul: '#3f6aa8', verde: '#4f8a4a', amarillo: '#e0b33e', marron: '#7a4a2c', rosa: '#e08aa8', naranja: '#e0782a', madera: '#a8744a' };
+const fpal = k => { const c = KA(FCOL[k] || k); return { c, l: lit(c, 0.2), ll: lit(c, 0.34), d: lit(c, -0.22), dd: lit(c, -0.4) }; };
+const WOOD = () => fpal('madera');
+// gespiegelte Kopie (Ansicht nach links = Ansicht nach rechts gespiegelt)
+function mirrorCanvas(src) { const m = mkCanvas(src.width, src.height); m.g.translate(src.width, 0); m.g.scale(-1, 1); m.g.drawImage(src, 0, 0); return m.c; }
+// Holzbeine
+const legs = (P, xs, y, h, col) => { for (const x of xs) P.rect(x, y, 2, h, col); };
+
+// ---------- Sofa (2 Plätze) ----------
+// view: 0 von vorn (schaut nach Süden) · 2 von hinten · 1 nach rechts (Osten) · 3 nach links
+function sofaArt(k, view) {
+  const p = fpal(k), w = WOOD();
+  if (view === 3) return mirrorCanvas(sofaArt(k, 1));
+  if (view === 0) {
+    const P = painter(32, 24);
+    P.rect(3, 0, 26, 11, p.c); P.rect(3, 0, 26, 1, p.ll); P.rect(4, 1, 24, 1, p.l);
+    P.rect(15, 2, 2, 8, p.d); for (const x of [8, 23]) { P.px(x, 5, p.d); P.px(x, 6, p.d); }
+    P.rect(0, 6, 5, 13, p.c); P.rect(0, 6, 5, 2, p.l); P.rect(27, 6, 5, 13, p.d); P.rect(27, 6, 5, 2, p.c); P.px(0, 6, p.ll);
+    P.rect(5, 11, 22, 5, p.l); P.rect(5, 11, 22, 1, p.ll); P.rect(15, 11, 2, 5, p.c); P.rect(5, 15, 22, 1, p.c);
+    P.rect(5, 16, 22, 3, p.d); P.rect(0, 19, 32, 2, p.dd);
+    legs(P, [2, 28], 21, 3, w.dd);
+    return outlineSel(P.done());
+  }
+  if (view === 2) {
+    const P = painter(32, 22);
+    P.rect(0, 2, 32, 16, p.d); P.rect(0, 2, 32, 2, p.c); P.rect(1, 2, 30, 1, p.l);
+    P.rect(3, 0, 26, 3, p.c); P.rect(3, 0, 26, 1, p.ll);
+    for (let x = 4; x < 29; x += 6) P.rect(x, 6, 1, 10, p.dd);
+    P.rect(0, 17, 32, 2, p.dd); legs(P, [2, 28], 19, 3, w.dd);
+    return outlineSel(P.done());
+  }
+  const P = painter(18, 36); // seitlich: Lehne links, Sitzfläche nach rechts
+  P.rect(0, 0, 6, 30, p.c); P.rect(0, 0, 6, 1, p.ll); P.rect(1, 1, 1, 28, p.l); P.rect(5, 2, 1, 26, p.d);
+  P.rect(6, 6, 12, 20, p.l); P.rect(6, 6, 12, 1, p.ll); P.rect(6, 16, 12, 1, p.c); P.rect(17, 6, 1, 20, p.c);
+  P.rect(5, 2, 13, 6, p.c); P.rect(5, 2, 13, 1, p.l); P.rect(5, 7, 13, 1, p.d);
+  P.rect(0, 25, 18, 4, p.c); P.rect(0, 25, 18, 1, p.l); P.rect(0, 29, 18, 4, p.d);
+  legs(P, [1, 15], 33, 3, w.dd);
+  return outlineSel(P.done());
+}
+// ---------- Sessel ----------
+function armchairHomeArt(k, view) {
+  const p = fpal(k), w = WOOD();
+  if (view === 3) return mirrorCanvas(armchairHomeArt(k, 1));
+  if (view === 0) {
+    const P = painter(18, 22);
+    P.rect(3, 0, 12, 11, p.c); P.rect(3, 0, 12, 1, p.ll); P.rect(4, 1, 1, 9, p.l);
+    for (const x of [6, 9, 12]) { P.px(x, 4, p.d); P.px(x, 7, p.d); }
+    P.rect(0, 6, 4, 11, p.c); P.rect(14, 6, 4, 11, p.d); P.rect(0, 6, 4, 1, p.l); P.rect(14, 6, 4, 1, p.c);
+    P.rect(3, 11, 12, 4, p.l); P.rect(3, 14, 12, 1, p.c); P.rect(3, 15, 12, 3, p.d);
+    P.rect(0, 17, 18, 2, p.d); legs(P, [1, 15], 19, 3, w.dd);
+    return outlineSel(P.done());
+  }
+  if (view === 2) {
+    const P = painter(18, 21);
+    P.rect(0, 3, 18, 14, p.d); P.rect(0, 3, 18, 2, p.c); P.rect(3, 0, 12, 4, p.c); P.rect(3, 0, 12, 1, p.ll);
+    P.rect(4, 7, 10, 8, lit(p.d, -0.08)); P.rect(0, 16, 18, 2, p.dd); legs(P, [1, 15], 18, 3, w.dd);
+    return outlineSel(P.done());
+  }
+  const P = painter(16, 24);
+  P.rect(0, 0, 5, 18, p.c); P.rect(0, 0, 5, 1, p.ll); P.rect(1, 1, 1, 16, p.l);
+  P.rect(5, 6, 11, 8, p.l); P.rect(5, 6, 11, 1, p.ll);
+  P.rect(4, 3, 12, 4, p.c); P.rect(4, 3, 12, 1, p.l);
+  P.rect(0, 13, 16, 3, p.c); P.rect(0, 13, 16, 1, p.l); P.rect(0, 16, 16, 4, p.d);
+  legs(P, [1, 13], 20, 3, w.dd);
+  return outlineSel(P.done());
+}
+// ---------- Stuhl ----------
+function chairHomeArt(k, view) {
+  const p = k === 'madera' ? WOOD() : fpal(k), w = WOOD();
+  if (view === 3) return mirrorCanvas(chairHomeArt(k, 1));
+  if (view === 0) {
+    const P = painter(12, 20);
+    P.rect(1, 0, 10, 3, p.c); P.rect(1, 0, 10, 1, p.l); P.rect(1, 0, 2, 10, p.c); P.rect(9, 0, 2, 10, p.d);
+    P.rect(4, 4, 4, 1, p.d); P.rect(4, 6, 4, 1, p.d);
+    P.rect(0, 10, 12, 3, p.l); P.rect(0, 12, 12, 1, p.c);
+    P.rect(1, 13, 1, 6, p.d); P.rect(10, 13, 1, 6, p.dd); P.rect(5, 13, 1, 5, p.dd);
+    return outlineSel(P.done());
+  }
+  if (view === 2) {
+    const P = painter(12, 20);
+    P.rect(1, 0, 10, 11, p.d); P.rect(1, 0, 10, 2, p.c); P.rect(1, 0, 10, 1, p.l);
+    P.rect(0, 10, 12, 3, p.c); P.rect(1, 13, 1, 6, p.d); P.rect(10, 13, 1, 6, p.dd);
+    return outlineSel(P.done());
+  }
+  const P = painter(12, 20);
+  P.rect(0, 0, 3, 12, p.c); P.rect(0, 0, 3, 1, p.l); P.rect(0, 10, 12, 3, p.l); P.rect(0, 12, 12, 1, p.c);
+  P.rect(0, 13, 1, 6, p.d); P.rect(11, 13, 1, 6, p.dd);
+  return outlineSel(P.done());
+}
+// ---------- Tische ----------
+function coffeeTableArt(k) {
+  const p = k === 'madera' ? WOOD() : fpal(k), P = painter(32, 14);
+  P.rect(0, 2, 32, 5, p.c); P.rect(0, 2, 32, 1, p.ll); P.rect(1, 3, 30, 1, p.l); P.rect(0, 7, 32, 2, p.d);
+  P.rect(2, 9, 2, 5, p.dd); P.rect(28, 9, 2, 5, p.dd); P.rect(4, 11, 24, 1, p.d);
+  P.rect(5, 0, 7, 2, KA('#c9a24a')); P.rect(5, 0, 7, 1, KA('#e3c26a')); P.rect(22, 1, 4, 2, KA('#f4efe2'));
+  return outlineSel(P.done());
+}
+function tableArt(k) {
+  const p = k === 'madera' ? WOOD() : fpal(k), P = painter(32, 22);
+  P.rect(0, 2, 32, 8, p.c); P.rect(0, 2, 32, 1, p.ll); P.rect(1, 3, 30, 1, p.l); P.rect(0, 10, 32, 2, p.d);
+  P.rect(2, 12, 2, 10, p.dd); P.rect(28, 12, 2, 10, p.dd); P.rect(4, 14, 24, 1, p.d);
+  P.ell(16, 4, 4, 1.5, KA('#f4efe2')); P.ell(16, 3, 3, 1, KA('#e8892a')); P.px(15, 2, KA('#f2c94c'));
+  return outlineSel(P.done());
+}
+function deskArt(k) {
+  const p = k === 'madera' ? WOOD() : fpal(k), P = painter(32, 26);
+  P.rect(0, 8, 32, 4, p.c); P.rect(0, 8, 32, 1, p.ll); P.rect(0, 12, 32, 1, p.d);
+  P.rect(0, 13, 12, 13, p.c); P.rect(0, 13, 12, 1, p.d); P.rect(1, 15, 10, 4, p.l); P.rect(1, 20, 10, 4, p.l); P.px(6, 17, p.dd); P.px(6, 22, p.dd);
+  P.rect(29, 13, 2, 13, p.dd);
+  // Lampe, Heft, Stifte
+  P.rect(24, 1, 6, 3, KA('#2f6b46')); P.rect(24, 1, 6, 1, KA('#4f8a5a')); P.rect(26, 4, 1, 4, KA('#c9a24a')); P.rect(24, 7, 5, 1, KA('#c9a24a'));
+  P.rect(8, 6, 11, 2, KA('#f4efe2')); P.rect(13, 6, 1, 2, KA('#c9bfa8')); P.rect(8, 5, 11, 1, KA('#3f6aa8'));
+  P.rect(3, 4, 2, 4, KA('#c8442f')); P.rect(3, 4, 2, 1, KA('#f2c94c'));
+  return outlineSel(P.done());
+}
+function nightstandArt(k) {
+  const p = k === 'madera' ? WOOD() : fpal(k), P = painter(14, 20);
+  P.rect(0, 6, 14, 14, p.c); P.rect(0, 6, 14, 1, p.ll); P.rect(1, 8, 12, 4, p.l); P.rect(1, 13, 12, 5, p.l); P.px(7, 10, p.dd); P.px(7, 15, p.dd); P.rect(13, 7, 1, 13, p.d);
+  P.rect(3, 2, 5, 4, KA('#e9dcb0')); P.rect(4, 0, 3, 2, KA('#efe0b8')); P.rect(9, 4, 3, 2, KA('#3a3238')); P.px(10, 3, KA('#c8442f'));
+  return outlineSel(P.done());
+}
+// ---------- Bett ----------
+// view 0: Kopfteil hinten (2×3) · 1: Kopfteil links (3×2) · 3: Kopfteil rechts
+function bedArt(k, view, old) {
+  if (view === 3) return mirrorCanvas(bedArt(k, 1, old));
+  const p = fpal(k), w = WOOD(), sh = KA('#f1ede4'), shd = lit(sh, -0.15);
+  if (view === 0) {
+    const P = painter(32, 58);
+    if (!old) { P.rect(0, 0, 32, 12, w.c); P.rect(0, 0, 32, 1, w.ll); P.rect(1, 1, 30, 1, w.l); for (let x = 4; x < 30; x += 5) P.rect(x, 3, 1, 8, w.d); }
+    const y0 = old ? 8 : 10;
+    P.rect(1, y0, 30, 44 - (old ? 2 : 0), old ? KA('#d8ccb2') : sh);
+    P.rect(4, y0 + 2, 11, 6, KA('#ffffff')); P.rect(17, y0 + 2, 11, 6, KA('#ffffff')); P.rect(4, y0 + 7, 11, 1, shd); P.rect(17, y0 + 7, 11, 1, shd);
+    if (old) { for (let y = y0; y < 52; y += 4) P.rect(1, y, 30, 1, lit(KA('#d8ccb2'), -0.12)); P.rect(1, 50, 30, 4, lit(KA('#d8ccb2'), -0.25)); return outlineSel(P.done()); }
+    P.rect(0, 22, 32, 28, p.c); P.rect(0, 22, 32, 2, p.l); P.rect(0, 22, 32, 1, p.ll);
+    for (let y = 28; y < 48; y += 6) for (let x = 3; x < 30; x += 6) P.px(x + ((y / 6) & 1) * 3, y, p.d);
+    P.rect(0, 46, 32, 6, p.d); P.rect(0, 52, 32, 2, w.d); legs(P, [1, 29], 54, 4, w.dd);
+    return outlineSel(P.done());
+  }
+  const P = painter(48, 42);
+  if (!old) { P.rect(0, 0, 6, 34, w.c); P.rect(0, 0, 6, 1, w.ll); P.rect(1, 1, 1, 32, w.l); }
+  const x0 = old ? 2 : 6;
+  P.rect(x0, 6, 48 - x0, 26, old ? KA('#d8ccb2') : sh); P.rect(x0 + 2, 8, 8, 9, KA('#ffffff')); P.rect(x0 + 2, 18, 8, 9, KA('#ffffff')); P.rect(x0 + 9, 8, 1, 19, shd);
+  if (old) { for (let x = x0; x < 48; x += 4) P.rect(x, 6, 1, 26, lit(KA('#d8ccb2'), -0.12)); P.rect(x0, 30, 48 - x0, 4, lit(KA('#d8ccb2'), -0.25)); return outlineSel(P.done()); }
+  P.rect(x0 + 13, 6, 48 - x0 - 13, 24, p.c); P.rect(x0 + 13, 6, 2, 24, p.l);
+  for (let y = 9; y < 28; y += 6) for (let x = x0 + 17; x < 46; x += 6) P.px(x + ((y / 6) & 1) * 3, y, p.d);
+  P.rect(x0, 30, 48 - x0, 6, p.d); P.rect(x0 + 13, 30, 48 - x0 - 13, 1, p.c); P.rect(0, 34, 48, 2, w.d);
+  legs(P, [1, 45], 36, 5, w.dd);
+  return outlineSel(P.done());
+}
+// ---------- Schrank, Regal, Fernseher, Lampe, Radio, Pflanze ----------
+function wardrobeArt(k) {
+  const p = k === 'madera' ? WOOD() : fpal(k), P = painter(32, 44);
+  P.rect(0, 0, 32, 3, p.l); P.rect(0, 0, 32, 1, p.ll); P.rect(0, 3, 32, 38, p.c);
+  P.rect(2, 5, 13, 33, p.l); P.rect(17, 5, 13, 33, p.l); P.rect(2, 5, 13, 1, p.ll); P.rect(17, 5, 13, 1, p.ll);
+  P.rect(15, 3, 2, 38, p.d); P.rect(13, 20, 1, 4, KA('#c9a24a')); P.rect(18, 20, 1, 4, KA('#c9a24a'));
+  P.rect(31, 3, 1, 38, p.d); P.rect(0, 40, 32, 2, p.dd); legs(P, [1, 29], 42, 2, p.dd);
+  return outlineSel(P.done());
+}
+function bookcaseArt(k) {
+  const p = k === 'madera' ? WOOD() : fpal(k), P = painter(32, 40);
+  P.rect(0, 0, 32, 40, p.c); P.rect(0, 0, 32, 2, p.l); P.rect(0, 0, 32, 1, p.ll);
+  for (const y of [2, 14, 26]) P.rect(2, y, 28, 11, lit(p.c, -0.35));
+  for (const y of [13, 25, 37]) { P.rect(1, y, 30, 2, p.l); }
+  const books = ['#8a3a2e', '#2f5f6a', '#c9a24a', '#3f6a3a', '#6a4a8a', '#b86a3a', '#2f4a7a', '#e0d6c0'];
+  let i = 0;
+  for (const y of [13, 25]) for (let x = 3; x < 28;) { const bw = 2 + (i % 3 === 0 ? 1 : 0), bh = 7 + (i * 5) % 4; if ((i * 7) % 11 === 3 && y === 25) { x += 5; i++; continue; } P.rect(x, y - bh, bw, bh, KA(books[i % books.length])); P.px(x, y - bh, lit(KA(books[i % books.length]), 0.3)); x += bw + (i % 4 === 0 ? 1 : 0); i++; }
+  P.rect(5, 30, 6, 7, KA('#c9a24a')); P.rect(6, 31, 4, 4, KA('#9fd0ec')); // Bilderrahmen
+  P.rect(20, 32, 5, 5, KA('#d8cdb5')); P.rect(19, 28, 7, 4, KA('#4f7a34')); P.px(22, 27, KA('#6f9a44'));
+  P.rect(31, 0, 1, 40, p.d);
+  return outlineSel(P.done());
+}
+function tvArt() {
+  const P = painter(32, 30), w = WOOD(), s = KA('#24222a');
+  P.rect(3, 0, 26, 16, s); P.rect(4, 1, 24, 13, KA('#2f3a4a')); for (let i = 0; i < 6; i++) P.px(6 + i, 2 + i, KA('#5a6a80'));
+  P.rect(14, 16, 4, 2, s);
+  P.rect(0, 18, 32, 12, w.c); P.rect(0, 18, 32, 1, w.ll); P.rect(1, 20, 14, 8, w.l); P.rect(17, 20, 14, 8, w.l); P.px(14, 24, w.dd); P.px(17, 24, w.dd); P.rect(0, 28, 32, 2, w.dd);
+  P.px(27, 14, KA('#e0463a'));
+  return outlineSel(P.done());
+}
+function floorLampHomeArt(k) {
+  const p = fpal(k), P = painter(14, 42), m = KA('#3a3238');
+  for (let y = 0; y < 10; y++) { const ww = 8 + Math.round(y * 0.5), x0 = 7 - (ww >> 1); P.rect(x0, y, ww, 1, y === 0 ? p.ll : p.c); P.px(x0 + ww - 1, y, p.d); }
+  P.rect(2, 10, 11, 1, p.d); P.rect(6, 11, 2, 27, m); P.rect(6, 11, 1, 27, lit(m, 0.3)); P.rect(3, 38, 8, 2, m); P.rect(2, 40, 10, 2, lit(m, -0.2));
+  const c = outlineSel(P.done());
+  const L = painter(c.width, c.height); for (let y = 1; y < 12; y++) for (let x = 2; x < 14; x++) if (c.getContext('2d').getImageData(x, y, 1, 1).data[3]) L.px(x, y, KA('#fff2c0'), 0.75);
+  c._light = L.done(); c._glow = { dx: 0, dy: -38, r: 46 };
+  return c;
+}
+function radioArt() {
+  const P = painter(16, 22), w = WOOD();
+  P.rect(0, 10, 16, 12, w.c); P.rect(0, 10, 16, 1, w.ll); P.rect(1, 12, 14, 8, w.l); P.rect(0, 20, 16, 2, w.dd);
+  P.rect(2, 2, 12, 8, KA('#c84a3a')); P.rect(2, 2, 12, 1, KA('#e06a5a')); P.rect(3, 4, 5, 5, KA('#e8dcc0')); for (let y = 5; y < 9; y += 2) P.rect(3, y, 5, 1, KA('#b8a888'));
+  P.px(10, 5, KA('#f2c94c')); P.px(12, 5, KA('#f2c94c')); P.rect(10, 7, 3, 1, KA('#2a2a2a')); P.rect(12, 0, 1, 2, KA('#8a8a8a'));
+  return outlineSel(P.done());
+}
+function plantHomeArt(v) {
+  if (v === 1) { // Kaktus
+    const P = painter(14, 24), g = KA('#4f8a4a'), gl = lit(g, 0.2), pot = KA('#c8643a');
+    P.rect(5, 2, 5, 14, g); P.rect(5, 2, 1, 14, gl); P.rect(1, 7, 3, 6, g); P.rect(2, 11, 3, 2, g); P.rect(11, 5, 2, 6, g); P.rect(9, 9, 3, 2, g);
+    P.px(7, 1, KA('#e886a8')); P.px(6, 1, KA('#f2c0d0')); for (let y = 4; y < 15; y += 3) P.px(8, y, KA('#e8e0c8'));
+    P.rect(3, 16, 9, 2, lit(pot, 0.2)); P.rect(4, 18, 7, 6, pot); P.rect(9, 18, 2, 6, lit(pot, -0.2));
+    return outlineSel(P.done());
+  }
+  const P = painter(22, 34), pot = KA(v === 2 ? '#3f6aa8' : '#d8cdb5');
+  canopy(P, 11, 12, 10, 11, treePal('#2d4a24', '#3f6a30', '#5a8a3e', '#7aa650'), 8 + v, 12, 3, 5);
+  for (let y = 18; y < 24; y++) P.px(11, y, KA('#4a3a2a'));
+  P.rect(4, 23, 14, 2, lit(pot, 0.2)); P.rect(5, 25, 12, 9, pot); P.rect(5, 25, 3, 9, lit(pot, 0.12)); P.rect(14, 25, 3, 9, lit(pot, -0.2));
+  return outlineSel(P.done());
+}
+// ---------- Teppich (liegt flach, fw × fh Kacheln) ----------
+function rugArt(k, fw, fh) {
+  const p = fpal(k), W = fw * 16, H = fh * 16 - 4, P = painter(W, H), cr = KA('#efe6cf');
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const e = Math.min(x, y, W - 1 - x, H - 1 - y);
+    let c = e < 2 ? p.d : e === 2 ? cr : e < 5 ? p.d : p.c;
+    if (e >= 5) { const d = Math.abs((x % 12) - 6) + Math.abs((y % 10) - 5); if (d === 4) c = p.l; else if (d < 2) c = cr; }
+    if ((x === 0 || x === W - 1) && (y & 1)) c = cr;
+    P.px(x, y, c);
+  }
+  return P.done();
+}
+// ---------- Wandsachen ----------
+function paintingHomeArt(v) {
+  const P = painter(20, 16), fr = KA(['#c9a227', '#6b4029', '#2a2a2a'][v % 3]);
+  P.rect(0, 0, 20, 16, fr); P.rect(1, 1, 18, 1, lit(fr, 0.25));
+  if (v === 0) { P.rect(2, 2, 16, 12, KA('#9fd0ec')); P.rect(2, 9, 16, 5, KA('#6aa84f')); P.ell(13, 5, 2, 2, KA('#f7d76b')); P.rect(4, 7, 5, 3, KA('#e8e2d6')); P.rect(4, 6, 5, 1, KA('#c2552f')); }
+  else if (v === 1) { P.rect(2, 2, 16, 12, KA('#f1e6cc')); P.rect(8, 9, 4, 5, KA('#3f6aa8')); P.ell(10, 7, 4, 3, KA('#4f8a4a')); for (const [x, y, c] of [[7, 5, '#e0463a'], [12, 5, '#f2c94c'], [10, 4, '#e886a8'], [9, 7, '#e0463a'], [12, 8, '#f4efe6']]) P.px(x, y, KA(c)); }
+  else { P.rect(2, 2, 16, 7, KA('#f2b860')); P.rect(2, 9, 16, 5, KA('#2f6fa8')); P.ell(10, 9, 3, 2, KA('#f7d76b')); P.rect(2, 11, 16, 1, KA('#7fb0d8')); P.rect(5, 6, 1, 3, KA('#3a2a2a')); P.rect(4, 6, 3, 1, KA('#f4efe6')); }
+  return outlineSel(P.done());
+}
+function photoArt() {
+  const P = painter(14, 12), fr = KA('#f1ece0');
+  P.rect(0, 0, 14, 12, fr); P.rect(2, 2, 10, 8, KA('#c8e0ec')); P.rect(2, 7, 10, 3, KA('#8fbf6a'));
+  for (const [x, c] of [[3, '#c8442f'], [6, '#3f6aa8'], [9, '#e0b33e']]) { P.rect(x, 5, 2, 3, KA(c)); P.px(x, 4, KA('#e6b48e')); P.px(x + 1, 4, KA('#e6b48e')); }
+  return outlineSel(P.done());
+}
+function mirrorArt() {
+  const P = painter(14, 20), fr = KA('#c9a24a');
+  P.ell(7, 10, 6.5, 9.5, fr); P.ell(7, 10, 5, 8, KA('#bcd6e0')); for (let i = 0; i < 5; i++) P.px(4 + i, 6 + i, KA('#eef6f8')); P.px(4, 4, lit(fr, 0.3));
+  return outlineSel(P.done());
+}
+function homePosterArt() { // Nachos Kinoplakat
+  const P = painter(18, 24);
+  P.rect(0, 0, 18, 24, KA('#2a1d2a')); P.rect(1, 1, 16, 22, KA('#8e2430')); P.rect(2, 2, 14, 13, KA('#f2b860')); P.ell(9, 10, 4, 4, KA('#f7d76b')); P.rect(2, 12, 14, 3, KA('#3a2a3a'));
+  P.rect(4, 8, 2, 4, KA('#2a1d2a')); P.rect(11, 7, 2, 5, KA('#2a1d2a'));
+  const c = outlineSel(P.done()); pixText(c.getContext('2d'), 'CINE', 3, 17, '#f4efe2');
+  return c;
+}
+// ---------- Kleinkram am Boden ----------
+function bowlArt() {
+  const P = painter(20, 9), m = KA('#c8442f'), b = KA('#3f6aa8');
+  P.ell(5, 5, 4.5, 2.5, lit(m, -0.25)); P.ell(5, 4, 4.5, 2, m); P.ell(5, 4, 3, 1.2, KA('#8a5a36')); P.px(4, 3, KA('#a8744a'));
+  P.ell(14, 5, 4.5, 2.5, lit(b, -0.25)); P.ell(14, 4, 4.5, 2, b); P.ell(14, 4, 3, 1.2, KA('#bfe0ee')); P.px(13, 3, KA('#ffffff'));
+  return outlineSel(P.done());
+}
+function petBedArt(k) {
+  const p = fpal(k), P = painter(18, 12);
+  P.ell(9, 7, 8.5, 4.5, p.d); P.ell(9, 6, 8, 4, p.c); P.ell(9, 7, 5.5, 2.5, KA('#efe6cf')); P.ell(9, 6, 8, 4, p.l, 0.0);
+  P.rect(2, 4, 14, 1, p.l);
+  return outlineSel(P.done());
+}
+function scratcherArt() {
+  const P = painter(16, 34), r = KA('#c9a86a'), wd = KA('#d8cdb5');
+  P.rect(0, 29, 16, 5, wd); P.rect(0, 29, 16, 1, lit(wd, 0.2)); P.rect(3, 10, 4, 19, r); for (let y = 11; y < 29; y += 2) P.rect(3, y, 4, 1, lit(r, -0.18));
+  P.rect(0, 6, 14, 4, wd); P.rect(0, 6, 14, 1, lit(wd, 0.2)); P.rect(9, 10, 3, 19, r); for (let y = 11; y < 29; y += 2) P.rect(9, y, 3, 1, lit(r, -0.18));
+  P.rect(2, 0, 9, 6, KA('#8a5a8a')); P.rect(2, 0, 9, 1, KA('#aa7aaa')); P.px(12, 12, KA('#e0463a')); P.rect(12, 10, 1, 2, KA('#efe6cf'));
+  return outlineSel(P.done());
+}
+function ballToyArt() {
+  const P = painter(8, 8), c = KA('#e0463a');
+  P.ell(4, 4, 3.5, 3.5, c); P.rect(1, 3, 7, 1, KA('#f2c94c')); P.px(2, 2, lit(c, 0.4));
+  return outlineSel(P.done());
+}
+function moveBoxArt() {
+  const P = painter(20, 18), b = KA('#c49a62'), bl = lit(b, 0.18), bd = lit(b, -0.2);
+  P.rect(0, 4, 20, 14, b); P.rect(0, 0, 20, 5, bl); P.rect(9, 0, 2, 5, KA('#d9c29a')); P.rect(9, 5, 2, 13, lit(KA('#d9c29a'), -0.1)); P.rect(16, 4, 4, 14, bd);
+  P.rect(3, 8, 5, 3, KA('#f1ece0')); P.rect(4, 9, 3, 1, KA('#5a4a3a'));
+  return outlineSel(P.done());
+}
+function coatRackArt() {
+  const P = painter(16, 40), w = WOOD();
+  P.rect(7, 4, 2, 32, w.c); P.rect(7, 4, 1, 32, w.l); P.rect(3, 36, 10, 2, w.d); P.rect(2, 38, 12, 2, w.dd);
+  P.rect(4, 3, 8, 1, w.d); P.rect(3, 2, 2, 2, w.d); P.rect(11, 2, 2, 2, w.d);
+  P.rect(1, 5, 5, 14, KA('#3f6aa8')); P.rect(1, 5, 5, 1, KA('#5f8ac8')); P.rect(10, 5, 4, 4, KA('#c8442f')); P.rect(11, 9, 2, 8, KA('#c8442f'));
+  return outlineSel(P.done());
+}
+// ---------- Einbauten ----------
+function kitchenArt() { // Arbeitsplatte mit Spüle und Herd (4 Kacheln)
+  const P = painter(64, 30), top = KA('#d9d4cc'), cab = KA('#e9e2d4'), cd = lit(cab, -0.2), st = KA('#b9bec4');
+  P.rect(0, 6, 64, 5, top); P.rect(0, 6, 64, 1, lit(top, 0.2)); P.rect(0, 10, 64, 1, lit(top, -0.25));
+  P.rect(0, 11, 64, 19, cab); for (let x = 0; x < 64; x += 16) { P.rect(x + 1, 13, 14, 14, lit(cab, 0.06)); P.rect(x, 11, 1, 19, cd); P.rect(x + 7, 19, 2, 1, KA('#8a8a8a')); }
+  P.rect(0, 28, 64, 2, lit(cab, -0.35));
+  P.rect(5, 7, 18, 3, st); P.rect(6, 8, 16, 1, lit(st, -0.3)); P.rect(13, 2, 2, 5, KA('#9aa0a6')); P.rect(13, 2, 5, 1, KA('#9aa0a6')); // Spüle
+  P.rect(38, 7, 22, 3, KA('#2a2a2e')); for (const x of [41, 50]) { P.ell(x + 3, 8, 3, 1, KA('#4a4a52')); } // Herd
+  P.rect(39, 14, 20, 12, KA('#2f2f36')); P.rect(41, 16, 16, 7, KA('#4a3a2a')); P.rect(40, 13, 18, 1, KA('#c9ced3'));
+  P.rect(26, 2, 6, 5, KA('#c8442f')); P.rect(27, 1, 4, 1, KA('#c8442f')); P.px(32, 4, KA('#c8442f')); // Kaffeekanne
+  return outlineSel(P.done());
+}
+function kitchenCabArt() { // Hängeschränke (Vorratsschrank)
+  const P = painter(48, 18), c = KA('#e9e2d4'), cd = lit(c, -0.2);
+  P.rect(0, 0, 48, 16, c); P.rect(0, 0, 48, 1, lit(c, 0.2)); for (let x = 0; x < 48; x += 16) { P.rect(x + 1, 2, 14, 12, lit(c, 0.05)); P.rect(x, 0, 1, 16, cd); P.rect(x + 7, 11, 2, 1, KA('#8a8a8a')); }
+  P.rect(0, 15, 48, 1, lit(c, -0.35)); P.rect(0, 16, 48, 2, KA('#f2e6b0'));
+  return outlineSel(P.done());
+}
+function sinkBathArt() {
+  const P = painter(16, 22), w = KA('#f4f4f0');
+  P.rect(5, 0, 6, 7, KA('#bcd6e0')); P.rect(4, 0, 8, 1, KA('#c9a24a'));
+  P.ell(8, 11, 7, 3, lit(w, -0.15)); P.ell(8, 10, 7, 3, w); P.ell(8, 10, 4.5, 1.6, KA('#cfe0e6')); P.rect(7, 7, 2, 2, KA('#9aa0a6'));
+  P.rect(6, 13, 4, 9, lit(w, -0.1)); P.rect(9, 13, 1, 9, lit(w, -0.3));
+  return outlineSel(P.done());
+}
+function toiletArt() {
+  const P = painter(14, 22), w = KA('#f4f4f0'), d = lit(w, -0.18);
+  P.rect(2, 0, 10, 8, w); P.rect(2, 0, 10, 1, KA('#ffffff')); P.rect(11, 0, 1, 8, d); P.rect(6, 2, 2, 1, KA('#9aa0a6'));
+  P.ell(7, 13, 6, 4, d); P.ell(7, 12, 6, 4, w); P.ell(7, 12, 3.5, 2.2, KA('#cfe0e6')); P.rect(4, 16, 6, 6, w); P.rect(9, 16, 1, 6, d);
+  return outlineSel(P.done());
+}
+function showerArt() { // Duschtasse mit Vorhang (2 Kacheln breit)
+  const P = painter(32, 40), gl = KA('#cfe8f0'), cu = KA('#7fb0c8');
+  P.rect(0, 30, 32, 6, KA('#f4f4f0')); P.rect(0, 30, 32, 1, KA('#ffffff')); P.rect(2, 31, 28, 4, KA('#dde8ea')); P.rect(0, 36, 32, 2, KA('#b9bec4'));
+  P.rect(1, 1, 30, 1, KA('#b9bec4'));
+  for (let x = 1; x < 14; x++) for (let y = 2; y < 30; y++) P.px(x, y, (x % 3) ? cu : lit(cu, -0.2));
+  for (let x = 14; x < 31; x++) for (let y = 2; y < 30; y++) P.px(x, y, gl, 0.25);
+  P.rect(24, 3, 3, 2, KA('#9aa0a6')); P.rect(25, 5, 1, 6, KA('#9aa0a6')); for (let i = 0; i < 4; i++) P.px(23 + i * 2, 8 + i * 3, KA('#ffffff'));
+  return outlineSel(P.done());
+}
+// =====================================================================
+// Haustiere: Katze und Hund in 4 Richtungen (0 unten · 1 links · 2 oben · 3 rechts),
+// Laufen (4 Bilder), Sitzen, Liegen, Schlafen, Pfote geben
+// =====================================================================
+const PET_PALS = {
+  gris: { b: '#9a9aa2', d: '#6a6a74', l: '#dcdce0', e: '#6fae4a', n: '#d08a8a' },
+  naranja: { b: '#d4873c', d: '#a8622a', l: '#f2d6a8', e: '#3a8a3a', n: '#d08a8a' },
+  marron: { b: '#a8743a', d: '#6a4424', l: '#e6c896', e: '#2a1a14', n: '#2a1a14', col: '#c8303a' },
+  negro: { b: '#3a3438', d: '#1f1a1e', l: '#f1ece0', e: '#2a1a14', n: '#1a1416', col: '#3f6aa8' },
+  blanco: { b: '#f1ece0', d: '#c49a62', l: '#ffffff', e: '#2a1a14', n: '#2a1a14', col: '#e886a8' }
+};
+function petPainter(w, h, flip) {
+  const P = painter(w, h);
+  return { P, R: (x, y, ww, hh, c) => { if (!c) return; for (let i = 0; i < ww; i++) P.rect(flip ? w - 1 - (x + i) : x + i, y, 1, hh, c); }, X: x => flip ? w - 1 - x : x };
+}
+// Hund: big = größerer Körper und längere Beine
+function dogArt(pal, pose, dir, f, big) {
+  const C = PET_PALS[pal], b = KA(C.b), d = KA(C.d), l = KA(C.l), e = KA(C.e), n = KA(C.n), col = KA(C.col || '#c8303a');
+  const bl = big ? 11 : 8, lh = big ? 5 : 3;
+  const walkL = [0, 1, 0, -1][f & 3];
+  if (pose === 'walk' && (dir === 1 || dir === 3)) {
+    const W = bl + 12, H = 10 + lh, { P, R } = petPainter(W, H, dir === 1);
+    const hx = bl + 3;
+    R(3, 4, bl + 2, 5, b); R(3, 8, bl + 2, 1, l); R(4, 4, bl, 1, lit(b, 0.15));
+    if (pal === 'negro') { R(5, 5, 3, 3, l); }
+    R(1, f & 1 ? 1 : 2, 2, 3, b); R(0, f & 1 ? 0 : 1, 1, 2, b);
+    R(hx, 0, 7, 6, b); R(hx + 6, 3, 3, 3, l); R(hx + 8, 3, 1, 1, n); R(hx + 4, 2, 1, 1, e);
+    R(hx + 1, 0, 2, 5, d); R(hx, 5, 3, 2, col);
+    R(4 + walkL, 9, 2, lh, b); R(6 - walkL, 9, 1, lh - 1, d);
+    R(bl + 2 - walkL, 9, 2, lh, b); R(bl + walkL, 9, 1, lh - 1, d);
+    return outlineChar(P.done());
+  }
+  if (pose === 'walk' || pose === 'sit' || pose === 'paw') {
+    const back = dir === 2 && pose === 'walk', W = 14 + (big ? 2 : 0), H = 13 + lh + (big ? 1 : 0), { P, R } = petPainter(W, H, false), o = big ? 1 : 0;
+    const sit = pose !== 'walk';
+    R(3 + o, 0, 8, 8, b); R(4 + o, 0, 6, 1, lit(b, 0.15));
+    R(1 + o, 1, 3, 6, d); R(10 + o, 1, 3, 6, d);
+    if (!back) { R(5 + o, 3, 1, 1, e); R(8 + o, 3, 1, 1, e); R(5 + o, 5, 4, 3, l); R(6 + o, 5, 2, 1, n); }
+    R(4 + o, 8, 6, 1, col);
+    if (sit) {
+      R(3 + o, 9, 8, 5 + (big ? 1 : 0), b); R(5 + o, 9, 4, 4, l);
+      R(2 + o, 11, 2, 3 + (big ? 1 : 0), d); R(10 + o, 11, 2, 3 + (big ? 1 : 0), d);
+      R(5 + o, 13, 1, lh, b); if (pose !== 'paw') R(8 + o, 13, 1, lh, b);
+      else { R(9 + o, 9, 2, 2, b); R(10 + o, 8, 2, 1, l); }
+      return outlineChar(P.done());
+    }
+    R(4 + o, 9, 6, 4 + (big ? 1 : 0), b); if (!back) R(5 + o, 9, 4, 3, l); else { R(6 + o, 5 - (f & 1), 2, 5, b); R(6 + o, 4 - (f & 1), 2, 1, lit(b, 0.2)); }
+    const ly = 13 + (big ? 1 : 0), up = [0, 1, 0, 2][f & 3];
+    R(4 + o, ly, 2, lh - (up === 1 ? 1 : 0), b); R(8 + o, ly, 2, lh - (up === 2 ? 1 : 0), b);
+    return outlineChar(P.done());
+  }
+  if (pose === 'lie') {
+    const W = bl + 14, H = 10, { P, R } = petPainter(W, H, dir === 1);
+    R(2, 4, bl + 3, 4, b); R(2, 7, bl + 3, 1, l); R(0, 6, 3, 2, b);
+    const hx = bl + 4; R(hx, 1, 7, 6, b); R(hx + 6, 4, 3, 2, l); R(hx + 8, 4, 1, 1, n); R(hx + 4, 3, 1, 1, e); R(hx + 1, 1, 2, 5, d); R(hx, 6, 2, 1, col);
+    R(hx + 1, 8, 7, 2, b); R(hx + 6, 8, 2, 1, l);
+    return outlineChar(P.done());
+  }
+  // schlafen: eingerollt
+  const P = painter(18, 11);
+  P.ell(9, 6, 8, 4, b); P.ell(9, 5, 6, 2.5, lit(b, 0.12)); P.ell(4, 6, 3.5, 3, b); P.rect(2, 4, 3, 4, d); P.rect(4, 7, 2, 1, n);
+  P.rect(12, 8, 5, 2, d); if (C.col) P.rect(6, 8, 3, 1, col);
+  return outlineChar(P.done());
+}
+function catArtPet(pal, pose, dir, f) {
+  const C = PET_PALS[pal], b = KA(C.b), d = KA(C.d), l = KA(C.l), e = KA(C.e), n = KA(C.n);
+  const walkL = [0, 1, 0, -1][f & 3];
+  if (pose === 'walk' && (dir === 1 || dir === 3)) {
+    const W = 18, H = 12, { P, R } = petPainter(W, H, dir === 1);
+    R(4, 5, 9, 4, b); R(4, 8, 9, 1, l); for (const x of [6, 9]) R(x, 5, 1, 3, d);
+    R(0, 1 + (f & 1), 1, 3, b); R(1, 3 + (f & 1), 1, 2, b); R(2, 4, 2, 2, b); R(0, 1 + (f & 1), 1, 1, d);
+    R(12, 1, 5, 5, b); R(12, 0, 1, 1, b); R(15, 0, 1, 1, b); R(16, 3, 1, 1, l); R(14, 2, 1, 1, e); R(16, 4, 1, 1, n); R(13, 1, 1, 1, d);
+    R(5 + walkL, 9, 1, 3, b); R(7 - walkL, 9, 1, 2, d); R(11 - walkL, 9, 1, 3, b); R(10 + walkL, 9, 1, 2, d);
+    return outlineChar(P.done());
+  }
+  if (pose === 'walk' || pose === 'sit' || pose === 'paw') {
+    const back = dir === 2 && pose === 'walk', W = 13, H = 15, { P, R } = petPainter(W, H, false);
+    R(3, 1, 7, 6, b); R(3, 0, 2, 1, b); R(8, 0, 2, 1, b); R(4, 1, 1, 1, d); R(8, 1, 1, 1, d);
+    if (!back) { R(4, 3, 2, 1, e); R(7, 3, 2, 1, e); R(6, 5, 1, 1, n); R(5, 6, 3, 1, l); } else { R(5, 2, 3, 1, d); }
+    if (pose !== 'walk') {
+      R(3, 7, 7, 6, b); R(5, 8, 3, 4, l); R(2, 10, 2, 3, b); R(9, 10, 2, 3, b);
+      R(4, 12, 1, 2, b); if (pose !== 'paw') R(8, 12, 1, 2, b); else { R(9, 8, 1, 2, b); R(10, 7, 1, 1, l); }
+      R(10, 11, 2, 1, b); R(11, 9, 1, 2, b); R(11, 8, 1, 1, d);
+      return outlineChar(P.done());
+    }
+    R(4, 7, 5, 4, b); if (!back) R(5, 7, 3, 3, l); else { R(6, 3 - (f & 1), 1, 5, b); R(6, 2 - (f & 1), 1, 1, d); }
+    const up = [0, 1, 0, 2][f & 3];
+    R(4, 11, 1, 3 - (up === 1 ? 1 : 0), b); R(8, 11, 1, 3 - (up === 2 ? 1 : 0), b);
+    for (const x of [4, 8]) R(x, 8, 1, 1, d);
+    return outlineChar(P.done());
+  }
+  if (pose === 'lie') {
+    const W = 20, H = 9, { P, R } = petPainter(W, H, dir === 1);
+    R(3, 4, 10, 4, b); R(3, 7, 10, 1, l); for (const x of [5, 8, 11]) R(x, 4, 1, 2, d); R(0, 6, 3, 1, b); R(0, 5, 1, 1, d);
+    R(13, 1, 5, 5, b); R(13, 0, 1, 1, b); R(16, 0, 1, 1, b); R(15, 2, 1, 1, e); R(17, 4, 1, 1, n); R(14, 7, 5, 1, b);
+    return outlineChar(P.done());
+  }
+  const P = painter(15, 10), y0 = 2;
+  P.ell(8, 5 + y0 - 2, 5.5, 2.6, b); P.rect(5, 1 + y0, 6, 1, lit(b, 0.2)); P.rect(4, 5 + y0, 9, 1, d);
+  for (let x = 6; x < 12; x += 2) P.px(x, 2 + y0, d);
+  P.ell(3, 3 + y0, 2.4, 2, b); P.px(1, 0 + y0, b); P.px(4, 0 + y0, b); P.px(2, 3 + y0, KA('#3a2418')); P.px(4, 3 + y0, KA('#3a2418')); P.px(3, 4 + y0, n);
+  P.rect(5, 6 + y0, 8, 1, d);
+  return outlineChar(P.done());
+}
+// Alle Bilder eines Tiers: { walk[dir][f], sit, lie[dir 1/3], sleep, paw }
+function petFrames(kind, pal, big) {
+  return cached('pet:' + kind + ':' + pal + ':' + (big ? 1 : 0), () => {
+    const A = kind === 'gato' ? (po, di, f) => catArtPet(pal, po, di, f) : (po, di, f) => dogArt(pal, po, di, f, big);
+    const walk = [0, 1, 2, 3].map(di => [0, 1, 2, 3].map(f => A('walk', di, f)));
+    return { walk, sit: A('sit', 0, 0), paw: A('paw', 0, 0), lie: [A('lie', 3, 0), A('lie', 1, 0), A('lie', 3, 0), A('lie', 3, 0)], lieL: A('lie', 1, 0), sleep: A('sleep', 0, 0) };
+  });
+}
+// =====================================================================
+// Möbelhaus „Muebles Sol" (Fassade, 8 Kacheln breit) und Stand „Patitas"
+// =====================================================================
+function mueblesArt(W, H, seed) {
+  const P = painter(W, H), L = painter(W, H), signs = [], lamps = [], chimneys = [];
+  const pal = { wall: '#e6cfa0', shut: '#2f5f6b', roof: '#b0563a' };
+  const nUp = H >= 160 ? 3 : 2, eave = H - 42 - nUp * 30, top = eave + 3;
+  roof(P, 0, W, Math.round(eave * 0.24), eave, pal.roof, seed + 11);
+  chimneys.push(chimney(P, Math.round(W * 0.72), Math.round(eave * 0.32), Math.round(eave * 0.62), pal.wall));
+  facade(P, 0, W, top, pal.wall, seed + 21, 0, { patch: 0.8 });
+  const cxs = [24, 64, 104], gy = H - 42;
+  for (let k = 0; k < nUp; k++) {
+    const fy = gy - (nUp - k) * 30 + 3;
+    for (let i = 0; i < 3; i++) balconyWin(P, L, cxs[i] - 6, fy, 13, 20, { shut: pal.shut, balcony: k === nUp - 1 || i !== 1, flowers: ['#c8352c', '#f2c94c', '#e8e0d0'][i], unlit: (i + k) % 3 === 0 });
+    band(P, 0, W, gy - (nUp - k - 1) * 30 - 2, pal.wall);
+  }
+  // Schild mit Sonne
+  const sb = KA('#24406a'), sun = KA('#f2c33c');
+  P.rect(6, H - 43, W - 12, 11, sb); P.rect(6, H - 43, W - 12, 1, lit(sb, 0.25)); P.rect(6, H - 33, W - 12, 1, lit(sb, -0.35));
+  P.ell(17, H - 38, 3, 3, sun); for (const [dx, dy] of [[-5, 0], [5, 0], [0, -4], [0, 4], [-4, -3], [4, -3], [-4, 3], [4, 3]]) P.px(17 + dx, H - 38 + dy, sun);
+  signs.push({ x: Math.round(W / 2 - textW('MUEBLES SOL') / 2) + 6, y: H - 41, col: '#f2c94c', text: 'MUEBLES SOL' });
+  // Rahmen, Glastür (Kachel 1), großes Schaufenster
+  const fr = KA('#2f3a4a');
+  P.rect(2, H - 31, W - 4, 29, fr); P.rect(2, H - 31, W - 4, 1, lit(fr, 0.25));
+  glass(P, L, 4, H - 28, 10, 22, { dark: '#3a2f2a', dark2: '#5a463a', lampA: '#ffe3a0', lampB: '#f0b060' });
+  P.rect(16, H - 31, 17, 29, KA('#24406a')); glass(P, L, 18, H - 28, 13, 26, { dark: '#2f2a28', dark2: '#4a3d34' }); P.rect(24, H - 28, 1, 26, KA('#24406a')); P.rect(22, H - 16, 1, 2, KA('#d9b24a')); P.rect(26, H - 16, 1, 2, KA('#d9b24a'));
+  glass(P, L, 36, H - 28, 88, 22, { dark: '#3a2f2a', dark2: '#5a463a', lampA: '#ffe3a0', lampB: '#f0b060' });
+  P.rect(36, H - 8, 88, 2, KA('#c9b89a'));
+  // Ausstellung im Fenster: Sofa, Stehlampe, Sessel, Pflanze
+  const so = fpal('rojo'); P.rect(44, H - 18, 26, 7, so.c); P.rect(44, H - 18, 26, 1, so.l); P.rect(42, H - 15, 3, 6, so.d); P.rect(69, H - 15, 3, 6, so.d); P.rect(45, H - 11, 24, 2, so.l); P.rect(43, H - 9, 28, 1, so.dd);
+  P.rect(78, H - 26, 7, 4, KA('#efe0b8')); P.rect(81, H - 22, 1, 13, KA('#3a3238')); P.rect(79, H - 9, 5, 1, KA('#3a3238')); L.rect(78, H - 26, 7, 4, KA('#fff4c8'));
+  const ac = fpal('verde'); P.rect(93, H - 19, 10, 8, ac.c); P.rect(93, H - 19, 10, 1, ac.l); P.rect(91, H - 15, 3, 6, ac.d); P.rect(102, H - 15, 3, 6, ac.d); P.rect(92, H - 9, 13, 1, ac.dd);
+  P.rect(112, H - 13, 8, 4, KA('#c8643a')); canopy(P, 116, H - 18, 5, 5, treePal('#2d4a24', '#3f6a30', '#5a8a3e', '#7aa650'), 3, 6, 1.5, 2.5);
+  awning(P, 34, H - 32, 92, 4, '#e8a82a', '#f4ecd8', L);
+  plinth(P, 0, W, 3, '#5a4a3a', 6);
+  lamps.push({ x: 24, y: H - 34, r: 24 });
+  const c = P.done(); paintSigns(c, signs);
+  return { frames: [c], lights: [L.done()], lamps, spills: [[4, 10], [18, 13], [36, 88]], chimneys, door: [1] };
+}
+// Stand der Tierhilfe: Tisch mit Tuch, Schild „PATITAS · ADOPTA"
+function patitasStandArt() {
+  const P = painter(48, 40), cl = KA('#3f8a8a'), cll = lit(cl, 0.2), w = WOOD();
+  P.rect(2, 0, 2, 24, w.d); P.rect(44, 0, 2, 24, w.d);
+  P.rect(0, 2, 48, 12, KA('#f4ecd8')); P.rect(0, 2, 48, 1, KA('#ffffff')); P.rect(0, 13, 48, 1, KA('#c9bfa8'));
+  for (let x = 0; x < 48; x += 6) P.rect(x, 0, 3, 2, cl);
+  P.rect(0, 22, 48, 3, KA('#d9d4cc')); P.rect(0, 22, 48, 1, KA('#ffffff'));
+  P.rect(1, 25, 46, 13, cl); P.rect(1, 25, 46, 1, cll); for (let x = 3; x < 46; x += 4) P.rect(x, 27, 2, 10, cll);
+  // Pfotenabdruck auf dem Tuch
+  const pw = KA('#f4ecd8'); P.ell(24, 33, 3, 2.4, pw); for (const dx of [-4, -1, 2, 5]) P.px(23 + dx, 29, pw);
+  // Flyer, Spendendose
+  P.rect(6, 19, 8, 3, KA('#ffffff')); P.rect(7, 20, 6, 1, KA('#3f8a8a')); P.rect(36, 16, 6, 6, KA('#e0b33e')); P.rect(38, 16, 2, 1, KA('#3a2a2a'));
+  const c = outlineSel(P.done()); const g = c.getContext('2d');
+  pixText(g, 'PATITAS', Math.round(24 - textW('PATITAS') / 2), 3, '#2f6a6a'); pixText(g, 'ADOPTA', Math.round(24 - textW('ADOPTA') / 2), 9, '#c8442f');
+  return c;
+}
+// Gehege mit den Tieren zum Adoptieren (Bild f: 0/1 kleine Bewegung)
+function patitasPenArt(f) {
+  const P = painter(48, 26), w = WOOD();
+  P.rect(0, 10, 48, 14, KA('#cfe0a0')); for (let i = 0; i < 30; i++) P.px((i * 13) % 46 + 1, 11 + (i * 7) % 12, KA('#9fbf6a'));
+  const c0 = P.done(), g = c0.getContext('2d');
+  const put = (img, x, y) => g.drawImage(img, x, y);
+  put(petFrames('gato', 'gris').sleep, 2, 12);
+  put(f ? petFrames('gato', 'naranja').sit : petFrames('gato', 'naranja').walk[0][0], 15, 8);
+  put(f ? petFrames('perro', 'marron').walk[3][1] : petFrames('perro', 'marron').sit, f ? 24 : 26, f ? 12 : 6);
+  put(petFrames('perro', 'negro', true).lie[0], 26, 15);
+  const Q = painter(48, 26); Q.g.drawImage(c0, 0, 0);
+  const D = Q.g.getImageData(0, 0, 48, 26); Q.d.set(D.data);
+  for (let x = 0; x < 48; x += 4) Q.rect(x, 6, 1, 18, w.l);
+  Q.rect(0, 6, 48, 1, w.ll); Q.rect(0, 15, 48, 1, w.c); Q.rect(0, 23, 48, 2, w.d);
+  return outlineSel(Q.done());
+}
+// Hocker
+function stoolArt(k) {
+  const p = k === 'madera' ? WOOD() : fpal(k), w = WOOD(), P = painter(12, 16);
+  P.ell(6, 3, 5.5, 2.5, p.c); P.ell(6, 2, 5, 1.6, p.l); P.rect(1, 4, 10, 1, p.d);
+  P.rect(2, 5, 1, 11, w.d); P.rect(9, 5, 1, 11, w.dd); P.rect(5, 5, 2, 10, w.c); P.rect(2, 10, 8, 1, w.d);
+  return outlineSel(P.done());
+}
+// Schild an der Wand (Möbelhaus)
+function wallLabelArt(text) {
+  const w = textW(text) + 8, P = painter(w, 11), b = KA('#24406a');
+  P.rect(0, 0, w, 11, b); P.rect(0, 0, w, 1, lit(b, 0.3)); P.rect(0, 10, w, 1, lit(b, -0.3));
+  const c = outlineSel(P.done()); pixText(c.getContext('2d'), text, 5, 3, '#f2c94c');
+  return c;
 }
 
 // ---- content.js ----
@@ -5963,6 +6564,91 @@ PHRASES.push(
   );
 })();
 
+// ---- lexhome.js ----
+// =====================================================================
+// Wörterbuch-Ergänzung für Block 7: Wohnung, Möbel, Farben, Haustiere,
+// Mietvertrag, Möbelhaus, Gassigehen. Bestehende Einträge bleiben unverändert.
+// =====================================================================
+(() => {
+  const N = 'Name', S0 = 'Substantiv', A = 'Adjektiv', V = 'Verb', D = 'Adverb', I = 'Ausruf';
+  const lex = {
+    // ---------- Wohnung und Zimmer ----------
+    piso: ['die Wohnung; das Stockwerk; der Fußboden', S0], baño: ['das Bad, Badezimmer', S0], dormitorio: ['das Schlafzimmer', S0], comedor: ['das Esszimmer', S0],
+    recibidor: ['der Flur, Eingangsbereich (einer Wohnung)', S0], pared: ['die Wand', S0], portal: ['der Hauseingang, die Haustür (eines Wohnhauses)', S0],
+    lavabo: ['das Waschbecken', S0], ducha: ['die Dusche', S0], váter: ['die Toilette, das Klo', S0], mudanza: ['der Umzug', S0], domicilio: ['der Wohnsitz – „a domicilio" = nach Hause (geliefert)', S0],
+    // ---------- Möbel und Dinge ----------
+    sofá: ['das Sofa', S0], sillón: ['der Sessel', S0], alfombra: ['der Teppich', S0], armario: ['der Schrank, Kleiderschrank', S0], estantería: ['das Regal, Bücherregal', S0],
+    mesilla: ['das Tischchen – „mesilla de noche" = der Nachttisch', S0], escritorio: ['der Schreibtisch', S0], taburete: ['der Hocker', S0], perchero: ['der Garderobenständer', S0],
+    papelera: ['der Papierkorb', S0], espejo: ['der Spiegel', S0], colchón: ['die Matratze', S0], tele: ['der Fernseher (kurz für „televisión")', S0], televisión: ['das Fernsehen; der Fernseher', S0],
+    radio: ['das Radio', S0], cactus: ['der Kaktus', S0], cuenco: ['die Schüssel, der Napf', S0], rascador: ['der Kratzbaum', S0], madera: ['das Holz – „de madera" = aus Holz', S0],
+    paisaje: ['die Landschaft', S0], ropa: ['die Kleidung', S0], camiseta: ['das T-Shirt', S0], pantalón: ['die Hose („los pantalones" = die Hose)', S0], muebles: ['die Möbel', S0],
+    mueble: ['das Möbelstück', S0], pozo: ['der Brunnen (Schacht), Ziehbrunnen', S0],
+    // ---------- Farben und Eigenschaften ----------
+    amarillo: ['gelb', A], marrón: ['braun', A], cómodo: ['bequem', A], práctico: ['praktisch', A], fresco: ['frisch, kühl', A], necesario: ['nötig, notwendig', A],
+    independiente: ['unabhängig, selbstständig', A], juguetón: ['verspielt', A], travieso: ['frech, unartig (liebevoll gemeint)', A], obediente: ['gehorsam', A], fiel: ['treu', A],
+    quieto: ['still, ruhig (ohne sich zu bewegen) – „¡Quieto!" = Bleib!', A], listo: ['fertig, bereit; klug, schlau', A], charlatán: ['gesprächig, schwatzhaft', A],
+    voluntario: ['freiwillig; „el voluntario / la voluntaria" = der/die Ehrenamtliche', A], completamente: ['völlig, ganz und gar', D], encima: ['oben, darauf – „encima de" = auf, über', D],
+    // ---------- Menschen ----------
+    vendedor: ['der Verkäufer', S0], inquilino: ['der Mieter', S0], inquilina: ['die Mieterin', S0], doña: ['Frau (respektvolle Anrede vor dem Vornamen)', S0],
+    contrato: ['der Vertrag', S0], alquiler: ['die Miete – „contrato de alquiler" = Mietvertrag', S0], asociación: ['der Verein', S0], elección: ['die Wahl', S0],
+    entrega: ['die Lieferung, Übergabe', S0], orden: ['der Befehl, das Kommando (Plural: „órdenes"); die Ordnung', S0], escondite: ['das Versteck – „jugar al escondite" = Verstecken spielen', S0],
+    paseo: ['der Spaziergang – „¡vamos de paseo!" = wir gehen spazieren!', S0], rodilla: ['das Knie', S0],
+    // ---------- Tiere ----------
+    pata: ['die Pfote, das Bein (eines Tieres) – „¡dame la pata!" = gib Pfötchen!', S0], cola: ['der Schwanz (eines Tieres); die Warteschlange', S0], bigote: ['der Schnurrbart; „los bigotes" = die Schnurrhaare (Katze)', S0],
+    ñam: ['mampf! (Geräusch beim Essen) – „¡ñam, ñam!"', I],
+    // ---------- Namen ----------
+    remedios: ['Remedios (Vorname; wörtlich „Heilmittel")', N], garcía: ['García (häufiger spanischer Nachname)', N], rafa: ['Rafa (Kurzform von Rafael)', N], chispa: ['Chispa (Hundename; „la chispa" = der Funke)', N],
+    luna: ['Luna (Name; „la luna" = der Mond)', N], simba: ['Simba (Tiername)', N], toby: ['Toby (Tiername)', N], nala: ['Nala (Tiername)', N],
+    patitas: ['„Patitas" = Pfötchen – Name des Tierschutzvereins', N], canela: ['der Zimt; auch ein Tiername', S0], copito: ['das Flöckchen (von „copo" = Flocke); auch ein Tiername', S0],
+    rayo: ['der Blitz, Strahl; auch ein Tiername', S0], churro: ['der Churro (frittiertes Spritzgebäck); auch ein Tiername', S0], trufa: ['der Trüffel; auch ein Tiername', S0],
+    // ---------- Verben ----------
+    adoptar: ['adoptieren', V], alquilar: ['mieten; vermieten', V], apagar: ['ausschalten', V], decorar: ['einrichten, dekorieren', V], girar: ['drehen', V], cancelar: ['abbrechen, absagen', V],
+    construir: ['bauen', V], cuidar: ['pflegen, sich kümmern um', V], esconder: ['verstecken – „esconderse" = sich verstecken', V], ignorar: ['ignorieren, nicht beachten', V],
+    interesar: ['interessieren – „¿te interesa?" = interessiert es dich?', V], ladrar: ['bellen', V], pasear: ['spazieren gehen – „sacar a pasear" = Gassi gehen mit', V],
+    preocupar: ['Sorgen machen – „preocuparse" = sich Sorgen machen', V], quedarse: ['bleiben', V], saltar: ['springen', V], tumbarse: ['sich hinlegen', V], bostezar: ['gähnen', V],
+    alegrar: ['freuen – „me alegro" = es freut mich', V], permitir: ['erlauben', V], ducharse: ['duschen', V], lavarse: ['sich waschen', V], mirarse: ['sich ansehen (im Spiegel)', V]
+  };
+  const forms = {
+    adopta: ['adoptar', 'adoptiert; Imperativ: adoptiere!'], adoptan: ['adoptar', 'sie adoptieren – „se adoptan" = man adoptiert sie'], alegro: ['alegrar', '„me alegro" = es freut mich'],
+    alquila: ['alquilar', 'er/sie vermietet'], amarilla: ['amarillo', 'weibliche Form'], amarillas: ['amarillo', 'weiblich Plural'], apagas: ['apagar', 'du schaltest aus'],
+    bigotes: ['bigote', 'Plural – die Schnurrhaare'], bosteza: ['bostezar', 'er/sie gähnt'], búscala: ['buscar', 'such sie! – Imperativ + la'], búscalo: ['buscar', 'such ihn! – Imperativ + lo'],
+    cambiarle: ['cambiar', 'ihm/ihr … ändern – „cambiarle el nombre" = ihm/ihr den Namen ändern'], cambiarse: ['cambiar', '„cambiarse de ropa" = sich umziehen'],
+    cansadísima: ['cansado', 'todmüde – Superlativ, weiblich'], charlatana: ['charlatán', 'weibliche Form'], consigue: ['conseguir', 'hol dir! bekomme! – Imperativ (e → i)'],
+    construyó: ['construir', 'er/sie baute – Indefinido'], cuencos: ['cuenco', 'Plural – die Näpfe'], cuidamos: ['cuidar', 'wir kümmern uns um'], dame: ['dar', 'gib mir! – „¡dame la pata!" = gib Pfötchen!'],
+    darte: ['dar', 'dir geben'], duele: ['doler', 'tut weh – „me duele la rodilla" = mir tut das Knie weh (o → ue)'], elijo: ['elegir', 'ich wähle (g → j)'], enciendes: ['encender', 'du schaltest ein (e → ie)'],
+    esconderse: ['esconder', 'sich verstecken'], estáis: ['estar', 'ihr seid'], fresca: ['fresco', 'weibliche Form'], fuisteis: ['ir', 'ihr gingt, ihr wart (dort) – Indefinido von „ir"'],
+    habéis: ['haber', 'ihr habt (Hilfsverb) – „habéis ido" = ihr seid gegangen'], hagas: ['hacer', 'Subjuntivo – „no hagas ruido" = mach keinen Lärm'], iban: ['ir', 'sie gingen (immer wieder) – Imperfekt'],
+    ignora: ['ignorar', 'er/sie ignoriert'], independientes: ['independiente', 'Plural'], interesa: ['interesar', 'interessiert – „¿te interesa?" = interessiert es dich?'],
+    juguetones: ['juguetón', 'Plural – verspielt'], juguetona: ['juguetón', 'weibliche Form'], ladra: ['ladrar', 'er/sie bellt'], llévala: ['llevar', 'bring sie hin! – Imperativ + la'],
+    marrones: ['marrón', 'Plural'], mirarse: ['mirar', 'sich ansehen'], paredes: ['pared', 'Plural'], paseado: ['pasear', 'Partizip: spazieren gegangen'],
+    pantalones: ['pantalón', 'Plural – „los pantalones" = die Hose'], permiten: ['permitir', '„se permiten" = sind erlaubt'], piénselo: ['pensar', 'überlegen Sie es sich! – Imperativ (Usted) + lo'],
+    ponlo: ['poner', 'stell es hin! – Imperativ + lo'], prefieres: ['preferir', 'du bevorzugst, möchtest lieber (e → ie)'], preocupes: ['preocupar', '„¡no te preocupes!" = keine Sorge!'],
+    prácticos: ['práctico', 'Plural'], quieta: ['quieto', 'weibliche Form – „¡Quieta!" = Bleib! (zu einer Hündin)'], quédate: ['quedarse', 'bleib! – Imperativ'],
+    salgo: ['salir', 'ich gehe aus, ich gehe hinaus'], salta: ['saltar', 'er/sie springt'], sienta: ['sentarse', '„se sienta" = er/sie setzt sich (e → ie)'], siéntate: ['sentarse', 'setz dich! – beim Hund: Sitz!'],
+    subirse: ['subir', 'hinaufklettern – „subirse a los muebles" = auf die Möbel klettern'], toque: ['tocar', 'tippen Sie an! – Imperativ (Usted)'], tumba: ['tumbarse', '„se tumba" = er/sie legt sich hin'],
+    túmbate: ['tumbarse', 'leg dich hin! – beim Hund: Platz!'], voluntaria: ['voluntario', 'die Ehrenamtliche'], volvéis: ['volver', 'ihr kommt zurück (o → ue)'], vuelvo: ['volver', 'ich komme zurück (o → ue)'],
+    órdenes: ['orden', 'Plural – die Kommandos'], acaricias: ['acariciar', 'du streichelst'], buscamos: ['buscar', 'wir suchen'], compartimos: ['compartir', 'wir teilen'],
+    compran: ['comprar', 'sie kaufen – „se compran" = man kauft'], corriendo: ['correr', 'Gerundium – „viene corriendo" = kommt angerannt'], encontré: ['encontrar', 'ich fand – „¡te encontré!" = gefunden!'],
+    entregas: ['entrega', 'Plural – die Lieferungen'], escuchan: ['escuchar', 'sie hören (zu)'], firmamos: ['firmar', 'wir unterschreiben'], firmo: ['firmar', 'ich unterschreibe'],
+    guardas: ['guardar', 'du räumst weg, du bewahrst auf'], gustaría: ['gustar', '„me gustaría" = ich würde gern, ich hätte gern'], llevamos: ['llevar', 'wir bringen – „se lo llevamos" = wir bringen es Ihnen'],
+    llevó: ['llevar', 'er/sie brachte – Indefinido'], llovió: ['llover', 'es regnete – Indefinido'], pones: ['poner', 'du stellst, du legst – „le pones comida" = du gibst ihm/ihr Futter'],
+    sacas: ['sacar', 'du holst heraus – „sacar a pasear" = Gassi gehen mit'], saco: ['sacar', 'ich hole heraus – „¿saco a pasear a Chispa?" = soll ich mit Chispa Gassi gehen?'], venden: ['vender', 'sie verkaufen']
+  };
+  for (const k in lex) if (!LEX[k]) LEX[k] = lex[k];
+  for (const k in forms) if (!FORMS[k] && !LEX[k]) FORMS[k] = forms[k];
+  PHRASES.push(
+    ['contrato de alquiler', 'der Mietvertrag'], ['mesa baja', 'der Couchtisch'], ['lámpara de pie', 'die Stehlampe'], ['mesilla de noche', 'der Nachttisch'], ['cama para mascotas', 'das Tierbett'],
+    ['caja de la mudanza', 'der Umzugskarton'], ['alfombra pequeña', 'der kleine Teppich'], ['planta grande', 'die große Pflanze'], ['de madera', 'aus Holz'],
+    ['debajo de', 'unter'], ['detrás de', 'hinter'], ['encima de', 'auf, über'], ['al lado de', 'neben'], ['delante de', 'vor'],
+    ['dame la pata', 'gib Pfötchen'], ['sacar a pasear', 'Gassi gehen mit'], ['mueve la cola', 'wedelt mit dem Schwanz'], ['jugar al escondite', 'Verstecken spielen'],
+    ['me duele', 'mir tut … weh'], ['no te preocupes', 'keine Sorge'], ['llama a mi puerta', 'klopf an meine Tür'], ['hoy mismo', 'noch heute'], ['el mismo día', 'am selben Tag'],
+    ['a domicilio', 'nach Hause (geliefert)'], ['con calma', 'in Ruhe'], ['para empezar', 'für den Anfang'], ['me lo llevo', 'ich nehme es'], ['me la llevo', 'ich nehme sie'],
+    ['me lo pienso', 'ich überlege es mir'], ['se lo lleva', 'nehmen Sie es mit'], ['qué ilusión', 'wie schön! wie aufregend!'], ['solo estoy mirando', 'ich schaue nur'],
+    ['cambiarse de ropa', 'sich umziehen'], ['por todo el piso', 'durch die ganze Wohnung'], ['te encontré', 'gefunden! (ich habe dich gefunden)'], ['me alegro', 'es freut mich'],
+    ['hasta diez', 'bis zehn'], ['no pasa nada', 'macht nichts'], ['otro día', 'ein anderes Mal'], ['ya está', 'fertig, erledigt'], ['en lata', 'in der Dose']
+  );
+})();
+
 // ---- g2p.js ----
 // ---------- Aussprache: spanischer Text → Lautschrift (IPA) ----------
 // Die Piper-Stimme wurde mit der Lautschrift von espeak-ng („es") trainiert. Diese Regeln bilden sie nach
@@ -6381,15 +7067,15 @@ function buildMap(def) {
     const frames = PT.frames ? cached(type, () => Array.from({ length: PT.frames }, (_, f) => PT.art(f))) : [cached(type + ':' + v, () => PT.art(v))];
     const bx = (tx + PT.fw / 2) * T, by = (ty + PT.fh) * T, lift = PT.lift || 0;
     const fr = frames[0];
-    const sy = PT.hang ? 1e6 : PT.wall ? -1000 : PT.onCounter ? by - 3.5 : by - 4;
-    const e = { kind: 'prop', type, frames, fps: PT.fps || 0, loop: PT.loop || frames.length, x: bx, y: by - lift, ax: fr.width / 2, ay: fr.height, sy, phase: (tx * 7 + ty * 3) % 5, fade: !!(PT.fade || PT.hang), hang: !!PT.hang, fa: 1, light: fr._light || null };
+    const sy = PT.hang ? 1e6 : PT.wall ? -1000 : PT.flat ? -900 : PT.onCounter ? by - 3.5 : by - 4;
+    const e = { kind: 'prop', type, frames, fps: PT.fps || 0, loop: PT.loop || frames.length, x: bx, y: by - lift, ax: fr.width / 2, ay: fr.height, sy, phase: (tx * 7 + ty * 3) % 5, fade: !!(PT.fade || PT.hang), hang: !!PT.hang, fa: 1, light: fr._light || null, v };
     M.ents.push(e);
     if (fr._glow) M.glows.push({ x: bx + fr._glow.dx, y: by + fr._glow.dy, r: fr._glow.r, k: type === 'farola' ? 'lantern' : 'soft', gx: bx, gy: by });
     if (PT.sh && !PT.wall && !PT.onCounter) groundShadow(P, bx + 2, by - 2, PT.sh[0], PT.sh[1], 0.24);
     if (PT.solid !== false && !PT.wall && !PT.onCounter) for (let j = 0; j < PT.fh; j++) for (let i = 0; i < PT.fw; i++) setSolid(tx + i, ty + j);
     const rect = PT.fade ? [bx - 8, by - lift - fr.height, 16, fr.height] : [bx - fr.width / 2, by - lift - fr.height, fr.width, fr.height];
     const val = x => typeof x === 'function' ? x(v) : x; // Texte können von der Variante abhängen (Regale)
-    const base = { es: val(PT.es), de: val(PT.de), x: bx, y: by - 6, rect, ent: e, type, tx, ty, fw: PT.fw };
+    const base = { es: val(PT.es), de: val(PT.de), x: bx, y: by - 6, rect, ent: e, type, tx, ty, fw: PT.fw, fh: PT.fh, v, home: val(PT.home) || null };
     if (PT.sign) M.inter.push(Object.assign(base, { kind: 'sign', sign: val(PT.sign), verb: 'Leer', reach: PT.wall || PT.hang ? 4.5 : 1.6, tapAnywhere: true }));
     else M.inter.push(Object.assign(base, { kind: 'prop', verb: PT.verb || (PT.act ? ACTS[PT.act[0]].verb : 'Mirar'), act: PT.act || null, shop: val(PT.shop) || null, lib: val(PT.lib) || null, cine: val(PT.cine) || null, side: !!PT.side, reach: PT.reach || (PT.wall ? 3.5 : PT.fw >= 4 ? 2.6 : 1.5) }));
     if (type === 'fuente') M.fountainEnt = e;
@@ -6546,12 +7232,14 @@ const Render = {
     const list = M.ents.slice();
     const pl = extra && extra.player;
     if (pl) list.push(pl);
+    if (extra && extra.pets) for (const a of extra.pets) list.push(a);
     list.sort((a, c) => a.sy - c.sy);
     const L = ox - 140, Rr = ox + bw + 140, Tp = oy - 20, Bt = oy + bh + 130;
     const lightA = ph === 'night' ? 1 : ph === 'dusk' ? 0.55 : 0;
     for (const e of list) {
-      if (e.x < L || e.x > Rr || e.y < Tp || e.y - (e.ay || 40) > Bt) continue;
+      if (e.hide || e.x < L || e.x > Rr || e.y < Tp || e.y - (e.ay || 40) > Bt) continue;
       if (e.kind === 'npc' || e.kind === 'player') { this.person(b, e, ox, oy, TI); continue; }
+      if (e.kind === 'pet') { Pet.draw(b, e, ox, oy, TI); continue; }
       if (e.kind === 'bird') {
         if (e.mode === 'gone') continue;
         const img = TI(e.frames[e.fr]);
@@ -6590,6 +7278,7 @@ const Render = {
     }
     this.particles(b, M, ox, oy, t);
     this.lighting(b, M, ph, t, ox, oy);
+    if (extra && extra.deco) Deco.draw(b, ox, oy);
     // Markierungen über Figuren (noch nicht kennengelernt)
     for (const n of M.npcs) {
       if (S_met(n.id)) continue;
@@ -6650,6 +7339,7 @@ const Render = {
   },
   lighting(b, M, ph, t, ox, oy) {
     const bw = this.bw, bh = this.bh;
+    if (M.homeLight) { Home.lighting(b, M, ox, oy, bw, bh); return; }
     if (!M.outdoor) { b.globalCompositeOperation = 'soft-light'; b.fillStyle = 'rgba(255,200,130,0.22)'; b.fillRect(0, 0, bw, bh); b.globalCompositeOperation = 'source-over'; return; }
     if (ph === 'day') { b.globalCompositeOperation = 'soft-light'; b.fillStyle = 'rgba(255,220,160,0.18)'; b.fillRect(0, 0, bw, bh); b.globalCompositeOperation = 'source-over'; return; }
     if (ph === 'dusk') { b.globalCompositeOperation = 'soft-light'; b.fillStyle = 'rgba(255,150,80,0.32)'; b.fillRect(0, 0, bw, bh); }
@@ -7021,13 +7711,14 @@ const Pop = {
     const toks = tokensOf(ctx);
     const word = span.textContent, lw = word.toLowerCase();
     let r = lookupWord(word);
-    const isName = S && S.name && lw === S.name.toLowerCase();
+    const isName = S && S.name && lw === S.name.toLowerCase(), isPet = S && S.pet && S.pet.name && lw === S.pet.name.toLowerCase() && !PET_LIST.some(p => p.name.toLowerCase() === lw);
     const phrases = phrasesAt(toks, idx);
     const g = gloss && (gloss[lw] || null);
     if (this.sel) this.sel.classList.remove('sel');
     this.sel = span; span.classList.add('sel');
     let h = '<div class="pw"><span class="w0">' + esc(word) + '</span><button class="sb" data-a="say" aria-label="Vorlesen">' + ICON_SAY + '</button><button class="sb x" data-a="x" aria-label="Schließen">✕</button></div>';
     if (isName && r.unknown) h += '<div class="de">Dein Name</div>';
+    else if (isPet && r.unknown) h += '<div class="de">Der Name deines Tiers</div>';
     else if (r.unknown) h += '<div class="de">Noch nicht im Wörterbuch.</div><div class="own"><input data-own maxlength="60" placeholder="Eigene Übersetzung …" autocomplete="off"><button class="btn" data-a="own">Speichern</button></div><div class="note">Deine Übersetzung kommt direkt ins Vokabelheft. Automatisch übersetzen kann später der KI-Modus (Block 9).</div>';
     else {
       if (r.lemma !== lw) h += '<div class="lem">Grundform: <b>' + esc(r.lemma) + '</b> · ' + esc(r.pos) + '</div>';
@@ -8360,7 +9051,7 @@ const MapUI = {
       const P = PLACES.find(p => p.id === id), ppl = (PLACE_NPCS[id] || []).map(k => S_met(k) ? NPCS[k].name : null);
       h = '<div class="mrow"><div><span class="mn" data-ctx="' + esc(cap(P.es)) + '" data-de="' + esc(P.de) + '">' + wordsHTML(cap(P.es)) + '</span><small>' + esc(P.de) + (ppl.length ? ' · ' + (ppl.filter(Boolean).length ? 'Hier: ' + ppl.filter(Boolean).join(', ') + (ppl.includes(null) ? ' und jemand Neues' : '') : 'Hier triffst du neue Leute.') : '') + (P.soon ? ' · ' + P.soon : '') + '</small></div>' + (here && here.id === id ? '<span class="tag">Du bist hier</span>' : '<button class="btn" data-go>Hingehen ▸</button>') + '</div>';
     }
-    if (why && why.length) h += '<p class="mwhy">★ ' + why.map(w => '<b>' + w + '</b>: ' + esc(w === 'Misión' ? (QUESTS[S.quest] || QUESTS.libre).de : Shop.missing().length ? 'Rosas Einkauf im Supermarkt besorgen.' : 'Rosa den Einkauf bringen.')).join(' · ') + '</p>';
+    if (why && why.length) h += '<p class="mwhy">★ ' + why.map(w => '<b>' + w + '</b>: ' + esc(w === 'Misión' ? (QUESTS[S.quest] || QUESTS.libre).de : w === 'Paseo' ? (S.home.walk.job && S.home.walk.job.done ? 'Mit Chispa zurück zu Remedios.' : 'Mit Chispa hierher Gassi gehen.') : Shop.missing().length ? 'Rosas Einkauf im Supermarkt besorgen.' : 'Rosa den Einkauf bringen.')).join(' · ') + '</p>';
     box.innerHTML = h;
     const go = box.querySelector('[data-go]');
     if (go) go.onclick = () => { UI.closePanel(); Game.mapGo(id); };
@@ -10017,6 +10708,1415 @@ const VideoPlayer = {
   }
 };
 
+// ---- home.js ----
+// =====================================================================
+// Block 7: Deine Wohnung – Schlüssel, Mietvertrag, Möbel, Einrichten,
+// Kühlschrank & Co., Möbelhaus „Muebles Sol" mit Rafa
+// =====================================================================
+
+// ---------- Farben und Motive ----------
+// [männlich, weiblich, deutsch]
+const COL_ES = {
+  blanco: ['blanco', 'blanca', 'weiß'], negro: ['negro', 'negra', 'schwarz'], gris: ['gris', 'gris', 'grau'], rojo: ['rojo', 'roja', 'rot'],
+  azul: ['azul', 'azul', 'blau'], verde: ['verde', 'verde', 'grün'], amarillo: ['amarillo', 'amarilla', 'gelb'], marron: ['marrón', 'marrón', 'braun'],
+  rosa: ['rosa', 'rosa', 'rosa'], naranja: ['naranja', 'naranja', 'orange'], madera: ['de madera', 'de madera', 'aus Holz']
+};
+const MOTIF_ES = { paisaje: ['de un paisaje', 'Landschaft'], flores: ['de flores', 'Blumen'], mar: ['del mar', 'Meer'] };
+
+// ---------- Möbelkatalog ----------
+// es: Substantiv ohne Artikel · g: m/f/mp/fp · de: deutsch mit Artikel · p: Preis in Cent (fehlt = nicht zu kaufen)
+// cols: Farben · motifs: Motive · rots: erlaubte Drehungen · size(r): [Breite, Tiefe] in Kacheln
+const FURN = {
+  sofa: { es: 'sofá', g: 'm', de: 'das Sofa', cat: 'salon', p: 3500, cols: ['rojo', 'azul', 'verde', 'gris'], rots: [0, 1, 2, 3], size: r => r & 1 ? [1, 2] : [2, 1], art: (c, r) => sofaArt(c, r), use: ['sentarseH'], seat: true },
+  sillon: { es: 'sillón', g: 'm', de: 'der Sessel', cat: 'salon', p: 2200, cols: ['verde', 'amarillo', 'rojo'], rots: [0, 1, 2, 3], art: (c, r) => armchairHomeArt(c, r), use: ['sentarseH'], seat: true },
+  mesaBaja: { es: 'mesa baja', g: 'f', de: 'der Couchtisch', cat: 'salon', p: 1200, cols: ['madera', 'blanco', 'negro'], size: () => [2, 1], art: c => coffeeTableArt(c), under: true },
+  tele: { es: 'televisión', g: 'f', de: 'der Fernseher', cat: 'salon', p: 4000, size: () => [2, 1], art: () => tvArt(), use: ['tele'], behind: true },
+  radio: { es: 'radio', g: 'f', de: 'das Radio', cat: 'salon', p: 800, art: () => radioArt(), use: ['radio'] },
+  estanteria: { es: 'estantería', g: 'f', de: 'das Bücherregal', cat: 'salon', p: 2000, cols: ['madera', 'blanco', 'negro'], size: () => [2, 1], art: c => bookcaseArt(c), use: ['leer'], behind: true, top: true },
+  lampara: { es: 'lámpara de pie', g: 'f', de: 'die Stehlampe', cat: 'salon', p: 1000, cols: ['blanco', 'amarillo', 'rojo'], art: c => floorLampHomeArt(c), use: ['luz'] },
+  alfombra: { es: 'alfombra', g: 'f', de: 'der Teppich', cat: 'salon', p: 1500, cols: ['rojo', 'azul', 'verde', 'amarillo'], rots: [0, 1], size: r => r ? [2, 3] : [3, 2], art: (c, r) => rugArt(c, r ? 2 : 3, r ? 3 : 2), rug: true },
+  alfombrita: { es: 'alfombra pequeña', g: 'f', de: 'der kleine Teppich', cat: 'salon', p: 700, cols: ['azul', 'rosa', 'naranja'], rots: [0, 1], size: r => r ? [1, 2] : [2, 1], art: (c, r) => rugArt(c, r ? 1 : 2, r ? 2 : 1), rug: true },
+  planta: { es: 'planta', g: 'f', de: 'die Zimmerpflanze', cat: 'salon', p: 500, art: () => plantHomeArt(0), behind: true },
+  cactus: { es: 'cactus', g: 'm', de: 'der Kaktus', cat: 'salon', p: 500, art: () => plantHomeArt(1) },
+  plantaG: { es: 'planta grande', g: 'f', de: 'die große Pflanze', cat: 'salon', p: 900, art: () => plantPot(5, true), behind: true },
+  mesa: { es: 'mesa', g: 'f', de: 'der Tisch', cat: 'comedor', p: 1800, cols: ['madera', 'blanco'], size: () => [2, 1], art: c => tableArt(c), under: true, top: true },
+  silla: { es: 'silla', g: 'f', de: 'der Stuhl', cat: 'comedor', p: 600, cols: ['madera', 'rojo', 'azul', 'verde'], rots: [0, 1, 2, 3], art: (c, r) => chairHomeArt(c, r), use: ['sentarseH'], seat: true },
+  taburete: { es: 'taburete', g: 'm', de: 'der Hocker', cat: 'comedor', p: 700, cols: ['madera', 'rojo', 'amarillo'], art: c => stoolArt(c), use: ['sentarseH'], seat: true },
+  cama: { es: 'cama', g: 'f', de: 'das Bett', cat: 'dormitorio', p: 3800, cols: ['azul', 'rojo', 'verde', 'amarillo', 'rosa'], rots: [0, 1, 3], size: r => r ? [3, 2] : [2, 3], art: (c, r) => bedArt(c, r), use: ['dormir'], under: true, top: true },
+  mesilla: { es: 'mesilla de noche', g: 'f', de: 'der Nachttisch', cat: 'dormitorio', p: 900, cols: ['madera', 'blanco'], art: c => nightstandArt(c), use: ['luz'] },
+  armario: { es: 'armario', g: 'm', de: 'der Kleiderschrank', cat: 'dormitorio', p: 3000, cols: ['madera', 'blanco', 'negro'], size: () => [2, 1], art: c => wardrobeArt(c), use: ['ropa'], behind: true, top: true },
+  escritorio: { es: 'escritorio', g: 'm', de: 'der Schreibtisch', cat: 'dormitorio', p: 2500, cols: ['madera', 'blanco', 'negro'], size: () => [2, 1], art: c => deskArt(c), use: ['estudiar'], under: true },
+  perchero: { es: 'perchero', g: 'm', de: 'der Garderobenständer', cat: 'dormitorio', p: 900, art: () => coatRackArt() },
+  papelera: { es: 'papelera', g: 'f', de: 'der Papierkorb', cat: 'dormitorio', p: 500, art: () => binArt() },
+  cuadro: { es: 'cuadro', g: 'm', de: 'das Bild', cat: 'pared', p: 1200, motifs: ['paisaje', 'flores', 'mar'], wall: true, lift: 8, art: c => paintingHomeArt(['paisaje', 'flores', 'mar'].indexOf(c)) },
+  espejo: { es: 'espejo', g: 'm', de: 'der Spiegel', cat: 'pared', p: 900, wall: true, lift: 6, art: () => mirrorArt(), use: ['espejo'] },
+  reloj: { es: 'reloj', g: 'm', de: 'die Wanduhr', cat: 'pared', p: 800, wall: true, lift: 10, art: () => clockArt(), use: ['hora'] },
+  cuencos: { es: 'cuencos', g: 'mp', de: 'die Näpfe (für Futter und Wasser)', cat: 'mascotas', p: 500, art: () => bowlArt(), solid: false, use: ['pienso', 'aguaM'] },
+  camita: { es: 'cama para mascotas', g: 'f', de: 'das Tierbett', cat: 'mascotas', p: 1000, cols: ['rojo', 'azul', 'verde'], art: c => petBedArt(c), solid: false },
+  rascador: { es: 'rascador', g: 'm', de: 'der Kratzbaum', cat: 'mascotas', p: 1400, art: () => scratcherArt() },
+  pelota: { es: 'pelota', g: 'f', de: 'der Ball (Spielzeug)', cat: 'mascotas', p: 500, art: () => ballToyArt(), solid: false, use: ['jugar'] },
+  // nicht zu kaufen: schon da oder geschenkt
+  colchon: { es: 'colchón viejo', g: 'm', de: 'die alte Matratze', size: () => [2, 3], art: () => bedArt('azul', 0, true), use: ['dormir'] },
+  caja: { es: 'caja de la mudanza', g: 'f', de: 'der Umzugskarton', art: () => moveBoxArt(), use: ['abrir'] },
+  foto: { es: 'foto de tu familia', g: 'f', de: 'das Foto deiner Familie', wall: true, lift: 8, art: () => photoArt() },
+  poster: { es: 'póster del Cine Avenida', g: 'm', de: 'das Kinoplakat (Geschenk von Nacho)', wall: true, lift: 4, art: () => homePosterArt() }
+};
+const FCATS = {
+  salon: ['El salón', 'Wohnzimmer'], comedor: ['El comedor', 'Esszimmer'], dormitorio: ['El dormitorio', 'Schlafzimmer'],
+  pared: ['Para la pared', 'Für die Wand'], mascotas: ['Para tu mascota', 'Für dein Haustier']
+};
+const fRots = id => FURN[id].rots || [0];
+const fSize = (id, r) => (FURN[id].size ? FURN[id].size(r || 0) : [1, 1]);
+const fFem = D => D.g[0] === 'f';
+const fArt = (D, def = true) => ({ m: def ? 'el' : 'un', f: def ? 'la' : 'una', mp: def ? 'los' : 'unos', fp: def ? 'las' : 'unas' }[D.g]);
+const fPron = D => ({ m: 'lo', f: 'la', mp: 'los', fp: 'las' }[D.g]);
+const fDem = D => ({ m: 'este', f: 'esta', mp: 'estos', fp: 'estas' }[D.g]);
+function fName(id, c, def = true) {
+  const D = FURN[id]; let s = fArt(D, def) + ' ' + D.es;
+  if (c && COL_ES[c]) s += ' ' + COL_ES[c][fFem(D) ? 1 : 0];
+  else if (c && MOTIF_ES[c]) s += ' ' + MOTIF_ES[c][0];
+  return s;
+}
+function fNameDe(id, c) { const D = FURN[id]; return D.de + (c && COL_ES[c] ? ' (' + COL_ES[c][2] + ')' : c && MOTIF_ES[c] ? ' (' + MOTIF_ES[c][1] + ')' : ''); }
+const colPhrase = c => c === 'madera' ? 'de madera' : 'en ' + COL_ES[c][0];
+// Objekttyp für ein Möbelstück (Farbe, Drehung) – wird bei Bedarf angelegt
+function fType(id, c, r, extra) {
+  const k = (extra ? 'D:' : 'F:') + id + ':' + (c || '') + ':' + (r || 0);
+  if (!PROP_TYPES[k]) {
+    const D = FURN[id], [fw, fh] = fSize(id, r);
+    PROP_TYPES[k] = Object.assign({
+      art: () => D.art(c, r || 0), fw, fh, es: fName(id, c), de: fNameDe(id, c),
+      wall: !!D.wall, lift: D.wall ? D.lift : 0, solid: D.rug || D.solid === false ? false : undefined, flat: !!D.rug,
+      sh: D.wall || D.rug ? null : [fw * 7 + 1, 2], home: 'f'
+    }, extra || {});
+  }
+  return k;
+}
+// kleines Bild fürs Menü (Data-URL)
+function fIcon(id, c, r = 0) {
+  return cached('ficon:' + id + ':' + c + ':' + r, () => {
+    const a = FURN[id].art(c, r), s = Math.min(3, Math.floor(56 / Math.max(a.width, a.height)) || 1), m = mkCanvas(56, 56);
+    m.g.imageSmoothingEnabled = false; m.g.drawImage(a, Math.round(28 - a.width * s / 2), Math.round(28 - a.height * s / 2), a.width * s, a.height * s);
+    return m.c.toDataURL();
+  });
+}
+
+// ---------- Spielstand ----------
+function homeState() {
+  return {
+    keys: false, signed: false, next: 3, store: [], placed: false, buys: 0, put: 0, slept: 0, off: {}, opened: false,
+    furn: [{ u: 1, id: 'colchon', c: '', x: 2, y: 4, r: 0 }, { u: 2, id: 'caja', c: '', x: 14, y: 6, r: 0 }],
+    walls: { dorm: '#e9dcc0', salon: '#efe2c6' }, fridge: { nevera: [], congelador: [], despensa: [] }, food: { perro: 0, gato: 0 },
+    gifts: {}, walk: { day: 0, n: 0, total: 0, job: null }
+  };
+}
+
+// ---------- Karte: deine Wohnung (Calle de las Flores, 7, bajo) ----------
+const PISO_ENTRY = { map: 'piso', tx: 11, ty: 14, dir: 2 };
+const PISO_FIX = [ // feste Einbauten [Typ, x, y]
+  ['cocinaH', 18, 4], ['neveraH', 22, 4], ['despensaH', 18, 2], ['ventana', 4, 2], ['ventana', 13, 2], ['ventana', 21, 2],
+  ['lavabo', 2, 11], ['vater', 4, 11], ['ducha', 6, 11]
+];
+const PISO_KEEP = [[11, 13], [12, 13], [11, 14], [12, 14], [9, 6], [9, 7], [9, 12], [9, 13]]; // Eingang und Türen bleiben frei
+function buildPiso() {
+  const rows = [];
+  for (let y = 0; y < 16; y++) {
+    let r = '';
+    for (let x = 0; x < 24; x++) {
+      let ch;
+      if (y === 0 || x === 0 || x === 23) ch = '#';
+      else if (y === 15) ch = x === 11 || x === 12 ? 'D' : '#';
+      else if (x === 9) ch = (y === 6 || y === 7) ? 'H' : (y === 12 || y === 13) ? 'G' : '#';
+      else if (x < 9) ch = y <= 3 ? 'E' : y <= 8 ? 'K' : y === 9 ? '#' : y === 10 ? 'O' : 'G';
+      else if (x >= 18 && y <= 8) ch = y <= 3 ? 'O' : 'W';
+      else ch = y <= 3 ? 'E' : 'H';
+      r += ch;
+    }
+    rows.push(r);
+  }
+  const H0 = (typeof S !== 'undefined' && S && S.home) || homeState();
+  const props = PISO_FIX.map(p => p.slice()).concat(H0.furn.map(f => [fType(f.id, f.c, f.r), f.x, f.y, f.u]));
+  return {
+    id: 'piso', w: 24, h: 16, tiles: rows.map(r => r.split('')), edge: '#', title: 'Tu piso', titleDe: 'Deine Wohnung', outdoor: false,
+    solidTiles: '#EO', wallCol: tx => tx < 9 ? H0.walls.dorm : H0.walls.salon, homeLight: true,
+    exits: [11, 12].map(tx => ({ tx, ty: 15, to: { map: 'town', tx: 18, ty: 31, dir: 0 } })),
+    buildings: [], props,
+    areas: [[10, 13, 4, 2, 'El recibidor', 'Flur'], [1, 1, 8, 8, 'El dormitorio', 'Schlafzimmer'], [1, 9, 8, 6, 'El baño', 'Bad'], [18, 1, 5, 8, 'La cocina', 'Küche'], [9, 1, 14, 14, 'El salón', 'Wohnzimmer']],
+    npcs: []
+  };
+}
+// ---------- Karte: Möbelhaus „Muebles Sol" ----------
+function buildMuebles() {
+  const rows = [];
+  for (let y = 0; y < 13; y++) {
+    let r = '';
+    for (let x = 0; x < 18; x++) r += (y === 0 || x === 0 || x === 17) ? '#' : y === 12 ? (x === 8 || x === 9 ? 'D' : '#') : y <= 3 ? 'E' : 'K';
+    rows.push(r);
+  }
+  const d = (id, c, r, cat) => fType(id, c, r, { home: 'cat:' + cat, verb: 'Ver', reach: 1.9 });
+  return {
+    id: 'muebles', w: 18, h: 13, tiles: rows.map(r => r.split('')), edge: '#', title: 'Muebles Sol', titleDe: 'Möbelhaus „Muebles Sol"', outdoor: false,
+    solidTiles: '#E', wallCol: () => '#f1e4c8',
+    exits: [8, 9].map(tx => ({ tx, ty: 12, to: { map: 'town', tx: 45, ty: 8, dir: 0 } })),
+    buildings: [],
+    props: [
+      ['rotuloM', 2, 1, 0], ['rotuloM', 7, 1, 2], ['rotuloM', 12, 1, 1], ['ventana', 5, 2], ['ventana', 10, 2],
+      // Salón
+      [d('alfombra', 'verde', 0, 'salon'), 1, 5], [d('sofa', 'azul', 0, 'salon'), 1, 4], [d('sillon', 'amarillo', 0, 'salon'), 3, 4], [d('lampara', 'blanco', 0, 'salon'), 4, 4],
+      [d('mesaBaja', 'madera', 0, 'salon'), 2, 6], [d('tele', '', 0, 'salon'), 5, 6], [d('estanteria', 'blanco', 0, 'salon'), 5, 4], [d('plantaG', '', 0, 'salon'), 3, 8],
+      // Dormitorio
+      [d('cama', 'rosa', 0, 'dormitorio'), 7, 4], [d('mesilla', 'blanco', 0, 'dormitorio'), 9, 4], [d('armario', 'madera', 0, 'dormitorio'), 10, 4], [d('escritorio', 'negro', 0, 'dormitorio'), 7, 8],
+      // Comedor
+      [d('mesa', 'madera', 0, 'comedor'), 13, 5], [d('silla', 'rojo', 0, 'comedor'), 12, 5], [d('silla', 'azul', 0, 'comedor'), 15, 5], [d('taburete', 'amarillo', 0, 'comedor'), 16, 4],
+      // Wand
+      [d('cuadro', 'paisaje', 0, 'pared'), 13, 2], [d('cuadro', 'mar', 0, 'pared'), 14, 2], [d('espejo', '', 0, 'pared'), 15, 2], [d('reloj', '', 0, 'pared'), 16, 2],
+      // Mascotas
+      [d('rascador', '', 0, 'mascotas'), 1, 10], [d('camita', 'azul', 0, 'mascotas'), 2, 10], [d('cuencos', '', 0, 'mascotas'), 3, 10], [d('pelota', '', 0, 'mascotas'), 4, 10],
+      // Kasse
+      ['mostradorM', 11, 9], ['cajaM', 14, 9], ['planta', 16, 11], ['planta', 1, 11]
+    ],
+    areas: [[1, 4, 5, 6, 'El salón', 'Wohnzimmer'], [6, 4, 5, 6, 'El dormitorio', 'Schlafzimmer'], [11, 4, 6, 4, 'El comedor', 'Esszimmer'], [1, 10, 6, 2, 'Mascotas', 'Tierbedarf'], [11, 8, 6, 3, 'La caja', 'Kasse']],
+    npcs: ['rafa']
+  };
+}
+
+// ---------- Objekte, Gebäude, Figuren, Orte ----------
+Object.assign(PROP_TYPES, {
+  cocinaH: { art: () => kitchenArt(), fw: 4, fh: 1, es: 'la cocina', de: 'die Küchenzeile (Herd und Spüle)', home: 'fix', act: ['cocinar'], sh: [30, 2] },
+  neveraH: { art: () => fridgeArt(), fw: 1, fh: 1, es: 'la nevera', de: 'der Kühlschrank', home: 'fix', act: ['nevera'] },
+  despensaH: { art: () => kitchenCabArt(), fw: 3, fh: 1, wall: true, lift: 4, solid: false, es: 'la despensa', de: 'der Vorratsschrank', home: 'fix', act: ['nevera'] },
+  lavabo: { art: () => sinkBathArt(), fw: 1, fh: 1, es: 'el lavabo', de: 'das Waschbecken', home: 'fix', act: ['lavarse'] },
+  vater: { art: () => toiletArt(), fw: 1, fh: 1, es: 'el váter', de: 'die Toilette', home: 'fix' },
+  ducha: { art: () => showerArt(), fw: 2, fh: 1, es: 'la ducha', de: 'die Dusche', home: 'fix', act: ['ducharse'] },
+  rotuloM: { art: v => wallLabelArt(['SALÓN', 'COMEDOR', 'DORMITORIO'][v]), fw: 3, fh: 1, wall: true, lift: 14, solid: false, es: v => ['el salón', 'el comedor', 'el dormitorio'][v], de: v => ['das Wohnzimmer', 'das Esszimmer', 'das Schlafzimmer'][v] },
+  mostradorM: { art: () => libDeskArt(4, 'CAJA'), fw: 4, fh: 1, es: 'el mostrador', de: 'die Verkaufstheke' },
+  cajaM: { art: () => registerArt(), fw: 1, fh: 1, lift: 25, solid: false, onCounter: true, es: 'la caja', de: 'die Kasse' },
+  patitas: { art: () => patitasStandArt(), fw: 3, fh: 1, es: 'el puesto de Patitas', de: 'der Stand von „Patitas" (Tierhilfe)', sh: [24, 3] },
+  corral: { art: f => patitasPenArt(f), frames: 2, fps: 0.7, fw: 3, fh: 1, es: 'los animales de Patitas', de: 'die Tiere von „Patitas" – sie suchen ein Zuhause', home: 'corral', sh: [24, 3] }
+});
+BUILDINGS.muebles = { kind: 'muebles', es: 'Muebles Sol', de: 'das Möbelhaus „Muebles Sol"', enter: { map: 'muebles', tx: 8, ty: 11, dir: 2 } };
+MAP_DEFS.piso = buildPiso;
+MAP_DEFS.muebles = buildMuebles;
+{
+  const base = MAP_DEFS.town;
+  MAP_DEFS.town = () => {
+    const d = base();
+    const i = d.buildings.findIndex(b => b[0] === 'house' && b[1] === 44 && b[2] === 0);
+    if (i >= 0) d.buildings[i] = ['muebles', 44, 0, 8, 8, 13];
+    d.props = d.props.filter(p => !(p[0] === 'lavanda' && p[1] === 16 && p[2] === 15));
+    d.props.push(['patitas', 15, 14], ['corral', 15, 16], ['lavanda', 12, 15, 1]);
+    d.npcs.push('remedios', 'ines');
+    return d;
+  };
+}
+Object.assign(NPCS, {
+  remedios: {
+    name: 'Remedios', role: 'dueña del piso', roleDe: 'Vermieterin', place: 'Calle de las Flores', mood: 'charlatana', moodDe: 'gesprächig',
+    look: { skin: SKIN[0], hair: HAIR.gray, hairStyle: 'curly', top: '#8e5a7a', skirt: '#4a3a4a', shoes: '#3a2a22', glasses: true },
+    map: 'town', tx: 16, ty: 31, dir: 0, reach: 1.8, voice: { pitch: 1.05, female: true }, dlg: 'remedios'
+  },
+  rafa: {
+    name: 'Rafa', role: 'vendedor', roleDe: 'Verkäufer', place: 'Muebles Sol', mood: 'muy amable', moodDe: 'sehr freundlich',
+    look: { skin: SKIN[1], hair: HAIR.black, hairStyle: 'short', top: '#f2c33c', pants: '#3a3a44', beard: HAIR.black },
+    map: 'muebles', tx: 13, ty: 8, dir: 0, reach: 2.5, voice: { pitch: 0.9 }, dlg: 'rafa'
+  },
+  ines: {
+    name: 'Inés', role: 'voluntaria', roleDe: 'Ehrenamtliche bei „Patitas"', place: 'Parque de los Niños', mood: 'cariñosa', moodDe: 'herzlich',
+    look: { skin: SKIN[2], hair: HAIR.chestnut, hairStyle: 'pony', top: '#3f8a8a', pants: '#3b3f58' },
+    map: 'town', tx: 16, ty: 13, dir: 0, reach: 2.4, voice: { pitch: 1.15, female: true }, dlg: 'ines'
+  }
+});
+Object.assign(PLACE_NPCS, { muebles: ['rafa'], casa: ['remedios'], parque: ['leo', 'ines'] });
+PLACES.splice(4, 0, { id: 'muebles', es: 'Muebles Sol', short: 'Muebles Sol', de: 'das Möbelhaus „Muebles Sol"', bld: 'muebles', map: 'muebles', kind: 'b' });
+{
+  const casa = PLACES.find(p => p.id === 'casa');
+  casa.map = 'piso';
+  Object.defineProperty(casa, 'soon', { get: () => (S && S.home && S.home.keys ? '' : 'Die Schlüssel bekommst du von Remedios vor dem Haus.'), configurable: true });
+}
+SIGNS.casa = { title: 'Calle de las Flores, 7', lines: [['Tu casa. Todavía no tienes las llaves. Remedios, la dueña, te espera delante de la puerta.', 'Dein Zuhause. Du hast noch keine Schlüssel. Remedios, die Vermieterin, wartet vor der Tür auf dich.']] };
+
+// ---------- Aktionen ----------
+Object.assign(ACTS, {
+  sentarseH: { home: true, verb: 'Sentarse', de: 'Hinsetzen' },
+  dormir: { home: true, verb: 'Acostarse', de: 'Hinlegen (und speichern)' },
+  encender: { home: true, verb: 'Encender', de: 'Einschalten' },
+  apagar: { home: true, verb: 'Apagar', de: 'Ausschalten' },
+  tele: { home: true, verb: 'Ver la tele', de: 'Fernsehen (Filme aus der Videothek)' },
+  radio: { home: true, verb: 'Escuchar la radio', de: 'Radio hören (Lieder)' },
+  leer: { home: true, verb: 'Leer', de: 'Lesen' },
+  estudiar: { home: true, verb: 'Estudiar', de: 'Lernen (Vokabeltest)' },
+  ropa: { home: true, verb: 'Cambiarse de ropa', de: 'Sich umziehen' },
+  espejo: { home: true, verb: 'Mirarse', de: 'In den Spiegel schauen' },
+  hora: { home: true, verb: 'Mirar la hora', de: 'Auf die Uhr schauen' },
+  abrir: { home: true, verb: 'Abrir', de: 'Öffnen' },
+  nevera: { home: true, verb: 'Abrir', de: 'Öffnen (Einkäufe einräumen)' },
+  cocinar: { home: true, verb: 'Cocinar', de: 'Kochen' },
+  lavarse: { home: true, verb: 'Lavarse las manos', de: 'Hände waschen' },
+  ducharse: { home: true, verb: 'Ducharse', de: 'Duschen' }
+});
+
+// ---------- Wohnung: Logik ----------
+const Home = {
+  h() { return S.home; },
+  uid() { return S.home.next++; },
+  // Haustür in der Stadt öffnen bzw. (neues Spiel ohne Schlüssel) schließen
+  patch(M) {
+    if (!M || M.id !== 'town') return;
+    const keys = !!(S && S.home && S.home.keys), it = M.inter.find(i => i.bld === 'home' && (i.kind === 'sign' || i.kind === 'door'));
+    if (!it) return;
+    if (keys && it.kind === 'sign') {
+      const dx = it.goal.tx, dy = it.goal.ty - 1, i = dy * M.w + dx;
+      M.solid[i] = 0; M.trig.set(i, PISO_ENTRY);
+      Object.assign(it, { kind: 'door', verb: 'Entrar', es: 'tu casa', de: 'dein Zuhause', y: dy * T + 12, goal: { tx: dx, ty: dy, exact: true }, to: PISO_ENTRY });
+      delete it.sign; delete it.face;
+    } else if (!keys && it.kind === 'door') {
+      const dx = it.goal.tx, dy = it.goal.ty, i = dy * M.w + dx;
+      M.solid[i] = 1; M.trig.delete(i);
+      Object.assign(it, { kind: 'sign', sign: 'casa', verb: 'Mirar', es: 'la puerta', de: 'die Tür', y: dy * T + 14, goal: { tx: dx, ty: dy + 1, exact: true }, face: 2 });
+      delete it.to;
+    }
+  },
+  rebuild() {
+    delete World.maps.piso;
+    if (Game.mapId !== 'piso') return;
+    const p = Game.player;
+    Game.M = World.get('piso');
+    const tx = Math.floor(p.x / T), ty = Math.floor((p.y - 2) / T);
+    if (tileSolid(Game.M, tx, ty)) { const nf = nearestFree(Game.M, tx, ty); if (nf) { p.x = nf[0] * T + 8; p.y = nf[1] * T + 12; p.sy = p.y; } }
+    Game.focus = null; Game.lastTile = Game.tileIndex(p.x, p.y);
+    Pet.sync();
+  },
+  onEnter(id) { this.hudBtn(); if (id !== 'piso' && Deco.on) Deco.stop(); },
+  hudBtn() { const b = $('#bDeco'); if (!b) return; if (!b.onclick) b.onclick = () => Deco.start(); b.hidden = !(S && Game.mapId === 'piso') || Deco.on; },
+  // ---------- Schlüssel und Mietvertrag ----------
+  contract() {
+    const f = { addr: null, read: false, ink: 0 }, addrs = ['Calle Mayor, 12', 'Calle de las Flores, 7', 'Plaza de la Fuente, 3'];
+    const lab = (es, de) => '<div class="fl2">' + libWord(es) + '<small>' + esc(de) + '</small></div>';
+    let h = libHead('Contrato de alquiler', 'Mietvertrag');
+    h += '<div class="ctext">' + HOME_CONTRACT.map(([es, de]) => '<p>' + libWord(es) + '<small>' + esc(de) + '</small></p>').join('') + '</div><div class="form">';
+    h += lab('Inquilino o inquilina', 'Mieter oder Mieterin (dein Name)') + '<input id="cName" maxlength="24" autocomplete="off">';
+    h += lab('Dirección del piso', 'Adresse der Wohnung') + '<div class="chips" data-k="addr">' + addrs.map(a => '<button data-v="' + esc(a) + '">' + esc(a) + '</button>').join('') + '</div>';
+    h += lab('He leído el contrato.', 'Ich habe den Vertrag gelesen.') + '<div class="chips" data-k="read"><button data-v="1">' + libWord('Sí') + '</button></div>';
+    h += lab('Firma', 'Unterschrift – mit Finger oder Maus') + '<div class="sigw"><canvas id="cSig" width="560" height="150"></canvas><button class="lnk" id="cClr">Borrar</button></div>';
+    h += '</div><p class="fmsg" id="cMsg"></p><div class="row"><button class="btn" id="cOk">Firmar ▸</button><span class="hint" style="align-self:center">Unterschreiben</span></div>';
+    h += '<p class="hint">Die Unterschrift wird nicht gespeichert – sie gehört nur zum Spiel.</p>';
+    const P = UI.panel(h); P.querySelector('.sheet').classList.add('libs');
+    const name = P.querySelector('#cName'); name.value = S.name || '';
+    P.querySelectorAll('.chips').forEach(c => c.querySelectorAll('button').forEach(b => b.onclick = () => { f[c.dataset.k] = b.dataset.v; c.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
+    sigPad(P.querySelector('#cSig'), P.querySelector('#cClr'), f);
+    const msg = t => { P.querySelector('#cMsg').textContent = t; };
+    P.querySelector('#cOk').onclick = () => {
+      if (!name.value.trim()) return msg('Trag bitte deinen Namen ein (Inquilino o inquilina).');
+      if (!f.addr) return msg('Wähle die Adresse der Wohnung (Dirección).');
+      if (f.addr !== 'Calle de las Flores, 7') return msg('Schau nochmal in den Vertrag: Die Wohnung ist in der Calle de las Flores, Hausnummer 7.');
+      if (!f.read) return msg('Bestätige, dass du den Vertrag gelesen hast („He leído el contrato").');
+      if (f.ink < 60) return msg('Unterschreib bitte im Feld „Firma".');
+      S.home.signed = true; S.home.contract = { name: name.value.trim(), ts: Date.now() };
+      Game.save(); UI.closePanel();
+      const n = Game.M.npcs.find(x => x.id === 'remedios');
+      Dlg.start('remedios', n || null);
+    };
+  },
+  giveKeys() {
+    if (S.home.keys) return;
+    S.home.keys = true;
+    S.items.push({ id: 'llaves', es: 'las llaves de tu piso', de: 'die Schlüssel deiner Wohnung (Calle de las Flores, 7)', ts: Date.now() });
+    this.patch(World.get('town'));
+    delete ArtCache['mapimg:town'];
+    Game.save(); UI.updateHud();
+  },
+  afterKeys() { const it = Game.M.inter.find(i => i.bld === 'home'); if (it) Game.hl = { x: it.x, y: it.y - 26, t: 9 }; UI.toast('Deine Haustür ist jetzt offen – tippe auf die Tür.'); },
+  remOpts() {
+    const o = [], W = this.walkJob();
+    if (W.job) o.push({ t: 'Ya hemos vuelto.', d: 'Wir sind zurück.', go: () => Pet.walkBack() });
+    else o.push({ t: '¿Saco a pasear a Chispa?', d: 'Soll ich mit Chispa Gassi gehen?', go: () => W.n >= 2 ? 'w6' : 'w0' });
+    o.push({ t: '¿Se permiten mascotas en el piso?', d: 'Sind Haustiere in der Wohnung erlaubt?', go: 'm1' });
+    o.push({ t: '¿Dónde puedo comprar muebles?', d: 'Wo kann ich Möbel kaufen?', go: 'k3b' });
+    o.push({ t: 'Nada, gracias. ¡Hasta luego!', d: 'Nichts, danke. Bis später!', go: 'bye' });
+    return o;
+  },
+  walkJob() { const w = S.home.walk; if (w.day !== dayNum()) { w.day = dayNum(); w.n = 0; } return w; },
+  // ---------- Möbel benutzen ----------
+  furnOf(it) { return it && it.v != null ? S.home.furn.find(f => f.u === it.v) : null; },
+  interact(it) {
+    const p = Game.player;
+    if (Game.pendingAct && !it.home.startsWith('cat:')) { const k = Game.pendingAct; Game.pendingAct = null; Game.doAct(it, k); return; }
+    if (it.home.startsWith('cat:')) {
+      if (!Game.inReach(it)) { Game.walkTo(it); return; }
+      const dx = it.x - p.x, dy = it.y - p.y; p.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : 3) : (dy < 0 ? 2 : 0);
+      Muebles.catalog(it.home.slice(4)); return;
+    }
+    if (it.home === 'pet') { Pet.card(it); return; }
+    if (it.home === 'corral') { const ii = Game.M.inter.find(i => i.kind === 'npc' && i.id === 'ines'); if (ii) Game.walkTo(ii); return; }
+    const [sx, sy] = Render.toScreen(it.x, it.rect ? it.rect[1] : it.y - 16);
+    Pop.card(it.es, this.deOf(it), sx, sy, this.actsOf(it), it);
+  },
+  deOf(it) {
+    const f = this.furnOf(it);
+    if (f && f.id === 'cuencos' && S.pet) return it.de + ' · ' + Pet.needDe();
+    return it.de;
+  },
+  actsOf(it) {
+    const f = this.furnOf(it);
+    if (!f) return PROP_TYPES[it.type] && PROP_TYPES[it.type].act || [];
+    const D = FURN[f.id];
+    if (f.id === 'lampara' || f.id === 'mesilla') return [S.home.off[f.u] ? 'encender' : 'apagar'];
+    if (f.id === 'cuencos') return S.pet ? ['pienso', 'aguaM'] : [];
+    if (f.id === 'pelota') return S.pet ? ['jugar'] : [];
+    if (D.seat && f.r === 2) return [];
+    return D.use || [];
+  },
+  doAct(it, key) {
+    const p = Game.player, f = this.furnOf(it), M = Game.M;
+    const face = () => { const dx = it.x - p.x, dy = it.y - 6 - p.y; p.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : 3) : (dy < 0 ? 2 : 0); };
+    S.acts[key] = (S.acts[key] || 0) + 1; Game.dirty = true;
+    if (Pet.act(it, key)) return;
+    if (key === 'sentarseH') {
+      const [fw, fh] = [it.fw || 1, it.fh || 1], cx = (it.tx + fw / 2) * T, by = (it.ty + fh) * T, r = f ? f.r : 0;
+      const seatY = FURN[f.id].seat && f.id === 'taburete' ? by - 31 : by - 33;
+      p.seat = { x: cx, y: seatY, stand: [p.x, p.y] }; p.x = cx; p.y = r === 2 ? by - 18 : by + 1; p.sy = p.y; p.dir = 0;
+      Game.stopWalking(); Game.marker = null;
+      Say.show('Te sientas en ' + fName(f.id, f.c) + '. ¡Qué cómodo!', 'Du setzt dich auf ' + FURN[f.id].de.replace(/^(der|die|das) /, m => ({ 'der ': 'den ', 'die ': 'die ', 'das ': 'das ' }[m])) + '. Wie bequem!');
+      return;
+    }
+    face();
+    if (key === 'dormir') {
+      $('#fade').classList.add('on'); Game.busy = true;
+      const h = new Date().getHours(), night = h >= 21 || h < 6;
+      setTimeout(() => {
+        $('#fade').classList.remove('on'); Game.busy = false; S.home.slept++;
+        Game.save(true);
+        Say.show(night ? 'Te acuestas y duermes un poco. ¡Buenas noches! (Partida guardada)' : 'Te acuestas y descansas un rato. ¡Qué bien! (Partida guardada)', night ? 'Du legst dich hin und schläfst ein bisschen. Gute Nacht! (Spiel gespeichert)' : 'Du legst dich hin und ruhst dich ein Weilchen aus. Wie schön! (Spiel gespeichert)', f && f.id === 'colchon' ? 'Das alte „colchón" ist ziemlich unbequem – bei Muebles Sol gibt es richtige Betten.' : '');
+      }, 1300);
+      return;
+    }
+    if (key === 'encender' || key === 'apagar') {
+      if (key === 'encender') delete S.home.off[f.u]; else S.home.off[f.u] = true;
+      const n = f.id === 'mesilla' ? 'la lámpara de la mesilla' : fName(f.id, f.c), nd = f.id === 'mesilla' ? 'die Nachttischlampe' : 'die Stehlampe';
+      Say.show((key === 'encender' ? 'Enciendes ' : 'Apagas ') + n + '.', 'Du schaltest ' + nd + (key === 'encender' ? ' ein.' : ' aus.'), Game.phase === 'day' ? 'Das Licht siehst du vor allem abends und nachts (echte Uhrzeit).' : '');
+      return;
+    }
+    if (key === 'tele') { Say.hide(); Cine.videoteca(); return; }
+    if (key === 'radio') { Say.hide(); Music.panel(); return; }
+    if (key === 'leer') { this.bookshelf(); return; }
+    if (key === 'estudiar') { if (!S.vocab.length) { Say.show('Tu cuaderno de vocabulario está vacío.', 'Dein Vokabelheft ist leer. Speichere Wörter mit „+", dann kannst du hier üben.'); return; } Trainer.start(true); return; }
+    if (key === 'ropa') { this.wardrobe(); return; }
+    if (key === 'espejo') { Say.show(fill('Te miras en el espejo. ¡Qué guap[o|a] estás hoy!'), 'Du schaust in den Spiegel. Wie gut du heute aussiehst!'); return; }
+    if (key === 'hora') { Dlg.sign('reloj'); return; }
+    if (key === 'abrir') {
+      if (!S.home.opened) {
+        S.home.opened = true; S.home.store.push({ u: this.uid(), id: 'foto', c: '' });
+        Say.show('Abres la caja. Dentro hay platos, ropa y una foto de tu familia.', 'Du öffnest den Karton. Darin sind Teller, Kleidung und ein Foto deiner Familie.', 'Das Foto findest du jetzt unter „Decorar" – du kannst es an eine Wand hängen.');
+      } else Say.show('La caja está vacía.', 'Der Karton ist leer. Mit „Decorar" kannst du ihn wegräumen.');
+      return;
+    }
+    if (key === 'nevera') { this.fridge(); return; }
+    if (key === 'cocinar') { this.cook(); return; }
+    if (key === 'lavarse') { Say.show('Te lavas las manos con agua y jabón.', 'Du wäschst dir die Hände mit Wasser und Seife.'); return; }
+    if (key === 'ducharse') { Say.show('Te duchas con agua caliente. ¡Qué bien!', 'Du duschst mit warmem Wasser. Wie schön!'); return; }
+  },
+  // ---------- Bücherregal ----------
+  bookshelf() {
+    let h = libHead('Tu estantería', 'Dein Bücherregal');
+    const books = [];
+    if (S.lib && S.lib.gift) books.push(HOME_READING);
+    if (books.length) h += books.map(r => Library.bookRow(r).replace('data-read="', 'data-hread="')).join('');
+    else h += '<div class="empty"><p>' + libWord('Todavía no tienes libros.') + '</p><p class="hint">Noch keine Bücher. Carmen in der Bibliothek schenkt dir eins, wenn du drei Bücher gelesen hast.</p></div>';
+    h += '<div class="row"><button class="btn sec" data-mis>' + libWord('Mis textos') + '</button></div>';
+    const P = UI.panel(h); P.querySelector('.sheet').classList.add('libs');
+    P.querySelectorAll('[data-hread]').forEach(b => b.onclick = () => Reader.open(Reader.fromReading(HOME_READING)));
+    P.querySelector('[data-mis]').onclick = () => MyTexts.panel();
+  },
+  // ---------- Kleiderschrank ----------
+  wardrobe() {
+    const tops = ['rojo', 'azul', 'verde', 'amarillo', 'blanco', 'negro', 'rosa', 'naranja'], pants = ['azul', 'negro', 'gris', 'marron', 'blanco'];
+    const hexT = { rojo: '#b5413a', azul: '#3f6aa8', verde: '#4f8a4a', amarillo: '#e0b33e', blanco: '#ece6d8', negro: '#3b3539', rosa: '#e08aa8', naranja: '#e0782a' };
+    const hexP = { azul: '#384a6b', negro: '#2f2f38', gris: '#6a6e74', marron: '#5b4a3a', blanco: '#d8d2c4' };
+    const cur = { t: S.home.top || null, p: S.home.pants || null };
+    const pl = c => c === 'marron' ? 'marrones' : c === 'gris' ? 'grises' : c === 'azul' ? 'azules' : COL_ES[c][0] + 's';
+    const sent = () => 'Hoy llevo ' + (cur.t ? 'una camiseta ' + COL_ES[cur.t][1] : 'mi ropa de siempre') + (cur.p ? ' y unos pantalones ' + pl(cur.p) : '') + '.';
+    const draw = () => {
+      let h = libHead('El armario', 'Kleiderschrank');
+      h += '<img class="wport" alt="" src="' + portraitURL(S.look, 5) + '">';
+      h += '<div class="fl2">' + libWord('La camiseta') + '<small>das T-Shirt</small></div><div class="chips">' + tops.map(c => '<button data-t="' + c + '" aria-pressed="' + (cur.t === c) + '"><i class="swc" style="background:' + hexT[c] + '"></i>' + esc(COL_ES[c][1]) + '</button>').join('') + '</div>';
+      h += '<div class="fl2">' + libWord('Los pantalones') + '<small>die Hose</small></div><div class="chips">' + pants.map(c => '<button data-p="' + c + '" aria-pressed="' + (cur.p === c) + '"><i class="swc" style="background:' + hexP[c] + '"></i>' + esc(pl(c)) + '</button>').join('') + '</div>';
+      h += '<p class="say1">' + libWord(sent()) + '</p><p class="hint">Achte auf die Endung: „la camiseta roja" (weiblich), „los pantalones rojos" (männlich, Plural).</p>';
+      const P = UI.panel(h); P.querySelector('.sheet').classList.add('libs');
+      P.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { cur.t = b.dataset.t; S.home.top = cur.t; S.look = Object.assign({}, S.look, { top: hexT[cur.t] }); delete S.look.jacketOpen; this.reLook(); draw(); Voice.say(sent()); });
+      P.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { cur.p = b.dataset.p; S.home.pants = cur.p; S.look = Object.assign({}, S.look, { pants: hexP[cur.p] }); delete S.look.skirt; this.reLook(); draw(); Voice.say(sent()); });
+    };
+    draw();
+  },
+  reLook() { Game.player.frames = makeCharacter(S.look); delete Game.portraits.me; Game.save(); },
+  // ---------- Kühlschrank, Gefrierfach, Vorratsschrank ----------
+  whereOf(id) {
+    const P = PRODUCTS[id], s = P.sec;
+    if (s === 'congelados') return ['congelador'];
+    if (P.deli || ['lacteos', 'huevos'].includes(s) || id === 'lechuga' || id === 'tomates') return ['nevera'];
+    if (s === 'fruta' || s === 'bebidas1' || s === 'bebidas2') return ['nevera', 'despensa'];
+    if (id === 'huevos6' || id === 'huevos12') return ['nevera', 'despensa'];
+    return ['despensa'];
+  },
+  fridge() {
+    const H0 = S.home, L = S.shop && S.shop.list, rosa = L && L.state === 'active';
+    const PL = { nevera: ['la nevera', 'Kühlschrank'], congelador: ['el congelador', 'Gefrierfach'], despensa: ['la despensa', 'Vorratsschrank'] };
+    let msg = null;
+    const draw = () => {
+      let h = libHead('La cocina', 'Kühlschrank und Vorratsschrank');
+      h += msg ? '<div class="ai" data-ctx="' + esc(msg[0]) + '">' + wordsHTML(msg[0]) + '<small>' + esc(msg[1]) + '</small></div>' : '';
+      h += '<h3>' + libWord('En tu bolsa') + '</h3>';
+      if (rosa) h += '<p class="hint">Gerade trägst du Rosas Einkauf. Bring ihn erst zu Rosa – danach kannst du deine eigenen Sachen einräumen.</p>';
+      else if (!(S.bag || []).length) h += '<p class="hint">Deine Einkaufstasche ist leer. Im Supermarkt kannst du einkaufen.</p>';
+      else h += '<p class="hint">Wohin gehört das? Tippe auf den richtigen Ort.</p><div class="prods">' + S.bag.map((e, i) => { const p = PRODUCTS[e.id]; return p ? '<div class="prod"><img class="pic" alt="" src="' + productIcon(p) + '"><div class="pi">' + Shop.word(cap(qtyES(e.id, e.q)), 'pn') + '<small>' + esc(qtyDe(e.id, e.q)) + '</small><div class="pw3">' + Object.keys(PL).map(k => '<button class="btn sec sm" data-i="' + i + '" data-to="' + k + '">' + esc(PL[k][0]) + '</button>').join('') + '</div></div></div>' : ''; }).join('') + '</div>';
+      for (const k of Object.keys(PL)) {
+        const L2 = H0.fridge[k];
+        h += '<h3>' + libWord(cap(PL[k][0])) + ' <small>' + PL[k][1] + '</small></h3>' + (L2.length ? '<p class="inv">' + L2.map(e => Shop.word(qtyES(e.id, e.q))).join(' · ') + '</p>' : '<p class="hint">' + libWord(k === 'despensa' ? 'Está vacía.' : 'Está vacío.') + (k === 'nevera' ? ' ' : '') + '</p>');
+      }
+      if (H0.food.perro || H0.food.gato) h += '<p class="hint">Tierfutter: ' + (H0.food.perro ? H0.food.perro + ' Portionen für Hunde ' : '') + (H0.food.gato ? H0.food.gato + ' Portionen für Katzen' : '') + '</p>';
+      const P = UI.panel(h); P.querySelector('.sheet').classList.add('libs');
+      P.querySelectorAll('[data-to]').forEach(b => b.onclick = () => {
+        const e = S.bag[+b.dataset.i]; if (!e) return;
+        const ok = this.whereOf(e.id), to = b.dataset.to, n = PRODUCTS[e.id].es;
+        if (!ok.includes(to)) {
+          msg = ['Mejor en ' + PL[ok[0]][0] + '.', '„' + cap(n) + '" gehört besser in: ' + PL[ok[0]][1] + '.']; Voice.say(msg[0]); draw(); return;
+        }
+        const L2 = H0.fridge[to], ex = L2.find(x => x.id === e.id);
+        if (ex) ex.q += e.q; else L2.push({ id: e.id, q: e.q });
+        if (e.id === 'piensoPerro') H0.food.perro += 10 * e.q;
+        if (e.id === 'piensoGato') H0.food.gato += 10 * e.q;
+        if (e.id === 'gatoLata') H0.food.gato += 2 * e.q;
+        S.bag.splice(+b.dataset.i, 1);
+        msg = ['Guardas ' + n + ' en ' + PL[to][0] + '.', 'Du räumst ' + PRODUCTS[e.id].de + ' in: ' + PL[to][1] + '.'];
+        Voice.say(msg[0]);
+        H0.put++; Shop.hud(); UI.updateHud(); Game.save(); draw();
+      });
+    };
+    draw();
+  },
+  cook() {
+    const N = S.home.fridge.nevera, D = S.home.fridge.despensa, has = id => N.concat(D).find(e => e.id === id && e.q > 0);
+    const take = id => { for (const L of [N, D]) { const e = L.find(x => x.id === id); if (e) { e.q -= PRODUCTS[id].w ? Math.min(e.q, 250) : 1; if (e.q <= 0) L.splice(L.indexOf(e), 1); return; } } };
+    const eggs = has('huevos6') || has('huevos12'), pat = has('patatas');
+    if (eggs && pat) { take(eggs.id); take('patatas'); Say.show('Haces una tortilla de patatas. ¡Qué rica!', 'Du machst eine Tortilla mit Kartoffeln. Wie lecker!'); }
+    else if (has('pasta') && has('tomate')) { take('pasta'); take('tomate'); Say.show('Cocinas pasta con tomate. ¡Mmm!', 'Du kochst Nudeln mit Tomatensoße. Mmm!'); }
+    else if (eggs) { take(eggs.id); Say.show('Te haces unos huevos fritos.', 'Du machst dir Spiegeleier.'); }
+    else if (has('cafe')) Say.show('Te preparas un café. ¡Qué bien huele!', 'Du kochst dir einen Kaffee. Wie gut das riecht!');
+    else { Say.show('No hay nada para cocinar. La nevera está vacía.', 'Es gibt nichts zum Kochen. Der Kühlschrank ist leer.', 'Kauf im Supermarkt ein und räum die Sachen hier ein. Für eine Tortilla brauchst du Eier und Kartoffeln.'); return; }
+    Game.save();
+  },
+  // ---------- Licht in der Wohnung (echte Uhrzeit) ----------
+  lighting(b, M, ox, oy, bw, bh) {
+    b.globalCompositeOperation = 'soft-light'; b.fillStyle = 'rgba(255,200,130,0.22)'; b.fillRect(0, 0, bw, bh); b.globalCompositeOperation = 'source-over';
+    const ph = Game.phase; if (ph === 'day' || !S) return;
+    const k = ph === 'night' ? 1 : 0.55;
+    b.fillStyle = 'rgba(18,20,46,' + (0.42 * k) + ')'; b.fillRect(0, 0, bw, bh);
+    b.globalCompositeOperation = 'lighter';
+    for (const f of S.home.furn) {
+      if ((f.id !== 'lampara' && f.id !== 'mesilla') || S.home.off[f.u]) continue;
+      const x = (f.x + 0.5) * T - ox, y = (f.y + 1) * T - oy - (f.id === 'lampara' ? 36 : 16), r = f.id === 'lampara' ? 70 : 40;
+      const g = b.createRadialGradient(x, y, 2, x, y, r); g.addColorStop(0, 'rgba(255,200,120,' + 0.45 * k + ')'); g.addColorStop(1, 'rgba(255,180,90,0)');
+      b.fillStyle = g; b.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+    b.globalCompositeOperation = 'source-over';
+    for (const e of M.ents) if (e.light && e.v != null && !S.home.off[e.v]) { b.globalAlpha = k; b.drawImage(e.light, Math.round(e.x - e.ax - ox), Math.round(e.y - e.ay - oy)); b.globalAlpha = 1; }
+  }
+};
+
+// Unterschriftenfeld (Mietvertrag; gleiche Bedienung wie in der Bibliothek)
+function sigPad(cv, clr, f) {
+  const g = cv.getContext('2d');
+  g.lineWidth = 4; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = '#1f3f88';
+  let last = null;
+  const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+  cv.onpointerdown = e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); last = pt(e); };
+  cv.onpointermove = e => { if (!last) return; const p = pt(e); g.beginPath(); g.moveTo(last[0], last[1]); g.lineTo(p[0], p[1]); g.stroke(); f.ink += Math.hypot(p[0] - last[0], p[1] - last[1]); last = p; };
+  cv.onpointerup = cv.onpointercancel = () => { last = null; };
+  clr.onclick = () => { g.clearRect(0, 0, cv.width, cv.height); f.ink = 0; };
+}
+const HOME_CONTRACT = [
+  ['Doña Remedios García alquila el piso bajo de la Calle de las Flores, 7.', 'Frau Remedios García vermietet die Erdgeschosswohnung in der Calle de las Flores 7.'],
+  ['El piso tiene un salón con cocina, un dormitorio y un baño.', 'Die Wohnung hat ein Wohnzimmer mit Küche, ein Schlafzimmer und ein Bad.'],
+  ['El alquiler de este mes ya está pagado.', 'Die Miete für diesen Monat ist schon bezahlt.'],
+  ['Se permiten mascotas.', 'Haustiere sind erlaubt.'],
+  ['Por favor, no hagas ruido después de las once de la noche.', 'Bitte sei nach elf Uhr abends leise.']
+];
+// Carmens Geschenk: ein kleines Buch mit Geschichten aus dem Viertel
+const HOME_READING = {
+  id: 'cuentos', lvl: 'A2', kind: 'cuento', title: 'Cuentos del barrio', titleDe: 'Geschichten aus dem Viertel',
+  p: [
+    [['Hace muchos años, en la Plaza de la Fuente no había fuente.', 'Vor vielen Jahren gab es auf der Plaza de la Fuente keinen Brunnen.'], ['Había un pozo viejo y un árbol muy grande.', 'Es gab einen alten Brunnenschacht und einen sehr großen Baum.'], ['Los vecinos iban allí todas las mañanas para buscar agua y hablar.', 'Die Nachbarn gingen jeden Morgen dorthin, um Wasser zu holen und zu reden.']],
+    [['Un verano no llovió en tres meses.', 'Einen Sommer lang regnete es drei Monate nicht.'], ['El pozo se quedó casi sin agua y todos estaban preocupados.', 'Der Schacht hatte fast kein Wasser mehr, und alle waren besorgt.'], ['Entonces una niña tuvo una idea: «¿Por qué no compartimos el agua entre todos?»', 'Da hatte ein Mädchen eine Idee: „Warum teilen wir das Wasser nicht unter allen auf?"']],
+    [['Cada familia llevó solo lo necesario.', 'Jede Familie nahm nur das Nötige mit.'], ['Así, el agua llegó para todos hasta el otoño.', 'So reichte das Wasser für alle bis zum Herbst.'], ['Años después, el barrio construyó la fuente.', 'Jahre später baute das Viertel den Brunnen.'], ['Dicen que la niña se llamaba Rosa.', 'Man sagt, das Mädchen hieß Rosa.']]
+  ],
+  q: [
+    ['¿Qué había antes en la plaza?', 'Was gab es früher auf dem Platz?', ['Un pozo viejo y un árbol.', 'Una fuente nueva.', 'Un supermercado.']],
+    ['¿Qué problema tuvo el barrio?', 'Welches Problem hatte das Viertel?', ['No llovió y había poca agua.', 'Hacía mucho frío.', 'No había árboles.']]
+  ]
+};
+
+// =====================================================================
+// Einrichten („Decorar"): Möbel aus dem Lager aufstellen, verschieben, drehen, wegräumen
+// =====================================================================
+const WALL_COLS = { blanco: '#f1ece0', amarillo: '#f2dfa0', azul: '#c9dcea', verde: '#d2e4c2', rosa: '#f0d2d6', naranja: '#f2cba2' };
+const WALL_PL = { blanco: 'blancas', amarillo: 'amarillas', azul: 'azules', verde: 'verdes', rosa: 'rosa', naranja: 'naranja' };
+const roomOf = (x, y) => x < 9 ? (y <= 8 ? 'el dormitorio' : 'el baño') : x >= 18 && y <= 8 ? 'la cocina' : 'el salón';
+const Deco = {
+  on: false, pick: null, sel: null, cam: { x: 0, y: 0 }, msg: null, paint: false, _fg: null,
+  start() {
+    if (!S || Game.mapId !== 'piso' || Game.blocked()) return;
+    Game.standUp(); Game.stopWalking(); Pop.hide(); Say.hide();
+    this.on = true; this.pick = null; this.sel = null; this.msg = null; this.paint = false;
+    this.cam = { x: Game.player.x, y: Game.player.y - 8 };
+    Home.hudBtn(); this.bar(); Game.refreshPrompt(true);
+  },
+  stop() {
+    if (this.pick && this.pick.orig) { S.home.furn.push(this.pick.orig); this.pick = null; Home.rebuild(); }
+    this.on = false; this.pick = null; this.sel = null; this.paint = false;
+    $('#deco').hidden = true; Home.hudBtn(); Game.save(); Game.refreshPrompt(true); UI.updateHud();
+  },
+  update(dt) {
+    const ax = Input.axis();
+    if (ax.x || ax.y) { this.cam.x += ax.x * 150 * dt; this.cam.y += ax.y * 150 * dt; this.clampCam(); }
+  },
+  clampCam() { const M = Game.M; this.cam.x = clamp(this.cam.x, 0, M.w * T); this.cam.y = clamp(this.cam.y, 0, M.h * T); },
+  pan(dx, dy) { this.cam.x -= dx * Render.dpr / Render.S; this.cam.y -= dy * Render.dpr / Render.S; this.clampCam(); },
+  inset() { const el = $('#deco'); return el && !el.hidden ? el.offsetHeight + 12 : 0; },
+  tap(cx, cy) {
+    const [wx, wy] = Render.toWorld(cx, cy), tx = Math.floor(wx / T), ty = Math.floor(wy / T);
+    if (this.paint) return;
+    if (this.pick) { this.moveTo(tx, ty); return; }
+    const f = this.at(tx, ty);
+    this.sel = f ? f.u : null; this.msg = null;
+    if (f) Voice.say(fName(f.id, f.c));
+    this.bar();
+  },
+  at(tx, ty) { // zuerst Wandsachen, dann Möbel, zuletzt Teppiche
+    let best = null, bp = -1;
+    for (const f of S.home.furn) {
+      const D = FURN[f.id], [fw, fh] = fSize(f.id, f.r);
+      const hit = D.wall ? ty >= 1 && ty <= 3 && tx >= f.x && tx < f.x + fw : tx >= f.x && tx < f.x + fw && ty >= f.y - (D.rug ? 0 : 1) && ty < f.y + fh;
+      if (!hit) continue;
+      const pr = D.wall ? 3 : D.rug ? 1 : 2 + f.y / 100;
+      if (pr > bp) { bp = pr; best = f; }
+    }
+    return best;
+  },
+  fixGrid() {
+    if (this._fg) return this._fg;
+    const g = new Uint8Array(24 * 16);
+    for (const [t, x, y] of PISO_FIX) { const P = PROP_TYPES[t]; if (P.wall) continue; for (let j = 0; j < P.fh; j++) for (let i = 0; i < P.fw; i++) g[(y + j) * 24 + x + i] = 1; }
+    return (this._fg = g);
+  },
+  wallFix(x) { return PISO_FIX.some(([t, x0]) => PROP_TYPES[t].wall && x >= x0 && x < x0 + PROP_TYPES[t].fw); },
+  // true oder ein Grund (deutsch), warum es hier nicht geht
+  canPlace(k, u) {
+    const D = FURN[k.id], [fw, fh] = fSize(k.id, k.r), others = S.home.furn.filter(f => f.u !== u), def = buildPiso();
+    const tile = (x, y) => (def.tiles[y] && def.tiles[y][x]) || '#', floor = (x, y) => 'KHWG'.includes(tile(x, y));
+    if (D.wall) {
+      for (let i = 0; i < fw; i++) { const x = k.x + i; if (!'EO'.includes(tile(x, 2))) return 'Bilder, Spiegel und Uhren gehören an eine Wand.'; if (this.wallFix(x)) return 'Da ist schon ein Fenster oder ein Schrank.'; }
+      for (const f of others) if (FURN[f.id].wall) { const w2 = fSize(f.id, f.r)[0]; if (k.x < f.x + w2 && f.x < k.x + fw) return 'Da hängt schon etwas.'; }
+      return true;
+    }
+    const fix = this.fixGrid();
+    for (let j = 0; j < fh; j++) for (let i = 0; i < fw; i++) {
+      const x = k.x + i, y = k.y + j;
+      if (!floor(x, y)) return 'Da ist eine Wand.';
+      if (PISO_KEEP.some(([a, b]) => a === x && b === y)) return x === 9 ? 'Die Tür muss frei bleiben.' : 'Der Eingang muss frei bleiben.';
+      if (fix[y * 24 + x]) return 'Da steht schon etwas.';
+      for (const f of others) {
+        const D2 = FURN[f.id]; if (D2.wall || !!D2.rug !== !!D.rug) continue;
+        const [w2, h2] = fSize(f.id, f.r); if (x >= f.x && x < f.x + w2 && y >= f.y && y < f.y + h2) return 'Da steht schon etwas.';
+      }
+    }
+    // Wege: jede freie Bodenkachel vom Eingang aus erreichbar, alles Benutzbare mit freiem Platz daneben
+    const g = fix.slice(), all = others.concat([k]);
+    for (const f of all) { const D2 = FURN[f.id]; if (D2.wall || D2.rug || D2.solid === false) continue; const [w2, h2] = fSize(f.id, f.r); for (let j = 0; j < h2; j++) for (let i = 0; i < w2; i++) g[(f.y + j) * 24 + f.x + i] = 1; }
+    const seen = new Uint8Array(24 * 16), q = [14 * 24 + 11]; seen[q[0]] = 1;
+    for (let qi = 0; qi < q.length; qi++) {
+      const c = q[qi], cx = c % 24, cy = (c / 24) | 0;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = cx + dx, ny = cy + dy, ni = ny * 24 + nx; if (!floor(nx, ny) || seen[ni] || g[ni]) continue; seen[ni] = 1; q.push(ni); }
+    }
+    for (let y = 1; y < 15; y++) for (let x = 1; x < 23; x++) if (floor(x, y) && !g[y * 24 + x] && !seen[y * 24 + x]) return 'So versperrst du den Weg.';
+    const near = (x0, y0, w, h) => { for (let y = y0 - 1; y <= y0 + h; y++) for (let x = x0 - 1; x <= x0 + w; x++) { const side = (x === x0 - 1 || x === x0 + w) !== (y === y0 - 1 || y === y0 + h); if (side && x >= 0 && y >= 0 && seen[y * 24 + x]) return true; } return false; };
+    for (const f of all) { const D2 = FURN[f.id]; if (D2.wall || D2.rug || !D2.use || D2.solid === false) continue; const [w2, h2] = fSize(f.id, f.r); if (!near(f.x, f.y, w2, h2)) return f === k ? 'So kommst du nicht mehr heran.' : 'So kommst du an ' + FURN[f.id].de + ' nicht mehr heran.'; }
+    for (const [t, x, y] of PISO_FIX) { const P = PROP_TYPES[t]; if (P.wall || !P.act) continue; if (!near(x, y, P.fw, P.fh)) return 'So kommst du an ' + P.de + ' nicht mehr heran.'; }
+    return true;
+  },
+  check() { const k = this.pick, r = this.canPlace(k, k.u); k.ok = r === true; this.msg = k.ok ? null : [r, '', true]; },
+  moveTo(tx, ty) {
+    const k = this.pick; if (!k) return;
+    const D = FURN[k.id], [fw, fh] = fSize(k.id, k.r);
+    k.x = clamp(tx - Math.floor((fw - 1) / 2), 1, 23 - fw);
+    k.y = D.wall ? 2 : clamp(ty - Math.floor((fh - 1) / 2), 1, 15 - fh);
+    this.check(); this.bar();
+  },
+  take(i) {
+    const s = S.home.store[i]; if (!s) return;
+    this.pick = { u: s.u, id: s.id, c: s.c, r: fRots(s.id)[0], from: 'store' }; this.sel = null;
+    this.moveTo(Math.floor(this.cam.x / T), Math.floor(this.cam.y / T));
+    Voice.say(fName(s.id, s.c));
+  },
+  put() {
+    const k = this.pick; if (!k || !k.ok) return;
+    if (k.from === 'store') S.home.store = S.home.store.filter(s => s.u !== k.u);
+    S.home.furn.push({ u: k.u, id: k.id, c: k.c, x: k.x, y: k.y, r: k.r });
+    if (FURN[k.id].p) S.home.placed = true;
+    const D = FURN[k.id], es = cap(fName(k.id, k.c)) + (D.g.endsWith('p') ? ' están en ' : ' está en ') + roomOf(k.x, k.y) + '.';
+    this.msg = [es, ''];
+    this.pick = null; this.sel = null; Home.rebuild(); Voice.say(es); Game.save(); UI.updateHud(); this.bar();
+  },
+  cancel() { if (this.pick && this.pick.orig) { S.home.furn.push(this.pick.orig); Home.rebuild(); } this.pick = null; this.sel = null; this.msg = null; this.bar(); },
+  rot() {
+    const k = this.pick || S.home.furn.find(f => f.u === this.sel); if (!k) return;
+    const rs = fRots(k.id), r2 = rs[(rs.indexOf(k.r) + 1) % rs.length];
+    if (this.pick) { k.r = r2; this.check(); this.bar(); return; }
+    const test = Object.assign({}, k, { r: r2 }), ok = this.canPlace(test, k.u);
+    if (ok !== true) { this.msg = [ok, '', true]; this.bar(); return; }
+    k.r = r2; this.msg = null; Home.rebuild(); Game.save(); this.bar();
+  },
+  move() {
+    const f = S.home.furn.find(x => x.u === this.sel); if (!f) return;
+    S.home.furn = S.home.furn.filter(x => x !== f);
+    this.pick = Object.assign({}, f, { from: 'furn', orig: f }); this.sel = null;
+    Home.rebuild(); this.check(); this.bar();
+  },
+  stash() {
+    const f = S.home.furn.find(x => x.u === this.sel); if (!f) return;
+    S.home.furn = S.home.furn.filter(x => x !== f); S.home.store.unshift({ u: f.u, id: f.id, c: f.c });
+    this.sel = null; this.msg = ['Guardas ' + fName(f.id, f.c) + '.', 'Du räumst ' + FURN[f.id].de + ' weg (ins Lager).'];
+    Home.rebuild(); Game.save(); this.bar();
+  },
+  setWall(room, c) {
+    S.home.walls[room] = WALL_COLS[c]; this._wc = Object.assign(this._wc || {}, { [room]: c });
+    const es = 'Las paredes del ' + (room === 'dorm' ? 'dormitorio' : 'salón') + ' son ' + WALL_PL[c] + '.';
+    this.msg = [es, '']; Voice.say(es);
+    Home.rebuild(); Game.save(); this.bar();
+  },
+  bar() {
+    const el = $('#deco'); if (!el) return;
+    if (!this.on) { el.hidden = true; return; }
+    const w = (t, cls) => '<span class="' + (cls || '') + '" data-ctx="' + esc(t) + '">' + wordsHTML(t) + '</span>';
+    const btn = (a, es, de, dis) => '<button class="btn sm' + (a === 'cancel' || a === 'x' ? ' sec' : '') + '" data-a="' + a + '"' + (dis ? ' disabled' : '') + '>' + esc(es) + (S.settings.deHints ? '<small>' + esc(de) + '</small>' : '') + '</button>';
+    let h = '<div class="dh"><b>' + w('Decorar') + '</b><small>Einrichten</small><span class="sp"></span>' + btn('done', 'Listo', 'fertig') + '</div>';
+    if (this.msg) h += '<div class="dmsg' + (this.msg[2] ? ' bad' : '') + '">' + (this.msg[2] ? esc(this.msg[0]) : w(this.msg[0])) + (this.msg[1] ? '<small>' + esc(this.msg[1]) + '</small>' : '') + '</div>';
+    const row = (id, c, r) => '<div class="drow"><img alt="" src="' + fIcon(id, c, r) + '"><div class="dn">' + w(cap(fName(id, c)), 'pn') + '<small>' + esc(fNameDe(id, c)) + '</small></div></div>';
+    if (this.pick) {
+      const k = this.pick;
+      h += row(k.id, k.c, k.r) + '<div class="dbtns">' + (fRots(k.id).length > 1 ? btn('rot', 'Girar', 'drehen') : '') + btn('put', 'Poner aquí', 'hinstellen', !k.ok) + btn('cancel', 'Cancelar', 'abbrechen') + '</div>';
+      h += '<p class="hint">' + (FURN[k.id].wall ? 'Tippe auf die Wand, wo es hängen soll.' : 'Tippe auf den Boden, wo es stehen soll.') + ' Grün = passt. Ziehen verschiebt die Ansicht.</p>';
+    } else if (this.sel) {
+      const f = S.home.furn.find(x => x.u === this.sel);
+      if (f) h += row(f.id, f.c, f.r) + '<div class="dbtns">' + btn('move', 'Mover', 'verschieben') + (fRots(f.id).length > 1 ? btn('rot', 'Girar', 'drehen') : '') + btn('stash', 'Guardar', 'wegräumen') + btn('x', 'Cancelar', 'zurück') + '</div>';
+    } else if (this.paint) {
+      h += '<div class="dpaint">' + [['dorm', 'Las paredes del dormitorio', 'Schlafzimmer'], ['salon', 'Las paredes del salón', 'Wohnzimmer']].map(([k, es, de]) => '<div class="fl2">' + w(es) + '<small>' + de + '</small></div><div class="chips">' + Object.keys(WALL_COLS).map(c => '<button data-wall="' + k + '" data-c="' + c + '" aria-pressed="' + (S.home.walls[k] === WALL_COLS[c]) + '"><i class="swc" style="background:' + WALL_COLS[c] + '"></i>' + esc(WALL_PL[c]) + '</button>').join('') + '</div>').join('') + '</div><div class="dbtns">' + btn('x', 'Volver', 'zurück') + '</div>';
+    } else {
+      const st = S.home.store;
+      h += '<div class="dlab">' + w('Tus cosas') + ' <small>Lager – tippe, um etwas aufzustellen</small></div>';
+      h += st.length ? '<div class="dstore">' + st.map((s, i) => '<button class="ditem" data-take="' + i + '"><img alt="" src="' + fIcon(s.id, s.c) + '"><span>' + esc(cap(fName(s.id, s.c))) + '</span></button>').join('') + '</div>' : '<p class="hint">Dein Lager ist leer. Möbel gibt es bei Muebles Sol (Calle Mayor).</p>';
+      h += '<p class="hint">Tippe in der Wohnung auf ein Möbelstück, um es zu verschieben, zu drehen oder wegzuräumen.</p><div class="dbtns">' + btn('paint', 'Pintar las paredes', 'Wände streichen') + '</div>';
+    }
+    el.innerHTML = h; el.hidden = false;
+    el.querySelectorAll('[data-a]').forEach(b => b.onclick = e => {
+      e.stopPropagation(); const a = b.dataset.a;
+      if (a === 'done') this.stop(); else if (a === 'rot') this.rot(); else if (a === 'put') this.put(); else if (a === 'cancel') this.cancel();
+      else if (a === 'move') this.move(); else if (a === 'stash') this.stash(); else if (a === 'paint') { this.paint = true; this.msg = null; this.bar(); }
+      else if (a === 'x') { this.sel = null; this.paint = false; this.msg = null; this.bar(); }
+    });
+    el.querySelectorAll('[data-take]').forEach(b => b.onclick = () => this.take(+b.dataset.take));
+    el.querySelectorAll('[data-wall]').forEach(b => b.onclick = () => this.setWall(b.dataset.wall, b.dataset.c));
+  },
+  // Vorschau beim Aufstellen (grün = passt, rot = geht nicht) und Rahmen ums gewählte Möbelstück
+  draw(b, ox, oy) {
+    const k = this.pick;
+    if (k) {
+      const D = FURN[k.id], [fw, fh] = fSize(k.id, k.r), y0 = D.wall ? 1 : k.y, hh = D.wall ? 3 : fh;
+      const img = cached('ghost:' + k.id + ':' + k.c + ':' + k.r, () => D.art(k.c, k.r)), bx = (k.x + fw / 2) * T, by = (k.y + fh) * T - (D.wall ? D.lift : 0);
+      b.globalAlpha = 0.8; b.drawImage(img, Math.round(bx - img.width / 2 - ox), Math.round(by - img.height - oy)); b.globalAlpha = 1;
+      b.fillStyle = k.ok ? 'rgba(90,200,120,0.3)' : 'rgba(230,70,60,0.4)'; b.fillRect(k.x * T - ox, y0 * T - oy, fw * T, hh * T);
+      b.strokeStyle = k.ok ? '#2f8a4a' : '#c8302a'; b.lineWidth = 1; b.strokeRect(k.x * T - ox + 0.5, y0 * T - oy + 0.5, fw * T - 1, hh * T - 1);
+    }
+    const f = this.sel && S.home.furn.find(x => x.u === this.sel);
+    if (f) {
+      const D = FURN[f.id], [fw, fh] = fSize(f.id, f.r), y0 = D.wall ? 1 : f.y, hh = D.wall ? 3 : fh;
+      b.strokeStyle = '#ffd34d'; b.lineWidth = 1; b.setLineDash && b.setLineDash([2, 2]); b.strokeRect(f.x * T - ox + 0.5, y0 * T - oy + 0.5, fw * T - 1, hh * T - 1); b.setLineDash && b.setLineDash([]);
+    }
+  }
+};
+
+// =====================================================================
+// Möbelhaus: Katalog je Zimmer, Kaufgespräch mit Rafa (lo/la, Farbe), Lieferung
+// =====================================================================
+const Muebles = {
+  cur: null,
+  catalog(cat) {
+    const items = Object.keys(FURN).filter(id => FURN[id].cat === cat && FURN[id].p), sel = {};
+    items.forEach(id => { sel[id] = (FURN[id].cols || FURN[id].motifs || [''])[0]; });
+    const draw = () => {
+      let h = '<div class="sh"><h2>' + Shop.word(FCATS[cat][0]) + '</h2><span class="tag">Muebles Sol · ' + FCATS[cat][1] + '</span><button class="sb" data-close aria-label="Schließen">✕</button></div><div class="furns">';
+      for (const id of items) {
+        const D = FURN[id], c = sel[id], cs = D.cols || D.motifs;
+        h += '<div class="fitem"><img class="fpic" alt="" src="' + fIcon(id, c) + '"><div class="fi">' + Shop.word(cap(fName(id, c)), 'pn') + '<small>' + esc(fNameDe(id, c)) + '</small>';
+        if (cs) h += '<div class="fcols">' + cs.map(x => '<button data-id="' + id + '" data-c="' + x + '" aria-pressed="' + (x === c) + '"><i class="swc" style="background:' + (FCOL[x] || '#d8cdb5') + '"></i>' + esc(COL_ES[x] ? COL_ES[x][fFem(D) ? 1 : 0] : MOTIF_ES[x][0]) + '</button>').join('') + '</div>';
+        h += '</div><div class="fbuy"><span class="ptag">' + fmtEUR(D.p) + '</span><button class="btn sm" data-buy="' + id + '">Comprar' + (S.settings.deHints ? '<small>kaufen</small>' : '') + '</button></div></div>';
+      }
+      h += '</div><p class="hint">Wähle Farbe oder Motiv und tippe auf „Comprar" – Rafa an der Kasse hilft dir. Er liefert noch heute in deine Wohnung; dort stellst du es mit „Decorar" auf. Im Geldbeutel: ' + fmtEUR(S.money) + '</p>';
+      const P = UI.panel(h); P.querySelector('.sheet').classList.add('libs');
+      P.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { sel[b.dataset.id] = b.dataset.c; Voice.say(fName(b.dataset.id, b.dataset.c)); draw(); });
+      P.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => this.ask(b.dataset.buy, sel[b.dataset.buy]));
+    };
+    draw();
+  },
+  ask(id, c) { this.cur = { id, c }; UI.closePanel(); const n = Game.M.npcs.find(x => x.id === 'rafa'); Dlg.start('rafa', n || null); },
+  prep() { const D = FURN[this.cur.id]; S.tmp.usted = true; S.tmp.price = D.p; S.tmp.v = Object.assign(S.tmp.v || {}, { total: eurosES(D.p), totalDe: fmtEUR(D.p) }); Dlg.after = () => { this.cur = null; }; },
+  noun() { const k = this.cur, D = FURN[k.id]; return D.es + (k.c && MOTIF_ES[k.c] ? ' ' + MOTIF_ES[k.c][0] : ''); },
+  b1ES() { const D = FURN[this.cur.id], pl = D.g.endsWith('p'); return cap(fDem(D)) + ' ' + this.noun() + (pl ? ' cuestan ' : ' cuesta ') + eurosES(D.p) + '. ' + (pl ? 'Son muy prácticos.' : fFem(D) ? '¡Es preciosa!' : '¡Es precioso!'); },
+  b1De() { const D = FURN[this.cur.id]; return 'Dieses Stück (' + D.de + ') kostet ' + fmtEUR(D.p) + '. ' + (D.g.endsWith('p') ? 'Sie sind sehr praktisch.' : 'Es ist wunderschön!'); },
+  colorQ() { const c = this.cur.c; return !!(c && COL_ES[c]); },
+  b1Opts() {
+    if (!this.colorQ()) return this.decideOpts();
+    const D = FURN[this.cur.id], lo = fPron(D), wr = { lo: 'la', la: 'lo', los: 'las', las: 'los' }[lo], cp = colPhrase(this.cur.c), de = 'Haben Sie das ' + (this.cur.c === 'madera' ? 'aus Holz' : 'in ' + cap(COL_ES[this.cur.c][2])) + '?';
+    return shuffle([{ t: '¿' + cap(lo) + ' tiene ' + cp + '?', d: de, go: 'b2' }, { t: '¿' + cap(wr) + ' tiene ' + cp + '?', d: de, go: 'b2fix' }]);
+  },
+  decideOpts() {
+    const D = FURN[this.cur.id], lo = fPron(D);
+    return [{ t: 'Sí, me ' + lo + ' llevo.', d: 'Ja, ich nehme ' + (D.g.endsWith('p') ? 'sie' : 'es') + '.', go: () => S.money >= D.p ? 'total' : 'short' }, { t: 'Me lo pienso. Gracias.', d: 'Ich überlege es mir noch. Danke.', go: 'b9' }];
+  },
+  b2ES(fix) { const D = FURN[this.cur.id], lo = fPron(D); return (fix ? '¿' + cap(fArt(D)) + ' ' + D.es + '? ' : '') + 'Sí, claro, ' + lo + ' tenemos ' + colPhrase(this.cur.c) + '. ¿Se ' + lo + ' lleva?'; },
+  b2De(fix) {
+    const D = FURN[this.cur.id], lo = fPron(D);
+    return (fix ? D.de.replace(/ \(.*\)$/, '') + '? ' : '') + 'Ja, klar, das haben wir. Nehmen Sie es?' + (fix ? ' – Achtung: „' + fArt(D) + ' ' + D.es + '" ist ' + (fFem(D) ? 'weiblich' : 'männlich') + (D.g.endsWith('p') ? ' Plural' : '') + ', darum „' + lo + '". ' + (lo === 'lo' ? 'Weiblich (z. B. „la mesa") wäre „la".' : lo === 'la' ? 'Männlich (z. B. „el sofá") wäre „lo".' : '') : '');
+  },
+  sentES() { const lo = fPron(FURN[this.cur ? this.cur.id : 'sofa']); return '¡Muchas gracias! Se ' + lo + ' llevamos a casa hoy mismo.'; },
+  sold() {
+    const k = this.cur; if (!k) return;
+    S.home.store.unshift({ u: Home.uid(), id: k.id, c: k.c }); S.home.buys++;
+    S.stats.muebles = (S.stats.muebles || 0) + 1;
+    Game.save(); UI.updateHud();
+    setTimeout(() => UI.toast('Geliefert: ' + cap(fName(k.id, k.c)) + ' – in deiner Wohnung unter „Decorar".'), 400);
+  },
+  rafaOpts() {
+    return [
+      { t: '¿Qué me recomienda para un piso pequeño?', d: 'Was empfehlen Sie mir für eine kleine Wohnung?', go: 'r6' },
+      { t: '¿Hacen entregas a domicilio?', d: 'Liefern Sie nach Hause?', go: 'r7' },
+      { t: 'Solo estoy mirando, gracias.', d: 'Ich schaue nur, danke.', go: 'r8' }
+    ];
+  }
+};
+
+// ---------- Dialoge: Remedios (Vermieterin) und Rafa (Möbelhaus) ----------
+Home.signOpts = noRent => [
+  { t: 'Vale, lo firmo ahora.', d: 'Okay, ich unterschreibe ihn jetzt.', go: null, fx: () => { Dlg.after = () => Home.contract(); } },
+  noRent ? null : { t: '¿Cuánto es el alquiler?', d: 'Wie hoch ist die Miete?', go: 'r3' },
+  { t: 'Ahora no, gracias. Luego vuelvo.', d: 'Jetzt nicht, danke. Ich komme später wieder.', go: 'r9' }
+].filter(Boolean);
+Home.remES = () => S.pet ? '¡Hola, {name}! ¿Qué tal está ' + S.pet.name + '?' : '¡Hola, {name}! ¿Qué tal el piso? ¿Te gusta?';
+Home.remDe = () => S.pet ? 'Hallo, {name}! Wie geht es ' + S.pet.name + '?' : 'Hallo, {name}! Wie ist die Wohnung? Gefällt sie dir?';
+DIALOGS.remedios = {
+  start: () => !S_met('remedios') ? 'r0' : S.home.keys ? 'h0' : S.home.signed ? 'k1' : 'r2b',
+  nodes: {
+    r0: { s: '¡Hola! Tú eres {name}, ¿verdad? Soy Remedios, la dueña de tu piso. Vivo aquí al lado, con mi perra Chispa.', d: 'Hallo! Du bist {name}, oder? Ich bin Remedios, die Vermieterin deiner Wohnung. Ich wohne gleich nebenan, mit meiner Hündin Chispa. (Remedios duzt dich.)', g: { dueña: 'die Besitzerin – hier: die Vermieterin', perra: 'die Hündin', lado: '„aquí al lado" = gleich nebenan' }, fx: () => meet('remedios'), go: 'r1' },
+    r1: { s: 'Bienvenid[o|a] a la Calle de las Flores. Es una calle muy tranquila… menos cuando Chispa ladra.', d: 'Willkommen in der Calle de las Flores. Es ist eine sehr ruhige Straße … außer wenn Chispa bellt.', g: { ladra: 'bellt – von „ladrar"', menos: 'außer; weniger' }, go: 'r2' },
+    r2: { s: 'Antes de darte las llaves, tienes que firmar el contrato de alquiler.', d: 'Bevor ich dir die Schlüssel gebe, musst du den Mietvertrag unterschreiben.', g: { llaves: 'die Schlüssel', firmar: 'unterschreiben', contrato: 'der Vertrag', alquiler: 'die Miete – „contrato de alquiler" = Mietvertrag' }, opts: () => Home.signOpts() },
+    r2b: { s: '¡Hola otra vez, {name}! ¿Firmamos el contrato de alquiler?', d: 'Hallo nochmal, {name}! Unterschreiben wir den Mietvertrag?', opts: () => Home.signOpts() },
+    r3: { s: 'Este mes ya está pagado: es mi regalo de bienvenida. ¡No te preocupes!', d: 'Dieser Monat ist schon bezahlt: Das ist mein Willkommensgeschenk. Keine Sorge!', g: { pagado: 'bezahlt', regalo: 'das Geschenk', bienvenida: 'das Willkommen', preocupes: '„¡no te preocupes!" = keine Sorge!' }, opts: () => Home.signOpts(true) },
+    r9: { s: 'Muy bien. Aquí estoy, con Chispa.', d: 'In Ordnung. Ich bin hier, mit Chispa.', end: true },
+    k1: { s: '¡Perfecto! Aquí tienes tus llaves. La grande es la del portal y la pequeña, la de tu piso.', d: 'Perfekt! Hier sind deine Schlüssel. Der große ist für die Haustür und der kleine für deine Wohnung.', g: { portal: 'die Haustür, der Hauseingang (eines Wohnhauses)', grande: 'groß', pequeña: 'klein' }, fx: () => Home.giveKeys(), go: 'k2' },
+    k2: { s: 'El piso tiene un salón con cocina, un dormitorio y un baño. Todavía está casi vacío: solo hay un colchón viejo y una caja.', d: 'Die Wohnung hat ein Wohnzimmer mit Küche, ein Schlafzimmer und ein Bad. Sie ist noch fast leer: Es gibt nur eine alte Matratze und einen Karton.', g: { colchón: 'die Matratze', vacío: 'leer', caja: 'die Kiste, der Karton', todavía: 'noch' }, go: 'k3' },
+    k3: { s: 'Los muebles los puedes comprar en Muebles Sol, en la Calle Mayor, al lado del cine. Rafa, el vendedor, es muy amable.', d: 'Die Möbel kannst du bei Muebles Sol kaufen, in der Calle Mayor, neben dem Kino. Rafa, der Verkäufer, ist sehr freundlich.', g: { muebles: 'die Möbel', vendedor: 'der Verkäufer', amable: 'freundlich' }, opts: [{ t: '¡Muchas gracias, Remedios!', d: 'Vielen Dank, Remedios!', go: 'k4' }, { t: '¡Qué ilusión! ¡Mi primer piso en España!', d: 'Wie schön! Meine erste Wohnung in Spanien!', go: 'k4' }] },
+    k4: { s: '¡De nada! Si necesitas algo, llama a mi puerta.', d: 'Gern geschehen! Wenn du etwas brauchst, klopf an meine Tür.', g: { llama: '„llamar a la puerta" = an die Tür klopfen' }, fx: () => { Dlg.after = () => Home.afterKeys(); }, end: true },
+    h0: { s: () => Home.remES(), d: () => Home.remDe(), opts: () => Home.remOpts() },
+    m1: { s: 'Sí, claro. Un perro o un gato, ¿por qué no? En el Parque de los Niños está Inés, de Patitas. Busca casa para muchos animales.', d: 'Ja, klar. Ein Hund oder eine Katze, warum nicht? Im Kinderpark ist Inés von „Patitas". Sie sucht ein Zuhause für viele Tiere.', g: { permiten: '„se permiten" = sind erlaubt', mascotas: 'die Haustiere' }, opts: () => Home.remOpts() },
+    k3b: { s: 'En Muebles Sol, en la Calle Mayor, al lado del cine. Rafa, el vendedor, es muy amable.', d: 'Bei Muebles Sol, in der Calle Mayor, neben dem Kino. Rafa, der Verkäufer, ist sehr freundlich.', opts: () => Home.remOpts() },
+    bye: { s: '¡Hasta luego, {name}!', d: 'Bis später, {name}!', end: true },
+    w0: { s: '¡Ay, sí, por favor! Hoy me duele la rodilla. Si sacas a Chispa a pasear, te doy tres euros.', d: 'Oh ja, bitte! Heute tut mir das Knie weh. Wenn du mit Chispa Gassi gehst, gebe ich dir drei Euro.', g: { duele: '„me duele" = mir tut weh – von „doler"', rodilla: 'das Knie', sacas: '„sacar a pasear" = Gassi gehen mit' }, opts: [{ t: '¡Claro! ¿Adónde la llevo?', d: 'Klar! Wohin bringe ich sie?', go: 'w1' }, { t: 'Hoy no puedo, lo siento.', d: 'Heute kann ich nicht, tut mir leid.', go: 'bye' }] },
+    w1: { s: () => Pet.walkES(), d: () => Pet.walkDe(), fx: () => Pet.startWalk(), g: { llévala: 'bring sie – Imperativ von „llevar" + la', encanta: '„le encanta" = sie liebt es' }, end: true },
+    w2: { s: '¡Ya estáis aquí! ¿Adónde fuisteis?', d: 'Da seid ihr ja! Wo wart ihr?', g: { estáis: 'ihr seid – von „estar"', fuisteis: 'ihr gingt – Indefinido von „ir"' }, opts: () => Pet.whereOpts() },
+    w3: { s: () => Pet.walkOkES(), d: () => Pet.walkOkDe(), fx: () => Pet.walkPay(), end: true },
+    w4: { s: () => Pet.walkNoES(), d: () => Pet.walkNoDe(), fx: () => Pet.walkPay(), end: true },
+    w5: { s: () => Pet.walkNotYetES(), d: () => Pet.walkNotYetDe(), end: true },
+    w6: { s: 'Hoy Chispa ya ha paseado mucho. ¡Está cansadísima! Vuelve mañana.', d: 'Chispa war heute schon viel unterwegs. Sie ist todmüde! Komm morgen wieder.', g: { cansadísima: 'todmüde – Superlativ von „cansada"' }, opts: () => Home.remOpts() }
+  }
+};
+DIALOGS.rafa = {
+  start: () => !S_met('rafa') ? 'r0' : Muebles.cur ? 'b1' : 'r1',
+  nodes: {
+    r0: { s: '¡Buenas! Bienvenid[o|a] a Muebles Sol. Soy Rafa. Aquí tenemos muebles para toda la casa: para el salón, el dormitorio, el comedor…', d: 'Guten Tag! Willkommen bei Muebles Sol. Ich bin Rafa. Hier gibt es Möbel für die ganze Wohnung: fürs Wohnzimmer, Schlafzimmer, Esszimmer … (Rafa siezt dich.)', g: { muebles: 'die Möbel', salón: 'das Wohnzimmer', dormitorio: 'das Schlafzimmer', comedor: 'das Esszimmer' }, fx: () => meet('rafa'), go: () => Muebles.cur ? 'b1' : 'r2' },
+    r1: { s: '¡Hola otra vez! ¿Qué busca hoy?', d: 'Hallo nochmal! Was suchen Sie heute?', opts: () => Muebles.rafaOpts() },
+    r2: { s: 'Mire: cada zona de la tienda es una habitación. Toque un mueble y elija el color. Si tiene preguntas, aquí estoy.', d: 'Schauen Sie: Jeder Bereich im Laden ist ein Zimmer. Tippen Sie auf ein Möbelstück und wählen Sie die Farbe. Wenn Sie Fragen haben, ich bin hier.', g: { mire: 'schauen Sie – Höflichkeitsform von „mirar"', toque: 'tippen Sie an – von „tocar"', elija: 'wählen Sie – von „elegir"', habitación: 'das Zimmer' }, opts: () => Muebles.rafaOpts() },
+    r6: { s: 'Para empezar: una cama, un sofá y una mesa. ¡Y una lámpara para las noches!', d: 'Für den Anfang: ein Bett, ein Sofa und ein Tisch. Und eine Lampe für die Abende!', g: { empezar: '„para empezar" = für den Anfang' }, opts: () => Muebles.rafaOpts() },
+    r7: { s: 'Sí, y la entrega es gratis. Se lo llevamos a casa el mismo día.', d: 'Ja, und die Lieferung ist kostenlos. Wir bringen es Ihnen am selben Tag nach Hause.', g: { entrega: 'die Lieferung', gratis: 'kostenlos', mismo: '„el mismo día" = am selben Tag' }, opts: () => Muebles.rafaOpts() },
+    r8: { s: 'Muy bien. Mire con calma.', d: 'Sehr gut. Schauen Sie in Ruhe.', g: { calma: '„con calma" = in Ruhe' }, end: true },
+    b1: { s: () => Muebles.b1ES(), d: () => Muebles.b1De(), fx: () => Muebles.prep(), g: { precioso: 'wunderschön', preciosa: 'wunderschön (weiblich)', prácticos: 'praktisch (Plural)' }, opts: () => Muebles.b1Opts() },
+    b2: { s: () => Muebles.b2ES(false), d: () => Muebles.b2De(false), g: { lleva: '„¿se lo lleva?" = nehmen Sie es mit?' }, opts: () => Muebles.decideOpts() },
+    b2fix: { s: () => Muebles.b2ES(true), d: () => Muebles.b2De(true), showDe: true, opts: () => Muebles.decideOpts() },
+    total: { s: 'Son {total}.', d: 'Das macht … – hör genau hin!', speak: true, pay: true, g: { son: 'das macht (beim Bezahlen) – von „ser"' } },
+    short: { s: 'Uy, son {total} y no tiene bastante dinero. ¡Otro día!', d: 'Oh, das macht {totalDe}, und Sie haben nicht genug Geld. Ein anderes Mal! (Geld verdienst du bei Leo im Park und mit Chispa, dem Hund von Remedios.)', g: { bastante: 'genug' }, end: true },
+    payExact: { s: '¡Justo! Muchas gracias.', d: 'Passt genau ({totalDe})! Vielen Dank.', fx: () => Muebles.sold(), go: 'sent' },
+    payChange: { s: 'Me da {given}. Aquí tiene su cambio: {change}.', d: 'Sie geben mir {givenDe}. Hier ist Ihr Wechselgeld: {changeDe}.', g: { da: 'Sie geben – Höflichkeitsform von „dar"', cambio: 'das Wechselgeld' }, fx: () => Muebles.sold(), go: 'sent' },
+    payShort: { s: 'Aquí hay {given}. Faltan {missing}.', d: 'Hier liegen {givenDe}. Es fehlen noch {missingDe}.', speak: true, pay: true, g: { faltan: 'es fehlen – von „faltar"' } },
+    card: { s: 'Claro, con tarjeta… Ya está.', d: 'Natürlich, mit Karte … Erledigt.', fx: () => Muebles.sold(), go: 'sent' },
+    sent: { s: () => Muebles.sentES(), d: 'Vielen Dank! Wir bringen es Ihnen noch heute nach Hause. Du findest es in deiner Wohnung unter „Decorar".', g: { llevamos: 'wir bringen – von „llevar"', mismo: '„hoy mismo" = noch heute' }, end: true },
+    b9: { s: 'Claro, piénselo con calma. Aquí estoy.', d: 'Natürlich, überlegen Sie es sich in Ruhe. Ich bin hier.', g: { piénselo: 'überlegen Sie es sich – von „pensar" + lo' }, end: true }
+  }
+};
+
+// ---------- Missionen ----------
+QUESTS.cine.next = 'llaves';
+Object.assign(QUESTS, {
+  llaves: { es: 'Consigue las llaves de tu piso.', de: 'Hol dir die Schlüssel für deine Wohnung – Remedios wartet vor der Calle de las Flores 7.', count: () => (S.home && S.home.keys ? 1 : 0), total: 1, next: 'mueble', doneDe: 'Deine eigene Wohnung!' },
+  mueble: { es: 'Compra un mueble y ponlo en tu piso.', de: 'Kauf bei Muebles Sol (Calle Mayor) ein Möbelstück und stell es zu Hause mit „Decorar" auf.', count: () => (S.home && S.home.placed ? 1 : 0), total: 1, next: 'nevera', doneDe: 'Es wird gemütlich!' },
+  nevera: { es: 'Guarda la compra en la nevera.', de: 'Kauf im Supermarkt etwas ein und räum es zu Hause in den Kühlschrank oder den Vorratsschrank.', count: () => (S.home && S.home.put ? 1 : 0), total: 1, next: 'mascota', doneDe: 'Alles ordentlich verstaut!' },
+  mascota: { es: 'Adopta una mascota en Patitas.', de: 'Adoptiere bei „Patitas" im Kinderpark ein Tier. Du brauchst Näpfe in deiner Wohnung (Muebles Sol).', count: () => (S.pet ? 1 : 0), total: 1, next: 'libre', doneDe: 'Willkommen in deinem neuen Zuhause, kleines Tier!' }
+});
+{
+  const base = MapUI.targets.bind(MapUI);
+  MapUI.targets = () => {
+    const out = base(), q = S.quest, H0 = S.home;
+    if (q === 'llaves') out.push(['@remedios', 'Misión']);
+    if (q === 'mueble') out.push(H0.store.some(s => FURN[s.id].p) ? ['casa', 'Misión'] : ['muebles', 'Misión']);
+    if (q === 'nevera') out.push((S.bag || []).length ? ['casa', 'Misión'] : ['super', 'Misión']);
+    if (q === 'mascota') out.push(H0.furn.some(f => f.id === 'cuencos') ? ['@ines', 'Misión'] : ['muebles', 'Misión']);
+    const W = H0.walk && H0.walk.job;
+    if (W) out.push(W.done ? ['@remedios', 'Paseo'] : [W.place, 'Paseo']);
+    return out;
+  };
+  const baseGet = World.get.bind(World);
+  World.get = id => { const M = baseGet(id); Home.patch(M); return M; };
+}
+// Für die Wörterbuchprüfung: alle festen spanischen Texte dieses Blocks
+Home.texts = () => {
+  const t = [];
+  for (const id in FURN) { const D = FURN[id]; t.push(fName(id, ''), fName(id, '', false)); for (const c of (D.cols || D.motifs || [])) t.push(fName(id, c), fName(id, c, false)); }
+  for (const k in FCATS) t.push(FCATS[k][0]);
+  HOME_CONTRACT.forEach(x => t.push(x[0])); HOME_READING.p.flat().forEach(x => t.push(x[0])); HOME_READING.q.forEach(q => t.push(q[0], ...q[2])); t.push(HOME_READING.title);
+  for (const c in COL_ES) t.push(COL_ES[c][0], COL_ES[c][1]);
+  for (const c in WALL_PL) t.push('Las paredes del dormitorio son ' + WALL_PL[c] + '.', 'Las paredes del salón son ' + WALL_PL[c] + '.');
+  t.push('Decorar', 'Tus cosas', 'Girar', 'Poner aquí', 'Cancelar', 'Mover', 'Guardar', 'Listo', 'Volver', 'Pintar las paredes', 'Las paredes del dormitorio', 'Las paredes del salón', 'Comprar', 'Muebles Sol',
+    'Contrato de alquiler', 'Inquilino o inquilina', 'Dirección del piso', 'He leído el contrato.', 'Sí', 'Firma', 'Borrar', 'Firmar', 'Tu estantería', 'Todavía no tienes libros.', 'Mis textos', 'El armario', 'La camiseta', 'Los pantalones',
+    'La cocina', 'En tu bolsa', 'La nevera', 'El congelador', 'La despensa', 'Está vacía.', 'Está vacío.', 'la nevera', 'el congelador', 'la despensa', 'la lámpara de la mesilla', 'SALÓN', 'COMEDOR', 'DORMITORIO', 'MUEBLES SOL', 'PATITAS', 'ADOPTA',
+    'Te sientas. ¡Qué cómodo!', 'Hoy llevo mi ropa de siempre.', 'el recibidor', 'el dormitorio', 'el baño', 'el salón', 'la cocina');
+  for (const c of ['rojo', 'azul', 'verde', 'amarillo', 'blanco', 'negro', 'rosa', 'naranja']) for (const p of ['azul', 'negro', 'gris', 'marron', 'blanco']) t.push('Hoy llevo una camiseta ' + COL_ES[c][1] + ' y unos pantalones ' + (p === 'marron' ? 'marrones' : p === 'gris' ? 'grises' : p === 'azul' ? 'azules' : COL_ES[p][0] + 's') + '.');
+  for (const id in FURN) for (const c of (FURN[id].cols || FURN[id].motifs || [''])) { t.push('Te sientas en ' + fName(id, c) + '. ¡Qué cómodo!', 'Enciendes ' + fName(id, c) + '.', 'Apagas ' + fName(id, c) + '.', 'Guardas ' + fName(id, c) + '.'); for (const r of ['el dormitorio', 'el baño', 'la cocina', 'el salón']) t.push(cap(fName(id, c)) + ' está en ' + r + '.', cap(fName(id, c)) + ' están en ' + r + '.'); }
+  t.push('Enciendes la lámpara de la mesilla.', 'Apagas la lámpara de la mesilla.');
+  for (const id in PRODUCTS) for (const w of ['la nevera', 'el congelador', 'la despensa']) t.push('Guardas ' + PRODUCTS[id].es + ' en ' + w + '.', 'Mejor en ' + w + '.');
+  for (const id in FURN) if (FURN[id].p) {
+    Muebles.cur = { id, c: (FURN[id].cols || FURN[id].motifs || [''])[0] };
+    t.push(Muebles.b1ES(), Muebles.sentES());
+    for (const c of (FURN[id].cols || FURN[id].motifs || [''])) { Muebles.cur.c = c; t.push(Muebles.b1ES()); Muebles.b1Opts().forEach(o => t.push(o.t)); if (Muebles.colorQ()) t.push(Muebles.b2ES(false), Muebles.b2ES(true)); }
+    Muebles.decideOpts().forEach(o => t.push(o.t));
+  }
+  Muebles.cur = null;
+  return t;
+};
+
+// ---- pet.js ----
+// =====================================================================
+// Block 7: Haustier – „Patitas" mit Inés, Adoption, Pflege, Kommandos,
+// Mitlaufen (Hund), Versteckspiel „¿Dónde está …?" und Chispa (Remedios)
+// =====================================================================
+const PET_LIST = [
+  { id: 'luna', kind: 'gato', pal: 'gris', g: 'f', name: 'Luna', calm: true,
+    es: ['Luna es una gata gris de dos años.', 'Es tranquila y muy cariñosa.', 'Le encanta dormir al sol.'],
+    de: ['Luna ist eine graue Katze, zwei Jahre alt.', 'Sie ist ruhig und sehr verschmust.', 'Sie liebt es, in der Sonne zu schlafen.'] },
+  { id: 'simba', kind: 'gato', pal: 'naranja', g: 'm', name: 'Simba', calm: false,
+    es: ['Simba es un gato naranja de un año.', 'Es muy juguetón y un poco travieso.', 'Le gusta subirse a los muebles.'],
+    de: ['Simba ist ein orangefarbener Kater, ein Jahr alt.', 'Er ist sehr verspielt und ein bisschen frech.', 'Er klettert gern auf die Möbel.'] },
+  { id: 'toby', kind: 'perro', pal: 'marron', g: 'm', name: 'Toby', calm: false,
+    es: ['Toby es un perro marrón y pequeño de tres años.', 'Es simpático y muy obediente.', 'Le encanta pasear y jugar con la pelota.'],
+    de: ['Toby ist ein kleiner brauner Hund, drei Jahre alt.', 'Er ist freundlich und sehr gehorsam.', 'Er liebt Spaziergänge und Ballspielen.'] },
+  { id: 'nala', kind: 'perro', pal: 'negro', big: true, g: 'f', name: 'Nala', calm: true,
+    es: ['Nala es una perra negra y grande de cinco años.', 'Es tranquila y muy fiel.', 'Necesita pasear mucho todos los días.'],
+    de: ['Nala ist eine große schwarze Hündin, fünf Jahre alt.', 'Sie ist ruhig und sehr treu.', 'Sie braucht jeden Tag viel Auslauf.'] }
+];
+// [Schlüssel, spanisch (männlich), deutsch, ab wie vielen gelungenen Kommandos verfügbar]
+const PET_CMDS = [['ven', '¡Ven!', 'Komm!', 0], ['sientate', '¡Siéntate!', 'Sitz!', 0], ['tumbate', '¡Túmbate!', 'Platz! (Leg dich hin!)', 3], ['pata', '¡Dame la pata!', 'Gib Pfötchen!', 6], ['quieto', '¡Quieto!', 'Bleib! (Stillhalten)', 9]];
+const PET_NAMES = [['Canela', 'Zimt'], ['Copito', 'Flöckchen'], ['Bigotes', 'Schnurrhaare'], ['Rayo', 'Blitz'], ['Churro', 'Churro (Spritzgebäck)'], ['Trufa', 'Trüffel']];
+const PREP_ES = { debajo: ['debajo de', 'unter'], detras: ['detrás de', 'hinter'], encima: ['encima de', 'auf'], lado: ['al lado de', 'neben'] };
+const WALK_PLACES = ['plaza', 'parque', 'jardin', 'sur'];
+const aES = es => es.startsWith('el ') ? 'al ' + es.slice(3) : 'a ' + es;
+const deES = es => es.startsWith('el ') ? 'del ' + es.slice(3) : 'de ' + es;
+const prepPhrase = (k, f) => { const n = fName(f.id, f.c); return n.startsWith('el ') ? PREP_ES[k][0].replace(/ de$/, ' del') + n.slice(2) : PREP_ES[k][0] + ' ' + n; };
+const furnDat = f => { const D = FURN[f.id], s = D.de.replace(/ \(.*\)$/, ''); return s.replace(/^der /, D.g.endsWith('p') ? 'den ' : 'dem ').replace(/^das /, 'dem ').replace(/^die /, D.g.endsWith('p') ? 'den ' : 'der '); };
+
+Object.assign(ACTS, {
+  acariciarM: { home: true, verb: 'Acariciar', de: 'Streicheln' },
+  jugar: { home: true, verb: 'Jugar', de: 'Spielen' },
+  ordenes: { home: true, verb: 'Dar órdenes', de: 'Kommandos üben' },
+  escondite: { home: true, verb: 'Jugar al escondite', de: 'Verstecken spielen' },
+  pienso: { home: true, verb: 'Poner comida', de: 'Futter in den Napf' },
+  aguaM: { home: true, verb: 'Poner agua', de: 'Wasser in den Napf' },
+  quedate: { home: true, get verb() { return '¡Quédate en casa!'; }, de: 'Bleib zu Hause! (kommt nicht mit nach draußen)' },
+  vamos: { home: true, verb: '¡Vamos de paseo!', de: 'Komm mit! (läuft draußen mit dir)' }
+});
+for (const [k, , de] of PET_CMDS) ACTS['o_' + k] = { home: true, get verb() { return Pet.cmdES(k); }, de };
+for (const k in PREP_ES) ACTS['hd_' + k] = { home: true, get verb() { return Pet.gf ? '¿Está ' + prepPhrase(k, Pet.gf) + '?' : ''; }, get de() { return Pet.gf && S.pet ? 'Ist ' + S.pet.name + ' ' + PREP_ES[k][1] + ' ' + furnDat(Pet.gf) + '?' : ''; } };
+
+const Pet = {
+  e: null, ch: null, loc: 'home', trail: [], hiding: null, gf: null, pick: null, stage: null, hold: 0, misses: 0,
+  H: 8 * 3600e3,
+  // ---------- Zustand ----------
+  o: () => S.pet && S.pet.g === 'f' ? 'a' : 'o',
+  hungry() { return !!S.pet && Date.now() - S.pet.fed > this.H; },
+  thirsty() { return !!S.pet && Date.now() - S.pet.drank > this.H; },
+  needDe() {
+    if (!S.pet) return '';
+    const n = [this.hungry() && 'hat Hunger', this.thirsty() && 'hat Durst'].filter(Boolean);
+    return S.pet.name + (n.length ? ' ' + n.join(' und ') : ' ist satt und hat Wasser');
+  },
+  cmdES(k) { const c = PET_CMDS.find(x => x[0] === k); return k === 'quieto' && S && S.pet && S.pet.g === 'f' ? '¡Quieta!' : c[1]; },
+  mk(kind, pal, big) { return { kind: 'pet', frames: petFrames(kind, pal, big), x: 0, y: 0, sy: 0, dir: 0, f: 0, ft: 0, pose: 'sit', path: null, t: 1 + Math.random() * 2, idle: 0 }; },
+  ensure() {
+    if (!S.pet) { this.e = null; return null; }
+    if (!this.e || this.e.id !== S.pet.id + S.pet.pal) { this.e = this.mk(S.pet.kind, S.pet.pal, S.pet.big); this.e.id = S.pet.id + S.pet.pal; this.e.mine = true; }
+    return this.e;
+  },
+  chispa() {
+    if (!this.ch) { this.ch = this.mk('perro', 'blanco', false); this.ch.chispa = true; this.ch.home = [15 * T + 8, 31 * T + 12]; this.place(this.ch, ...this.ch.home); this.ch.loc = 'home'; }
+    return this.ch;
+  },
+  place(e, x, y) { e.x = x; e.y = y; e.sy = y; e.path = null; e.pose = 'sit'; e.idle = 0; e.hy = 0; },
+  dog() { return S.pet && S.pet.kind === 'perro'; },
+  job() { return S.home && S.home.walk && S.home.walk.job; },
+  // Wer ist gerade auf dieser Karte zu sehen?
+  here() {
+    const out = [], id = Game.mapId;
+    if (!S) return out;
+    const e = this.e;
+    if (S.pet && e && ((this.loc === 'home' && id === 'piso') || (this.loc === 'with' && id === 'town') || (this.loc === 'wait' && id === 'town'))) out.push(e);
+    if (id === 'town' && S.home) { const c = this.chispa(); if (c.loc !== 'gone') out.push(c); }
+    return out;
+  },
+  // ---------- Kartenwechsel ----------
+  onEnter(id, prev) {
+    if (!S) return;
+    this.hiding = null; this.trail = []; this.hold = 0;
+    const p = Game.player, e = this.ensure(), c = this.chispa();
+    if (e) { e.hidePos = null; e.cmd = null; }
+    if (e) {
+      if (id === 'piso') {
+        if (this.loc !== 'home' || !e.y || prev === 'town') this.place(e, p.x + 14, p.y - 8);
+        this.loc = 'home';
+      } else if (id === 'town') {
+        if (this.dog() && ((prev === 'piso' && !S.pet.stay) || this.loc === 'wait')) { this.loc = 'with'; if (prev === 'piso') this.place(e, p.x - 12, p.y - 2); }
+        else if (this.loc !== 'with') this.loc = 'home';
+      } else if (this.loc === 'with') { this.loc = 'wait'; e.pose = 'sit'; e.path = null; if (!S.stats.petWait) { S.stats.petWait = 1; setTimeout(() => UI.toast(S.pet.name + ' wartet draußen vor der Tür auf dich.'), 600); } }
+      if (e && this.loc === 'home' && id === 'piso') this.unstick(e);
+    }
+    // Chispa: bei Remedios, beim Gassigehen mit dir
+    const J = this.job();
+    if (J && id === 'town') { if (c.loc === 'wait') c.loc = 'with'; else if (c.loc !== 'with') { c.loc = 'with'; this.place(c, p.x - 22, p.y - 2); } }
+    else if (J && c.loc === 'with') { c.loc = 'wait'; c.pose = 'sit'; }
+    else if (!J) { c.loc = 'home'; this.place(c, ...c.home); }
+    this.inject();
+  },
+  sync() {
+    const e = this.e;
+    if (e && this.hiding) { this.hiding = null; e.hidePos = null; e.pose = 'sit'; }
+    if (e && Game.mapId === 'piso' && this.loc === 'home') this.unstick(e);
+    this.inject();
+  },
+  unstick(e) {
+    const M = Game.M, tx = Math.floor(e.x / T), ty = Math.floor((e.y - 2) / T);
+    if (tileSolid(M, tx, ty)) { const nf = nearestFree(M, tx, ty); if (nf) this.place(e, nf[0] * T + 8, nf[1] * T + 12); }
+    e.path = null;
+  },
+  // antippbare Tiere in die Karte eintragen
+  inject() {
+    const M = Game.M; if (!M) return;
+    M.inter = M.inter.filter(i => !i.petI);
+    for (const e of this.here()) {
+      const ch = !!e.chispa;
+      M.inter.push({
+        petI: true, kind: 'prop', home: 'pet', chispa: ch, ent: e, fw: 1, reach: 1.8,
+        get es() { return ch ? 'Chispa' : S.pet.name; }, get de() { return ch ? 'die Hündin von Remedios' : (S.pet.kind === 'perro' ? (S.pet.g === 'f' ? 'deine Hündin' : 'dein Hund') : (S.pet.g === 'f' ? 'deine Katze' : 'dein Kater')) + ' · ' + Pet.needDe(); },
+        get verb() { return 'Mirar'; }, get x() { return e.x; }, get y() { return e.y; },
+        get tx() { return Math.floor(e.x / T); }, get ty() { return Math.floor((e.y - 2) / T); },
+        get rect() { return Pet.hiding && !ch ? null : [e.x - 9, e.y - 16, 18, 17]; }
+      });
+    }
+  },
+  // ---------- Bewegung ----------
+  update(dt) {
+    if (!S || Game.title) return;
+    const p = Game.player, id = Game.mapId;
+    if (id === 'town') {
+      const L = this.trail, last = L[L.length - 1], j = last ? Math.hypot(last[0] - p.x, last[1] - p.y) : 9;
+      if (j > 64) this.trail = [[p.x, p.y]];
+      else if (j > 3) { L.push([p.x, p.y]); if (L.length > 90) L.shift(); }
+    }
+    if (this.hold > 0) this.hold -= dt;
+    const e = this.e, c = this.ch;
+    let n = 0;
+    if (e && S.pet) {
+      if (this.loc === 'with' && id === 'town') { if (this.hold <= 0 || e.cmd !== 'quieto') this.follow(e, ++n, dt); }
+      else if (this.loc === 'home' && id === 'piso' && !this.hiding) this.wander(e, dt);
+      this.anim(e, dt);
+    }
+    if (c && id === 'town') {
+      if (c.loc === 'with') this.follow(c, ++n, dt);
+      this.anim(c, dt);
+      const J = this.job();
+      if (J && !J.done) {
+        const P = PLACES.find(x => x.id === J.place);
+        if (P && Math.hypot(P.go[0] * T + 8 - p.x, P.go[1] * T + 8 - p.y) < 3.5 * T && Math.hypot(c.x - p.x, c.y - p.y) < 50) {
+          J.done = true; Game.save();
+          for (let i = 0; i < 4; i++) fxAdd(Game.M, 'heart', c.x - 3 + Math.random() * 8, c.y - 12, { vz: 12 + i * 4, vx: (Math.random() - 0.5) * 8, life: 1.4 + i * 0.15, max: 1.6 });
+          Say.show('¡Chispa está muy contenta! Ahora volvéis con Remedios.', 'Chispa freut sich riesig! Jetzt geht ihr zurück zu Remedios.');
+        }
+      }
+    }
+  },
+  anim(e, dt) {
+    if (e.pose === 'walk') { e.ft += dt * 8; e.f = Math.floor(e.ft) & 3; } else { e.ft = 0; e.f = 0; }
+    if (e.cmdT > 0) { e.cmdT -= dt; if (e.cmdT <= 0) { e.cmd = null; if (e.pose !== 'walk') e.pose = 'sit'; } }
+    if (!e.hidePos) e.sy = e.y;
+  },
+  step(e, tx, ty, sp, dt) {
+    const dx = tx - e.x, dy = ty - e.y, d = Math.hypot(dx, dy);
+    if (d < 1) return true;
+    const s = Math.min(sp * dt, d);
+    e.x += dx / d * s; e.y += dy / d * s; e.pose = 'walk'; e.idle = 0;
+    e.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : 3) : (dy < 0 ? 2 : 0);
+    return false;
+  },
+  follow(e, idx, dt) {
+    const p = Game.player, L = this.trail, want = idx * 18;
+    let tx = p.x, ty = p.y + 2, acc = 0;
+    for (let i = L.length - 1; i > 0; i--) { const sd = Math.hypot(L[i][0] - L[i - 1][0], L[i][1] - L[i - 1][1]); acc += sd; if (acc >= want) { tx = L[i - 1][0]; ty = L[i - 1][1]; break; } }
+    if (acc < want && L.length) { tx = L[0][0]; ty = L[0][1]; }
+    const d = Math.hypot(tx - e.x, ty - e.y);
+    if (d > 160) { this.place(e, tx, ty); return; }
+    if (Math.hypot(p.x - e.x, p.y - e.y) < idx * 14 || d < 2) { if (e.pose === 'walk') { e.pose = 'stand'; e.idle = 0; } e.idle += dt; if (e.idle > 0.9 && !e.cmd) e.pose = 'sit'; return; }
+    this.step(e, tx, ty, Math.min(110, 50 + d * 2.2), dt);
+  },
+  wander(e, dt) {
+    if (e.cmd === 'quieto' && e.cmdT > 0) return;
+    if (e.path && e.path.length) {
+      const [tx, ty] = e.path[0];
+      if (this.step(e, tx, ty, S.pet.kind === 'gato' ? 26 : 34, dt)) { e.path.shift(); if (!e.path.length) { e.path = null; e.pose = e.after || 'sit'; e.after = null; e.t = 2 + Math.random() * 5; if (e.then) { const f = e.then; e.then = null; f(); } } }
+      return;
+    }
+    if (e.cmd) return;
+    e.t -= dt;
+    if (e.t > 0) return;
+    const night = Game.phase === 'night', bed = S.home.furn.find(f => f.id === 'camita'), r = Math.random();
+    if ((night || r < 0.12) && bed && Math.random() < 0.6) { this.goTile(e, bed.x, bed.y, 'sleep'); e.t = 12; return; }
+    if (r < 0.55) {
+      const M = Game.M;
+      for (let k = 0; k < 12; k++) {
+        const tx = 1 + Math.floor(Math.random() * 22), ty = 4 + Math.floor(Math.random() * 11);
+        if (!tileSolid(M, tx, ty) && Math.hypot(tx * T - e.x, ty * T - e.y) < 9 * T) { this.goTile(e, tx, ty, Math.random() < 0.3 ? 'lie' : 'sit'); return; }
+      }
+    }
+    e.pose = night || r > 0.9 ? 'sleep' : r > 0.75 ? 'lie' : 'sit'; e.t = 3 + Math.random() * 6;
+  },
+  goTile(e, tx, ty, after, then) {
+    const M = Game.M, sx = Math.floor(e.x / T), sy = Math.floor((e.y - 2) / T);
+    const path = findPath(M, sx, sy, (x, y) => x === tx && y === ty) || (M.solid[ty * M.w + tx] === 0 ? null : findPath(M, sx, sy, (x, y) => Math.abs(x - tx) + Math.abs(y - ty) === 1));
+    if (!path) { e.t = 2; if (then) then(); return false; }
+    e.path = path.slice(1).map(([x, y]) => [x * T + 8, y * T + 12]); e.after = after; e.then = then || null;
+    if (!e.path.length) { e.path = null; e.pose = after || 'sit'; if (then) then(); }
+    return true;
+  },
+  // ---------- Darstellung ----------
+  draw(b, e, ox, oy, TI) {
+    const F = e.frames;
+    let img = e.pose === 'walk' || e.pose === 'stand' ? F.walk[e.dir][e.pose === 'walk' ? e.f : 0] : e.pose === 'lie' ? F.lie[e.dir] : e.pose === 'sleep' ? F.sleep : e.pose === 'paw' ? F.paw : F.sit;
+    img = TI(img);
+    const X = Math.round(e.x - img.width / 2 - ox), Y = Math.round(e.y - img.height - oy);
+    if (!e.hidePos || e.hidePos === 'lado') b.drawImage(SHADOW_SPR, Math.round(e.x - 6 - ox), Math.round(e.y - 3 - oy), 12, 4);
+    b.drawImage(img, X, Y);
+    if (e.mine && !e.hidePos && (this.hungry() || this.thirsty())) { // Gedankenblase: Napf
+      const bx = X + img.width - 2, by = Y - 8 + Math.round(Math.sin(Game.t * 3) * 1);
+      b.fillStyle = '#2a1d17'; b.fillRect(bx - 1, by - 1, 9, 8); b.fillStyle = '#fffdf6'; b.fillRect(bx, by, 7, 6); b.fillRect(bx - 2, by + 7, 1, 1);
+      b.fillStyle = this.hungry() ? '#c8302a' : '#4aa0d8'; b.fillRect(bx + 1, by + 3, 5, 2); b.fillStyle = this.hungry() ? '#8a5a2a' : '#bfe6f6'; b.fillRect(bx + 2, by + 2, 3, 1);
+    }
+    if (e.pose === 'sleep') { const z = (Game.t * 0.8) % 1; b.globalAlpha = 1 - z; b.fillStyle = '#fffdf6'; const zx = X + img.width - 3, zy = Math.round(Y - 2 - z * 8); b.fillRect(zx, zy, 3, 1); b.fillRect(zx + 1, zy + 1, 1, 1); b.fillRect(zx, zy + 2, 3, 1); b.globalAlpha = 1; }
+  },
+  // ---------- Antippen ----------
+  card(it) {
+    const [sx, sy] = Render.toScreen(it.x, it.y - 18);
+    if (it.chispa) { Pop.card('Chispa', 'die Hündin von Remedios' + (this.job() ? ' · ihr seid zusammen unterwegs' : ''), sx, sy, ['acariciarM'], it); return; }
+    const acts = ['acariciarM', 'jugar', 'ordenes'];
+    if (Game.mapId === 'piso') { acts.push('escondite'); if (this.dog()) acts.push(S.pet.stay ? 'vamos' : 'quedate'); }
+    Pop.card(it.es, it.de, sx, sy, acts, it);
+  },
+  hearts(e, n = 4) { for (let i = 0; i < n; i++) fxAdd(Game.M, 'heart', e.x - 3 + Math.random() * 8, e.y - 14, { vz: 12 + i * 4, vx: (Math.random() - 0.5) * 8, life: 1.4 + i * 0.15, max: 1.6 }); },
+  // gibt true zurück, wenn die Aktion hier behandelt wurde
+  act(it, key) {
+    const P = S.pet, e = this.e, N = P ? P.name : '', o = this.o(), M = Game.M;
+    if (key.startsWith('hd_')) { this.guess(it, key.slice(3)); return true; }
+    if (key === 'acariciarM') {
+      const t = it.chispa ? this.ch : e; if (!t) return true;
+      this.hearts(t); t.pose = 'sit'; t.idle = 0;
+      if (it.chispa) Say.show('Acaricias a Chispa. ¡Qué perra tan buena!', 'Du streichelst Chispa. Was für ein lieber Hund!');
+      else { P.love++; Say.show(P.kind === 'gato' ? 'Acaricias a ' + N + '. ¡Ronronea!' : 'Acaricias a ' + N + '. ¡Mueve la cola!', P.kind === 'gato' ? 'Du streichelst ' + N + '. ' + (P.g === 'f' ? 'Sie' : 'Er') + ' schnurrt!' : 'Du streichelst ' + N + '. ' + (P.g === 'f' ? 'Sie' : 'Er') + ' wedelt mit dem Schwanz!'); }
+      Game.save(); return true;
+    }
+    if (!P || !e) return false;
+    if (key === 'jugar') {
+      if (this.hungry()) { Say.show(N + ' tiene hambre. Primero, la comida.', N + ' hat Hunger. Zuerst das Futter (in die Näpfe).'); return true; }
+      P.love++; this.hearts(e, 3);
+      if (Game.mapId === 'piso') { const tx = Math.floor(e.x / T), ty = Math.floor((e.y - 2) / T); for (let k = 0; k < 10; k++) { const nx = tx + Math.floor(Math.random() * 7) - 3, ny = ty + Math.floor(Math.random() * 5) - 2; if (!tileSolid(M, nx, ny)) { this.goTile(e, nx, ny, 'sit'); break; } } }
+      Say.show(P.kind === 'gato' ? 'Juegas con ' + N + '. ¡Salta y corre por todo el piso!' : 'Juegas con ' + N + '. ¡Le encanta la pelota!', P.kind === 'gato' ? 'Du spielst mit ' + N + '. ' + (P.g === 'f' ? 'Sie' : 'Er') + ' springt und rennt durch die ganze Wohnung!' : 'Du spielst mit ' + N + '. ' + (P.g === 'f' ? 'Sie' : 'Er') + ' liebt den Ball!');
+      Game.save(); return true;
+    }
+    if (key === 'pienso') {
+      const k = P.kind, food = S.home.food[k] || 0;
+      if (!this.hungry() && Date.now() - P.fed < 2 * 3600e3) { Say.show(N + ' no tiene hambre ahora.', N + ' hat gerade keinen Hunger.'); return true; }
+      if (food <= 0) { Say.show('No tienes comida para ' + (k === 'gato' ? 'gatos' : 'perros') + '. La venden en el supermercado.', 'Du hast kein ' + (k === 'gato' ? 'Katzen' : 'Hunde') + 'futter. Es gibt es im Supermarkt (Abteilung „Mascotas"). Zu Hause räumst du es in den Vorratsschrank – dann ist es hier.'); return true; }
+      S.home.food[k] = food - 1; P.fed = Date.now();
+      this.toBowl(e, it); Say.show('Le pones comida a ' + N + '. ¡Ñam, ñam!', 'Du gibst ' + N + ' Futter. Mampf, mampf!', 'Noch ' + (food - 1) + ' Portionen im Vorrat.');
+      Game.save(); return true;
+    }
+    if (key === 'aguaM') {
+      P.drank = Date.now(); this.toBowl(e, it);
+      Say.show('Le pones agua fresca a ' + N + '.', 'Du gibst ' + N + ' frisches Wasser.'); Game.save(); return true;
+    }
+    if (key === 'ordenes') { this.orders(it); return true; }
+    if (key.startsWith('o_')) { this.command(it, key.slice(2)); return true; }
+    if (key === 'escondite') { this.hide(); return true; }
+    if (key === 'quedate' || key === 'vamos') {
+      P.stay = key === 'quedate'; e.pose = 'sit';
+      Say.show(P.stay ? N + ' se queda en casa.' : '¡' + N + ' viene contigo!', P.stay ? N + ' bleibt zu Hause.' : N + ' kommt mit dir nach draußen!');
+      Game.save(); return true;
+    }
+    return false;
+  },
+  toBowl(e, it) { if (Game.mapId !== 'piso' || !it || it.tx == null) return; this.goTile(e, it.tx, it.ty + 1, 'sit', () => { e.dir = 2; }); },
+  // ---------- Kommandos ----------
+  avail() { const tr = S.pet.train || {}, tot = Object.values(tr).reduce((a, b) => a + b, 0); return PET_CMDS.filter(c => tot >= c[3]).map(c => c[0]); },
+  orders(it) {
+    const e = this.e; if (!e || Game.blocked()) return;
+    const [sx, sy] = Render.toScreen(e.x, e.y - 18), P = S.pet;
+    Pop.card(P.name, P.kind === 'gato' ? 'Katzen hören … manchmal. Versuch es trotzdem!' : 'Tippe ein Kommando an und sprich es laut mit. Mit Übung lernt ' + P.name + ' neue Kommandos.', sx, sy, this.avail().map(k => 'o_' + k), it);
+  },
+  command(it, k) {
+    const P = S.pet, e = this.e, N = P.name, o = this.o(), tr = P.train = P.train || {}, n = tr[k] || 0, before = this.avail().length;
+    Voice.say(this.cmdES(k));
+    const ok = P.kind === 'gato' ? Math.random() < 0.3 : Math.random() < Math.min(0.95, 0.6 + n * 0.08);
+    const cmd = this.cmdES(k);
+    if (ok) {
+      tr[k] = n + 1; P.love++;
+      const p = Game.player;
+      e.cmd = k; e.cmdT = k === 'quieto' ? 7 : 3.5; e.path = null;
+      if (k === 'ven') { e.cmdT = 1.5; if (Game.mapId === 'piso') this.goTile(e, Math.floor(p.x / T) + (p.dir === 1 ? -1 : 1), Math.floor((p.y - 2) / T), 'sit'); else { e.pose = 'sit'; } }
+      else e.pose = { sientate: 'sit', tumbate: 'lie', pata: 'paw', quieto: 'sit' }[k];
+      if (k === 'pata') { e.dir = 0; } if (k === 'tumbate') e.dir = p.x < e.x ? 1 : 3;
+      if (k === 'quieto') this.hold = 7;
+      const es = { ven: N + ' viene corriendo.', sientate: N + ' se sienta. ¡Muy bien!', tumbate: N + ' se tumba. ¡Muy bien!', pata: N + ' te da la pata. ¡Qué list' + o + '!', quieto: N + ' se queda quiet' + o + '. ¡Muy bien!' }[k];
+      const de = { ven: N + ' kommt angerannt.', sientate: N + ' setzt sich. Sehr gut!', tumbate: N + ' legt sich hin. Sehr gut!', pata: N + ' gibt dir die Pfote. Wie klug!', quieto: N + ' bleibt ganz still. Sehr gut! (Jetzt kannst du kurz weggehen.)' }[k];
+      this.hearts(e, 2);
+      Say.show((P.kind === 'gato' ? '¡Increíble! ' : '') + es, (P.kind === 'gato' ? 'Unglaublich! ' : '') + de);
+    } else if (P.kind === 'gato') {
+      const L = [[N + ' te mira… y se va. Los gatos hacen lo que quieren.', N + ' schaut dich an … und geht. Katzen machen, was sie wollen.'], [N + ' bosteza. No le interesa.', N + ' gähnt. Das interessiert ' + (P.g === 'f' ? 'sie' : 'ihn') + ' nicht.'], [N + ' se lava la pata. Te ignora completamente.', N + ' putzt sich die Pfote. ' + (P.g === 'f' ? 'Sie' : 'Er') + ' ignoriert dich völlig.']];
+      const [es, de] = L[Math.floor(Math.random() * L.length)]; Say.show(es, de);
+    } else Say.show(N + ' te mira y mueve la cola. Todavía no lo entiende bien.', N + ' schaut dich an und wedelt mit dem Schwanz. ' + (P.g === 'f' ? 'Sie' : 'Er') + ' versteht es noch nicht richtig – übe weiter!');
+    const now = this.avail();
+    if (now.length > before) { const c = PET_CMDS.find(x => x[0] === now[now.length - 1]); setTimeout(() => UI.toast('Neues Kommando: ' + this.cmdES(c[0]) + ' (' + c[2] + ')'), 1500); }
+    Game.save();
+    clearTimeout(this.ot); this.ot = setTimeout(() => { if (!Game.blocked() && Pop.el.hidden && this.e && Math.hypot(this.e.x - Game.player.x, this.e.y - Game.player.y) < 4 * T) this.orders(it); }, 1700);
+  },
+  // ---------- Versteckspiel ----------
+  spots() {
+    const out = [];
+    for (const f of S.home.furn) {
+      const D = FURN[f.id]; if (D.wall || D.rug || D.solid === false) continue;
+      if (D.under) out.push([f, 'debajo']);
+      if (D.behind) out.push([f, 'detras']);
+      if (D.top && (S.pet.kind === 'gato' || f.id === 'cama')) out.push([f, 'encima']);
+      if (this.sideTile(f)) out.push([f, 'lado']);
+    }
+    return out;
+  },
+  sideTile(f) {
+    const M = Game.M, [fw, fh] = fSize(f.id, f.r), y = f.y + fh - 1;
+    for (const x of [f.x - 1, f.x + fw]) if (!tileSolid(M, x, y) && !(x >= 11 && x <= 12 && y >= 13)) return [x, y];
+    return null;
+  },
+  rels(f) {
+    const D = FURN[f.id]; if (!D || D.wall || D.rug || D.solid === false) return [];
+    return ['debajo', 'detras', 'encima', 'lado'].filter(k => k === 'lado' || (k === 'debajo' && D.under) || (k === 'detras' && D.behind) || (k === 'encima' && D.top));
+  },
+  hide() {
+    const e = this.e, sp = this.spots(); if (!e) return;
+    if (!sp.length) { Say.show('No hay muebles para esconderse.', 'Es gibt keine Möbel zum Verstecken. Stell erst ein paar Möbel auf.'); return; }
+    const pref = sp.filter(s => s[1] !== 'lado'), pool = pref.length && Math.random() < 0.75 ? pref : sp, [f, rel] = pool[Math.floor(Math.random() * pool.length)];
+    $('#fade').classList.add('on'); Game.busy = true; Pop.hide();
+    setTimeout(() => {
+      this.hiding = { u: f.u, rel }; this.misses = 0;
+      const [fw, fh] = fSize(f.id, f.r), by = (f.y + fh) * T, cx = (f.x + fw / 2) * T, ent = Game.M.ents.find(x => x.v === f.u), h = ent ? ent.frames[0].height : 20;
+      e.path = null; e.cmd = null; e.hidePos = rel;
+      if (rel === 'debajo') { e.x = cx; e.y = by - 2; e.sy = by - 4.5; e.pose = 'lie'; e.dir = 3; }
+      else if (rel === 'detras') { e.x = cx + (Math.random() < 0.5 ? -3 : 3); e.y = f.y * T + 9; e.sy = by - 4.5; e.pose = 'sit'; }
+      else if (rel === 'encima') { e.x = cx; e.y = by - Math.round(h * (f.id === 'cama' ? 0.45 : 0.86)); e.sy = by + 0.5; e.pose = f.id === 'cama' ? 'sleep' : 'sit'; }
+      else { const [x, y] = this.sideTile(f); e.x = x * T + 8; e.y = y * T + 12; e.sy = e.y; e.pose = 'sit'; e.hidePos = 'lado'; }
+      this.inject();
+      $('#fade').classList.remove('on'); Game.busy = false;
+      Say.show('Cuentas hasta diez… ¿Dónde está ' + S.pet.name + '? ¡Búscal' + this.o() + '!', 'Du zählst bis zehn … Wo ist ' + S.pet.name + '? Such ' + (S.pet.g === 'f' ? 'sie' : 'ihn') + '! Tippe auf das Möbelstück, bei dem ' + (S.pet.g === 'f' ? 'sie' : 'er') + ' sich versteckt.');
+    }, 900);
+  },
+  guessActs(it) { const f = Home.furnOf(it); if (!f) return []; this.gf = f; return this.rels(f).map(k => 'hd_' + k); },
+  guess(it, rel) {
+    const f = Home.furnOf(it) || this.gf, H0 = this.hiding, N = S.pet.name, e = this.e; if (!f || !H0) return;
+    const ph = prepPhrase(rel, f), de = PREP_ES[rel][1] + ' ' + furnDat(f);
+    if (f.u === H0.u && rel === H0.rel) {
+      this.hiding = null; e.hidePos = null; S.pet.found = (S.pet.found || 0) + 1; S.pet.love++;
+      const tx = Math.floor(e.x / T), ty = Math.floor((e.y - 2) / T);
+      if (tileSolid(Game.M, tx, ty) || rel === 'encima') { const nf = this.sideTile(f) || nearestFree(Game.M, tx, ty); if (nf) this.place(e, nf[0] * T + 8, nf[1] * T + 12); }
+      e.pose = 'sit'; e.dir = 0; e.sy = e.y; this.hearts(e, 5); this.inject();
+      Say.show('¡Sí! ' + N + ' está ' + ph + '. ¡Te encontré!', 'Ja! ' + N + ' ist ' + de + '. Gefunden!');
+      Game.save(); return;
+    }
+    this.misses++;
+    const hf = S.home.furn.find(x => x.u === H0.u), hint = this.misses >= 2 && hf ? ' Pista: está en ' + roomOf(hf.x, hf.y) + '.' : '';
+    const hintDe = this.misses >= 2 && hf ? ' Tipp: ' + (S.pet.g === 'f' ? 'Sie' : 'Er') + ' ist ' + { 'el dormitorio': 'im Schlafzimmer', 'el baño': 'im Bad', 'la cocina': 'in der Küche', 'el salón': 'im Wohnzimmer' }[roomOf(hf.x, hf.y)] + '.' : '';
+    if (f.u === H0.u) Say.show('¡Casi! No está ' + ph + '…' + hint, 'Fast! ' + N + ' ist nicht ' + de + ' … aber ganz in der Nähe.' + hintDe);
+    else Say.show('No, ' + N + ' no está ' + ph + '.' + hint, 'Nein, ' + N + ' ist nicht ' + de + '.' + hintDe);
+  },
+  // ---------- Adoption (Inés) ----------
+  inesOpts() {
+    return [
+      { t: 'Sí, me gustaría adoptar un animal.', d: 'Ja, ich würde gern ein Tier adoptieren.', go: () => !S.home.keys ? 'noHome' : !S.home.furn.some(f => f.id === 'cuencos') ? 'noBowl' : 'i2' },
+      { t: '¿Qué es Patitas?', d: 'Was ist „Patitas"?', go: 'ip' },
+      { t: 'Ahora no, gracias. ¡Adiós!', d: 'Jetzt nicht, danke. Tschüss!', go: 'bye' }
+    ];
+  },
+  rec() {
+    const t = S.tmp, kind = t.kind || (t.home ? 'perro' : 'gato'), calm = !!t.calm;
+    return PET_LIST.find(p => p.kind === kind && p.calm === calm);
+  },
+  adviceES() { const r = this.rec(); return 'Entonces te recomiendo a ' + r.name + ': ' + (r.kind === 'gato' ? (r.g === 'f' ? 'una gata ' : 'un gato ') : (r.g === 'f' ? 'una perra ' : 'un perro ')) + (r.calm ? 'tranquil' : 'juguet') + (r.calm ? (r.g === 'f' ? 'a' : 'o') : (r.g === 'f' ? 'ona' : 'ón')) + '. Pero mira a todos y elige tú.'; },
+  adviceDe() { const r = this.rec(); return 'Dann empfehle ich dir ' + r.name + ': ' + (r.kind === 'gato' ? (r.g === 'f' ? 'eine ' : 'einen ') + (r.calm ? 'ruhige' : 'verspielte') + (r.g === 'f' ? ' Katze' : 'n Kater') : (r.g === 'f' ? 'eine ' + (r.calm ? 'ruhige' : 'verspielte') + ' Hündin' : 'einen ' + (r.calm ? 'ruhigen' : 'verspielten') + ' Hund')) + '. Aber schau dir alle an und entscheide du.'; },
+  pic(p) { return cached('petpic:' + p.id, () => { const a = petFrames(p.kind, p.pal, p.big).sit, m = mkCanvas(64, 64); m.g.imageSmoothingEnabled = false; const s = 3; m.g.drawImage(a, Math.round(32 - a.width * s / 2), Math.round(62 - a.height * s), a.width * s, a.height * s); return m.c.toDataURL(); }); },
+  profiles() {
+    const rec = this.rec();
+    let h = libHead('Los animales de Patitas', 'Die Tiere von „Patitas"');
+    h += '<p class="hint">Lies die Steckbriefe (Wörter antippen) und wähle ein Tier aus.</p><div class="pets">';
+    for (const p of PET_LIST) {
+      h += '<div class="petc' + (p === rec ? ' rec' : '') + '"><img alt="" src="' + this.pic(p) + '"><div class="pi"><b>' + libWord(p.name) + '</b>' + (p === rec ? ' <span class="tag">Inés empfiehlt</span>' : '') + p.es.map((s, i) => '<p>' + libWord(s) + '<small>' + esc(p.de[i]) + '</small></p>').join('') + '<button class="btn sm" data-p="' + p.id + '">Elijo a ' + esc(p.name) + ' ▸' + (S.settings.deHints ? '<small>Ich wähle ' + esc(p.name) + '</small>' : '') + '</button></div></div>';
+    }
+    h += '</div>';
+    const P = UI.panel(h); P.querySelector('.sheet').classList.add('libs');
+    P.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { this.pick = PET_LIST.find(x => x.id === b.dataset.p); this.pname = this.pick.name; this.stage = 'pick'; UI.closePanel(); this.ines(); });
+  },
+  ines() { const n = Game.M.npcs.find(x => x.id === 'ines'); Dlg.start('ines', n || null); },
+  namePanel() {
+    let h = libHead('Un nombre nuevo', 'Ein neuer Name');
+    h += '<div class="form"><div class="fl2">' + libWord('¿Cómo se va a llamar?') + '<small>Wie soll ' + (this.pick.g === 'f' ? 'sie' : 'er') + ' heißen?</small></div><input id="pName" maxlength="12" autocomplete="off" value="' + esc(this.pname) + '">';
+    h += '<div class="chips">' + PET_NAMES.map(([n, de]) => '<button data-n="' + n + '" title="' + esc(de) + '">' + esc(n) + '<small>' + esc(de) + '</small></button>').join('') + '</div></div><p class="fmsg" id="pMsg"></p><div class="row"><button class="btn" id="pOk">¡Listo! ▸</button></div>';
+    const P = UI.panel(h); P.querySelector('.sheet').classList.add('libs');
+    const inp = P.querySelector('#pName');
+    P.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { inp.value = b.dataset.n; Voice.say(b.dataset.n); });
+    P.querySelector('#pOk').onclick = () => {
+      const v = inp.value.trim().replace(/\s+/g, ' ').replace(/[<>{}\[\]|]/g, '');
+      if (!v) { P.querySelector('#pMsg').textContent = 'Gib bitte einen Namen ein.'; return; }
+      this.pname = v.charAt(0).toUpperCase() + v.slice(1); this.stage = 'named'; UI.closePanel(); this.ines();
+    };
+  },
+  adopt() {
+    const p = this.pick; if (!p || S.pet) return;
+    const now = Date.now();
+    S.pet = { id: p.id, kind: p.kind, pal: p.pal, big: !!p.big, g: p.g, name: this.pname || p.name, fed: now, drank: now, love: 0, train: {}, found: 0, adopted: now, stay: false };
+    this.pick = null; this.stage = null;
+    const e = this.ensure(), pl = Game.player;
+    if (p.kind === 'perro') { this.loc = 'with'; this.place(e, pl.x - 12, pl.y + 4); } else { this.loc = 'home'; this.place(e, 13 * T + 8, 9 * T + 12); }
+    this.inject(); Game.save(); UI.updateHud();
+  },
+  afterAdopt() {
+    const P = S.pet; if (!P) return;
+    UI.toast(P.kind === 'perro' ? P.name + ' geht jetzt mit dir. Zu Hause: Futter und Wasser in die Näpfe!' : 'Inés bringt ' + P.name + ' in deine Wohnung. Futter gibt es im Supermarkt.');
+  },
+  // ---------- Gassigehen mit Chispa (Remedios) ----------
+  startWalk() {
+    const W = Home.walkJob(), pl = WALK_PLACES.filter(x => x !== W.lastPlace), place = pl[Math.floor(Math.random() * pl.length)];
+    W.job = { place, done: false, t: Date.now() }; W.lastPlace = place;
+    const c = this.chispa(); c.loc = 'with'; this.trail = [];
+    Dlg.after = () => { UI.toast('Geh mit Chispa ' + { plaza: 'zur Plaza de la Fuente', parque: 'in den Parque de los Niños', jardin: 'in den Jardín de los Vecinos', sur: 'in den Parque del Sur' }[place] + ' – die Karte zeigt den Weg.'); };
+    Game.save();
+  },
+  wp() { const W = S.home && S.home.walk, J = W && W.job; return PLACES.find(p => p.id === ((J && J.place) || (W && W.lastPlace) || 'plaza')); },
+  walkES() { return '¡Gracias, {name}! Llévala ' + aES(this.wp().es) + '. Le encanta. Luego volvéis aquí.'; },
+  walkDe() { return 'Danke, {name}! Bring sie ' + { plaza: 'zur Plaza de la Fuente', parque: 'in den Parque de los Niños', jardin: 'in den Jardín de los Vecinos', sur: 'in den Parque del Sur' }[this.wp().id] + '. Das liebt sie. Danach kommt ihr wieder hierher.'; },
+  walkBack() { const J = this.job(); return J && J.done ? 'w2' : 'w5'; },
+  whereOpts() {
+    const J = this.job(), others = shuffle(WALK_PLACES.filter(x => x !== J.place)).slice(0, 2), list = shuffle([J.place].concat(others));
+    return list.map(id => { const P = PLACES.find(p => p.id === id); return { t: 'Fuimos ' + aES(P.es) + '.', d: 'Wir waren ' + { plaza: 'auf der Plaza de la Fuente', parque: 'im Parque de los Niños', jardin: 'im Jardín de los Vecinos', sur: 'im Parque del Sur' }[id] + '.', go: id === J.place ? 'w3' : 'w4' }; });
+  },
+  walkOkES() { return '¡Muy bien! A Chispa le encanta ' + this.wp().es + '. Toma, tres euros. ¡Gracias!'; },
+  walkOkDe() { return 'Sehr gut! Chispa liebt ' + this.wp().de + '. Hier, drei Euro. Danke!'; },
+  walkNoES() { return '¿Seguro? Yo creo que fuisteis ' + aES(this.wp().es) + '. ¡Bueno, no pasa nada! Toma, tres euros.'; },
+  walkNoDe() { return 'Sicher? Ich glaube, ihr wart dort: ' + this.wp().de + '. Na ja, macht nichts! Hier, drei Euro.'; },
+  walkNotYetES() { return 'Pero todavía no habéis ido ' + aES(this.wp().es) + '. ¡Chispa quiere ir!'; },
+  walkNotYetDe() { return 'Aber ihr wart noch nicht dort: ' + this.wp().de + '. Chispa will unbedingt hin!'; },
+  walkPay() {
+    const W = Home.walkJob(); if (!W.job) return;
+    W.job = null; W.n++; W.total = (W.total || 0) + 1; Money.add(300); S.job.earned = (S.job.earned || 0) + 300;
+    const c = this.chispa(); c.loc = 'home'; this.place(c, ...c.home); this.hearts(c, 3);
+    Game.save(); UI.updateHud();
+  },
+  // ---------- Für die Wörterbuchprüfung ----------
+  texts() {
+    const t = [], keepPet = S.pet, keepTmp = S.tmp;
+    PET_LIST.forEach(p => t.push(p.name, ...p.es, 'Elijo a ' + p.name + ' ▸'));
+    PET_NAMES.forEach(n => t.push(n[0]));
+    t.push('Chispa', 'Los animales de Patitas', 'Un nombre nuevo', '¿Cómo se va a llamar?', '¡Listo! ▸', 'No hay muebles para esconderse.', '¡Increíble! ');
+    for (const p of PET_LIST.concat([Object.assign({}, PET_LIST[0], { g: 'm' }), Object.assign({}, PET_LIST[2], { g: 'f' })])) {
+      S.pet = { name: p.name, g: p.g, kind: p.kind };
+      for (const c of PET_CMDS) t.push(this.cmdES(c[0]));
+      const N = p.name, o = this.o();
+      t.push('Acaricias a ' + N + '. ¡Ronronea!', 'Acaricias a ' + N + '. ¡Mueve la cola!', N + ' tiene hambre. Primero, la comida.', 'Juegas con ' + N + '. ¡Salta y corre por todo el piso!', 'Juegas con ' + N + '. ¡Le encanta la pelota!',
+        N + ' no tiene hambre ahora.', 'Le pones comida a ' + N + '. ¡Ñam, ñam!', 'Le pones agua fresca a ' + N + '.', N + ' se queda en casa.', '¡' + N + ' viene contigo!',
+        N + ' viene corriendo.', N + ' se sienta. ¡Muy bien!', N + ' se tumba. ¡Muy bien!', N + ' te da la pata. ¡Qué list' + o + '!', N + ' se queda quiet' + o + '. ¡Muy bien!',
+        N + ' te mira… y se va. Los gatos hacen lo que quieren.', N + ' bosteza. No le interesa.', N + ' se lava la pata. Te ignora completamente.', N + ' te mira y mueve la cola. Todavía no lo entiende bien.',
+        'Cuentas hasta diez… ¿Dónde está ' + N + '? ¡Búscal' + o + '!', '¡Hola, {name}! ¿Qué tal está ' + N + '?', '¡Qué buena elección! ' + N + ' va a estar muy content' + o + ' contigo.', 'No, me gusta el nombre ' + N + '.', '¡Perfecto! Aquí tienes a ' + N + '. Necesita comida, agua y mucho cariño.');
+      S.tmp = { kind: p.kind, calm: p.calm, home: 1 }; t.push(this.adviceES());
+      for (const id in FURN) for (const c of (FURN[id].cols || FURN[id].motifs || [''])) for (const k in PREP_ES) {
+        const f = { id, c }; t.push('¿Está ' + prepPhrase(k, f) + '?', '¡Sí! ' + N + ' está ' + prepPhrase(k, f) + '. ¡Te encontré!', '¡Casi! No está ' + prepPhrase(k, f) + '…', 'No, ' + N + ' no está ' + prepPhrase(k, f) + '.');
+      }
+    }
+    for (const r of ['el dormitorio', 'el baño', 'la cocina', 'el salón']) t.push(' Pista: está en ' + r + '.');
+    for (const k of ['gatos', 'perros']) t.push('No tienes comida para ' + k + '. La venden en el supermercado.');
+    for (const id of WALK_PLACES) { S.home = S.home || homeState(); const keep = S.home.walk.job; S.home.walk.job = { place: id }; t.push(this.walkES(), this.walkOkES(), this.walkNoES(), this.walkNotYetES()); this.whereOpts().forEach(x => t.push(x.t)); S.home.walk.job = keep; }
+    S.pet = keepPet; S.tmp = keepTmp;
+    return t;
+  }
+};
+
+// ---------- Dialog: Inés (Patitas) ----------
+const petPick = () => Pet.pick || PET_LIST[0];
+DIALOGS.ines = {
+  start: () => Pet.stage === 'pick' ? 'a1' : Pet.stage === 'named' ? 'a3' : !S_met('ines') ? 'i0' : S.pet ? 'have' : 'i1',
+  nodes: {
+    i0: { s: '¡Hola! Soy Inés, de Patitas. Buscamos una familia para estos perros y gatos.', d: 'Hallo! Ich bin Inés von „Patitas". Wir suchen eine Familie für diese Hunde und Katzen. (Inés duzt dich.)', g: { buscamos: 'wir suchen – von „buscar"', familia: 'die Familie', perros: 'die Hunde', gatos: 'die Katzen' }, fx: () => meet('ines'), go: () => S.pet ? 'have' : 'i1' },
+    i1: { s: '¿Te interesa adoptar un animal?', d: 'Hast du Interesse, ein Tier zu adoptieren?', g: { interesa: '„¿te interesa …?" = interessiert dich …?', adoptar: 'adoptieren' }, opts: () => Pet.inesOpts() },
+    ip: { s: 'Patitas es una asociación. Cuidamos animales sin casa. No se compran: se adoptan, y es gratis.', d: '„Patitas" ist ein Verein. Wir kümmern uns um Tiere ohne Zuhause. Man kauft sie nicht, man adoptiert sie – und es ist kostenlos.', g: { asociación: 'der Verein', cuidamos: 'wir kümmern uns um – von „cuidar"', compran: '„se compran" = man kauft', adoptan: '„se adoptan" = man adoptiert', gratis: 'kostenlos', patitas: 'Pfötchen' }, opts: () => Pet.inesOpts() },
+    noHome: { s: 'Para adoptar, primero necesitas una casa. Habla con Remedios, en la Calle de las Flores.', d: 'Um zu adoptieren, brauchst du zuerst ein Zuhause. Sprich mit Remedios in der Calle de las Flores.', end: true },
+    noBowl: { s: 'Primero necesitas cuencos en tu piso: uno para la comida y otro para el agua. Los venden en Muebles Sol.', d: 'Zuerst brauchst du Näpfe in deiner Wohnung: einen für das Futter und einen für das Wasser. Es gibt sie bei Muebles Sol – zu Hause stellst du sie mit „Decorar" auf.', g: { cuencos: 'die Näpfe, Schüsseln', venden: 'sie verkaufen – von „vender"' }, end: true },
+    i2: { s: '¡Qué bien! Primero, unas preguntas. ¿Pasas mucho tiempo en casa?', d: 'Wie schön! Zuerst ein paar Fragen. Verbringst du viel Zeit zu Hause?', g: { pasas: 'du verbringst – von „pasar"', tiempo: 'die Zeit' }, opts: [{ t: 'Sí, bastante.', d: 'Ja, ziemlich viel.', go: 'i3', fx: () => { S.tmp.home = 1; } }, { t: 'No mucho. Salgo mucho.', d: 'Nicht viel. Ich bin viel unterwegs.', go: 'i3', fx: () => { S.tmp.home = 0; } }] },
+    i3: { s: '¿Prefieres un perro o un gato?', d: 'Möchtest du lieber einen Hund oder eine Katze?', g: { prefieres: 'du bevorzugst – von „preferir"' }, opts: [{ t: 'Un perro. Me gusta pasear.', d: 'Einen Hund. Ich gehe gern spazieren.', go: 'i4', fx: () => { S.tmp.kind = 'perro'; } }, { t: 'Un gato. Son muy independientes.', d: 'Eine Katze. Sie sind sehr unabhängig.', go: 'i4', fx: () => { S.tmp.kind = 'gato'; } }, { t: 'No sé. ¡Me gustan los dos!', d: 'Ich weiß nicht. Ich mag beide!', go: 'i4', fx: () => { S.tmp.kind = ''; } }] },
+    i4: { s: '¿Y cómo te gustan los animales: tranquilos o juguetones?', d: 'Und wie magst du Tiere: ruhig oder verspielt?', g: { tranquilos: 'ruhig (Plural)', juguetones: 'verspielt (Plural)' }, opts: [{ t: 'Tranquilos, como yo.', d: 'Ruhig, so wie ich.', go: 'i5', fx: () => { S.tmp.calm = 1; } }, { t: 'Juguetones. ¡Me encanta jugar!', d: 'Verspielt. Ich spiele total gern!', go: 'i5', fx: () => { S.tmp.calm = 0; } }] },
+    i5: { s: () => Pet.adviceES(), d: () => Pet.adviceDe(), g: { recomiendo: 'ich empfehle – von „recomendar"', elige: 'wähle – Imperativ von „elegir"' }, fx: () => { Dlg.after = () => Pet.profiles(); }, end: true },
+    a1: { s: () => '¡Qué buena elección! ' + petPick().name + ' va a estar muy content' + (petPick().g === 'f' ? 'a' : 'o') + ' contigo.', d: () => 'Gute Wahl! ' + petPick().name + ' wird bei dir sehr glücklich sein.', g: { elección: 'die Wahl', contigo: 'mit dir, bei dir' }, go: 'a2' },
+    a2: { s: '¿Quieres cambiarle el nombre?', d: 'Möchtest du den Namen ändern?', g: { cambiarle: 'ihm/ihr … ändern – von „cambiar" + le', nombre: 'der Name' }, opts: () => [{ t: 'No, me gusta el nombre ' + petPick().name + '.', d: 'Nein, mir gefällt der Name ' + petPick().name + '.', go: 'a3' }, { t: 'Sí, le voy a poner otro nombre.', d: 'Ja, ich gebe ' + (petPick().g === 'f' ? 'ihr' : 'ihm') + ' einen anderen Namen.', go: null, fx: () => { Dlg.after = () => Pet.namePanel(); } }] },
+    a3: { s: () => '¡Perfecto! Aquí tienes a ' + (Pet.pname || petPick().name) + '. Necesita comida, agua y mucho cariño.', d: () => 'Perfekt! Hier ist ' + (Pet.pname || petPick().name) + '. ' + (petPick().g === 'f' ? 'Sie' : 'Er') + ' braucht Futter, Wasser und viel Liebe.', g: { cariño: 'die Zuneigung, Liebe', necesita: 'braucht – von „necesitar"' }, fx: () => Pet.adopt(), go: 'a4' },
+    a4: { s: () => S.pet && S.pet.kind === 'perro' ? 'Los perros aprenden órdenes: «¡Ven!» o «¡Siéntate!». Practica un poco cada día.' : 'Los gatos son muy independientes. A veces escuchan… y a veces no. ¡Juega mucho con ' + (S.pet && S.pet.g === 'f' ? 'ella' : 'él') + '!', d: () => S.pet && S.pet.kind === 'perro' ? 'Hunde lernen Kommandos: „Komm!" oder „Sitz!". Übe jeden Tag ein bisschen.' : 'Katzen sind sehr unabhängig. Manchmal hören sie … und manchmal nicht. Spiel viel mit ' + (S.pet && S.pet.g === 'f' ? 'ihr' : 'ihm') + '!', g: { órdenes: 'die Kommandos, Befehle', aprenden: 'sie lernen – von „aprender"', escuchan: 'sie hören (zu) – von „escuchar"' }, fx: () => { Dlg.after = () => Pet.afterAdopt(); }, end: true },
+    have: { s: () => '¡Hola, {name}! ¿Qué tal está ' + S.pet.name + '?', d: () => 'Hallo, {name}! Wie geht es ' + S.pet.name + '?', opts: () => [
+      { t: '¡Muy bien! Está muy feliz.', d: 'Sehr gut! ' + (S.pet.g === 'f' ? 'Sie' : 'Er') + ' ist sehr glücklich.', go: 'h1' },
+      { t: '¿Qué come?', d: 'Was frisst ' + (S.pet.g === 'f' ? 'sie' : 'er') + '?', go: 'h2' },
+      { t: '¿Qué órdenes puede aprender?', d: 'Welche Kommandos kann ' + (S.pet.g === 'f' ? 'sie' : 'er') + ' lernen?', go: 'h3' }] },
+    h1: { s: '¡Me alegro mucho! Gracias por adoptar.', d: 'Das freut mich sehr! Danke fürs Adoptieren.', g: { alegro: '„me alegro" = es freut mich' }, end: true },
+    h2: { s: 'Pienso o comida en lata. Lo venden en el supermercado, en la sección de mascotas. ¡Y siempre agua fresca!', d: 'Trockenfutter oder Dosenfutter. Das gibt es im Supermarkt, in der Abteilung für Haustiere. Und immer frisches Wasser!', g: { pienso: 'das Trockenfutter', lata: 'die Dose', sección: 'die Abteilung', fresca: 'frisch' }, end: true },
+    h3: { s: '«¡Ven!», «¡Siéntate!», «¡Túmbate!», «¡Dame la pata!» y «¡Quieto!». Con paciencia, aprende todo.', d: '„Komm!", „Sitz!", „Platz!", „Gib Pfötchen!" und „Bleib!". Mit Geduld lernt das Tier alles.', g: { paciencia: 'die Geduld' }, end: true },
+    bye: { s: '¡Hasta pronto!', d: 'Bis bald!', end: true }
+  }
+};
+// Versteckspiel: Antwortknöpfe zusätzlich auf den Möbelkarten
+{
+  const base = Home.actsOf.bind(Home);
+  Home.actsOf = it => Pet.hiding && it.v ? Pet.guessActs(it).concat(base(it)) : base(it);
+}
+
 // ---- main.js ----
 // =====================================================================
 // Spiel: Zustand, Schleife, Bewegung, Interaktion, Speichern, Titel
@@ -10033,9 +12133,9 @@ const Game = {
 
   newState(name, gender, look) {
     return {
-      v: 5, name, gender, look, map: 'town', x: START.tx * T + 8, y: START.ty * T + 12, dir: START.dir, mem: {}, tmp: {}, vocab: [], quest: 'cafe', from: null, acts: {},
+      v: 7, name, gender, look, map: 'town', x: START.tx * T + 8, y: START.ty * T + 12, dir: START.dir, mem: {}, tmp: {}, vocab: [], quest: 'cafe', from: null, acts: {},
       money: START_MONEY, job: { day: 0, n: 0, total: 0, earned: 0, seen: {} }, srs: { sessions: 0, answers: 0, streak: 0, last: -1 }, stats: {},
-      cart: [], bag: [], shop: { lists: 0, buys: 0, spent: 0 }, lib: libState(), items: [],
+      cart: [], bag: [], shop: { lists: 0, buys: 0, spent: 0 }, lib: libState(), items: [], home: homeState(), pet: null,
       settings: { tts: true, auto: false, rate: 0.9, voice: '', engine: 'system', deHints: true, deAlways: false, ai: false, tod: 'auto' }, introDone: false, created: Date.now(), ts: Date.now()
     };
   },
@@ -10066,7 +12166,16 @@ const Game = {
     // Block 6: Kino (Kinokarte, gesehene Filme, Stempel)
     s.cine = Object.assign(cineState(), s.cine || {});
     if ((o.v || 1) < 6 && s.quest === 'libre') s.quest = 'cine';
-    s.v = 6;
+    // Block 7: Wohnung, Möbel, Haustier
+    const h0 = homeState(), oh = s.home && typeof s.home === 'object' ? s.home : {};
+    s.home = Object.assign(h0, oh);
+    for (const k of ['walk', 'fridge', 'food', 'walls', 'off', 'gifts']) s.home[k] = Object.assign(homeState()[k], oh[k] || {});
+    s.home.furn = Array.isArray(oh.furn) ? oh.furn.filter(f => FURN[f.id]) : h0.furn;
+    s.home.store = Array.isArray(oh.store) ? oh.store.filter(f => FURN[f.id]) : [];
+    s.pet = s.pet && s.pet.name && PET_LIST.some(p => p.id === s.pet.id) ? s.pet : null;
+    if (s.map === 'piso' && !s.home.keys) { s.map = 'town'; s.x = START.tx * T + 8; s.y = START.ty * T + 12; s.dir = START.dir; }
+    if ((o.v || 1) < 7 && s.quest === 'libre') s.quest = 'llaves';
+    s.v = 7;
     return s;
   },
   snapshot() { if (!S) return null; const o = Object.assign({}, S); delete o.tmp; return o; },
@@ -10101,13 +12210,14 @@ const Game = {
     Title.show(null);
   },
   enterMap(id, x, y, dir, snap) {
+    const prev = this.mapId;
     this.mapId = id; this.M = World.get(id);
     if (this.player) { this.player.x = x; this.player.y = y; this.player.dir = dir; this.player.sy = y; this.player.seat = null; }
     this.lastTile = this.tileIndex(x, y);
     this.path = null; this.pending = null; this.hl = null;
     Render.follow(this.M, x, y, true);
     this.updateLocation(true);
-    if (S) Shop.hud();
+    if (S) { Shop.hud(); Home.onEnter(id); Pet.onEnter(id, prev); }
   },
   tileIndex(x, y) { return Math.floor((y - 2) / T) * (this.M ? this.M.w : 1) + Math.floor(x / T); },
   updateLocation(force) {
@@ -10151,7 +12261,7 @@ const Game = {
     const door = P.bld && M.inter.find(i => i.bld === P.bld);
     if (door) this.walkTo(door); else if (P.go) this.walkTo(null, P.go[0] * T + 8, P.go[1] * T + 8);
   },
-  blocked() { return this.title || this.busy || Dlg.active || !$('#panel').hidden; },
+  blocked() { return this.title || this.busy || Dlg.active || !$('#panel').hidden || Deco.on; },
 
   // ---------- Interaktion ----------
   interact(it) {
@@ -10169,6 +12279,7 @@ const Game = {
       if (it.face != null) p.dir = it.face;
       Dlg.sign(it.sign);
     } else if (it.kind === 'prop') {
+      if (it.home) { Home.interact(it); return; } // Wohnung, Möbelhaus, Tiere
       if (it.shop || it.lib || it.cine) { // Regal: hingehen, dann Ware bzw. Bücher ansehen (Kino: Leinwand, Sessel, Videothek, Plakate)
         if (!this.inReach(it)) { this.walkTo(it); return; }
         const dx = it.x - p.x, dy = it.y - p.y; p.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : 3) : (dy < 0 ? 2 : 0);
@@ -10190,6 +12301,7 @@ const Game = {
   doAct(it, key) {
     const p = this.player, M = this.M, A = ACTS[key];
     if (!A) return;
+    if (A.home) { Home.doAct(it, key); return; }
     const face = (x, y) => { const dx = x - p.x, dy = y - p.y; p.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : 3) : (dy < 0 ? 2 : 0); };
     if (key === 'sentarse') {
       const by = (it.ty + 1) * T, cx = (it.tx + 1) * T;
@@ -10277,6 +12389,7 @@ const Game = {
     return best;
   },
   tap(cx, cy) {
+    if (Deco.on && !this.title && !Dlg.active && $('#panel').hidden) { Deco.tap(cx, cy); return; }
     if (this.blocked()) return;
     Pop.hide();
     const [wx, wy] = Render.toWorld(cx, cy);
@@ -10307,7 +12420,7 @@ const Game = {
     return best;
   },
   action() {
-    if (this.title) return;
+    if (this.title || Deco.on) return;
     if (!$('#panel').hidden) { Trainer.enter(); return; }
     if (Dlg.active) { Dlg.next(); return; }
     if (!Pop.el.hidden) { if (Pop.cur && Pop.cur.acts && Pop.cur.it) { this.act(Pop.cur.it, Pop.cur.acts[0]); return; } Pop.hide(); return; }
@@ -10336,7 +12449,7 @@ const Game = {
     this.last = now; this.t += dt;
     if (this.title) this.updateTitle(dt); else if (this.player) this.update(dt);
     this.phaseT -= dt; if (this.phaseT <= 0) { this.phaseT = 5; this.updatePhase(); }
-    if (this.M) Render.draw(this.M, this.t, this.title ? null : { player: this.player, focus: this.blocked() ? null : this.focus, marker: this.marker, markerA: this.markerA, hl: this.hl }, this.phase);
+    if (this.M) Render.draw(this.M, this.t, this.title ? null : { player: this.player, focus: this.blocked() ? null : this.focus, marker: this.marker, markerA: this.markerA, hl: this.hl, pets: S ? Pet.here() : null, deco: Deco.on }, this.phase);
     requestAnimationFrame(n => this.loop(n));
   },
   updateTitle(dt) {
@@ -10401,6 +12514,7 @@ const Game = {
       this.updateLocation();
     }
     this.animateNPCs(dt);
+    Pet.update(dt);
     updateBirds(M, dt, p.x, p.y);
     updateBalls(M, dt);
     updateFx(M, dt, this.viewRect());
@@ -10412,7 +12526,8 @@ const Game = {
       inset = $('#dlg').offsetHeight + 28;
       if (Dlg.npc) { fx = (p.x + Dlg.npc.x) / 2; fy = (p.y + Dlg.npc.y) / 2; }
     }
-    Render.follow(M, fx, fy, false, inset);
+    if (Deco.on) { Deco.update(dt); Render.follow(M, Deco.cam.x, Deco.cam.y, false, Deco.inset()); }
+    else Render.follow(M, fx, fy, false, inset);
     this.saveT += dt;
     if (this.saveT > 8) { this.saveT = 0; if (this.dirty) this.save(); }
   },
@@ -10429,6 +12544,7 @@ const Game = {
     cv.addEventListener('pointermove', e => {
       const P = this.ptr; if (!P || P.id !== e.pointerId) return;
       const dx = e.clientX - P.x, dy = e.clientY - P.y, d = Math.hypot(dx, dy);
+      if (Deco.on) { if (P.pan || d > 10) { Deco.pan(e.clientX - (P.lx != null ? P.lx : P.x), e.clientY - (P.ly != null ? P.ly : P.y)); P.pan = true; P.lx = e.clientX; P.ly = e.clientY; } return; }
       if (P.touch && !this.blocked() && (this.joy || d > 14)) {
         if (!this.joy) { this.joy = { on: true }; joy.hidden = false; joy.style.left = P.x + 'px'; joy.style.top = P.y + 'px'; this.stopWalking(); Pop.hide(); }
         const m = Math.min(1, d / 46), a = Math.atan2(dy, dx);
@@ -10440,6 +12556,7 @@ const Game = {
       const P = this.ptr; if (!P || P.id !== e.pointerId) return;
       this.ptr = null;
       if (this.joy) { this.joy = null; joy.hidden = true; knob.style.transform = ''; return; }
+      if (P.pan) return;
       const r = cv.getBoundingClientRect();
       if (Math.hypot(e.clientX - P.x, e.clientY - P.y) < 14) this.tap(e.clientX - r.left, e.clientY - r.top);
     };

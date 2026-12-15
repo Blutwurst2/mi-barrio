@@ -1,9 +1,9 @@
 // Sammelt alle spanischen Wörter aus den Spielinhalten und prüft das Wörterbuch.
 import fs from 'fs'; import vm from 'vm';
-const src = ['core.js','font.js','pix.js','art-people.js','content.js','texts.js','songs.js','films.js','lexicon.js','lexlib.js','lexsong.js','lexcine.js','learn.js','shop.js','map.js','library.js','music.js','cine.js'].filter(f=>fs.existsSync('src/js/'+f)).map(f=>fs.readFileSync('src/js/'+f,'utf8')).join('\n');
+const src = ['core.js','font.js','pix.js','art-people.js','content.js','texts.js','songs.js','films.js','lexicon.js','lexlib.js','lexsong.js','lexcine.js','lexhome.js','learn.js','shop.js','map.js','world.js','library.js','music.js','cine.js','home.js','pet.js'].filter(f=>fs.existsSync('src/js/'+f)).map(f=>fs.readFileSync('src/js/'+f,'utf8')).join('\n');
 const ctx = { console, $: () => null, document:{createElement:()=>({getContext:()=>new Proxy({},{get:(t,k)=>k==='createImageData'?(()=>({data:[]})):k==='getImageData'?(()=>({data:[]})):(()=>{})})})}, window:{}, addEventListener(){}, S:{mem:{},tmp:{}}, Game:{} };
 vm.createContext(ctx);
-vm.runInContext(src + '\n;S.cart=[];S.bag=[];S.shop={lists:0};globalThis.__x={ctx:globalThis,FILMS,CINE_SNACKS,Cine,filmTimes,timeES,SONGS,SONG_CARDS,SONG_TABS,PLACES,STREETS,READINGS,TEXT_KINDS,Library,LEVELS,Shop,shopTexts,PRODUCTS,SECTIONS,ROSA_LIST,DELI,kgES,qtyES,Lesson,eurosES,numES,TUTOR_WORDS,TUTOR_SENTS,TUTOR_OK,TUTOR_NO,ACTS,busSign,DIALOGS,SIGNS,PROP_TYPES,BUILDINGS,NPCS,QUESTS,MENU,MAP_DEFS,typeof_lex: typeof LEX!=="undefined"?LEX:null, forms: typeof FORMS!=="undefined"?FORMS:null, lookup: typeof lookupWord!=="undefined"?lookupWord:null, extra: typeof UI_ES!=="undefined"?UI_ES:[]};', ctx);
+vm.runInContext(src + '\n;S.cart=[];S.bag=[];S.shop={lists:0};S.home=homeState();S.settings={};S.stats={};globalThis.__x={Home,Pet,ctx:globalThis,FILMS,CINE_SNACKS,Cine,filmTimes,timeES,SONGS,SONG_CARDS,SONG_TABS,PLACES,STREETS,READINGS,TEXT_KINDS,Library,LEVELS,Shop,shopTexts,PRODUCTS,SECTIONS,ROSA_LIST,DELI,kgES,qtyES,Lesson,eurosES,numES,TUTOR_WORDS,TUTOR_SENTS,TUTOR_OK,TUTOR_NO,ACTS,busSign,DIALOGS,SIGNS,PROP_TYPES,BUILDINGS,NPCS,QUESTS,MENU,MAP_DEFS,typeof_lex: typeof LEX!=="undefined"?LEX:null, forms: typeof FORMS!=="undefined"?FORMS:null, lookup: typeof lookupWord!=="undefined"?lookupWord:null, extra: typeof UI_ES!=="undefined"?UI_ES:[]};', ctx);
 const X = ctx.__x; const texts = [];
 const expand = s => { let out=[s]; out = out.flatMap(t=>[t.replace(/\[(\w*)\|(\w*)\]/g,'$1'), t.replace(/\[(\w*)\|(\w*)\]/g,'$2')]);
   out = out.flatMap(t=>t.includes('{saludo}')||t.includes('{Saludo}')?['buenos días','buenas tardes','buenas noches'].map(x=>t.replace(/\{[sS]aludo\}/g,x)):[t]);
@@ -62,12 +62,14 @@ for (const f of X.FILMS) { texts.push(f.title, f.genre); f.es.forEach(x => texts
   C.barOpts().forEach(o => texts.push(o.t)); for (const x of X.CINE_SNACKS) { S0.tmp.snack = x.id; texts.push(C.snackES(), x.name); }
   C.alvaroOpts().forEach(o => texts.push(o.t)); C.alvaroOpts(true).forEach(o => texts.push(o.t)); C.opOpts().forEach(o => texts.push(o.t)); }
 texts.push('La taquilla', 'Elige una película', 'La sesión', 'Elige tu asiento', 'Pantalla', 'Fila', 'Butaca', 'Libre', 'Ocupada', 'Tu entrada', 'Comprar', 'Vista', 'Nueva', 'Sesiones', 'Tarjeta Cine Avenida', 'Sellos', 'VISTA', 'La videoteca', 'Películas', 'Mis vídeos', 'Texto', 'Añadir un vídeo', 'Todos los subtítulos', '¡Fin! ¿Qué tal la película?', 'Ya tienes el sello de esta película.', 'CINE AVENIDA PRESENTA', 'Fin', 'FIN', 'TAQUILLA', 'BAR', 'POP', 'HOY', 'CARTELERA', 'VÍDEOS', 'SALA', 'CINE AVENIDA', 'LIBROS', 'SEVILLA', 'VÍA', 'Comedia', 'Romántica', 'Drama', 'Misterio', 'de la tarde', 'de la noche');
+// Block 7: Wohnung, Möbel, Haustier
+texts.push(...X.Home.texts(), ...X.Pet.texts(), 'Paseo', 'Decorar');
 const words = new Map();
-for (const t of texts.flatMap(expand)) for (const w of t.match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g)||[]) { const k=w.toLowerCase(); words.set(k,(words.get(k)||0)+1); }
+for (const t of texts.filter(t => typeof t === 'string').flatMap(expand)) for (const w of t.match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g)||[]) { const k=w.toLowerCase(); words.set(k,(words.get(k)||0)+1); }
 const list=[...words.keys()].sort();
 if (X.lookup) { const miss = list.filter(w=>{ const r=X.lookup(w); return !r || r.unknown; }); const gs = list.filter(w=>{ const r=X.lookup(w); return r && r.guess; }); console.log('Wörter:',list.length,'fehlend:',miss.length,'geraten:',gs.length); console.log(miss.join(' ')); if (gs.length) console.log('geraten (bitte eintragen):', gs.map(w=>w+'→'+X.lookup(w).lemma).join(' ')); }
 else { console.log(list.length); console.log(list.join(' ')); }
 // FB=1 node tools/words.mjs: zeigt Wörter, die nur über die Plural-/Femininum-Regel gefunden werden (zum Prüfen)
 if (process.env.FB && X.lookup) console.log(list.map(w => [w, X.lookup(w)]).filter(([w, r]) => r && !r.unknown && r.lemma !== w && ['Plural', 'weibliche Form', 'weiblich Plural'].includes(r.note)).map(([w, r]) => w + '→' + r.lemma).join(' '));
 // DUMP=datei.json node tools/words.mjs: schreibt alle Spieltexte (für den Aussprache-Test tools/g2p-check.mjs)
-if (process.env.DUMP) fs.writeFileSync(process.env.DUMP, JSON.stringify([...new Set(texts.flatMap(expand).map(t => String(t).trim()).filter(Boolean))], null, 0));
+if (process.env.DUMP) fs.writeFileSync(process.env.DUMP, JSON.stringify([...new Set(texts.filter(t => typeof t === 'string').flatMap(expand).map(t => String(t).trim()).filter(Boolean))], null, 0));

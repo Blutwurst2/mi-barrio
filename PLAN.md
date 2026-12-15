@@ -1,8 +1,29 @@
 # Offene Planung
 
-## Als Nächstes: Block 7 – Wohnung, Möbel, Haustier
+## Als Nächstes: Block 8 – Straßen-NPCs
 
-- Danach: Block 8 Straßen-NPCs, Block 9 KI-Modus.
+- Danach: Block 9 KI-Modus.
+
+## Block 7 – Wohnung, Möbel, Haustier – erledigt (0.7)
+
+- **Schlüssel:** Doña Remedios (mit Hündin Chispa) vor der Calle de las Flores 7.
+  - Mietvertrag lesen, ausfüllen und unterschreiben, dann Schlüssel. Mission „Consigue las llaves de tu piso.“
+  - Begehbare Wohnung: Flur, Wohnzimmer mit offener Küche, Schlafzimmer, Bad; am Anfang nur alte Matratze und Umzugskarton.
+  - „Tu casa“ auf der Stadtkarte.
+- **Einrichten („Decorar“):** aus dem Lager stellen, drehen, verschieben, zurücklegen; Maus und Finger, Ziehen verschiebt die Ansicht.
+  - Regeln: Bilder nur an die Wand, Teppiche unter Möbel, Türen und Wege bleiben frei, jedes benutzbare Möbel erreichbar.
+  - Wände in 6 Farben streichen (Wohn- und Schlafzimmer). Geschenke (Filmplakat, Familienfoto) ziehen mit ein.
+- **Möbel benutzen:** Kühlschrank (Einkäufe einsortieren, kochen), Schreibtisch (Vokabeltest), Fernseher (Videothek), Radio (Musik), Regal (lesen), Lampen an/aus, Sofa und Stühle, Bett (schlafen und speichern), Kleiderschrank, Spiegel, Dusche. Licht nach echter Uhrzeit.
+- **Muebles Sol:** begehbares Möbelhaus mit Verkäufer Rafa; ca. 30 Möbel in 2–4 Farben, 5–40 €.
+  - Fragen nach Farbe und Preis („¿Lo tienen en azul?“, lo/la wird korrigiert), bezahlen wie im Café, Lieferung ins Lager.
+- **Haustier:** Stand „Patitas“ im Kinderpark mit Inés; sie fragt nach Wünschen, empfiehlt ein Tier, man liest Steckbriefe, wählt und benennt.
+  - 4 Tiere: Luna (Katze, ruhig), Simba (Kater, verspielt), Toby (kleiner Hund, verspielt), Nala (große Hündin, ruhig). Kostenlos; Wohnung und Näpfe nötig.
+  - Füttern (Futter aus dem Supermarkt), Wasser, streicheln, spielen. Hunger wird nur angezeigt; das Tier stirbt nie.
+  - Kommandos ¡Ven! ¡Siéntate! ¡Túmbate! ¡Dame la pata! ¡Quieto! werden nach und nach gelernt; Katzen hören nur manchmal.
+  - Hund geht mit (wartet vor Läden), auf Wunsch „¡Quédate en casa!“; Katze bleibt zu Hause.
+  - Versteckspiel „¿Dónde está …?“ mit debajo de / detrás de / encima de / al lado de.
+- **Gassi-Job:** Chispa ausführen, Ziel nennen („Fuimos al Parque del Sur.“): 3 € pro Runde, höchstens 2 pro Tag.
+- **Missionen:** llaves → mueble → nevera → mascota → libre. Ca. 120 neue Wörter.
 
 ## Mini-Block 6b – natürliche Offline-Stimme – erledigt (0.6b)
 

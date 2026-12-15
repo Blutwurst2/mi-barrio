@@ -185,6 +185,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .sheet h3{margin:18px 0 4px;font-size:19px;color:var(--terra)}
 .sheet p{margin:6px 0}
 .sh .sb{margin-left:auto}
+.sh .tag{min-width:min-content}
 .set{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0;border-bottom:2px dashed #e2cfa6}
 .set label{flex:1}
 .set small{display:block;color:var(--muted);font-size:14px}
@@ -458,6 +459,7 @@ p.ctr{font-size:20px}
 @media (max-width:520px){.msort{margin-left:0}.abar #aTime{font-size:12px}.syncbar #sTap{flex:1}}
 @media (max-width:520px){.mtabs button small{display:none}.mtabs button{flex:1 1 auto;font-size:12px;padding:4px 2px}.disc.big{width:64px;height:64px}}
 .empty{background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:16px;margin-top:10px}
+.ai small{display:block;color:var(--muted);font-size:13px}
 .ai{background:#e8f0fa;box-shadow:inset 4px 0 0 var(--blue);padding:10px 12px;border-radius:4px;margin-top:8px;font-size:15px}
 /* Toast & Überblendung */
 #toast{position:absolute;left:50%;top:calc(72px + env(safe-area-inset-top));transform:translate(-50%,-10px);background:var(--ink);color:var(--cream);border-radius:4px;padding:8px 14px;font-size:16px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:60;max-width:calc(100% - 24px);text-align:center}
@@ -495,6 +497,59 @@ p.ctr{font-size:20px}
   .plaque::before,.plaque::after{display:none}
 }
 @media (prefers-reduced-motion:reduce){#fade,#toast,.sw::after{transition:none}}
+/* Block 7: Wohnung, Einrichten, Möbelhaus, Haustier */
+#bDeco{cursor:pointer;font-weight:700;background:var(--sun)}
+#bDeco small{font-weight:400;font-size:12px;margin-left:6px;opacity:.8}
+#deco{position:absolute;left:50%;transform:translateX(-50%);bottom:max(14px,calc(env(safe-area-inset-bottom) + 6px));width:min(780px,calc(100% - 24px));max-height:min(46%,430px);overflow:auto;background:var(--cream);box-shadow:0 0 0 3px var(--ink),0 10px 0 3px rgba(0,0,0,.28);border-radius:6px;padding:10px 12px 12px;z-index:18;display:flex;flex-direction:column;gap:8px}
+#deco[hidden]{display:none}
+#deco .dh{display:flex;align-items:center;gap:8px}
+#deco .dh b{font-size:20px}
+#deco .dh small,#deco .dlab small,.dn small{color:var(--muted);font-size:13px;font-weight:400}
+#deco .sp{flex:1}
+#deco .hint{margin:0}
+.dmsg{background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:6px 10px;font-size:17px}
+.dmsg small{display:block;color:var(--muted);font-size:13px}
+.dmsg.bad{background:#f8dcd2;color:#7a2416}
+.drow{display:flex;gap:10px;align-items:center}
+.drow img,.ditem img{width:56px;height:56px;image-rendering:pixelated;background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;flex:none}
+.dn{display:flex;flex-direction:column;font-size:18px}
+.dbtns{display:flex;flex-wrap:wrap;gap:8px}
+.dstore{display:flex;gap:10px;overflow-x:auto;padding:4px 3px 6px}
+.ditem{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:96px;background:var(--cream2);border:0;box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:6px 4px;font-size:13px;line-height:1.15;cursor:pointer}
+.dpaint{display:flex;flex-direction:column;gap:6px}
+.swc{display:inline-block;width:14px;height:14px;border-radius:3px;box-shadow:0 0 0 2px var(--ink);vertical-align:middle;margin-right:6px}
+.btn.sm{min-height:38px;padding:5px 12px;font-size:16px}
+.btn small{display:block;font-size:12px;font-weight:400;opacity:.75;line-height:1.1}
+.furns{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.fitem{display:flex;gap:10px;align-items:center;background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:8px 10px}
+.fpic{width:64px;height:64px;image-rendering:pixelated;flex:none;background:#efe6d2;border-radius:4px}
+.fi{flex:1;min-width:0}
+.fi .pn{font-size:19px;font-weight:700;display:block;line-height:1.15}
+.fi small{display:block;color:var(--muted);font-size:14px}
+.fcols{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.fcols button{border:0;background:var(--cream);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:3px 8px;min-height:34px;font-size:15px}
+.fcols button[aria-pressed=true]{background:var(--sun);box-shadow:0 0 0 3px var(--ink)}
+.fbuy{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+@media (max-width:480px){.fitem{flex-wrap:wrap;row-gap:6px}.fpic{width:52px;height:52px}.fi{flex:1 1 200px}.fcols button{min-height:32px;padding:2px 7px;font-size:14px}.fbuy{flex:1 1 100%;flex-direction:row;align-items:center;justify-content:flex-end;gap:10px}}
+.ptag{font-weight:700;font-size:17px}
+.libs .prods{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.libs h3{margin:14px 0 4px;font-size:18px}
+.libs h3 small{font-weight:400;color:var(--muted);font-size:13px}
+.pw3{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.inv{margin:2px 0;font-size:17px;line-height:1.5}
+.ctext{background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:8px 12px;margin-top:8px}
+.ctext p{margin:4px 0;font-size:17px}
+.ctext small{display:block;color:var(--muted);font-size:13px}
+.pets{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.petc{display:flex;gap:12px;align-items:flex-start;background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:8px 10px}
+.petc.rec{box-shadow:0 0 0 3px var(--terra)}
+.petc img{width:64px;height:64px;image-rendering:pixelated;flex:none;background:#e9f0d8;border-radius:4px}
+.petc .pi{flex:1;min-width:0}
+.petc b{font-size:20px}
+.petc p{margin:3px 0;font-size:16px}
+.petc small{display:block;color:var(--muted);font-size:13px}
+.petc .btn{margin-top:6px}
+@media (max-width:480px){.fpic,.petc img{width:48px;height:48px}.fi .pn{font-size:17px}.ditem{width:84px}}
 </style>
 </head>
 <body>
@@ -505,6 +560,7 @@ p.ctr{font-size:20px}
       <div id="loc" class="chip"></div>
       <div id="quest" class="chip"></div>
       <div id="task" class="chip" hidden title="Auftrag"></div>
+      <button id="bDeco" class="chip" hidden title="Wohnung einrichten">Decorar<small>Einrichten</small></button>
     </div>
     <div class="hr"><div class="hb">
       <button id="bVocab" class="ib" aria-label="Vokabelheft" title="Vokabelheft">
@@ -528,6 +584,7 @@ p.ctr{font-size:20px}
   <div id="prompt" hidden></div>
   <button id="act" hidden></button>
   <div id="joy" hidden><i></i></div>
+  <section id="deco" hidden aria-label="Einrichten"></section>
 
   <section id="dlg" hidden aria-live="polite">
     <div class="dh">

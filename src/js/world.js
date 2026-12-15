@@ -53,15 +53,15 @@ function buildMap(def) {
     const frames = PT.frames ? cached(type, () => Array.from({ length: PT.frames }, (_, f) => PT.art(f))) : [cached(type + ':' + v, () => PT.art(v))];
     const bx = (tx + PT.fw / 2) * T, by = (ty + PT.fh) * T, lift = PT.lift || 0;
     const fr = frames[0];
-    const sy = PT.hang ? 1e6 : PT.wall ? -1000 : PT.onCounter ? by - 3.5 : by - 4;
-    const e = { kind: 'prop', type, frames, fps: PT.fps || 0, loop: PT.loop || frames.length, x: bx, y: by - lift, ax: fr.width / 2, ay: fr.height, sy, phase: (tx * 7 + ty * 3) % 5, fade: !!(PT.fade || PT.hang), hang: !!PT.hang, fa: 1, light: fr._light || null };
+    const sy = PT.hang ? 1e6 : PT.wall ? -1000 : PT.flat ? -900 : PT.onCounter ? by - 3.5 : by - 4;
+    const e = { kind: 'prop', type, frames, fps: PT.fps || 0, loop: PT.loop || frames.length, x: bx, y: by - lift, ax: fr.width / 2, ay: fr.height, sy, phase: (tx * 7 + ty * 3) % 5, fade: !!(PT.fade || PT.hang), hang: !!PT.hang, fa: 1, light: fr._light || null, v };
     M.ents.push(e);
     if (fr._glow) M.glows.push({ x: bx + fr._glow.dx, y: by + fr._glow.dy, r: fr._glow.r, k: type === 'farola' ? 'lantern' : 'soft', gx: bx, gy: by });
     if (PT.sh && !PT.wall && !PT.onCounter) groundShadow(P, bx + 2, by - 2, PT.sh[0], PT.sh[1], 0.24);
     if (PT.solid !== false && !PT.wall && !PT.onCounter) for (let j = 0; j < PT.fh; j++) for (let i = 0; i < PT.fw; i++) setSolid(tx + i, ty + j);
     const rect = PT.fade ? [bx - 8, by - lift - fr.height, 16, fr.height] : [bx - fr.width / 2, by - lift - fr.height, fr.width, fr.height];
     const val = x => typeof x === 'function' ? x(v) : x; // Texte können von der Variante abhängen (Regale)
-    const base = { es: val(PT.es), de: val(PT.de), x: bx, y: by - 6, rect, ent: e, type, tx, ty, fw: PT.fw };
+    const base = { es: val(PT.es), de: val(PT.de), x: bx, y: by - 6, rect, ent: e, type, tx, ty, fw: PT.fw, fh: PT.fh, v, home: val(PT.home) || null };
     if (PT.sign) M.inter.push(Object.assign(base, { kind: 'sign', sign: val(PT.sign), verb: 'Leer', reach: PT.wall || PT.hang ? 4.5 : 1.6, tapAnywhere: true }));
     else M.inter.push(Object.assign(base, { kind: 'prop', verb: PT.verb || (PT.act ? ACTS[PT.act[0]].verb : 'Mirar'), act: PT.act || null, shop: val(PT.shop) || null, lib: val(PT.lib) || null, cine: val(PT.cine) || null, side: !!PT.side, reach: PT.reach || (PT.wall ? 3.5 : PT.fw >= 4 ? 2.6 : 1.5) }));
     if (type === 'fuente') M.fountainEnt = e;
@@ -218,12 +218,14 @@ const Render = {
     const list = M.ents.slice();
     const pl = extra && extra.player;
     if (pl) list.push(pl);
+    if (extra && extra.pets) for (const a of extra.pets) list.push(a);
     list.sort((a, c) => a.sy - c.sy);
     const L = ox - 140, Rr = ox + bw + 140, Tp = oy - 20, Bt = oy + bh + 130;
     const lightA = ph === 'night' ? 1 : ph === 'dusk' ? 0.55 : 0;
     for (const e of list) {
-      if (e.x < L || e.x > Rr || e.y < Tp || e.y - (e.ay || 40) > Bt) continue;
+      if (e.hide || e.x < L || e.x > Rr || e.y < Tp || e.y - (e.ay || 40) > Bt) continue;
       if (e.kind === 'npc' || e.kind === 'player') { this.person(b, e, ox, oy, TI); continue; }
+      if (e.kind === 'pet') { Pet.draw(b, e, ox, oy, TI); continue; }
       if (e.kind === 'bird') {
         if (e.mode === 'gone') continue;
         const img = TI(e.frames[e.fr]);
@@ -262,6 +264,7 @@ const Render = {
     }
     this.particles(b, M, ox, oy, t);
     this.lighting(b, M, ph, t, ox, oy);
+    if (extra && extra.deco) Deco.draw(b, ox, oy);
     // Markierungen über Figuren (noch nicht kennengelernt)
     for (const n of M.npcs) {
       if (S_met(n.id)) continue;
@@ -322,6 +325,7 @@ const Render = {
   },
   lighting(b, M, ph, t, ox, oy) {
     const bw = this.bw, bh = this.bh;
+    if (M.homeLight) { Home.lighting(b, M, ox, oy, bw, bh); return; }
     if (!M.outdoor) { b.globalCompositeOperation = 'soft-light'; b.fillStyle = 'rgba(255,200,130,0.22)'; b.fillRect(0, 0, bw, bh); b.globalCompositeOperation = 'source-over'; return; }
     if (ph === 'day') { b.globalCompositeOperation = 'soft-light'; b.fillStyle = 'rgba(255,220,160,0.18)'; b.fillRect(0, 0, bw, bh); b.globalCompositeOperation = 'source-over'; return; }
     if (ph === 'dusk') { b.globalCompositeOperation = 'soft-light'; b.fillStyle = 'rgba(255,150,80,0.32)'; b.fillRect(0, 0, bw, bh); }

@@ -111,17 +111,17 @@ function newsRackArt() {
   return outlineSel(P.done());
 }
 // Ausleihtheke aus Holz mit Schild
-function libDeskArt(wT) {
+function libDeskArt(wT, label = 'PRÉSTAMO') {
   const w = wT * 16, P = painter(w, 30), wd = KA('#6b4029'), wl = lit(wd, 0.16), wdd = lit(wd, -0.3), top = KA('#8a5a3a');
   for (let y = 0; y < 6; y++) for (let x = 0; x < w; x++) P.px(x, y, y === 0 ? lit(top, 0.22) : y === 5 ? lit(top, -0.3) : lit(top, (vnoise(x, y * 3, 6, 5) - 0.5) * 0.14));
   for (let y = 6; y < 30; y++) for (let x = 0; x < w; x++) P.px(x, y, wd);
   for (let x = 3; x < w - 12; x += 19) { P.rect(x, 9, 15, 15, wdd); P.rect(x + 1, 10, 13, 13, wl); P.rect(x + 2, 11, 11, 11, wd); P.rect(x + 1, 10, 13, 1, lit(wl, 0.15)); }
   P.rect(0, 26, w, 4, wdd); P.rect(0, 6, w, 1, lit(wd, -0.4));
   // Schild „PRÉSTAMO"
-  const sw = textW('PRÉSTAMO') + 8, sx = Math.round(w / 2 - sw / 2);
+  const sw = textW(label) + 8, sx = Math.round(w / 2 - sw / 2);
   P.rect(sx, 11, sw, 10, KA('#efe6cf')); P.rect(sx, 11, sw, 1, KA('#ffffff')); P.rect(sx, 20, sw, 1, KA('#b9a984'));
   const c = outlineSel(P.done());
-  pixText(c.getContext('2d'), 'PRÉSTAMO', sx + 5, 14, '#5a3826');
+  pixText(c.getContext('2d'), label, sx + 5, 14, '#5a3826');
   return c;
 }
 // Computer auf der Theke (von vorn)

@@ -272,7 +272,7 @@ const HOUSE_PALS = [
 function buildingArt(kind, wT, hT, seed = 1, o = {}) {
   const W = wT * T, H = hT * T;
   BASE = H;
-  const fn = { cafe: cafeArt, library: libraryArt, cinema: cinemaArt, super: superArt }[kind] || houseArt;
+  const fn = { cafe: cafeArt, library: libraryArt, cinema: cinemaArt, super: superArt, muebles: (W, H, s) => mueblesArt(W, H, s) }[kind] || houseArt;
   return fn(W, H, seed, Object.assign({ kind }, o));
 }
 function houseArt(W, H, seed, o) {

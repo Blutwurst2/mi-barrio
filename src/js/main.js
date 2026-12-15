@@ -14,9 +14,9 @@ const Game = {
 
   newState(name, gender, look) {
     return {
-      v: 5, name, gender, look, map: 'town', x: START.tx * T + 8, y: START.ty * T + 12, dir: START.dir, mem: {}, tmp: {}, vocab: [], quest: 'cafe', from: null, acts: {},
+      v: 7, name, gender, look, map: 'town', x: START.tx * T + 8, y: START.ty * T + 12, dir: START.dir, mem: {}, tmp: {}, vocab: [], quest: 'cafe', from: null, acts: {},
       money: START_MONEY, job: { day: 0, n: 0, total: 0, earned: 0, seen: {} }, srs: { sessions: 0, answers: 0, streak: 0, last: -1 }, stats: {},
-      cart: [], bag: [], shop: { lists: 0, buys: 0, spent: 0 }, lib: libState(), items: [],
+      cart: [], bag: [], shop: { lists: 0, buys: 0, spent: 0 }, lib: libState(), items: [], home: homeState(), pet: null,
       settings: { tts: true, auto: false, rate: 0.9, voice: '', engine: 'system', deHints: true, deAlways: false, ai: false, tod: 'auto' }, introDone: false, created: Date.now(), ts: Date.now()
     };
   },
@@ -47,7 +47,16 @@ const Game = {
     // Block 6: Kino (Kinokarte, gesehene Filme, Stempel)
     s.cine = Object.assign(cineState(), s.cine || {});
     if ((o.v || 1) < 6 && s.quest === 'libre') s.quest = 'cine';
-    s.v = 6;
+    // Block 7: Wohnung, Möbel, Haustier
+    const h0 = homeState(), oh = s.home && typeof s.home === 'object' ? s.home : {};
+    s.home = Object.assign(h0, oh);
+    for (const k of ['walk', 'fridge', 'food', 'walls', 'off', 'gifts']) s.home[k] = Object.assign(homeState()[k], oh[k] || {});
+    s.home.furn = Array.isArray(oh.furn) ? oh.furn.filter(f => FURN[f.id]) : h0.furn;
+    s.home.store = Array.isArray(oh.store) ? oh.store.filter(f => FURN[f.id]) : [];
+    s.pet = s.pet && s.pet.name && PET_LIST.some(p => p.id === s.pet.id) ? s.pet : null;
+    if (s.map === 'piso' && !s.home.keys) { s.map = 'town'; s.x = START.tx * T + 8; s.y = START.ty * T + 12; s.dir = START.dir; }
+    if ((o.v || 1) < 7 && s.quest === 'libre') s.quest = 'llaves';
+    s.v = 7;
     return s;
   },
   snapshot() { if (!S) return null; const o = Object.assign({}, S); delete o.tmp; return o; },
@@ -82,13 +91,14 @@ const Game = {
     Title.show(null);
   },
   enterMap(id, x, y, dir, snap) {
+    const prev = this.mapId;
     this.mapId = id; this.M = World.get(id);
     if (this.player) { this.player.x = x; this.player.y = y; this.player.dir = dir; this.player.sy = y; this.player.seat = null; }
     this.lastTile = this.tileIndex(x, y);
     this.path = null; this.pending = null; this.hl = null;
     Render.follow(this.M, x, y, true);
     this.updateLocation(true);
-    if (S) Shop.hud();
+    if (S) { Shop.hud(); Home.onEnter(id); Pet.onEnter(id, prev); }
   },
   tileIndex(x, y) { return Math.floor((y - 2) / T) * (this.M ? this.M.w : 1) + Math.floor(x / T); },
   updateLocation(force) {
@@ -132,7 +142,7 @@ const Game = {
     const door = P.bld && M.inter.find(i => i.bld === P.bld);
     if (door) this.walkTo(door); else if (P.go) this.walkTo(null, P.go[0] * T + 8, P.go[1] * T + 8);
   },
-  blocked() { return this.title || this.busy || Dlg.active || !$('#panel').hidden; },
+  blocked() { return this.title || this.busy || Dlg.active || !$('#panel').hidden || Deco.on; },
 
   // ---------- Interaktion ----------
   interact(it) {
@@ -150,6 +160,7 @@ const Game = {
       if (it.face != null) p.dir = it.face;
       Dlg.sign(it.sign);
     } else if (it.kind === 'prop') {
+      if (it.home) { Home.interact(it); return; } // Wohnung, Möbelhaus, Tiere
       if (it.shop || it.lib || it.cine) { // Regal: hingehen, dann Ware bzw. Bücher ansehen (Kino: Leinwand, Sessel, Videothek, Plakate)
         if (!this.inReach(it)) { this.walkTo(it); return; }
         const dx = it.x - p.x, dy = it.y - p.y; p.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : 3) : (dy < 0 ? 2 : 0);
@@ -171,6 +182,7 @@ const Game = {
   doAct(it, key) {
     const p = this.player, M = this.M, A = ACTS[key];
     if (!A) return;
+    if (A.home) { Home.doAct(it, key); return; }
     const face = (x, y) => { const dx = x - p.x, dy = y - p.y; p.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : 3) : (dy < 0 ? 2 : 0); };
     if (key === 'sentarse') {
       const by = (it.ty + 1) * T, cx = (it.tx + 1) * T;
@@ -258,6 +270,7 @@ const Game = {
     return best;
   },
   tap(cx, cy) {
+    if (Deco.on && !this.title && !Dlg.active && $('#panel').hidden) { Deco.tap(cx, cy); return; }
     if (this.blocked()) return;
     Pop.hide();
     const [wx, wy] = Render.toWorld(cx, cy);
@@ -288,7 +301,7 @@ const Game = {
     return best;
   },
   action() {
-    if (this.title) return;
+    if (this.title || Deco.on) return;
     if (!$('#panel').hidden) { Trainer.enter(); return; }
     if (Dlg.active) { Dlg.next(); return; }
     if (!Pop.el.hidden) { if (Pop.cur && Pop.cur.acts && Pop.cur.it) { this.act(Pop.cur.it, Pop.cur.acts[0]); return; } Pop.hide(); return; }
@@ -317,7 +330,7 @@ const Game = {
     this.last = now; this.t += dt;
     if (this.title) this.updateTitle(dt); else if (this.player) this.update(dt);
     this.phaseT -= dt; if (this.phaseT <= 0) { this.phaseT = 5; this.updatePhase(); }
-    if (this.M) Render.draw(this.M, this.t, this.title ? null : { player: this.player, focus: this.blocked() ? null : this.focus, marker: this.marker, markerA: this.markerA, hl: this.hl }, this.phase);
+    if (this.M) Render.draw(this.M, this.t, this.title ? null : { player: this.player, focus: this.blocked() ? null : this.focus, marker: this.marker, markerA: this.markerA, hl: this.hl, pets: S ? Pet.here() : null, deco: Deco.on }, this.phase);
     requestAnimationFrame(n => this.loop(n));
   },
   updateTitle(dt) {
@@ -382,6 +395,7 @@ const Game = {
       this.updateLocation();
     }
     this.animateNPCs(dt);
+    Pet.update(dt);
     updateBirds(M, dt, p.x, p.y);
     updateBalls(M, dt);
     updateFx(M, dt, this.viewRect());
@@ -393,7 +407,8 @@ const Game = {
       inset = $('#dlg').offsetHeight + 28;
       if (Dlg.npc) { fx = (p.x + Dlg.npc.x) / 2; fy = (p.y + Dlg.npc.y) / 2; }
     }
-    Render.follow(M, fx, fy, false, inset);
+    if (Deco.on) { Deco.update(dt); Render.follow(M, Deco.cam.x, Deco.cam.y, false, Deco.inset()); }
+    else Render.follow(M, fx, fy, false, inset);
     this.saveT += dt;
     if (this.saveT > 8) { this.saveT = 0; if (this.dirty) this.save(); }
   },
@@ -410,6 +425,7 @@ const Game = {
     cv.addEventListener('pointermove', e => {
       const P = this.ptr; if (!P || P.id !== e.pointerId) return;
       const dx = e.clientX - P.x, dy = e.clientY - P.y, d = Math.hypot(dx, dy);
+      if (Deco.on) { if (P.pan || d > 10) { Deco.pan(e.clientX - (P.lx != null ? P.lx : P.x), e.clientY - (P.ly != null ? P.ly : P.y)); P.pan = true; P.lx = e.clientX; P.ly = e.clientY; } return; }
       if (P.touch && !this.blocked() && (this.joy || d > 14)) {
         if (!this.joy) { this.joy = { on: true }; joy.hidden = false; joy.style.left = P.x + 'px'; joy.style.top = P.y + 'px'; this.stopWalking(); Pop.hide(); }
         const m = Math.min(1, d / 46), a = Math.atan2(dy, dx);
@@ -421,6 +437,7 @@ const Game = {
       const P = this.ptr; if (!P || P.id !== e.pointerId) return;
       this.ptr = null;
       if (this.joy) { this.joy = null; joy.hidden = true; knob.style.transform = ''; return; }
+      if (P.pan) return;
       const r = cv.getBoundingClientRect();
       if (Math.hypot(e.clientX - P.x, e.clientY - P.y) < 14) this.tap(e.clientX - r.left, e.clientY - r.top);
     };

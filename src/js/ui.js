@@ -277,13 +277,14 @@ const Pop = {
     const toks = tokensOf(ctx);
     const word = span.textContent, lw = word.toLowerCase();
     let r = lookupWord(word);
-    const isName = S && S.name && lw === S.name.toLowerCase();
+    const isName = S && S.name && lw === S.name.toLowerCase(), isPet = S && S.pet && S.pet.name && lw === S.pet.name.toLowerCase() && !PET_LIST.some(p => p.name.toLowerCase() === lw);
     const phrases = phrasesAt(toks, idx);
     const g = gloss && (gloss[lw] || null);
     if (this.sel) this.sel.classList.remove('sel');
     this.sel = span; span.classList.add('sel');
     let h = '<div class="pw"><span class="w0">' + esc(word) + '</span><button class="sb" data-a="say" aria-label="Vorlesen">' + ICON_SAY + '</button><button class="sb x" data-a="x" aria-label="Schließen">✕</button></div>';
     if (isName && r.unknown) h += '<div class="de">Dein Name</div>';
+    else if (isPet && r.unknown) h += '<div class="de">Der Name deines Tiers</div>';
     else if (r.unknown) h += '<div class="de">Noch nicht im Wörterbuch.</div><div class="own"><input data-own maxlength="60" placeholder="Eigene Übersetzung …" autocomplete="off"><button class="btn" data-a="own">Speichern</button></div><div class="note">Deine Übersetzung kommt direkt ins Vokabelheft. Automatisch übersetzen kann später der KI-Modus (Block 9).</div>';
     else {
       if (r.lemma !== lw) h += '<div class="lem">Grundform: <b>' + esc(r.lemma) + '</b> · ' + esc(r.pos) + '</div>';
