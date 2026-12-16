@@ -30,7 +30,8 @@ const MapUI = {
     if (act) out.push(Shop.missing().length ? ['super', 'Encargo'] : ['@rosa', 'Encargo']);
     return out;
   },
-  townNpcs() { return World.get('town').npcs.map(n => ({ id: n.id, x: n.x, y: n.y })); },
+  townNpcs() { return World.get('town').npcs.filter(n => !n.hide).map(n => ({ id: n.id, x: n.x, y: n.y })); },
+  whyDe(w) { return w === 'Misión' ? (QUESTS[S.quest] || QUESTS.libre).de : w === 'Paseo' ? (S.home.walk.job && S.home.walk.job.done ? 'Mit Chispa zurück zu Remedios.' : 'Mit Chispa hierher Gassi gehen.') : Shop.missing().length ? 'Rosas Einkauf im Supermarkt besorgen.' : 'Rosa den Einkauf bringen.'; },
   placePos(P) {
     const M = World.get('town');
     if (P.bld) { const it = M.inter.find(i => i.bld === P.bld); if (it) return [it.x, it.y]; }
@@ -83,7 +84,7 @@ const MapUI = {
       const P = PLACES.find(p => p.id === id), ppl = (PLACE_NPCS[id] || []).map(k => S_met(k) ? NPCS[k].name : null);
       h = '<div class="mrow"><div><span class="mn" data-ctx="' + esc(cap(P.es)) + '" data-de="' + esc(P.de) + '">' + wordsHTML(cap(P.es)) + '</span><small>' + esc(P.de) + (ppl.length ? ' · ' + (ppl.filter(Boolean).length ? 'Hier: ' + ppl.filter(Boolean).join(', ') + (ppl.includes(null) ? ' und jemand Neues' : '') : 'Hier triffst du neue Leute.') : '') + (P.soon ? ' · ' + P.soon : '') + '</small></div>' + (here && here.id === id ? '<span class="tag">Du bist hier</span>' : '<button class="btn" data-go>Hingehen ▸</button>') + '</div>';
     }
-    if (why && why.length) h += '<p class="mwhy">★ ' + why.map(w => '<b>' + w + '</b>: ' + esc(w === 'Misión' ? (QUESTS[S.quest] || QUESTS.libre).de : w === 'Paseo' ? (S.home.walk.job && S.home.walk.job.done ? 'Mit Chispa zurück zu Remedios.' : 'Mit Chispa hierher Gassi gehen.') : Shop.missing().length ? 'Rosas Einkauf im Supermarkt besorgen.' : 'Rosa den Einkauf bringen.')).join(' · ') + '</p>';
+    if (why && why.length) h += '<p class="mwhy">★ ' + why.map(w => '<b>' + w + '</b>: ' + esc(this.whyDe(w))).join(' · ') + '</p>';
     box.innerHTML = h;
     const go = box.querySelector('[data-go]');
     if (go) go.onclick = () => { UI.closePanel(); Game.mapGo(id); };

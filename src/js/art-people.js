@@ -110,6 +110,7 @@ function legsFront(P, K, sp, L, step) {
     const y1 = L.l0 + L.jl;
     P.rect(4, y1, 3, L.shoe - y1 - lu, K.P); P.rect(9, y1, 3, L.shoe - y1 - ru, K.p); P.rect(6, y1, 1, L.shoe - y1 - lu, K.p);
     if (L.jl > 1) { P.px(7, y1 - 1, K.p); P.px(8, y1 - 1, K.p); }
+    if (sp.shorts) { P.rect(4, y1 + 1, 3, L.shoe - y1 - 1 - lu, K.S); P.rect(9, y1 + 1, 3, L.shoe - y1 - 1 - ru, K.s); P.rect(4, y1, 3, 1, K.p); P.rect(9, y1, 3, 1, K.p); }
   }
   P.rect(3, L.shoe - lu, 4, 2, K.B); P.rect(9, L.shoe - ru, 4, 2, K.B); P.px(3, L.shoe - lu, K.b); P.px(9, L.shoe - ru, K.b);
 }
@@ -137,6 +138,8 @@ function bodyFront(P, K, sp, L, step) {
     if (sp.apronBib) { P.rect(5, t0 + 1, 6, 4, K.A); P.rect(9, t0 + 1, 2, 4, K.a); P.px(5, t0, K.a); P.px(10, t0, K.a); }
   }
   if (sp.scarf) { const sc = KA(sp.scarf); P.rect(5, t0, 6, 2, sc); P.rect(6, t0 + 2, 2, 3, lit(sc, -0.15)); }
+  if (sp.pack) { const pk = lit(KA(sp.pack), -0.15); P.rect(4, t0 + 1, 1, 5, pk); P.rect(11, t0 + 1, 1, 5, pk); }
+  if (sp.bag) { const bg = KA(sp.bag), bd = lit(bg, -0.25), st = lit(bg, -0.4); for (let k = 0; k < 7; k++) P.px(5 + k, t0 + 1 + k, st); P.rect(10, t1 - 3, 5, 5, bg); P.rect(10, t1 - 3, 5, 1, lit(bg, 0.18)); P.rect(14, t1 - 2, 1, 4, bd); P.rect(10, t1 + 1, 5, 1, bd); P.px(12, t1 - 1, st); }
 }
 function bodyBack(P, K, sp, L, step) {
   legsFront(P, K, sp, L, step === 1 ? 2 : step === 2 ? 1 : 0);
@@ -151,6 +154,19 @@ function bodyBack(P, K, sp, L, step) {
     if (sp.apronBib) { P.px(5, t0 + 1, K.a); P.px(6, t0 + 2, K.a); P.px(10, t0 + 1, K.a); P.px(9, t0 + 2, K.a); }
   }
   if (sp.scarf) { const sc = KA(sp.scarf); P.rect(5, t0, 6, 2, sc); }
+  if (sp.pack) { const pk = KA(sp.pack); P.rect(4, t0 + 1, 8, 7, pk); P.rect(4, t0 + 1, 8, 1, lit(pk, 0.18)); P.rect(4, t0 + 4, 8, 1, lit(pk, -0.2)); P.rect(11, t0 + 2, 1, 6, lit(pk, -0.22)); P.px(7, t0 + 5, KA('#e8e4da')); }
+  if (sp.bag) { const bg = KA(sp.bag), st = lit(bg, -0.4); for (let k = 0; k < 7; k++) P.px(10 - k, t0 + 1 + k, st); P.rect(1, t1 - 3, 5, 5, bg); P.rect(1, t1 - 3, 5, 1, lit(bg, 0.18)); P.rect(1, t1 + 1, 5, 1, lit(bg, -0.25)); }
+}
+// Mütze und Stirnband (vorn, hinten, seitlich)
+function headwear(P, sp, y, view) {
+  if (sp.band) { const bc = KA(sp.band); if (view === 'side') P.rect(4, 5 + y, 8, 1, bc); else P.rect(3, 5 + y, 10, 1, bc); }
+  if (sp.cap) {
+    const cc = KA(sp.cap), cd = lit(cc, -0.25), cl = lit(cc, 0.18);
+    if (view === 'side') { P.rect(5, 1 + y, 6, 1, cc); P.rect(4, 2 + y, 8, 3, cc); P.rect(5, 2 + y, 3, 1, cl); P.rect(4, 5 + y, 7, 1, cd); P.rect(10, 5 + y, 3, 1, lit(cd, -0.15)); return; }
+    P.rect(5, 1 + y, 6, 1, cc); P.rect(4, 2 + y, 8, 3, cc); P.rect(3, 3 + y, 1, 3, cd); P.rect(12, 3 + y, 1, 3, cd); P.rect(5, 2 + y, 3, 1, cl);
+    if (view === 'front') { P.rect(3, 5 + y, 10, 1, cd); P.rect(4, 6 + y, 8, 1, lit(cd, -0.2)); P.px(7, 3 + y, KA('#f2c23c')); P.px(8, 3 + y, KA('#f2c23c')); }
+    else P.rect(4, 5 + y, 8, 1, cd);
+  }
 }
 function personFront(sp, fr) {
   const P = painter(16, 32), K = personCols(sp), L = layout(sp.child), st = sp.hairStyle;
@@ -159,6 +175,7 @@ function personFront(sp, fr) {
   bodyFront(P, K, sp, L, step);
   headFront(P, K, sp, y, fr === 3);
   hairFront(P, K, st, y);
+  headwear(P, sp, y, 'front');
   if (sp.tray) {
     for (const [x, yy] of [[2, 22], [3, 22], [2, 23], [3, 23], [12, 22], [13, 22], [12, 23], [13, 23]]) P.clear(x, yy);
     P.rect(2, 19, 2, 2, K.S); P.rect(12, 19, 2, 2, K.s);
@@ -186,6 +203,7 @@ function personBack(sp, fr) {
   const step = fr === 1 ? 1 : fr === 2 ? 2 : 0;
   bodyBack(P, K, sp, L, step);
   hairBack(P, K, sp, L.hy);
+  headwear(P, sp, L.hy, 'back');
   if (step) sink(P, L.hand + 2);
   return outlineSel(P.done());
 }
@@ -204,7 +222,8 @@ function personSide(sp, mode, blink) {
     const rows = L.shoe - hip;
     for (let r = 0; r < rows; r++) {
       const t = rows > 1 ? r / (rows - 1) : 0, x = Math.round(x0 + (x1 - x0) * t), yy = hip + r - (r > rows - 3 ? lift : 0);
-      P.rect(x, yy, 2, 1, r === rows - 1 ? colD : col); P.px(x + 1, yy, colD);
+      const bare = sp.shorts && r >= 4, c1 = bare ? (col === legL ? K.S : lit(K.S, -0.2)) : col, c2 = bare ? K.s : colD;
+      P.rect(x, yy, 2, 1, r === rows - 1 ? c2 : c1); P.px(x + 1, yy, c2);
     }
     P.rect(x1 - 1, L.shoe - lift, 4, 2, shoe); P.px(x1 + 2, L.shoe - lift, lit(shoe, 0.25));
   };
@@ -221,6 +240,7 @@ function personSide(sp, mode, blink) {
   if (sp.apron) { const w = t0 + 4; P.rect(5, w, 6, 1, K.a); P.rect(9, w + 1, 3, L.l0 + 5 - w - bob, K.A); P.rect(11, w + 1, 1, L.l0 + 5 - w - bob, K.a); P.px(4, w + 1, K.a); P.px(4, w + 2, K.a); if (sp.apronBib) P.rect(9, t0 + 1, 2, 4, K.A); }
   if (sp.scarf) { const sc = KA(sp.scarf); P.rect(6, t0, 5, 2, sc); P.rect(4, t0 + 1, 2, 3, lit(sc, -0.15)); }
   if (sp.pack) { const pk = KA(sp.pack); P.rect(3, t0 + 1, 3, 6, pk); P.rect(3, t0 + 1, 1, 6, lit(pk, 0.15)); P.rect(3, t0 + 6, 3, 1, lit(pk, -0.25)); }
+  if (sp.bag) { const bg = KA(sp.bag); P.rect(6, t0 + 1, 1, 6, lit(bg, -0.4)); P.rect(4, t1 - 3, 4, 5, bg); P.rect(4, t1 - 3, 4, 1, lit(bg, 0.18)); P.rect(4, t1 + 1, 4, 1, lit(bg, -0.25)); }
   // Arm schwingt gegenläufig zum nahen Bein
   const sw = mode === 1 ? -1 : mode === 2 ? 1 : 0, ah = L.a1 - L.a0 + 1, up = Math.max(2, ah - 2);
   P.rect(7, L.a0 + y, 2, up, K.c); P.rect(7 + sw, L.a0 + y + up, 2, ah - up, K.c); P.rect(7 + sw * 2, L.hand + y, 2, 1, K.s);
@@ -250,6 +270,7 @@ function personSide(sp, mode, blink) {
     if (st === 'bob') { P.rect(3, 6 + hy, 3, 7, H); P.rect(3, 10 + hy, 1, 3, h); P.px(6, 12 + hy, H); }
     if (st === 'bun') { P.rect(2, 3 + hy, 3, 3, H); P.px(2, 3 + hy, j); P.px(4, 5 + hy, h); }
   }
+  headwear(P, sp, hy, 'side');
   if (mode === 1 || mode === 2) sink(P, L.hand + 2);
   return outlineSel(P.done());
 }
@@ -274,6 +295,8 @@ function personSit(sp, blink) {
   P.rect(2, 21, 2, 2, K.S); P.rect(12, 21, 2, 2, K.s);
   headFront(P, K, sp, 0, blink);
   hairFront(P, K, st, 0);
+  headwear(P, sp, 0, 'front');
+  if (sp.bag) { const bg = KA(sp.bag); P.rect(11, 19, 5, 5, bg); P.rect(11, 19, 5, 1, lit(bg, 0.18)); P.rect(11, 23, 5, 1, lit(bg, -0.25)); }
   if (sp.paper) {
     const pc = KA('#ece7da'), pt = KA('#8f897c');
     P.rect(1, 14, 14, 9, pc); P.rect(1, 14, 14, 1, lit(pc, 0.15)); P.rect(7, 14, 1, 9, lit(pc, -0.18)); P.rect(1, 22, 14, 1, lit(pc, -0.12));

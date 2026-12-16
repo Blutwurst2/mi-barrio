@@ -550,6 +550,56 @@ p.ctr{font-size:20px}
 .petc small{display:block;color:var(--muted);font-size:13px}
 .petc .btn{margin-top:6px}
 @media (max-width:480px){.fpic,.petc img{width:48px;height:48px}.fi .pn{font-size:17px}.ditem{width:84px}}
+/* Block 8: Nachbarn, Wetter, Libreta, Postkarten, Zeitung */
+.lrow{display:flex;gap:9px;align-items:stretch;flex-wrap:wrap}
+#wx{display:flex;align-items:center;gap:5px;padding:2px 8px;cursor:pointer;font-weight:700;font-size:16px}
+#wx img{width:24px;height:24px;image-rendering:pixelated}
+.hearts{display:inline-flex;gap:2px;vertical-align:middle}
+.hearts i{width:11px;height:10px;background:#d8cbb4;clip-path:polygon(50% 100%,0 45%,0 15%,20% 0,40% 0,50% 18%,60% 0,80% 0,100% 15%,100% 45%)}
+.hearts i.on{background:var(--terra)}
+.sh .lbtn{margin-left:auto;display:flex;align-items:center;gap:6px;text-align:left}.sh .lbtn+.sb{margin-left:0}
+.lbtn img{width:22px;height:22px;image-rendering:pixelated;flex:none}
+.ltabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+.ltabs button{flex:1;min-width:72px;border:0;border-radius:4px;padding:6px 8px;font:700 16px var(--f);color:var(--ink);background:var(--cream2);box-shadow:0 0 0 2px var(--ink);cursor:pointer}
+.ltabs button small{display:block;font-weight:400;font-size:12px;opacity:.75}
+.ltabs button[aria-pressed=true]{background:var(--sun)}
+.lcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:8px}
+.lcard{display:flex;gap:10px;background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:8px}
+.lcard>img{width:56px;height:56px;image-rendering:pixelated;flex:none;background:#e8dcc4;border-radius:3px;box-shadow:0 0 0 2px var(--ink)}
+.lcard .li{min-width:0;flex:1}
+.lcard .ln{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:18px}
+.lcard .ln .tag{font-size:12px;padding:0 6px}
+.lcard .li>small{color:var(--muted);font-size:13px;display:block}
+.lcard p{margin:6px 0 0;font-size:16px}
+.lcard p small,.lme p small,.pback p small,.news p small,.qq small,.qok small,.qbad small{display:block;color:var(--muted);font-size:13px}
+.lcard p.when{color:var(--blue)}
+.lcard .more{display:block;margin-top:6px;color:var(--terra);font-size:13px}
+.lme p{background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:8px 10px;margin:8px 0 0;font-size:17px}
+.lposts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:8px}
+.lposts button{border:0;background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:4px;padding:6px;cursor:pointer;font:15px var(--f);color:var(--ink)}
+.lposts img{width:100%;image-rendering:pixelated;display:block;margin-bottom:4px}
+.pcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px;align-items:start;margin-top:6px}
+.pfront{width:100%;image-rendering:pixelated;box-shadow:0 0 0 3px var(--ink),0 4px 0 3px rgba(0,0,0,.2);border-radius:2px;background:#fff}
+.pback{background:#fffaf0;box-shadow:0 0 0 2px var(--ink);border-radius:3px;padding:10px 12px}
+.pback p{margin:0 0 7px;font-size:17px}
+.news{background:#f4efe4;box-shadow:0 0 0 2px var(--ink);border-radius:3px;padding:10px 12px;margin-top:6px}
+.news .nh{font-weight:700;font-size:22px;text-align:center;border-bottom:4px double var(--ink);padding-bottom:4px;letter-spacing:1px}
+.news .nh small{display:block;font-size:14px;font-weight:400;letter-spacing:0}
+.news h3{margin:12px 0 4px;font-size:15px;color:var(--terra)}
+.news p{margin:0 0 8px;font-size:16px}
+.news p.big{font-size:18px;font-weight:700}
+.plabel{position:relative;background:#fffdf6;box-shadow:0 0 0 2px var(--ink);border-left:10px solid #c9a46a;border-radius:3px;padding:12px 14px;margin-top:8px}
+.plabel .pl1{font-size:12px;letter-spacing:2px;color:var(--muted)}
+.plabel .pl2{font-weight:700;font-size:20px;margin-top:2px}
+.plabel .pl3{font-size:19px}
+.plabel .pl4{font-size:13px;color:var(--muted);margin-top:10px}
+.plabel .frag{position:absolute;right:10px;top:8px;color:#c8442f;border:2px solid #c8442f;padding:0 6px;font-weight:700;transform:rotate(6deg);font-size:14px}
+.qq{font-size:19px;margin:8px 0}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.qok,.qbad{padding:8px 10px;border-radius:4px;box-shadow:0 0 0 2px var(--ink);margin-top:10px;font-size:17px}
+.qok{background:#e4f3da}.qbad{background:#f8e1dc}
+.qend{font-size:22px;margin:10px 0}
+@media (max-width:600px){.pcard{grid-template-columns:1fr}.ltabs{gap:4px}.ltabs button{min-width:0;padding:5px 3px;font-size:14px}.mapsheet .sh .tag{display:none}.lbtn small{display:none}#wx{font-size:15px}}
 </style>
 </head>
 <body>
@@ -557,7 +607,7 @@ p.ctr{font-size:20px}
   <canvas id="cv" tabindex="-1" aria-label="Spielwelt"></canvas>
   <div id="hud" hidden>
     <div class="hl">
-      <div id="loc" class="chip"></div>
+      <div class="lrow"><div id="loc" class="chip"></div><button id="wx" class="chip" hidden aria-label="Wetter und Uhrzeit"></button></div>
       <div id="quest" class="chip"></div>
       <div id="task" class="chip" hidden title="Auftrag"></div>
       <button id="bDeco" class="chip" hidden title="Wohnung einrichten">Decorar<small>Einrichten</small></button>

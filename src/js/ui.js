@@ -696,6 +696,7 @@ const UI = {
     h += '<h3>Welt</h3>';
     const tod = st.tod || 'auto';
     h += '<div class="set"><label>Tageszeit<small>„Auto" folgt der echten Uhrzeit: abends gehen Laternen und Fenster an.</small></label><div class="seg" id="oTod">' + [['auto', 'Auto'], ['day', 'Tag'], ['dusk', 'Abend'], ['night', 'Nacht']].map(([k, l]) => '<button data-t="' + k + '" aria-pressed="' + (tod === k) + '">' + l + '</button>').join('') + '</div></div>';
+    h += tog('oMus', st.music !== false, 'Straßenmusik', 'Andrés spielt Gitarre auf der Plaza – je näher, desto lauter');
     h += tog('oDe', st.deAlways, 'Satzübersetzung immer zeigen', 'Sonst über den Knopf „DE" im Dialog');
     h += '<h3>KI-Modus</h3>';
     h += tog('oAi', false, 'Freie Gespräche mit KI', 'Kommt in Block 9', true);
@@ -708,11 +709,11 @@ const UI = {
     h += '<p class="hint">Mi Barrio · Version ' + esc(VERSION) + '</p>';
     const p = this.panel(h);
     const bindT = (id, key, after) => { const el = p.querySelector('#' + id); if (el) el.onchange = () => { st[key] = el.checked; Game.save(); after && after(); }; };
-    bindT('oTts', 'tts'); bindT('oAuto', 'auto'); bindT('oHints', 'deHints'); bindT('oDe', 'deAlways');
+    bindT('oTts', 'tts'); bindT('oAuto', 'auto'); bindT('oHints', 'deHints'); bindT('oDe', 'deAlways'); bindT('oMus', 'music');
     const vs = p.querySelector('#oVoice');
     if (vs) vs.onchange = () => { st.voice = vs.value || ''; Game.save(); Voice.say('Hola, ¿qué tal? Encantada de conocerte.', { female: true }); };
     this.vozBind(p);
-    p.querySelectorAll('#oTod button').forEach(b => b.onclick = () => { st.tod = b.dataset.t; Game.updatePhase(true); Game.save(); p.querySelectorAll('#oTod button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+    p.querySelectorAll('#oTod button').forEach(b => b.onclick = () => { st.tod = b.dataset.t; Game.updatePhase(true); Vec.planT = 0; Game.save(); p.querySelectorAll('#oTod button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
     p.querySelectorAll('#oRate button').forEach(b => b.onclick = () => { st.rate = +b.dataset.r; Game.save(); p.querySelectorAll('#oRate button').forEach(x => x.setAttribute('aria-pressed', x === b)); Voice.say('Hola, ¿qué tal?'); });
     const box = p.querySelector('#oBox');
     p.querySelector('#oExp').onclick = () => {

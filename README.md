@@ -34,7 +34,7 @@ In den Optionen lässt sich einmalig eine neuronale Stimme laden (Piper „es_ES
 - `src/js/voz.js` – Laden, Speichern, Worker, Warteschlange; `Voice` in `ui.js` spielt ab und wählt die Stimme je Figur.
 - Artefakt: Stimme als eigene Dateien in `voz/` (Gewichte als fp16, ca. 48 MB mit Laufzeit). GitHub Pages: Modell von Hugging Face, Laufzeit von jsDelivr (ca. 84 MB).
 
-- `src/js/` – Spielcode (core, font, art, content, lexicon, world, ui, main), Bibliothek (texts, library), Musikecke (songs, music, lexsong), Kino (films, art-cine, cine, lexcine), Wohnung und Haustier (art-home, home, pet, lexhome) und Stimme (g2p, voz)
+- `src/js/` – Spielcode (core, font, art, content, lexicon, world, ui, main), Bibliothek (texts, library), Musikecke (songs, music, lexsong), Kino (films, art-cine, cine, lexcine), Wohnung und Haustier (art-home, home, pet, lexhome), Nachbarn, Wetter und Kiosk (art-vec, vecinos, lexvec) und Stimme (g2p, voz)
 - `src/index.html` – Vorlage mit Styles
 - `docs/` – fertige Web-App für GitHub Pages (wird von `npm run build` erzeugt)
 

@@ -14,10 +14,10 @@ const Game = {
 
   newState(name, gender, look) {
     return {
-      v: 7, name, gender, look, map: 'town', x: START.tx * T + 8, y: START.ty * T + 12, dir: START.dir, mem: {}, tmp: {}, vocab: [], quest: 'cafe', from: null, acts: {},
+      v: 8, name, gender, look, map: 'town', x: START.tx * T + 8, y: START.ty * T + 12, dir: START.dir, mem: {}, tmp: {}, vocab: [], quest: 'cafe', from: null, acts: {},
       money: START_MONEY, job: { day: 0, n: 0, total: 0, earned: 0, seen: {} }, srs: { sessions: 0, answers: 0, streak: 0, last: -1 }, stats: {},
-      cart: [], bag: [], shop: { lists: 0, buys: 0, spent: 0 }, lib: libState(), items: [], home: homeState(), pet: null,
-      settings: { tts: true, auto: false, rate: 0.9, voice: '', engine: 'system', deHints: true, deAlways: false, ai: false, tod: 'auto' }, introDone: false, created: Date.now(), ts: Date.now()
+      cart: [], bag: [], shop: { lists: 0, buys: 0, spent: 0 }, lib: libState(), items: [], home: homeState(), pet: null, vec: vecState(),
+      settings: { tts: true, auto: false, rate: 0.9, voice: '', engine: 'system', deHints: true, deAlways: false, ai: false, tod: 'auto', music: true }, introDone: false, created: Date.now(), ts: Date.now()
     };
   },
   migrate(o) {
@@ -56,7 +56,10 @@ const Game = {
     s.pet = s.pet && s.pet.name && PET_LIST.some(p => p.id === s.pet.id) ? s.pet : null;
     if (s.map === 'piso' && !s.home.keys) { s.map = 'town'; s.x = START.tx * T + 8; s.y = START.ty * T + 12; s.dir = START.dir; }
     if ((o.v || 1) < 7 && s.quest === 'libre') s.quest = 'llaves';
-    s.v = 7;
+    // Block 8: Nachbarn (Freundschaft, Gefallen, Postkarten)
+    s.vec = Vec.migrate(o.vec, s);
+    if ((o.v || 1) < 8 && s.quest === 'libre') s.quest = 'saludos';
+    s.v = 8;
     return s;
   },
   snapshot() { if (!S) return null; const o = Object.assign({}, S); delete o.tmp; return o; },
@@ -99,6 +102,7 @@ const Game = {
     Render.follow(this.M, x, y, true);
     this.updateLocation(true);
     if (S) { Shop.hud(); Home.onEnter(id); Pet.onEnter(id, prev); }
+    Vec.onEnter(id, prev);
   },
   tileIndex(x, y) { return Math.floor((y - 2) / T) * (this.M ? this.M.w : 1) + Math.floor(x / T); },
   updateLocation(force) {
@@ -147,6 +151,7 @@ const Game = {
   // ---------- Interaktion ----------
   interact(it) {
     if (!it) return;
+    if (it.vec) { Vec.interact(it); return; }
     const p = this.player;
     if (it.kind === 'npc') {
       const n = it.npc;
@@ -186,6 +191,7 @@ const Game = {
     const face = (x, y) => { const dx = x - p.x, dy = y - p.y; p.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : 3) : (dy < 0 ? 2 : 0); };
     if (key === 'sentarse') {
       const by = (it.ty + 1) * T, cx = (it.tx + 1) * T;
+      if (M.npcs.some(n => !n.hide && n.seat && Math.abs(n.seat.x - cx) < 4 && Math.abs(n.seat.y - (by - 33)) < 4)) { Say.show('Perdona, está ocupado.', 'Entschuldigung, hier sitzt schon jemand.'); return; }
       p.seat = { x: cx, y: by - 33, stand: [cx, by + 11] }; p.x = cx; p.y = by + 1; p.sy = p.y; p.dir = 0; this.stopWalking(); this.marker = null;
     } else if (key === 'acariciar') {
       face(it.x, it.y); it.ent.awakeT = 3.2;
@@ -355,6 +361,7 @@ const Game = {
       n.blinkT -= dt;
       if (n.blinkT < 0) { n.fr = 3; if (n.blinkT < -0.13) { n.fr = 0; n.blinkT = 2 + Math.random() * 3.5; } }
     }
+    Vec.update(dt);
   },
   update(dt) {
     const p = this.player, M = this.M;

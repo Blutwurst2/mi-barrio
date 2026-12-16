@@ -96,7 +96,11 @@ function tileSolid(M, tx, ty) { return tx < 0 || ty < 0 || tx >= M.w || ty >= M.
 function freeAt(M, x, y, self) {
   const pts = [[x - 5, y - 5], [x + 5, y - 5], [x - 5, y - 1], [x + 5, y - 1]];
   for (const [px, py] of pts) if (tileSolid(M, Math.floor(px / T), Math.floor(py / T))) return false;
-  for (const n of M.npcs) if (n !== self && Math.abs(n.x - x) < 10 && Math.abs(n.y - y) < 7) return false;
+  for (const n of M.npcs) {
+    if (n === self || n.hide || n.soft || n.seat) continue;
+    if (self && Math.abs(n.x - self.x) < 10 && Math.abs(n.y - self.y) < 7) continue; // schon überlappend: wegbewegen erlaubt
+    if (Math.abs(n.x - x) < 10 && Math.abs(n.y - y) < 7) return false;
+  }
   if (self !== Game.player && Game.player && Game.mapId === M.id && Math.abs(Game.player.x - x) < 10 && Math.abs(Game.player.y - y) < 7) return false;
   return true;
 }
@@ -121,7 +125,7 @@ function moveEnt(M, e, dx, dy) {
 
 // ---------- Wegfindung (Breitensuche auf Kacheln) ----------
 function npcTileBlocked(M, tx, ty) {
-  for (const n of M.npcs) if (Math.floor(n.x / T) === tx && Math.floor((n.y - 2) / T) === ty) return true;
+  for (const n of M.npcs) if (!n.hide && !n.soft && !n.seat && Math.floor(n.x / T) === tx && Math.floor((n.y - 2) / T) === ty) return true;
   return false;
 }
 function findPath(M, sx, sy, isGoal) {
@@ -267,9 +271,15 @@ const Render = {
     if (extra && extra.deco) Deco.draw(b, ox, oy);
     // Markierungen über Figuren (noch nicht kennengelernt)
     for (const n of M.npcs) {
-      if (S_met(n.id)) continue;
+      if (n.hide || (S_met(n.id) && !n.ask)) continue;
       const bob = Math.round(Math.sin(t * 4 + n.x) * 1.2);
       const X = Math.round(n.x - 3 - ox), Y = Math.round(headTop(n) - 13 + bob - oy);
+      if (S_met(n.id)) { // blaues „?": braucht Hilfe
+        b.fillStyle = '#2a1d17'; b.fillRect(X - 1, Y - 1, 8, 9);
+        b.fillStyle = '#7cc4ff'; b.fillRect(X, Y, 6, 7);
+        b.fillStyle = '#2a1d17'; b.fillRect(X + 1, Y + 1, 4, 1); b.fillRect(X + 4, Y + 2, 1, 1); b.fillRect(X + 2, Y + 3, 2, 1); b.fillRect(X + 2, Y + 5, 2, 1);
+        continue;
+      }
       b.fillStyle = '#2a1d17'; b.fillRect(X - 1, Y - 1, 8, 9);
       b.fillStyle = '#ffd34d'; b.fillRect(X, Y, 6, 7);
       b.fillStyle = '#2a1d17'; b.fillRect(X + 2, Y + 1, 2, 3); b.fillRect(X + 2, Y + 5, 2, 1); b.fillRect(X + 2, Y + 8, 2, 1);
@@ -354,7 +364,7 @@ const Render = {
     b.globalCompositeOperation = 'source-over';
   }
 };
-function headTop(n) { return n.sit ? n.y - 24 : n.y - 33 + (n.child ? 6 : 0); }
+function headTop(n) { return n.seat ? n.seat.y : n.sit ? n.y - 24 : n.y - 33 + (n.child ? 6 : 0); }
 function S_met(id) { return !S || !!(S.mem && S.mem[id] && S.mem[id].met); }
 
 // ---------- Tauben ----------

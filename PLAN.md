@@ -1,8 +1,25 @@
 # Offene Planung
 
-## Als Nächstes: Block 8 – Straßen-NPCs
+## Als Nächstes: Block 9 – KI-Modus
 
-- Danach: Block 9 KI-Modus.
+## Block 8 – Vecinos (Nachbarn) – erledigt (0.8)
+
+- **Sechs neue Nachbarn mit Tagesablauf nach der echten Uhr:** Manuel (Briefträger), Amparo (Kiosk), Andrés (Straßenmusiker), Julia (Leos Mutter), Sergio (Läufer), Mia (Erasmus-Studentin).
+  - Sie gehen sichtbar ihre Wege, sitzen mittags auf Bänken und sind nachts zu Hause. Ernesto und Rosa haben jetzt auch einen Ablauf.
+  - Mit der Tageszeit-Einstellung (Tag/Abend/Nacht) lassen sich die Abläufe gezielt ansehen.
+- **Wetter:** jeden Tag eines (Sonne, Wolken, Regen, Wind) mit Temperatur nach Jahreszeit; Regen und Wind auf der Karte. Bei Regen spielt Andrés nicht und Julia bleibt zu Hause.
+  - Neben dem Ort zeigt ein Chip Wetter und Uhrzeit; antippen sagt beides auf Spanisch.
+- **Wiedererkennen:** Die Nachbarn sprechen dich mit Namen an und fragen nach dem, was du erlebt hast (Film, Haustier, Wohnung, Bibliothek, Nachhilfe, Arbeit).
+  - Je drei Gesprächsthemen pro Figur (A1–B2), eins pro Tag. Danach fragen sie zurück (Herkunft, Beruf, Essen, Musik …), merken sich deine Antwort und erzählen sie weiter („Me lo ha contado Mia“).
+- **Smalltalk:** Begrüßung je nach Freundschaft, Wetter, Befinden, „¿Qué tiempo va a hacer mañana?“.
+- **Freundschaft:** drei Stufen (Herzen). Manuel, Amparo und Julia siezen dich anfangs; ab Stufe 2 fragen sie „¿Nos tuteamos?“, danach wechseln alle Texte auf „tú“.
+- **Gefallen:** Mia den Weg erklären (Schritt für Schritt, dann geht sie ihn wirklich), Manuels Paket nach dem Etikett zustellen, Julias Einkauf, Wasser für Andrés, Amparos Zeitung für Ernesto. Belohnung: Geld, Freundschaft, Geschenke für die Wohnung (Plakat, Geranien).
+- **Kiosk:** Zeitung (mit täglicher „Noticia del barrio“ und Wetterbericht), Wasser, Bonbons; nur Barzahlung.
+- **Andrés:** Gitarrenmusik auf der Plaza (lauter, je näher man steht; in den Optionen abschaltbar), Münze in den Koffer werfen.
+- **Sergio:** Nach dem Gespräch über den Volkslauf kann man 30 Sekunden mit ihm laufen.
+- **Postkarten:** Sobald man Manuel kennt, liegt ab und zu eine Postkarte von Nachbarn im Flur (A1–B2); man kann sie an die Wand hängen.
+- **Libreta de vecinos** (über die Stadtkarte): Porträts, Fakten, Zeiten, „Sobre ti“, Postkarten und ein Quiz „¿Quién …?“.
+- **Missionen:** saludos → camino → favor → tutear → libre. Etwa 270 neue Wörter und Formen im Wörterbuch.
 
 ## Block 7 – Wohnung, Möbel, Haustier – erledigt (0.7)
 
