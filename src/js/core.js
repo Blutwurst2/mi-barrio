@@ -1,7 +1,7 @@
 'use strict';
 // ---------- Grundlagen ----------
 const T = 16; // Kachelgröße in Pixeln (Pixelart-Einheit)
-const VERSION = '0.8 · Vecinos';
+const VERSION = '0.9 · De marcha';
 const $ = (s, r = document) => r.querySelector(s);
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

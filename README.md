@@ -1,6 +1,6 @@
 # Mi Barrio
 
-Ein kleines Pixel-Spiel zum Spanischlernen (Niveau A1–B2). Man läuft frei durch ein spanisches Viertel, bestellt im Café, lernt die Nachbarn kennen und kann jedes Wort antippen, um es zu übersetzen und ins Vokabelheft zu speichern.
+Ein kleines Pixel-Spiel zum Spanischlernen (Niveau A1–B2). Man läuft frei durch ein spanisches Viertel, bestellt im Café, lernt die Nachbarn kennen, verabredet sich per Handy in der Bar und kann jedes Wort antippen, um es zu übersetzen und ins Vokabelheft zu speichern.
 
 **Spielen:** https://blutwurst2.github.io/mi-barrio/ (nach dem Aktivieren von GitHub Pages)
 
@@ -34,7 +34,7 @@ In den Optionen lässt sich einmalig eine neuronale Stimme laden (Piper „es_ES
 - `src/js/voz.js` – Laden, Speichern, Worker, Warteschlange; `Voice` in `ui.js` spielt ab und wählt die Stimme je Figur.
 - Artefakt: Stimme als eigene Dateien in `voz/` (Gewichte als fp16, ca. 48 MB mit Laufzeit). GitHub Pages: Modell von Hugging Face, Laufzeit von jsDelivr (ca. 84 MB).
 
-- `src/js/` – Spielcode (core, font, art, content, lexicon, world, ui, main), Bibliothek (texts, library), Musikecke (songs, music, lexsong), Kino (films, art-cine, cine, lexcine), Wohnung und Haustier (art-home, home, pet, lexhome), Nachbarn, Wetter und Kiosk (art-vec, vecinos, lexvec) und Stimme (g2p, voz)
+- `src/js/` – Spielcode (core, font, art, content, lexicon, world, ui, main), Bibliothek (texts, library), Musikecke (songs, music, lexsong), Kino (films, art-cine, cine, lexcine), Wohnung und Haustier (art-home, home, pet, lexhome), Nachbarn, Wetter und Kiosk (art-vec, vecinos, lexvec), Bar, Musik, Tanz und Handy (art-bar, bar, baile, movil, lexbar) und Stimme (g2p, voz)
 - `src/index.html` – Vorlage mit Styles
 - `docs/` – fertige Web-App für GitHub Pages (wird von `npm run build` erzeugt)
 

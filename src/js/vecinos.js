@@ -1043,7 +1043,7 @@ const Vec = {
     this.libTab = tab;
     const w = Shop.word.bind(Shop), V = S.vec;
     let h = '<div class="sh"><h2>' + w('Libreta de vecinos') + '</h2><span class="tag">Nachbarn</span><button class="sb" data-close aria-label="Schließen">✕</button></div>';
-    h += '<div class="ltabs">' + [['vec', 'Vecinos', 'Nachbarn'], ['tu', 'Sobre ti', 'Über dich'], ['post', 'Postales', 'Postkarten'], ['quiz', 'Quiz', 'Quiz']].map(([k, es, de]) => '<button data-tab="' + k + '" aria-pressed="' + (tab === k) + '">' + es + '<small>' + de + '</small></button>').join('') + '</div><div class="lbody">';
+    h += '<div class="ltabs">' + [['vec', 'Vecinos', 'Nachbarn'], ['tu', 'Sobre ti', 'Über dich'], ['post', 'Postales', 'Postkarten'], ['quiz', 'Quiz', 'Quiz']].concat((Vec.xtabs || []).filter(x => !x.show || x.show()).map(x => [x.k, x.es, x.de])).map(([k, es, de]) => '<button data-tab="' + k + '" aria-pressed="' + (tab === k) + '">' + es + '<small>' + de + '</small></button>').join('') + '</div><div class="lbody">';
     if (tab === 'vec') {
       const ids = VEC_NEW.concat(Object.keys(VEC_OLD)).filter(k => S_met(k));
       const left = VEC_NEW.filter(k => !S_met(k)).length;
@@ -1057,9 +1057,11 @@ const Vec = {
     } else if (tab === 'post') {
       if (!V.post.got.length) h += '<div class="empty">Noch keine Post. Sobald du Manuel, den Briefträger, kennst und eine Wohnung hast, liegt ab und zu eine Postkarte von deinen Nachbarn im Flur.</div>';
       else h += '<div class="lposts">' + V.post.got.map(id => { const c = POSTCARDS.find(x => x.id === id); return c ? '<button data-post="' + id + '"><img alt="" src="' + this.postURL(c.m) + '"><span>' + esc(NPCS[c.from].name) + '</span></button>' : ''; }).join('') + '</div>';
-    } else h += this.quizHTML();
+    } else if (tab === 'quiz') h += this.quizHTML();
+    else { const X = (Vec.xtabs || []).find(x => x.k === tab); h += X ? X.html() : ''; }
     h += '</div>';
     const P = UI.panel(h); P.querySelector('.sheet').classList.add('libs', 'libreta');
+    const XB = (Vec.xtabs || []).find(x => x.k === tab); if (XB && XB.bind) XB.bind(P);
     P.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => this.libreta(b.dataset.tab));
     P.querySelectorAll('[data-post]').forEach(b => b.onclick = () => this.postPanel(b.dataset.post, false));
     this.quizBind(P);

@@ -1,6 +1,31 @@
 # Offene Planung
 
-## Als Nächstes: Block 9 – KI-Modus
+## Als Nächstes: Block 10 – KI-Modus (braucht eigenes Okay)
+
+## Später (vorgemerkt)
+
+- Verbena (Straßenfest), Disco, Día de Muertos.
+
+## Block 9 – De marcha (Ausgehen) – erledigt (0.9)
+
+- **Bar „El Farolillo“** in der Calle de las Flores (statt eines Wohnhauses östlich vom Supermarkt), mit Terrasse.
+  - Innen: Theke mit Kellnerin Lola, Tapas-Vitrine, Fässer als Stehtische, Bühne, Tanzfläche, Musikbox, Programm-Plakate.
+  - Öffnungszeiten nach der echten Uhr (12–2 Uhr, Fr/Sa bis 3 Uhr). Abends voller; Do Salsakurs, Fr Noche mexicana mit Livemusik von Andrés, Sa Fiesta, So Vermut-Stunde.
+- **Bestellen wie in Spanien:** Caña, Tercio, Clara, Wein, Tinto de verano, Vermut, Cocktails; alkoholfreie Getränke gleichwertig (sin, Mosto, Refresco, San Francisco …).
+  - Zu jedem Getränk eine Tapa gratis; Raciones zum Teilen.
+  - Sofort zahlen oder anschreiben lassen („apúntamelo“); wer ohne Zahlen gehen will, wird aufgehalten. Trinkgeld optional.
+  - Runden: „Esta ronda la pago yo“, „a medias“, „a escote“, „cada uno lo suyo“; danach zahlt der Freund die nächste Runde.
+  - Kein Betrunken-Effekt; nach ein paar Runden schlagen Freunde Essen oder Wasser vor.
+- **Móvil** (Knopf oben rechts): Chat mit vorgegebenen Antworten und typischen Abkürzungen (q, xq, tb, bss …, mit Spickzettel).
+  - Nummern bekommt man von Freunden ab ♥♥ per Du („¿Me das tu número?“). Keine Telefonnummern im Spiel.
+  - Einladen: jetzt / in 30 Minuten / heute Abend; einzeln oder in der Gruppe „Los del barrio“. Absagen mit Grund nach Tagesablauf.
+  - Die Freunde kommen wirklich in die Bar. Wer versetzt wird, spricht es am nächsten Tag an; wer ohne Tschüss geht, bekommt eine Nachricht („¡Te has ido a la francesa!“). Abends laden Freunde auch selbst ein.
+- **Begrüßen und Anstoßen:** zwei Küsschen, Umarmung oder Hand (mit Erklärung je nach Person); passenden Trinkspruch zum Anlass wählen, dabei in die Augen schauen.
+- **Musik und Tanz:** vier eigene, im Code erzeugte Stile (Salsa, Bachata, Rumba, Cumbia), 8 erfundene Lieder in der Musikbox.
+  - Rhythmusspiel: Schritte werden auf Spanisch angesagt („¡A la izquierda!“, „¡Vuelta!“), drei Stufen, Sterne.
+- **Valeria aus Guadalajara:** Salsa-Lehrerin; mexikanischer Trinkspruch „¡Arriba, abajo, al centro y pa' dentro!“, Wortpaare Spanien/Mexiko.
+- **Libreta:** neue Tabs „Cultura“ (10 Karten Spanien/Mexiko) und „México“ (Wortpaare mit Quiz).
+- **Missionen:** bar → quedar → brindar → bailar → mexicana → libre. Etwa 220 neue Wörter, Formen und Wendungen im Wörterbuch.
 
 ## Block 8 – Vecinos (Nachbarn) – erledigt (0.8)
 

@@ -271,7 +271,7 @@ const Render = {
     if (extra && extra.deco) Deco.draw(b, ox, oy);
     // Markierungen über Figuren (noch nicht kennengelernt)
     for (const n of M.npcs) {
-      if (n.hide || (S_met(n.id) && !n.ask)) continue;
+      if (n.hide || NPCS[n.id].extra || (S_met(n.id) && !n.ask)) continue;
       const bob = Math.round(Math.sin(t * 4 + n.x) * 1.2);
       const X = Math.round(n.x - 3 - ox), Y = Math.round(headTop(n) - 13 + bob - oy);
       if (S_met(n.id)) { // blaues „?": braucht Hilfe
@@ -296,7 +296,7 @@ const Render = {
     if (extra && extra.focus) {
       const fo = extra.focus, bob = Math.round(Math.sin(t * 6) * 1.5);
       let fy = fo.kind === 'npc' ? headTop(fo.npc) - 6 : (fo.rect ? fo.rect[1] - 4 : fo.y - 18);
-      if (fo.kind === 'npc' && !S_met(fo.id)) fy -= 12;
+      if (fo.kind === 'npc' && !S_met(fo.id) && !NPCS[fo.id].extra) fy -= 12;
       const X = Math.round(fo.x - 3 - ox), Y = Math.round(fy + bob - oy);
       b.fillStyle = '#2a1d17'; b.fillRect(X - 1, Y - 1, 8, 2); b.fillRect(X, Y + 1, 6, 1); b.fillRect(X + 1, Y + 2, 4, 1); b.fillRect(X + 2, Y + 3, 2, 1);
       b.fillStyle = '#ffffff'; b.fillRect(X, Y, 6, 1); b.fillRect(X + 1, Y + 1, 4, 1); b.fillRect(X + 2, Y + 2, 2, 1);

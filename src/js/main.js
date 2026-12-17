@@ -14,9 +14,9 @@ const Game = {
 
   newState(name, gender, look) {
     return {
-      v: 8, name, gender, look, map: 'town', x: START.tx * T + 8, y: START.ty * T + 12, dir: START.dir, mem: {}, tmp: {}, vocab: [], quest: 'cafe', from: null, acts: {},
+      v: 9, name, gender, look, map: 'town', x: START.tx * T + 8, y: START.ty * T + 12, dir: START.dir, mem: {}, tmp: {}, vocab: [], quest: 'cafe', from: null, acts: {},
       money: START_MONEY, job: { day: 0, n: 0, total: 0, earned: 0, seen: {} }, srs: { sessions: 0, answers: 0, streak: 0, last: -1 }, stats: {},
-      cart: [], bag: [], shop: { lists: 0, buys: 0, spent: 0 }, lib: libState(), items: [], home: homeState(), pet: null, vec: vecState(),
+      cart: [], bag: [], shop: { lists: 0, buys: 0, spent: 0 }, lib: libState(), items: [], home: homeState(), pet: null, vec: vecState(), bar: barState(),
       settings: { tts: true, auto: false, rate: 0.9, voice: '', engine: 'system', deHints: true, deAlways: false, ai: false, tod: 'auto', music: true }, introDone: false, created: Date.now(), ts: Date.now()
     };
   },
@@ -59,7 +59,10 @@ const Game = {
     // Block 8: Nachbarn (Freundschaft, Gefallen, Postkarten)
     s.vec = Vec.migrate(o.vec, s);
     if ((o.v || 1) < 8 && s.quest === 'libre') s.quest = 'saludos';
-    s.v = 8;
+    // Block 9: Bar, Móvil, Tanz
+    s.bar = Bar.migrate(o.bar);
+    if ((o.v || 1) < 9 && s.quest === 'libre') s.quest = 'bar';
+    s.v = 9;
     return s;
   },
   snapshot() { if (!S) return null; const o = Object.assign({}, S); delete o.tmp; return o; },
@@ -493,6 +496,7 @@ const Title = {
 
 // ---------- Start ----------
 function boot(hot) {
+  if (typeof Bar !== 'undefined' && Bar.hookGame) Bar.hookGame();
   Input.init(); UI.init(); Title.init();
   Render.init($('#cv'));
   addEventListener('resize', () => Render.resize());

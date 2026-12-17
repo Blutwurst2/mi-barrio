@@ -278,6 +278,27 @@ function paintGround(map) {
     } else if (m === 'G') { // Bad: kleine Mosaikfliesen
       const ox = x % 5, oy = y % 5, k = hash2(x / 5 | 0, y / 5 | 0, 71);
       col = (ox === 0 || oy === 0) ? KA('#b7c2c4') : k < 0.18 ? KA('#7fb0c8') : k < 0.3 ? KA('#a8cfd8') : KA('#e6eeee');
+    } else if (m === 'A') { // Bar: Sichtziegel, unten grün-weiße Azulejos mit Holzleiste
+      const bot = at(tx, ty + 1) !== 'A', top = at(tx, ty - 1) !== 'A';
+      if (bot && ly >= 5) {
+        if (ly === 5) col = KA('#5a3020'); else if (ly === 6) col = KA('#7a4a2c'); else if (ly >= 14) col = ly === 14 ? KA('#3e6b4a') : KA('#2a3a2a');
+        else { const ox = x % 7, oy = (ly - 7) % 7; col = (ox === 0 || oy === 0) ? KA('#d8d2c0') : (Math.abs(ox - 3.5) + Math.abs(oy - 3.5) < 2.2 ? KA('#3e8a5a') : (ox + oy) % 5 === 0 ? KA('#e8c24a') : KA('#f1ede2')); }
+      } else {
+        const row = Math.floor(y / 5), off = (row & 1) * 5, bx = Math.floor((x + off) / 10);
+        if (y % 5 === 4 || (x + off) % 10 === 9) col = lit(KA('#d4bc98'), (hash2(x, y, 7) - 0.5) * 0.1);
+        else { col = lit(KA('#a8563a'), (hash2(bx, row, 13) - 0.5) * 0.24 + (fbm(x, y, 8, 15) - 0.5) * 0.1); if (hash2(x, y, 17) < 0.05) col = lit(col, -0.12); }
+        if (top && ly < 3) col = lit(col, -0.35 + ly * 0.1);
+      }
+    } else if (m === 'C') { // hinter der Theke: Holzrost
+      col = (y % 4 === 3) ? KA('#2a1a14') : lit(KA('#6a4428'), (hash2(Math.floor(x / 12), Math.floor(y / 4), 21) - 0.5) * 0.2 + (y % 4 === 0 ? 0.1 : 0));
+    } else if (m === 'B') { // Bar: Tonfliesen (Barro)
+      const ts = 10, ix = Math.floor((x + (Math.floor(y / ts) & 1) * 5) / ts), iy = Math.floor(y / ts), ox = (x + (iy & 1) * 5) % ts, oy = y % ts;
+      if (ox === 0 || oy === 0) col = KA('#8a5a40');
+      else { col = lit(KA('#c0704a'), (hash2(ix, iy, 23) - 0.5) * 0.22 + (fbm(x, y, 6, 25) - 0.5) * 0.08); if (ox === 1 || oy === 1) col = lit(col, 0.08); if (hash2(x, y, 27) < 0.04) col = lit(col, -0.15); }
+    } else if (m === 'F') { // Tanzfläche: Schachbrett mit Messingrand
+      const L0 = at(tx - 1, ty) !== 'F', R0 = at(tx + 1, ty) !== 'F', U0 = at(tx, ty - 1) !== 'F', B0 = at(tx, ty + 1) !== 'F';
+      if ((L0 && lx === 0) || (R0 && lx === 15) || (U0 && ly === 0) || (B0 && ly === 15)) col = KA('#d9a840');
+      else { const c8 = ((x >> 3) + (y >> 3)) & 1; col = c8 ? lit(KA('#efe4cc'), (hash2(x >> 3, y >> 3, 31) - 0.5) * 0.06) : lit(KA('#2a2230'), (hash2(x >> 3, y >> 3, 33) - 0.5) * 0.1); if ((x & 7) === 1 && (y & 7) === 1) col = lit(col, 0.2); }
     } else if (m === 'D') { // Fußmatte
       col = (lx <= 1 || lx >= 14 || ly <= 1 || ly >= 14) ? GC.matB : (((lx + ly) % 4 === 0) ? lit(GC.mat, 0.15) : GC.mat);
     } else if (m === '#') {
